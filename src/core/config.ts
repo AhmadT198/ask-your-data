@@ -1,0 +1,44 @@
+// Every setting the server needs, read once. Missing or weak secrets stop the app instead of weakening it.
+import { z } from "zod";
+
+const secret = z.string().min(32, "must be at least 32 characters");
+const Env = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  DATABASE_URL_APP: z.url(),
+  DATABASE_URL_QUERY: z.url(),
+  SCOPE_SECRET: secret.max(64),
+  SESSION_SECRET: secret,
+  UPSTASH_REDIS_REST_URL: z.url(),
+  UPSTASH_REDIS_REST_TOKEN: z.string().min(1),
+  NVIDIA_API_KEY: z.string().default(""),
+  GOOGLE_API_KEY: z.string().default(""),
+  TURNSTILE_SECRET_KEY: z.string().default(""),
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().default(""),
+});
+export type Config = z.infer<typeof Env>;
+
+export function parseConfig(env: Record<string, string | undefined>): Config {
+  const parsed = Env.safeParse(env);
+  if (!parsed.success) {
+    // Names and reasons only, never the values
+    throw new Error("Bad configuration: " + parsed.error.issues.map((i) => `${i.path.join(".")} ${i.message}`).join("; "));
+  }
+  const c = parsed.data;
+  const user = (u: string) => new URL(u).username.split(".")[0]; // Supabase's pooler adds ".<project>" to the login
+  if (user(c.DATABASE_URL_APP) !== "fd_app" || user(c.DATABASE_URL_QUERY) !== "fd_query") {
+    throw new Error("Bad configuration: DATABASE_URL_APP must log in as fd_app and DATABASE_URL_QUERY as fd_query (AI-written SQL never uses the app's login)");
+  }
+  if (env.VERCEL_ENV) { // any deployment, previews included
+    for (const k of ["DATABASE_URL_APP", "DATABASE_URL_QUERY"] as const) {
+      if (!/[?&]sslmode=(require|verify-full|verify-ca)/.test(c[k])) throw new Error(`Bad configuration: ${k} must set sslmode`);
+    }
+    for (const k of ["SCOPE_SECRET", "SESSION_SECRET"] as const) {
+      if (c[k].startsWith("local-only")) throw new Error(`Bad configuration: ${k} is the local default`);
+    }
+    if (!c.TURNSTILE_SECRET_KEY) throw new Error("Bad configuration: TURNSTILE_SECRET_KEY is required in production");
+  }
+  return c;
+}
+
+let cached: Config | undefined;
+export const config = () => (cached ??= parseConfig(process.env));
