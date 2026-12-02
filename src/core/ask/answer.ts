@@ -1,0 +1,73 @@
+// Turns rows into what people see: a chart, the key number, and one sentence. The chart and key number are
+// built by code. The sentence may come from a model, but only if every number in it is in the rows.
+import type { Cell, QueryResult } from "../sql/run";
+
+export type ChartSpec =
+  | { type: "number"; label: string; value: number }
+  | { type: "bar" | "line"; label: string; value: string; points: { label: string; value: number }[] };
+export type KeyNumber = { label: string; value: number };
+
+const isNum = (v: Cell): v is number => typeof v === "number";
+const MONTHISH = /^\d{4}-\d\d(-\d\d)?/;
+
+function columns(r: QueryResult) {
+  const kinds = r.columns.map((_, i) => {
+    const vals = r.rows.map((row) => row[i]).filter((v) => v !== null);
+    return vals.length && vals.every((v) => typeof v === "number") ? "num" : "text";
+  });
+  return { label: kinds.indexOf("text"), value: kinds.indexOf("num") };
+}
+const nice = (n: string) => n.replace(/_/g, " ");
+
+export function chartFor(r: QueryResult): ChartSpec | null {
+  const { label, value } = columns(r);
+  if (value < 0 || r.rows.length === 0) return null;
+  if (r.rows.length === 1) return { type: "number", label: nice(r.columns[value]!), value: r.rows[0]![value] as number };
+  if (label < 0 || r.rows.length > 24) return null;
+  const points = r.rows.map((row) => ({ label: String(row[label] ?? "(none)"), value: Number(row[value] ?? 0) }));
+  const timeline = points.length >= 3 && points.every((p) => MONTHISH.test(p.label));
+  return { type: timeline ? "line" : "bar", label: nice(r.columns[label]!), value: nice(r.columns[value]!), points };
+}
+
+export function keyNumber(r: QueryResult): KeyNumber | null {
+  const c = chartFor(r);
+  if (!c) return null;
+  if (c.type === "number") return { label: c.label, value: c.value };
+  return c.type === "bar" ? { label: c.points[0]!.label, value: c.points[0]!.value } : null;
+}
+
+export const fmt = (n: number) => (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toLocaleString("en-US", { maximumFractionDigits: 2 }));
+
+/** A plain sentence built from the rows alone, for when a model's sentence can't be trusted or isn't there. */
+export function templateSentence(r: QueryResult): string {
+  if (r.rows.length === 0) return "No rows match this question.";
+  const { label, value } = columns(r);
+  if (r.rows.length === 1 && value >= 0 && (label < 0 || r.columns.length === 1)) {
+    return `${nice(r.columns[value]!).replace(/^./, (x) => x.toUpperCase())}: ${fmt(r.rows[0]![value] as number)}.`;
+  }
+  if (label >= 0 && value >= 0) {
+    const [a, b] = r.rows;
+    const what = nice(r.columns[value]!);
+    if (b && b[value] === a![value]) return `${a![label]} and ${b[label]} are level at ${fmt(a![value] as number)} ${what}.`;
+    if (r.rows.length === 1) return `${a![label]}: ${fmt(a![value] as number)} ${what}.`;
+    return `${a![label]} comes first with ${fmt(a![value] as number)} ${what}, out of ${r.rows.length} rows.`;
+  }
+  return `Here ${r.rows.length === 1 ? "is the 1 row" : `are the ${r.rows.length} rows`} that answer this.`;
+}
+
+/** Every number in the sentence must be one the rows (or the question) show, as written or rounded. */
+export function numbersCheck(sentence: string, r: QueryResult, question: string): string | null {
+  const known: number[] = []; // not the row count: "closed 7" must not pass because there were 7 rows
+  const harvest = (s: string) => { for (const m of s.matchAll(/-?\d[\d,]*(?:\.\d+)?/g)) known.push(Number(m[0].replace(/,/g, ""))); };
+  for (const row of r.rows) for (const v of row) isNum(v) ? known.push(v) : typeof v === "string" && harvest(v);
+  harvest(question);
+  for (const m of sentence.matchAll(/-?\$?\d[\d,]*(?:\.\d+)?%?/g)) {
+    const text = m[0].replace(/[$,%]/g, "");
+    const n = Number(text);
+    const decimals = text.includes(".") ? text.split(".")[1]!.length : 0;
+    const tol = 0.5 * 10 ** -decimals + 1e-9;
+    const ok = known.some((k) => Math.abs(k - n) <= tol || (m[0].endsWith("%") && Math.abs(k * 100 - n) <= tol) || Math.abs(Math.round(k) - n) < 1e-9);
+    if (!ok) return `the sentence says ${m[0]}, which isn't in the rows`;
+  }
+  return null;
+}

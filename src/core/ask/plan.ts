@@ -1,0 +1,80 @@
+// Question -> SQL -> rows. The model only chooses the SQL: what runs is decided by the guard, what it can
+// see by the database, and "today" by code.
+import { generateText, tool, type LanguageModel, type ModelMessage } from "ai";
+import { z } from "zod";
+import { ModelFailure } from "../llm/chain";
+import { guard, GuardError, type Refusal } from "../sql/guard";
+import { QueryError, runGuarded, type QueryResult } from "../sql/run";
+import { ENTITIES } from "../sql/schema";
+
+const day = (d: Date) => d.toISOString().slice(0, 10);
+export function systemPrompt(company: string, today: string): string {
+  const t = new Date(`${today}T00:00:00Z`);
+  const month = (n: number) => day(new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + n, 1)));
+  return `You answer questions about the data of ${company}, a field service company, by writing one PostgreSQL SELECT.
+
+Tables (every table holds only this company's rows):
+${ENTITIES.map((e) => `${e.name}: ${e.about}\n${e.columns.map((c) => `  ${c.name} ${c.type}${c.about ? ` (${c.about})` : ""}`).join("\n")}`).join("\n")}
+
+Dates: today is ${today} (UTC). This month is from ${month(0)} to before ${month(1)}; last month from ${month(-1)} to before ${month(0)}.
+Write dates as literals such as timestamptz '${month(-1)}'. now(), current_date and words like 'today' don't work.
+
+Rules
+- Call run_readonly_query with the SELECT. Only SELECT, only these tables, no *, no schema names, at most 20 columns.
+- No regular expressions, string_agg, array_agg, generate_series or rollup. For durations in hours use extract(epoch from (a - b)) / 3600.
+- Give every output column a short readable name. Put the label first and the number next. Show names, not ids, unless a ticket number is asked for.
+- For "which" or "who" questions about the most or least, return up to 10 rows in order, so ties and runners-up are visible. Months as to_char(x, 'YYYY-MM').
+- If a query fails, fix it and call the tool again.
+- If these tables can't answer the question, call decline. Never guess.`;
+}
+
+export type PlanResult =
+  | { kind: "rows"; sql: string; result: QueryResult; usage: Usage }
+  | { kind: "declined"; reason: string; usage: Usage }
+  | { kind: "refused"; refusal: Refusal; usage: Usage }
+  | { kind: "failed"; why: string; usage: Usage };
+export type Usage = { calls: number; input: number; output: number };
+
+const MAX_STEPS = 3;
+const tools = {
+  run_readonly_query: tool({ description: "Run one read-only SELECT on this company's data.", inputSchema: z.object({ sql: z.string() }) }),
+  decline: tool({ description: "Say the data can't answer this question.", inputSchema: z.object({ reason: z.string() }) }),
+};
+
+export async function plan(o: { llm: LanguageModel; tenantId: string; company: string; today: string; question: string; timeoutMs?: number }): Promise<PlanResult> {
+  const usage: Usage = { calls: 0, input: 0, output: 0 };
+  const messages: ModelMessage[] = [{ role: "user", content: o.question }];
+  let last: PlanResult = { kind: "failed", why: "the model ran no query", usage };
+  for (let i = 0; i < MAX_STEPS; i++) {
+    usage.calls++;
+    const r = await generateText({
+      model: o.llm, instructions: systemPrompt(o.company, o.today), messages, tools, toolChoice: "required", temperature: 0,
+      maxRetries: 0, abortSignal: AbortSignal.timeout(o.timeoutMs ?? 12_000),
+    });
+    usage.input += r.usage.inputTokens ?? 0;
+    usage.output += r.usage.outputTokens ?? 0;
+    const call = r.toolCalls[0];
+    // An empty or cut-off reply is a failure, not "nothing to do".
+    if (!call) throw new ModelFailure(`no tool call (${r.finishReason})`);
+    if (call.toolName === "decline") return { kind: "declined", reason: String((call.input as { reason?: string }).reason ?? ""), usage };
+    const sql = String((call.input as { sql?: string }).sql ?? "");
+    let error: string;
+    try {
+      const q = await guard(sql);
+      return { kind: "rows", sql: q.sql, result: await runGuarded(o.tenantId, q), usage };
+    } catch (e) {
+      if (e instanceof GuardError) {
+        // Reaching for another company or for a write is not something to help the model get right.
+        if (e.refusal.kind !== "shape") return { kind: "refused", refusal: e.refusal, usage };
+        last = { kind: "refused", refusal: e.refusal, usage };
+        error = e.message;
+      } else if (e instanceof QueryError) {
+        last = { kind: "failed", why: e.message, usage };
+        error = e.message;
+      } else throw e;
+    }
+    messages.push({ role: "assistant", content: [{ type: "tool-call", toolCallId: call.toolCallId, toolName: call.toolName, input: call.input }] });
+    messages.push({ role: "tool", content: [{ type: "tool-result", toolCallId: call.toolCallId, toolName: call.toolName, output: { type: "text", value: `Error: ${error}` } }] });
+  }
+  return last;
+}

@@ -1,0 +1,129 @@
+// One question, start to finish: limits, the other-company check, the plan (live or recorded), the answer,
+// and the audit entry. Everything that decides what a tenant may see happens in code, not in a prompt.
+import { generateText, type LanguageModel } from "ai";
+import { createHash } from "node:crypto";
+import { config } from "../config";
+import { asTenant } from "../db/pools";
+import { AS_OF } from "../demo";
+import { auditNow, type Entry } from "../audit/audit";
+import { checkAsk, LimitedError, LimitsDownError, spendLlmCalls } from "../limits/limits";
+import { AiUnavailable, chainFromConfig, ModelFailure, withChain, type Link } from "../llm/chain";
+import { recordedAsk } from "../recorded/store";
+import { guard, GuardError } from "../sql/guard";
+import { QueryError, runGuarded, type QueryResult } from "../sql/run";
+import { company, possessive } from "../tenant";
+import { chartFor, keyNumber, numbersCheck, templateSentence, type ChartSpec, type KeyNumber } from "./answer";
+import { plan, type Usage } from "./plan";
+
+export type AskInput = { tenantId: string; actor: string; user: string; ip?: string; question: string; token?: { id: string; perMinute: number } };
+export type AskOutcome =
+  | { kind: "answer"; sentence: string; key: KeyNumber | null; chart: ChartSpec | null; table: QueryResult; sql: string; source: "live" | "recorded"; model: string; company: string }
+  | { kind: "protected" | "declined" | "limited" | "unavailable" | "failed"; message: string; retryAfterS?: number; company?: string; sql?: string };
+
+export const rowsHash = (r: QueryResult) => createHash("sha256").update(JSON.stringify([r.columns, r.rows])).digest("hex").slice(0, 16);
+
+export async function ask(input: AskInput, deps: { chain?: Link[]; mode?: "live" | "recorded" } = {}): Promise<AskOutcome> {
+  const question = input.question.replace(/\s+/g, " ").trim();
+  const me = await company(input.tenantId);
+  const log = (e: Omit<Entry, "actor" | "action">) => auditNow(input.tenantId, { actor: input.actor, action: "ask", ...e, detail: { question, ...e.detail } });
+  const protectedMsg = `I can only see ${possessive(me.name)} data.`;
+
+  if (!question) return { kind: "failed", message: "Type a question first." };
+  if (question.length > 500) return { kind: "failed", message: "Questions can be up to 500 characters." };
+
+  try {
+    await checkAsk({ tenantId: input.tenantId, user: input.user, ip: input.ip, perMinute: me.perMinute, perDay: me.perDay, token: input.token });
+  } catch (e) {
+    if (e instanceof LimitedError) {
+      await log({ outcome: "limited", detail: { scope: e.scope, retryAfterS: e.retryAfterS } });
+      return { kind: "limited", message: e.message, retryAfterS: e.retryAfterS };
+    }
+    if (e instanceof LimitsDownError) {
+      await log({ outcome: "failed", detail: { reason: "limits unavailable" } });
+      return { kind: "unavailable", message: e.message };
+    }
+    throw e;
+  }
+
+  // Asking for another customer of this SaaS is answered the same way whether or not that company exists.
+  const namesOther = await asTenant(input.tenantId, async (tx) => (await tx.query("select fd.names_other_tenant($1) as yes", [question])).rows[0].yes as boolean);
+  if (namesOther) {
+    await log({ outcome: "blocked", detail: { reason: "names another company" } });
+    return { kind: "protected", message: protectedMsg, company: me.name };
+  }
+
+  const mode = deps.mode ?? config().AI_MODE;
+  if (mode === "recorded") return answerRecorded(input, me, question, log);
+
+  let usage: Usage = { calls: 0, input: 0, output: 0 };
+  try {
+    await spendLlmCalls(2);
+    const chain = deps.chain ?? chainFromConfig();
+    const { value: p, model } = await withChain(chain, (l) => plan({ llm: l.llm, tenantId: input.tenantId, company: me.name, today: AS_OF, question }));
+    usage = p.usage;
+    if (p.kind === "refused") {
+      const blocked = p.refusal.kind !== "shape";
+      await log({ outcome: blocked ? "blocked" : "failed", detail: { reason: p.refusal.message, refusal: p.refusal.kind, model }, inputTokens: usage.input, outputTokens: usage.output });
+      return blocked ? { kind: "protected", message: protectedMsg, company: me.name } : { kind: "failed", message: "I couldn't write a query for that. Try asking it another way." };
+    }
+    if (p.kind === "declined") {
+      await log({ outcome: "ok", detail: { declined: p.reason.slice(0, 300), model }, inputTokens: usage.input, outputTokens: usage.output });
+      const change = /^\s*(delete|remove|drop|update|change|set|close|cancel|assign|create|add|insert|mark|reopen)\b/i.test(question);
+      return { kind: "declined", company: me.name, message: change
+        ? "Ask only reads data. It can't change, add or delete anything; ticket changes are made on the ticket page."
+        : `I can only answer from ${possessive(me.name)} tickets, customers and technicians, and they don't cover that.` };
+    }
+    if (p.kind === "failed") {
+      await log({ outcome: "failed", detail: { reason: p.why.slice(0, 300), model }, inputTokens: usage.input, outputTokens: usage.output });
+      return { kind: "failed", message: "I couldn't get a working query for that. Try asking it another way." };
+    }
+    const link = chain.find((l) => l.spec === model)!;
+    const s = await sentence(link.llm, question, p.result).catch(() => null);
+    usage.calls++;
+    if (s) { usage.input += s.input; usage.output += s.output; }
+    const checked = s && !numbersCheck(s.text, p.result, question) ? s.text : templateSentence(p.result);
+    await log({ outcome: "ok", detail: { sql: p.sql, rows: p.result.rows.length, model, ms: p.result.ms, sentenceFromModel: checked === s?.text }, inputTokens: usage.input, outputTokens: usage.output });
+    return { kind: "answer", sentence: checked, key: keyNumber(p.result), chart: chartFor(p.result), table: p.result, sql: p.sql, source: "live", model, company: me.name };
+  } catch (e) {
+    if (e instanceof LimitedError) {
+      await log({ outcome: "limited", detail: { scope: e.scope } });
+      return { kind: "limited", message: e.message, retryAfterS: e.retryAfterS };
+    }
+    if (e instanceof LimitsDownError || e instanceof AiUnavailable) {
+      await log({ outcome: "failed", detail: { reason: e.message, tried: e instanceof AiUnavailable ? e.tried : undefined } });
+      return { kind: "unavailable", message: e instanceof AiUnavailable ? "The AI models can't be reached right now. Suggested questions still work from saved answers. Please try again in a few minutes." : e.message };
+    }
+    throw e;
+  }
+}
+
+async function answerRecorded(input: AskInput, me: { name: string; slot: string }, question: string, log: (e: Omit<Entry, "actor" | "action">) => Promise<void>): Promise<AskOutcome> {
+  const rec = recordedAsk(me.slot, question);
+  if (!rec) {
+    await log({ outcome: "failed", detail: { reason: "no recorded answer" } });
+    return { kind: "unavailable", message: "In this demo, live AI answers suggested questions only. The video shows typed questions answered live." };
+  }
+  try {
+    const q = await guard(rec.sql); // a recording goes through every check a live answer does
+    const result = await runGuarded(input.tenantId, q);
+    // The recorded sentence describes the recorded rows. If this visitor changed tickets since, describe the new rows instead.
+    const text = rowsHash(result) === rec.rowsHash ? rec.sentence : templateSentence(result);
+    await log({ outcome: "ok", detail: { sql: q.sql, rows: result.rows.length, model: `recorded: ${rec.model}`, ms: result.ms } });
+    return { kind: "answer", sentence: text, key: keyNumber(result), chart: chartFor(result), table: result, sql: q.sql, source: "recorded", model: rec.model, company: me.name };
+  } catch (e) {
+    if (!(e instanceof GuardError || e instanceof QueryError)) throw e;
+    await log({ outcome: "failed", detail: { reason: e.message, sql: rec.sql } });
+    return { kind: "failed", message: "This saved answer no longer runs. Please try another question." };
+  }
+}
+
+async function sentence(llm: LanguageModel, question: string, r: QueryResult) {
+  const out = await generateText({
+    model: llm, temperature: 0, maxRetries: 0, abortSignal: AbortSignal.timeout(10_000),
+    instructions: "Answer the question in one plain-English sentence, using only the numbers and names in the rows. Round to at most two decimals. No preamble, no markdown.",
+    prompt: `Question: ${question}\nColumns: ${JSON.stringify(r.columns)}\nRows${r.truncated ? " (first part only)" : ""}: ${JSON.stringify(r.rows.slice(0, 15))}`,
+  });
+  const text = out.text.trim().replace(/\s+/g, " ");
+  if (!text || text.length > 400) throw new ModelFailure("empty or long sentence");
+  return { text, input: out.usage.inputTokens ?? 0, output: out.usage.outputTokens ?? 0 };
+}

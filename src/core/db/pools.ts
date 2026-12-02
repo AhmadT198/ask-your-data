@@ -24,13 +24,23 @@ export async function closePools() {
 export type Tx = Pick<pg.PoolClient, "query">;
 /** The database can't take this right now. Nothing is wrong with the request; trying again is safe. */
 export class BusyError extends Error {
-  constructor(readonly reason: string, options?: ErrorOptions) { super("The database is busy right now. Please try again in a moment.", options); }
+  constructor(readonly reason: string, options?: ErrorOptions) {
+    super(/ECONNREFUSED|ENOTFOUND|EAI_AGAIN/.test(reason)
+      ? "The database can't be reached right now. Please try again in a few minutes."
+      : "The database is busy right now. Please try again in a moment.", options);
+  }
 }
+/** The deepest error's code: "connect ECONNREFUSED" hides inside an AggregateError. */
+const rootCode = (e: unknown): string => {
+  let c = e as { code?: string; cause?: unknown; errors?: unknown[] } | undefined, code = "";
+  while (c) { code = c.code ?? code; c = (c.cause ?? c.errors?.[0]) as typeof c; }
+  return code;
+};
 
 /** Runs `work` on one connection, inside begin/commit or begin/rollback, within `ms` overall. A connection whose
  *  state isn't certain afterwards is closed instead of going back to the pool, where the next tenant would get it. */
 export async function inTransaction<T>(pool: pg.Pool, ms: number, end: "commit" | "rollback", work: (client: pg.PoolClient) => Promise<T>): Promise<T> {
-  const client = await pool.connect().catch((e: Error) => { throw new BusyError(`connect: ${e.message}`, { cause: e }); });
+  const client = await pool.connect().catch((e: Error) => { throw new BusyError(`connect ${rootCode(e)}: ${e.message}`, { cause: e }); });
   let discard = true;
   let timer: NodeJS.Timeout | undefined;
   const deadline = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new BusyError("deadline")), ms); });

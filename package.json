@@ -19,6 +19,11 @@
     "db:seed": "tsx --env-file-if-exists=.env db/seed.ts"
   },
   "dependencies": {
+    "@ai-sdk/google": "^4.0.129",
+    "@ai-sdk/openai-compatible": "^3.0.97",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
+    "ai": "^7.0.186",
     "libpg-query": "^18.3.0",
     "next": "16.4.6",
     "pg": "^8.23.1",

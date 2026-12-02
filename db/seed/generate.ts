@@ -3,7 +3,8 @@
 // into the database, so the AI can't read it.
 import { TRADES, type Job, type Trade } from "./content";
 
-export const BASE_TODAY = "2026-11-16"; // the seed's "today". Evals use it; visitors' copies are shifted to the real date.
+import { AS_OF } from "../../src/core/demo";
+export const BASE_TODAY = AS_OF; // the seed's "today": see src/core/demo.ts
 export const TENANT_A = "a0000000-0000-4000-8000-000000000001";
 export const TENANT_B = "b0000000-0000-4000-8000-000000000002";
 
@@ -94,7 +95,9 @@ type Story = { thread: Thread; truth: Truth; scheduledFor: Date | null; invoiced
 /** Writes one ticket's thread and stops at the chosen situation. */
 function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng, who: { customer: string; dispatcher: string; tech: string }, long: boolean): Story {
   const th = new Thread(start, r, who);
-  const part = r.pick(job.parts);
+  // The finding and the part belong together; one draw picks both.
+  const fault = Math.floor(r.next() * job.parts.length);
+  const part = job.parts[fault]!;
   const firstName = who.customer.split(" ")[0]!;
   let scheduledFor: Date | null = null;
   const done = (naturalStatus: Status, okStatuses: Status[], nextStep: RegExp | null, mustMention: RegExp, invoiced = false): Story =>
@@ -140,7 +143,8 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
     return done("waiting_customer", ["waiting_customer"], /re-?book|re-?schedul|new (visit|date|time|appointment)|contact|call|follow/i, /(no[- ]?(one|body|show|answer|access)|missed|couldn.t reach|could not reach|unable|not (at )?home|unavailable|voicemail|didn.t answer|not reach)/i);
   }
 
-  th.tech(`Arrived and checked it. ${r.pick(job.findings)}`);
+  r.next(); // the draw that used to pick the finding: kept so every other seeded value stays the same
+  th.tech(`Arrived and checked it. ${job.findings[fault]!}`);
   if (long) {
     th.tech(r.pick(trade.siteNotes));
     th.customer(r.pick(trade.worries), [1, 6]);

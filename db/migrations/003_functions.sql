@@ -9,18 +9,18 @@ revoke all on fd_private.sandbox_mutex from public;
 grant usage on schema fd_private to fd_cloner;
 grant select, update on fd_private.sandbox_mutex to fd_cloner;
 
--- A visitor's private pair of companies: copies of the two templates, dates moved so "last month" has data.
-create function fd.create_sandbox(p_base date, p_ttl interval, p_cap int)
+-- A visitor's private pair of companies: exact copies of the two templates. Dates are not moved: the app treats
+-- the seed's date as today (src/core/demo.ts), so recorded answers and evals mean the same in every copy.
+create function fd.create_sandbox(p_ttl interval, p_cap int)
 returns table (sandbox uuid, tenant uuid, tenant_slot text)
 language plpgsql security definer set search_path = pg_catalog as $$
 declare
   s uuid := gen_random_uuid();
-  shift interval := (current_date - p_base) * interval '1 day';
   tpl record;
   t uuid;
 begin
   -- null would mean a copy that never expires, or no cap at all
-  if p_base is null or p_cap is null or p_ttl is null then raise exception 'ttl, cap and base are required'; end if;
+  if p_cap is null or p_ttl is null then raise exception 'ttl and cap are required'; end if;
   if p_ttl > interval '48 hours' or p_ttl <= interval '0' then raise exception 'ttl out of range'; end if;
   perform 1 from fd_private.sandbox_mutex for update;  -- the cap must hold under concurrent entries
   if (select count(distinct x.sandbox_id) from fd.tenants x where x.sandbox_id is not null and x.expires_at > now()) >= p_cap then
@@ -33,12 +33,12 @@ begin
     insert into fd.tenant_limits (tenant_id) values (t);
     insert into fd.users select t, u.id, u.name, u.email, u.role from fd.users u where u.tenant_id = tpl.id;
     insert into fd.technicians select t, x.id, x.name, x.team, x.hired_on, x.active from fd.technicians x where x.tenant_id = tpl.id;
-    insert into fd.customers select t, c.id, c.name, c.kind, c.city, c.email, c.phone, c.created_at + shift
+    insert into fd.customers select t, c.id, c.name, c.kind, c.city, c.email, c.phone, c.created_at
       from fd.customers c where c.tenant_id = tpl.id;
     insert into fd.tickets select t, k.id, k.customer_id, k.technician_id, k.subject, k.category, k.priority, k.status,
-      k.created_at + shift, k.scheduled_for + shift, k.closed_at + shift, k.invoice_total, 1, k.updated_at + shift
+      k.created_at, k.scheduled_for, k.closed_at, k.invoice_total, 1, k.updated_at
       from fd.tickets k where k.tenant_id = tpl.id;
-    insert into fd.ticket_messages select t, m.id, m.ticket_id, m.author_kind, m.author_name, m.body, m.created_at + shift
+    insert into fd.ticket_messages select t, m.id, m.ticket_id, m.author_kind, m.author_name, m.body, m.created_at
       from fd.ticket_messages m where m.tenant_id = tpl.id;
     return query select s, t, tpl.slot;
   end loop;
@@ -108,7 +108,7 @@ grant execute on function fd.scope_tenant() to fd_cloner;
 do $$
 declare f text;
 begin
-  foreach f in array array['fd.create_sandbox(date, interval, int)', 'fd.delete_expired_sandboxes()',
+  foreach f in array array['fd.create_sandbox(interval, int)', 'fd.delete_expired_sandboxes()',
     'fd.mcp_token_tenant(bytea)', 'fd.sandbox_alive(uuid, uuid)', 'fd.names_other_tenant(text)'] loop
     execute 'alter function ' || f || ' owner to fd_cloner';
     execute 'revoke all on function ' || f || ' from public';

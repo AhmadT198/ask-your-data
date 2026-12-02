@@ -12,6 +12,11 @@ const Env = z.object({
   UPSTASH_REDIS_REST_TOKEN: z.string().min(1),
   NVIDIA_API_KEY: z.string().default(""),
   GOOGLE_API_KEY: z.string().default(""),
+  // provider:model, tried in order. Measured 2026-12-02: Lightning 10/10 in ~4 s, Ultra 10/10 in ~5 s, Flash-Lite 8/10 in <1 s.
+  LLM_CHAIN: z.string().default("nvidia:nvidia/nemotron-3.5-lightning-30b-a3b,nvidia:nvidia/nemotron-3-ultra-550b-a55b,google:gemini-3.5-flash-lite"),
+  // live: models answer. recorded: saved answers only (the public demo: the free tiers' terms don't cover serving visitors).
+  AI_MODE: z.enum(["live", "recorded"]).default("live"),
+  DAILY_LLM_CALLS: z.coerce.number().int().min(0).default(400),
   TURNSTILE_SECRET_KEY: z.string().default(""),
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().default(""),
 });
@@ -35,6 +40,7 @@ export function parseConfig(env: Record<string, string | undefined>): Config {
     for (const k of ["SCOPE_SECRET", "SESSION_SECRET"] as const) {
       if (c[k].startsWith("local-only")) throw new Error(`Bad configuration: ${k} is the local default`);
     }
+    if (c.AI_MODE !== "recorded") throw new Error("Bad configuration: deployments use AI_MODE=recorded; the free model tiers may not serve visitors");
     if (!c.TURNSTILE_SECRET_KEY) throw new Error("Bad configuration: TURNSTILE_SECRET_KEY is required in production");
   }
   return c;

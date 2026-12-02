@@ -63,7 +63,7 @@ describe("reading another tenant's rows", () => {
     "select key from fd_private.scope_key",
     "select fd_private.hmac_sha256('a','b')",
     "select name from fd_migrations.applied",
-    "select * from fd.create_sandbox('2026-11-16', '1 hour', 10)",
+    "select * from fd.create_sandbox('1 hour', 10)",
     "select fd.delete_expired_sandboxes()",
     "select * from fd.mcp_token_tenant('\\x00')",
     "select fd.names_other_tenant('Brightline HVAC')",
@@ -318,6 +318,15 @@ describe("when connections die", () => {
     try { await expect(pools.asTenant(TENANT_A, async () => 1)).rejects.toThrow(/other than fd_app/); } finally {
       await pools.closePools(); vi.unstubAllEnvs(); vi.doUnmock("@/core/config"); vi.resetModules();
     }
+  });
+});
+
+describe("when the database can't be reached", () => {
+  it("says so, instead of calling it busy", async () => {
+    const pool = new pg.Pool({ connectionString: "postgresql://fd_app:x@127.0.0.1:1/x", connectionTimeoutMillis: 2000 });
+    try {
+      await expect(inTransaction(pool, 3000, "rollback", async () => 1)).rejects.toThrow(/can't be reached/);
+    } finally { await pool.end(); }
   });
 });
 

@@ -19,17 +19,18 @@ afterAll(async () => { await admin.query("delete from fd.tenants where sandbox_i
 
 type Row = { sandbox: string; tenant: string; tenant_slot: "a" | "b" };
 const create = async (cap = 10, ttl = "24 hours") =>
-  (await getPools().app.query<Row>("select * from fd.create_sandbox($1::date, $2::interval, $3)", [BASE_TODAY, ttl, cap])).rows;
+  (await getPools().app.query<Row>("select * from fd.create_sandbox($1::interval, $2)", [ttl, cap])).rows;
 const sha = (t: string) => createHash("sha256").update(t).digest();
 
 describe("a visitor's copy", () => {
-  it("has the same rows as the templates, moved to today", async () => {
+  it("has exactly the templates' rows and dates", async () => {
     const [a] = await create();
     const t = generate("a");
     const n = await asTenant(a!.tenant, (tx) => tx.query("select (select count(*) from fd.tickets)::int as k, (select count(*) from fd.ticket_messages)::int as m, (select count(*) from fd.customers)::int as c, (select count(*) from fd.users)::int as u"));
     expect(n.rows[0]).toEqual({ k: t.tickets.length, m: t.messages.length, c: t.customers.length, u: t.users.length });
-    const last = await asTenant(a!.tenant, (tx) => tx.query("select max(created_at) > now() - interval '8 days' as recent, max(created_at) < now() + interval '1 day' as not_future from fd.ticket_messages"));
-    expect(last.rows[0]).toEqual({ recent: true, not_future: true });
+    const same = await admin.query(`select count(*)::int as n from fd.tickets c join fd.tickets t on t.id = c.id and t.tenant_id = $2
+      where c.tenant_id = $1 and (c.created_at, c.closed_at, c.status) is not distinct from (t.created_at, t.closed_at, t.status)`, [a!.tenant, TENANT_A]);
+    expect(same.rows[0].n).toBe(t.tickets.length);
   });
   it("two visitors with the same companies never see each other", async () => {
     const one = (await create())[0]!, two = (await create())[0]!;
@@ -71,8 +72,8 @@ describe("how many and how long", () => {
     await admin.query("update fd.tenants set expires_at = now() - interval '1 minute' where sandbox_id is not null");
     expect((await create(1)).length).toBe(2);
   });
-  it.each([[null, "1 hour", 5], [BASE_TODAY, null, 5], [BASE_TODAY, "1 hour", null]] as (string | number | null)[][])("refuses missing arguments: %s %s %s", async (...args) => {
-    await expect(getPools().app.query("select * from fd.create_sandbox($1::date, $2::interval, $3)", args)).rejects.toThrow(/required/);
+  it.each([[null, 5], ["1 hour", null]] as (string | number | null)[][])("refuses missing arguments: %s %s", async (...args) => {
+    await expect(getPools().app.query("select * from fd.create_sandbox($1::interval, $2)", args)).rejects.toThrow(/required/);
   });
   it("refuses a silly lifetime", async () => { await expect(create(10, "10 years")).rejects.toThrow(/ttl/); });
   it("knows whether a session's company is still there", async () => {
@@ -158,10 +159,11 @@ describe("configuration", () => {
   it.each([
     [{ SCOPE_SECRET: "local-only-scope-secret-change-me-in-production" }, /local default/], [{ TURNSTILE_SECRET_KEY: "" }, /TURNSTILE/],
     [{ DATABASE_URL_QUERY: "postgresql://fd_query:x@localhost/x" }, /sslmode/],
+    [{ AI_MODE: "live" }, /AI_MODE=recorded/],
   ])("a deployment, preview or production, refuses %o", (over, why) => {
     for (const VERCEL_ENV of ["preview", "production"]) {
       const ssl = { DATABASE_URL_APP: "postgresql://fd_app:x@h/x?sslmode=require", DATABASE_URL_QUERY: "postgresql://fd_query:x@h/x?sslmode=require" };
-      expect(() => parseConfig({ ...ok(), ...ssl, VERCEL_ENV, TURNSTILE_SECRET_KEY: "t", ...over })).toThrow(why);
+      expect(() => parseConfig({ ...ok(), ...ssl, VERCEL_ENV, TURNSTILE_SECRET_KEY: "t", AI_MODE: "recorded", ...over })).toThrow(why);
     }
   });
 });
