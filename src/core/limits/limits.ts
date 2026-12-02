@@ -29,7 +29,7 @@ function limiter(name: string, n: number, window: `${number} ${"s" | "m" | "h" |
   const key = `${name}:${n}:${window}`;
   let l = limiters.get(key);
   // The library's own timeout lets a request through when Redis is slow, so it is turned off; ours fails closed.
-  if (!l) limiters.set(key, (l = new Ratelimit({ redis: client(), limiter: Ratelimit.slidingWindow(n, window), prefix: `ayd:rl:${name}`, timeout: 0, analytics: false, ephemeralCache: false })));
+  if (!l) limiters.set(key, (l = new Ratelimit({ redis: client(), limiter: Ratelimit.slidingWindow(n, window), prefix: `${config().REDIS_PREFIX}:rl:${name}`, timeout: 0, analytics: false, ephemeralCache: false })));
   return l;
 }
 async function hit(name: string, n: number, window: `${number} ${"s" | "m" | "h" | "d"}`, id: string, scope: Scope) {
@@ -58,7 +58,7 @@ export async function checkAsk(l: AskLimits) {
 export async function spendLlmCalls(n: number) {
   const budget = config().DAILY_LLM_CALLS;
   const now = new Date();
-  const key = `ayd:llm:${now.toISOString().slice(0, 10)}`;
+  const key = `${config().REDIS_PREFIX}:llm:${now.toISOString().slice(0, 10)}`;
   let used: number;
   try {
     used = await client().incrby(key, n);

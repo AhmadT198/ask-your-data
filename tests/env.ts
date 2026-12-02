@@ -12,4 +12,6 @@ Object.assign(process.env, {
   SESSION_SECRET: "test-only-session-secret-0123456789abcdef",
   UPSTASH_REDIS_REST_URL: process.env.TEST_REDIS ?? "http://localhost:8089",
   UPSTASH_REDIS_REST_TOKEN: "local-dev-token",
+  // Each test file counts its own limits and budget: shared counters made results depend on earlier runs.
+  REDIS_PREFIX: `ayd-test:${process.pid}-${Math.random().toString(36).slice(2, 8)}`,
 });

@@ -21,10 +21,12 @@
   "dependencies": {
     "@ai-sdk/google": "^4.0.129",
     "@ai-sdk/openai-compatible": "^3.0.97",
+    "@modelcontextprotocol/server": "^2.4.0",
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
     "ai": "^7.0.186",
     "libpg-query": "^18.3.0",
+    "mcp-handler": "^2.5.0",
     "next": "16.4.6",
     "pg": "^8.23.1",
     "pgsql-parser": "^18.4.9",
@@ -33,6 +35,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
     "@types/node": "^22.20.7",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",

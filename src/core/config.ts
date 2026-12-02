@@ -10,6 +10,7 @@ const Env = z.object({
   SESSION_SECRET: secret,
   UPSTASH_REDIS_REST_URL: z.url(),
   UPSTASH_REDIS_REST_TOKEN: z.string().min(1),
+  REDIS_PREFIX: z.string().regex(/^[a-z0-9:-]{1,40}$/).default("ayd"), // the Redis database is shared with other apps
   NVIDIA_API_KEY: z.string().default(""),
   GOOGLE_API_KEY: z.string().default(""),
   // provider:model, tried in order. Measured 2026-12-02: Lightning 10/10 in ~4 s, Ultra 10/10 in ~5 s, Flash-Lite 8/10 in <1 s.
