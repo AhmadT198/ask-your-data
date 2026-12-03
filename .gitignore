@@ -12,4 +12,3 @@ test-results/
 playwright-report/
 evals/results-*.json
 .claude/
-.github/
