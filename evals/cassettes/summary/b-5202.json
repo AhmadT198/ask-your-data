@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about a smart thermostat offline at Beacon Church. The thread shows:\n- Customer reported blank screen on Nov 8\n- Dispatcher asked about batteries, customer said it's wired\n- Dispatcher asked about parking/availability, customer provided details\n- Visit booked for Kirsten Vogel on Thursday Nov 12 (16:00-18:00)\n- Technician arrived Nov 12, found common wire broken at furnace end, refrigerant pressure OK\n- Customer mentioned guests this weekend, asked to be kept posted\n- Dispatcher said Kirsten will explain options before extra costs\n- Technician Nov 13: needs new thermostat, not on van, ordering now\n- Dispatcher Nov 13: thermostat ordered, supplier says arrives Monday Nov 16, then will book return visit\n- Customer Nov 14: asked if sooner possible\n- Dispatcher Nov 14: supplier says earliest is Nov 16\n\nToday is Nov 16. The part was ordered and expected to arrive today (Nov 16). The dispatcher said they'll book the return visit once it arrives. So currently waiting for the part to arrive (today) and then schedule the return visit.\n\nThe status should be \"waiting_parts\" because a part has been ordered and we're waiting for delivery (arriving today). The next step would be to book the return visit once the part arrives.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-1b2ecf2d-2002-4da5-8111-0ad698836ed1",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The smart thermostat at Beacon Church has a broken common wire at the furnace end and needs a replacement thermostat. Technician Kirsten Vogel diagnosed the issue on 12 Nov and ordered the part, which the supplier says will arrive today (16 Nov). The dispatcher has informed the customer and will book the return visit once the part arrives.\", \"next_step\": \"Book the return visit for Kirsten Vogel to install the new thermostat once the part is confirmed delivered.\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1394,
+       "noCache": 1394,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 427,
+       "text": 125,
+       "reasoning": 302
+      },
+      "raw": {
+       "prompt_tokens": 1394,
+       "completion_tokens": 427,
+       "total_tokens": 1821,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 302
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:57:06.955Z",
+ "seconds": 4.49
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a dishwasher leak on 2026-11-13, and requested a technician who has been there before on 2026-11-14. No staff response yet. The ticket is new (nobody at the company has replied). The next step should be for the dispatcher to assign a technician and schedule a visit. The suggested status is \"new\". Let me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-59a00898-0e52-4bf5-8e61-bbe2e963f5e0",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Bakery Saint-Luc reports a significant dishwasher leak with water on the floor, requesting a technician who has previously serviced their location. No company response has been made yet.\", \"next_step\": \"Assign a technician familiar with the site and schedule a service visit.\", \"suggested_status\": \"new\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 785,
+       "noCache": 785,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 173,
+       "text": 82,
+       "reasoning": 91
+      },
+      "raw": {
+       "prompt_tokens": 785,
+       "completion_tokens": 173,
+       "total_tokens": 958,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 91
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:51:21.597Z",
+ "seconds": 2.671
+}

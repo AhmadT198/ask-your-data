@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer has reported a furnace issue - it clicks but won't light. They've provided the installation date (around 2014). No technician has been assigned yet, and no company staff has responded. The ticket is brand new with only customer messages. The dispatcher needs to respond to the customer, likely to gather more information or schedule a visit. The status should be \"new\" since nobody at the company has replied yet. The next step would be to respond to the customer. Let me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-bac9e160-9e38-4602-a828-049efd512e07",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Harriet Lowe reports furnace clicks but won't light, system installed around 2014. No company response yet, technician not assigned.\", \"next_step\": \"Respond to customer to gather more details or schedule a diagnostic visit\", \"suggested_status\": \"new\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 777,
+       "noCache": 777,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 180,
+       "text": 75,
+       "reasoning": 105
+      },
+      "raw": {
+       "prompt_tokens": 777,
+       "completion_tokens": 180,
+       "total_tokens": 957,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 105
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:04:17.879Z",
+ "seconds": 6.414
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The thread shows a customer reported a heat pump issue with grinding noise and cold house. The dispatcher asked about ice melting, customer said it just builds up. Then dispatcher scheduled a visit with technician Kirsten Vogel for Monday 16 November (today) between 13:00-15:00. The customer confirmed. The system shows visit booked.\n\nToday is 2026-11-16, which is the scheduled visit day. The visit hasn't happened yet (it's scheduled for 13:00-15:00). So the current status should be \"scheduled\". The next step would be for the technician to perform the visit. The dispatcher should ensure the technician goes or confirm the visit.\n\nI need to write a summary: problem (heat pump grinding noise, not heating, ice buildup), what happened (dispatcher scheduled visit for today 13:00-15:00), where it stands now (visit booked, awaiting technician visit). Next step: \"Dispatch technician Kirsten Vogel for the scheduled visit today 13:00-15:00\" or \"Ensure technician attends scheduled visit\". Suggested status: \"scheduled\".\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-130e9aea-c4a4-46a8-bf01-17722aba5aef",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Emily Tran reports heat pump making grinding noise and not heating, with ice buildup that doesn't melt. Dispatcher Ben Adeyemi scheduled a visit with technician Kirsten Vogel for today, 2026-11-16, between 13:00 and 15:00, which the customer confirmed.\", \"next_step\": \"Dispatch technician Kirsten Vogel for the scheduled visit today 13:00-15:00\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 927,
+       "noCache": 927,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 386,
+       "text": 126,
+       "reasoning": 260
+      },
+      "raw": {
+       "prompt_tokens": 927,
+       "completion_tokens": 386,
+       "total_tokens": 1313,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 260
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:02:35.441Z",
+ "seconds": 8.478
+}

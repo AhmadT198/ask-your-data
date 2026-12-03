@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n- Customer reported AC not cooling (warm air) on Nov 9\n- Dispatcher asked questions, customer confirmed outdoor unit running\n- Dispatcher scheduled visit for Nov 12 (Thursday) with Dev Patel\n- Technician arrived Nov 12, found failed capacitor on outdoor unit, refrigerant pressure normal\n- Customer asked about cost on Nov 12 evening\n- Dispatcher provided quote for capacitor replacement: $460 including capacitor on Nov 13\n- Customer said \"let me talk it over at home first\" on Nov 14\n\nCurrent status: The technician has diagnosed the issue (failed capacitor) and provided a quote. The customer is considering the quote and needs to decide. The company is waiting for the customer's decision.\n\nThis is \"waiting_customer\" because we're waiting for the customer's reply/decision on the quote.\n\nNext step: The dispatcher should follow up with the customer for their decision on the capacitor replacement quote.\n\nSummary: The AC was diagnosed with a failed capacitor on the outdoor unit. A quote of $460 for replacement was provided, and the customer is considering it."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-9cc006ab-c7a4-44a2-987c-cb314f32da6e",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The AC was diagnosed with a failed capacitor on the outdoor unit during the scheduled visit on November 12. A quote of $460 for capacitor replacement was provided on November 13, and the customer is currently considering the offer.\", \"next_step\": \"Follow up with the customer for their decision on the capacitor replacement quote.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1297,
+       "noCache": 1297,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 335,
+       "text": 97,
+       "reasoning": 238
+      },
+      "raw": {
+       "prompt_tokens": 1297,
+       "completion_tokens": 335,
+       "total_tokens": 1632,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 238
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:57:38.991Z",
+ "seconds": 3.266
+}

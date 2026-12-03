@@ -20,11 +20,11 @@ export function isServiceError(e: unknown): boolean {
   return /fetch failed|ECONNRESET|ETIMEDOUT|ENOTFOUND|Cannot connect/i.test(String((e as Error)?.message ?? ""));
 }
 
-export function chainFromConfig(): Link[] {
+export function chainFromConfig(kind: "ask" | "summary" = "ask"): Link[] {
   const c = config();
-  const keys = { nvidia: c.NVIDIA_API_KEY, google: c.GOOGLE_API_KEY };
-  return c.LLM_CHAIN.split(",").map((s) => s.trim()).filter(Boolean)
-    .filter((spec) => (spec.startsWith("nvidia:") ? keys.nvidia : spec.startsWith("google:") ? keys.google : "x") !== "")
+  const keys = { nvidia: c.NVIDIA_API_KEY, google: c.GOOGLE_API_KEY, openrouter: c.OPENROUTER_API_KEY };
+  return (kind === "summary" ? c.SUMMARY_LLM_CHAIN : c.LLM_CHAIN).split(",").map((s) => s.trim()).filter(Boolean)
+    .filter((spec) => ({ nvidia: keys.nvidia, google: keys.google, openrouter: keys.openrouter })[spec.split(":")[0] as "nvidia"] ?? "x")
     .map((spec) => ({ spec, llm: model(spec, keys) }));
 }
 

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported no hot water (hot water lasts 2 minutes then cold)\n2. Dispatcher asked if gas or electric - customer said gas, ~10 years old\n3. Dispatcher scheduled Jess Nakamura for Friday Nov 13, 8-10am\n4. Customer confirmed\n5. System shows visit booked\n6. Technician arrived Nov 13 at 11:15, found thermocouple worn out\n7. Dispatcher sent quote for replacing faulty element: $570 including thermocouple, asking if they should go ahead\n\nCurrent status: The technician has diagnosed the issue (worn thermocouple) and a quote has been sent to the customer. The dispatcher is waiting for the customer's decision on whether to proceed with the repair. This is \"waiting_customer\" status because we're waiting for the customer's reply/decision.\n\nNext step: The dispatcher should follow up with the customer for their decision on the quote.\n\nSummary: Customer reported gas water heater only providing hot water for 2 minutes. Technician diagnosed a worn thermocouple on Nov 13. Dispatcher provided a $570 quote for replacement and is awaiting customer approval."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-c785fba3-935d-48c3-b914-117785dab29c",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Olivia Hart reported her gas water heater (approx. 10 years old) only provides hot water for about two minutes. Technician Jess Nakamura visited on November 13 and diagnosed a worn thermocouple. Dispatcher Theo Marsh has provided a $570 quote for the replacement and is awaiting the customer's decision.\", \"next_step\": \"Follow up with Olivia Hart for approval on the $570 thermocouple replacement quote.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1001,
+       "noCache": 1001,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 381,
+       "text": 122,
+       "reasoning": 259
+      },
+      "raw": {
+       "prompt_tokens": 1001,
+       "completion_tokens": 381,
+       "total_tokens": 1382,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 259
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:48:23.951Z",
+ "seconds": 4.979
+}

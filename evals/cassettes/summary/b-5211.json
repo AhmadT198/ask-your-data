@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: verb starting. Suggested status: appropriate based on current state.\n\nFrom thread: problem: heat pump not keeping up, grinding noise, house cold. Technician arrived, found defrost board isn't switching, ordered new defrost board, expected Monday 16 November (today is 2026-11-16). So status: waiting_parts (part ordered, awaiting delivery). Next step: perhaps \"Install the new defrost board\" or \"Schedule return visit\". Actually next step for dispatcher: after part arrives, book return visit. But next step for now: maybe \"await delivery\". The next step the dispatcher should do: \"Notify the customer when the part arrives\" or \"Arrange return visit\". The instruction: \"the one thing the dispatcher should do next, starting with a verb\". So maybe \"Order the defrost board\" already done. Now \"Track delivery\" or \"Contact supplier\". But maybe \"Schedule the return visit\". Since part arrives Monday, next step could be \"Schedule the return visit\". Starting verb: \"Schedule\". Status: waiting_parts.\n\nThus we need to call write_summary with summary, next_step, suggested_status.\n\nLet's craft summary: \"Heat pump at Hillcrest School is making grinding noises and failing to keep the house warm. Technician Kirsten Vogel diagnosed a faulty defrost board, which has been ordered and is expected to arrive on Monday 16 November.\"\n\nNext step: \"Schedule the return visit\". Or \"Arrange the return visit\". Starting verb: \"Schedule\". Status: \"waiting_parts\".\n\nWe'll call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-22bbe84a-467c-479d-a604-f11002b09cf6",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Heat pump at Hillcrest School is making grinding noises and failing to keep the house warm. Technician Kirsten Vogel diagnosed a faulty defrost board, which has been ordered and is expected to arrive on Monday 16 November.\", \"next_step\": \"Schedule the return visit\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1066,
+       "noCache": 1066,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 459,
+       "text": 98,
+       "reasoning": 361
+      },
+      "raw": {
+       "prompt_tokens": 1066,
+       "completion_tokens": 459,
+       "total_tokens": 1525,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 361
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:57:58.965Z",
+ "seconds": 3.353
+}

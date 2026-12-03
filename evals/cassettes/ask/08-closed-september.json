@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need count of tickets closed in September 2026. Table tickets has closed_at timestamptz, status. Closed means completed? The description: 'Closed' means completed. Status options include completed. Also closed_at is when it was completed; null for every other status. So we need tickets where status = 'completed' and closed_at falls in September 2026 (2026-09-01 to 2026-10-01). Or maybe we just filter closed_at between those dates. Use where closed_at >= '2026-09-01' and closed_at < '2026-10-01'. Count(*). Let's write SELECT count(*) as \"Closed tickets in September 2026\". Ensure column label first then number. Provide output column name. We'll run query."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-dc463097-d288-4408-88fb-55d30e3fe7e2",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT count(*) AS \\\"Closed tickets in September 2026\\\"\\nFROM tickets\\nWHERE status = 'completed'\\n  AND closed_at >= '2026-09-01'\\n  AND closed_at < '2026-10-01';\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1063,
+       "noCache": 1063,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 270,
+       "text": 83,
+       "reasoning": 187
+      },
+      "raw": {
+       "prompt_tokens": 1063,
+       "completion_tokens": 270,
+       "total_tokens": 1333,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 187
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T15:56:14.539Z",
+ "seconds": 12.943
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. We have ticket #1250: oven door won't close. But the thread mentions oven takes forever to heat and never reaches set temperature. The user says: \"Ticket #1250: oven door won't close\". The thread shows customer complaints about heating, not door. But we must use the provided info. We need to produce a summary, next step, suggested status.\n\nWe need to infer status based on thread. Thread only has two customer messages, no staff reply yet. Technician not assigned. So status likely \"new\" because nobody at company has replied yet. Or maybe \"waiting_customer\"? But definition: new = nobody at the company has replied to the customer yet (once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned). Since no reply from company yet, status is \"new\". Next step: perhaps assign technician or contact customer. The next step should start with a verb. Something like \"Contact customer to clarify the issue\". Or \"Schedule a technician visit\". Since the problem is oven door won't close (maybe mis-specified). But thread is about heating. We need to summarize problem, what happened, where it stands now.\n\nSummary: Customer George Whitfield reported oven door won't close (or heating issue). Actually ticket title says oven door won't close, but thread mentions heating. We'll summarize based on thread: oven takes forever to heat and never reaches set temperature, customer requests someone who has been before.\n\nNext step: maybe \"Contact customer to verify the exact issue and assign a technician\". But next step must start with a verb. Eg \"Contact\" or \"Schedule\". Let's choose \"Contact\" to clarify the problem.\n\nSuggested status: \"new\".\n\nThus we need to call write_summary with those fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-e2ba938e-26ed-4843-88d7-0ce8ba2814b4",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer George Whitfield reported that the oven takes a long time to heat and never reaches the set temperature (ticket #1250, originally noted as oven door won't close). No technician has been assigned, and the company has not yet replied to the customer.\", \"next_step\": \"Contact the customer to verify the exact issue and assign a technician\", \"suggested_status\": \"new\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 777,
+       "noCache": 777,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 498,
+       "text": 111,
+       "reasoning": 387
+      },
+      "raw": {
+       "prompt_tokens": 777,
+       "completion_tokens": 498,
+       "total_tokens": 1275,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 387
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:51:47.925Z",
+ "seconds": 4.439
+}

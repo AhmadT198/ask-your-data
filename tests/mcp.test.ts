@@ -1,7 +1,7 @@
 // The MCP server end to end: a real MCP client, talking HTTP to the real route handler (no network).
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import pg from "pg";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { generate } from "../db/seed/generate";
 import { POST, GET } from "@/app/api/mcp/route";
 import { closePools, getPools } from "@/core/db/pools";
@@ -13,6 +13,14 @@ beforeAll(async () => { admin = new pg.Client({ connectionString: ADMIN_URL.repl
 afterAll(async () => { await admin.query("delete from fd.tenants where sandbox_id is not null"); await admin.end(); await closePools(); });
 
 const A = generate("a"), B = generate("b");
+
+/** Last month's leader, computed from the seed, never typed in. */
+const leaders = (() => {
+  const n = new Map<string, number>();
+  for (const k of A.tickets) if (k.closedAt?.toISOString().startsWith("2026-10")) { const t = A.technicians[k.technicianId! - 1]!.name; n.set(t, (n.get(t) ?? 0) + 1); }
+  return [...n].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+})();
+const [TOP_NAME, TOP_N] = leaders[0]!;
 const pair = async () => {
   const rows = (await getPools().app.query("select * from fd.create_sandbox('1 hour', 1000)")).rows;
   return { a: rows.find((r) => r.tenant_slot === "a")!.tenant as string, b: rows.find((r) => r.tenant_slot === "b")!.tenant as string, sandbox: rows[0].sandbox as string };
@@ -53,6 +61,13 @@ describe("tokens", () => {
   it.each([undefined, "", "fdk_short", "x".repeat(50), "fdk_" + "A".repeat(43)])("refuses %s", async (t) => {
     expect(await verifyToken(t)).toBeNull();
   });
+  it("a malformed token never reaches the database", async () => {
+    const spy = vi.spyOn(getPools().app, "query");
+    try {
+      for (const t of ["", "fdk_short", "' or 1=1 --", "x".repeat(5000)]) expect(await verifyToken(t)).toBeNull();
+      expect(spy).not.toHaveBeenCalled();
+    } finally { spy.mockRestore(); }
+  });
 });
 
 describe("the MCP endpoint", () => {
@@ -76,7 +91,7 @@ describe("the MCP endpoint", () => {
     const r = await call(c, "run_readonly_query", { sql: "select t.name, count(*) as closed from tickets k join technicians t on t.id = k.technician_id where k.closed_at >= '2026-10-01' and k.closed_at < '2026-11-01' group by t.name order by closed desc limit 3" });
     expect(r.isError).toBe(false);
     expect(r.text).toContain("Northwind Repairs only · read-only");
-    expect(r.text).toContain("| Omar Haddad | 6 |");
+    expect(r.text).toContain(`| ${TOP_NAME} | ${TOP_N} |`);
     expect(r.text).toContain("SELECT");
     expect((await auditOf(a)).at(-1)).toMatchObject({ actor: "mcp:Claude Desktop", action: "query", outcome: "ok" });
   });

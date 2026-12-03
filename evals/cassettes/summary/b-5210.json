@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize ticket #5210: smart thermostat offline. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: a verb starting. Suggested status: based on current state: waiting_parts (control wire ordered, arriving Thursday 19 November). So status should be \"waiting_parts\". Next step: \"await delivery\" or \"order arrival\". The next step verb: \"Await\" maybe \"Await delivery\". Should start with a verb: \"Await delivery\". Or \"Schedule return visit\". But status is waiting_parts, next step could be \"Await control wire delivery\". Let's produce.\n\nWe need to call write_summary function with fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-a9c39bbb-238f-434a-9e31-7e031d076842",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The Hillcrest School smart thermostat has a failed sensor; technician Teresa Quinn diagnosed the issue and ordered a replacement control wire, which is expected to arrive on Thursday 19 November. The ticket currently waits for that part before a return visit can be scheduled.\", \"next_step\": \"Await control wire delivery\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1061,
+       "noCache": 1061,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 258,
+       "text": 106,
+       "reasoning": 152
+      },
+      "raw": {
+       "prompt_tokens": 1061,
+       "completion_tokens": 258,
+       "total_tokens": 1319,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 152
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:57:54.102Z",
+ "seconds": 2.405
+}

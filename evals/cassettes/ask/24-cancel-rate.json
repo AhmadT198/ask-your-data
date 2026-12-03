@@ -1,0 +1,93 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to compute percentage of all tickets that were cancelled. Need total tickets count and cancelled count. Use SELECT count(*) and count(*) filter where status = 'cancelled'. Probably status values include cancelled. Use simple SELECT.\n\nWe need to output percentage. Provide column label maybe \"cancelled_percentage\". At most 20 columns. Use one SELECT.\n\nWe need to compute: (count of cancelled / total count) * 100.\n\nWe can use a SELECT with a subquery or CTE. But simple: SELECT (count(*) filter where status = 'cancelled')::numeric / count(*) * 100 AS cancelled_percentage FROM tickets;\n\nBut need to ensure integer division? Use numeric cast.\n\nLet's run query."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-51477fe3-00e2-49b4-8682-f104eb463802",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT (count(*) filter where status = 'cancelled')::numeric / count(*) * 100 AS cancelled_percentage\\nFROM tickets;\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1058,
+       "noCache": 1058,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 207,
+       "text": 55,
+       "reasoning": 152
+      },
+      "raw": {
+       "prompt_tokens": 1058,
+       "completion_tokens": 207,
+       "total_tokens": 1265,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 152
+       }
+      }
+     }
+    },
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The error: syntax error at or near \"where\". The query likely needs parentheses? Actually the filter syntax is PostgreSQL specific: count(*) filter (where status = 'cancelled') is valid. But maybe the tool doesn't support filter? Let's try using a subquery or case.\n\nWe can do: sum(case when status = 'cancelled' then 1 else 0 end)::numeric / count(*) * 100.\n\nLet's try that."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-c6d42439-67b9-491a-b687-63af861c04df",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT ( sum( case when status = 'cancelled' then 1 else 0 end )::numeric / count(*) * 100 ) AS cancelled_percentage\\nFROM tickets;\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1145,
+       "noCache": 1145,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 161,
+       "text": 64,
+       "reasoning": 97
+      },
+      "raw": {
+       "prompt_tokens": 1145,
+       "completion_tokens": 161,
+       "total_tokens": 1306,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 97
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T16:00:08.229Z",
+ "seconds": 25.491
+}

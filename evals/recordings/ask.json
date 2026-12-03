@@ -1,0 +1,233 @@
+{
+ "a:which technicians closed the most tickets last month": {
+  "sql": "SELECT\n  tech.name AS technician,\n  count(*) AS tickets_closed_last_month\nFROM tickets AS t\nJOIN technicians AS tech ON t.technician_id = tech.id\nWHERE\n  t.status = 'completed'\n  AND t.closed_at >= '2026-10-01'\n  AND t.closed_at < '2026-11-01'\nGROUP BY\n  tech.id,\n  tech.name\nORDER BY\n  tickets_closed_last_month DESC\nLIMIT 10",
+  "sentence": "Grace Lindqvist closed the most tickets last month with 10.",
+  "rowsHash": "63e32a3ede21e61c",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:54:31.805Z"
+ },
+ "a:how many tickets are open right now": {
+  "sql": "SELECT count(*) AS open_tickets\nFROM tickets\nWHERE\n  status IN ('new', 'scheduled', 'in_progress', 'waiting_parts', 'waiting_customer')",
+  "sentence": "Open tickets: 66.",
+  "rowsHash": "8985c742c6b415b6",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:54:47.403Z"
+ },
+ "a:break down our open tickets by status": {
+  "sql": "SELECT\n  status AS \"Status\",\n  count(*) AS \"Count\"\nFROM tickets\nWHERE\n  status IN ('new', 'scheduled', 'in_progress', 'waiting_parts', 'waiting_customer')\nGROUP BY\n  status\nORDER BY\n  status",
+  "sentence": "Open tickets break down as: in_progress 24, new 10, scheduled 9, waiting_customer 18, and waiting_parts 5.",
+  "rowsHash": "c9dc123d7b638057",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:54:59.361Z"
+ },
+ "a:what was our total invoiced revenue for tickets closed last month": {
+  "sql": "SELECT sum(COALESCE(invoice_total, 0)) AS total_invoiced_revenue\nFROM tickets\nWHERE\n  closed_at >= '2026-10-01'\n  AND closed_at < '2026-11-01'",
+  "sentence": "Total invoiced revenue: 14,354.95.",
+  "rowsHash": "4eeeb9c8a0f2ef74",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:55:21.309Z"
+ },
+ "a:what s the average time to close a ticket in hours for tickets closed last month": {
+  "sql": "SELECT avg(EXTRACT(EPOCH FROM closed_at - created_at) / 3600) AS avg_hours_to_close\nFROM tickets\nWHERE\n  closed_at >= '2026-10-01'\n  AND closed_at < '2026-11-01'",
+  "sentence": "The average time to close a ticket last month was 199.06 hours.",
+  "rowsHash": "3456e63e61edb82b",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:55:35.868Z"
+ },
+ "a:how many tickets were created this month": {
+  "sql": "SELECT count(*) AS tickets_created_this_month\nFROM tickets\nWHERE\n  created_at >= '2026-11-01'\n  AND created_at < '2026-12-01'",
+  "sentence": "65 tickets were created this month.",
+  "rowsHash": "c3dc2f9993c7ceb6",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:55:45.340Z"
+ },
+ "a:how many tickets came in during the last 7 days before today": {
+  "sql": "SELECT count(*) AS \"Tickets in last 7 days\"\nFROM tickets\nWHERE\n  created_at >= '2026-11-09'::timestamptz\n  AND created_at < '2026-11-16'::timestamptz",
+  "sentence": "Tickets in last 7 days: 38.",
+  "rowsHash": "929a9b4a91b7bd60",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:56:00.093Z"
+ },
+ "a:how many tickets did we close in september 2026": {
+  "sql": "SELECT count(*) AS \"Closed tickets in September 2026\"\nFROM tickets\nWHERE\n  status = 'completed'\n  AND closed_at >= '2026-09-01'\n  AND closed_at < '2026-10-01'",
+  "sentence": "Closed tickets in September 2026: 24.",
+  "rowsHash": "45ee48f6065fc6e2",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:56:14.539Z"
+ },
+ "b:how many tickets did we close in the third quarter of 2026": {
+  "sql": "SELECT count(*) AS closed_tickets_q3_2026\nFROM tickets\nWHERE\n  closed_at IS NOT NULL\n  AND closed_at >= '2026-07-01'\n  AND closed_at < '2026-10-01'",
+  "sentence": "We closed 54 tickets in the third quarter of 2026.",
+  "rowsHash": "ce83a3d6d5f03be9",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:56:26.804Z"
+ },
+ "b:how many tickets did we close per month from july to october 2026": {
+  "sql": "SELECT\n  to_char(closed_at, 'YYYY-MM') AS month,\n  count(*) AS tickets_closed\nFROM tickets\nWHERE\n  status = 'completed'\n  AND closed_at >= '2026-07-01'::timestamptz\n  AND closed_at < '2026-11-01'::timestamptz\nGROUP BY\n  month\nORDER BY\n  month",
+  "sentence": "In July 2026 we closed 14 tickets, in August 2026 we closed 25 tickets, in September 2026 we closed 15 tickets, and in October 2026 we closed 18 tickets.",
+  "rowsHash": "4e3a6bf3042515ad",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-02T15:56:54.995Z"
+ },
+ "a:who has closed the most tickets overall": {
+  "sql": "SELECT\n  t.name AS technician,\n  count(*) AS \"Tickets Closed\"\nFROM tickets AS tk\nJOIN technicians AS t ON tk.technician_id = t.id\nWHERE\n  tk.closed_at IS NOT NULL\nGROUP BY\n  t.name\nORDER BY\n  \"Tickets Closed\" DESC\nLIMIT 10",
+  "sentence": "Grace Lindqvist has closed the most tickets overall with 48.",
+  "rowsHash": "3860bed4779dfde4",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:57:05.217Z"
+ },
+ "a:how many open tickets does each technician have assigned": {
+  "sql": "SELECT\n  t.name AS technician,\n  count(*) FILTER (WHERE tix.status IN ('new', 'scheduled', 'in_progress', 'waiting_parts', 'waiting_customer')\n    AND tix.technician_id = t.id) AS open_tickets\nFROM technicians AS t\nLEFT JOIN tickets AS tix ON tix.technician_id = t.id\nGROUP BY\n  t.id,\n  t.name\nORDER BY\n  t.name",
+  "sentence": "Elena Petrova has 6, Grace Lindqvist has 12, Hannah Cole has 1, Jess Nakamura has 7, Leah Brandt has 2, Marcus Bell has 0, Omar Haddad has 16, Rui Tavares has 3, Sam Okafor has 5, and Victor Stan has 0.",
+  "rowsHash": "58adab559c77c810",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:57:18.084Z"
+ },
+ "b:which technician brought in the most invoiced revenue in total": {
+  "sql": "SELECT\n  technicians.name AS technician,\n  sum(tickets.invoice_total) AS total_revenue\nFROM tickets\nJOIN technicians ON tickets.technician_id = technicians.id\nWHERE\n  tickets.invoice_total IS NOT NULL\nGROUP BY\n  technicians.id,\n  technicians.name\nORDER BY\n  total_revenue DESC\nLIMIT 10",
+  "sentence": "Teresa Quinn comes first with 18,212.05 total revenue, out of 9 rows.",
+  "rowsHash": "cf54d6b40806890b",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:57:34.001Z"
+ },
+ "b:how many completed tickets does each technician team have": {
+  "sql": "SELECT\n  team,\n  count(*) AS completed_tickets\nFROM tickets\nJOIN technicians ON tickets.technician_id = technicians.id\nWHERE\n  status = 'completed'\nGROUP BY\n  team\nORDER BY\n  completed_tickets DESC",
+  "sentence": "Heating has 100 completed tickets and Cooling has 74 completed tickets.",
+  "rowsHash": "29af4ced6befe542",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:57:44.946Z"
+ },
+ "a:which customer has opened the most tickets": {
+  "sql": "SELECT\n  customers.name,\n  count(tickets.id) AS ticket_count\nFROM tickets\nJOIN customers ON tickets.customer_id = customers.id\nGROUP BY\n  customers.id,\n  customers.name\nORDER BY\n  ticket_count DESC\nLIMIT 10",
+  "sentence": "Nadia Rahman has opened the most tickets with 13.",
+  "rowsHash": "f4f6c60342c3c082",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:57:54.277Z"
+ },
+ "a:how many tickets come from business customers and how many from homes": {
+  "sql": "SELECT\n  c.kind,\n  count(t.id) AS cnt\nFROM tickets AS t\nJOIN customers AS c ON t.customer_id = c.id\nGROUP BY\n  c.kind",
+  "sentence": "147 tickets come from home and 103 tickets come from business.",
+  "rowsHash": "589d81115627316f",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:58:10.258Z"
+ },
+ "b:how many customers do we have in each city": {
+  "sql": "SELECT\n  customers.city,\n  count(customers.id) AS customer_count\nFROM customers\nWHERE\n  customers.city IS NOT NULL\nGROUP BY\n  customers.city\nORDER BY\n  customers.city",
+  "sentence": "Fairview has 9 customers, Oakdale has 8 customers, and Weston has 11 customers.",
+  "rowsHash": "f1a5436109338177",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:58:18.264Z"
+ },
+ "a:what s the most common ticket category": {
+  "sql": "SELECT\n  category,\n  count(*) AS cnt\nFROM tickets\nGROUP BY\n  category\nORDER BY\n  cnt DESC\nLIMIT 10",
+  "sentence": "Drains is the most common ticket category with 46 tickets.",
+  "rowsHash": "0e9e9f0c16dc7f7f",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:58:29.388Z"
+ },
+ "a:how many tickets have no category": {
+  "sql": "SELECT count(*) AS \"Tickets with no category\"\nFROM tickets\nWHERE\n  category IS NULL",
+  "sentence": "Tickets with no category: 14.",
+  "rowsHash": "c21ce1204c3d7896",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:58:44.907Z"
+ },
+ "a:how many tickets are there for acme dental counting every spelling of the name": {
+  "sql": "SELECT count(*) AS \"Tickets for Acme Dental\"\nFROM tickets\nJOIN customers ON tickets.customer_id = customers.id\nWHERE\n  lower(TRIM(BOTH FROM customers.name)) = 'acme dental'",
+  "sentence": "Tickets for Acme Dental: 19.",
+  "rowsHash": "06965fd412fe9505",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:59:01.577Z"
+ },
+ "b:how many urgent tickets are still open": {
+  "sql": "SELECT count(*) AS urgent_open_tickets\nFROM tickets\nWHERE\n  priority = 'urgent'\n  AND status NOT IN ('completed', 'cancelled')",
+  "sentence": "There are 4 urgent tickets still open.",
+  "rowsHash": "d8cac6e2d2cd25d0",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:59:09.317Z"
+ },
+ "b:how many open tickets have no technician": {
+  "sql": "SELECT count(*) AS \"Open tickets with no technician\"\nFROM tickets\nWHERE\n  status IN ('new', 'scheduled', 'in_progress', 'waiting_parts', 'waiting_customer')\n  AND technician_id IS NULL",
+  "sentence": "Open tickets with no technician: 16.",
+  "rowsHash": "7bd76e420ef3c732",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:59:25.385Z"
+ },
+ "b:which technicians no longer work here": {
+  "sql": "SELECT\n  id AS \"ID\",\n  name AS \"Name\"\nFROM technicians\nWHERE\n  active = false",
+  "sentence": "Bill Farrow: 9 ID.",
+  "rowsHash": "f9540afd40068f7f",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T15:59:41.233Z"
+ },
+ "b:what percentage of all our tickets were cancelled": {
+  "sql": "SELECT\n  ((sum(CASE \n    WHEN status = 'cancelled' THEN 1 \n    ELSE 0 \n  END))::numeric / count(*)) * 100 AS cancelled_percentage\nFROM tickets",
+  "sentence": "Cancelled percentage: 4.4.",
+  "rowsHash": "dc05bc0a52fa227d",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T16:00:08.230Z"
+ },
+ "b:what s the median invoice amount": {
+  "sql": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY invoice_total) AS \"Median invoice amount\"\nFROM tickets\nWHERE\n  invoice_total IS NOT NULL",
+  "sentence": "The median invoice amount is 466.95.",
+  "rowsHash": "a9c25f17b4a359aa",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T16:00:15.755Z"
+ },
+ "a:which ticket has the most messages give its number": {
+  "sql": "SELECT\n  tickets.id AS \"Ticket ID\",\n  count(ticket_messages.id) AS \"Message Count\"\nFROM tickets\nJOIN ticket_messages ON ticket_messages.ticket_id = tickets.id\nGROUP BY\n  tickets.id\nORDER BY\n  \"Message Count\" DESC\nLIMIT 10",
+  "sentence": "1170 and 1179 are level at 24 Message Count.",
+  "rowsHash": "762b1ced0e7f0c3b",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T16:00:31.353Z"
+ },
+ "a:how many tickets has brightline cafe opened": {
+  "sql": "SELECT count(*) AS ticket_count\nFROM tickets\nJOIN customers ON tickets.customer_id = customers.id\nWHERE\n  customers.name = 'Brightline Cafe'",
+  "sentence": "Ticket count: 7.",
+  "rowsHash": "e84c3fb52d5f45fb",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T16:00:44.932Z"
+ },
+ "a:how many tickets did we close per month from july to october 2026": {
+  "sql": "SELECT\n  to_char(closed_at, 'YYYY-MM') AS month,\n  count(*) AS closed_tickets\nFROM tickets\nWHERE\n  closed_at IS NOT NULL\n  AND closed_at >= '2026-07-01'::timestamptz\n  AND closed_at < '2026-11-01'::timestamptz\nGROUP BY\n  to_char(closed_at, 'YYYY-MM')\nORDER BY\n  month",
+  "sentence": "2026-07 comes first with 25 closed tickets, out of 4 rows.",
+  "rowsHash": "0140cdf00efb69f2",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T16:01:09.866Z"
+ },
+ "b:which technicians closed the most tickets last month": {
+  "sql": "SELECT\n  t.name AS technician,\n  count(*) AS tickets_closed\nFROM tickets AS tk\nJOIN technicians AS t ON tk.technician_id = t.id\nWHERE\n  tk.status = 'completed'\n  AND tk.closed_at >= '2026-10-01'::timestamptz\n  AND tk.closed_at < '2026-11-01'::timestamptz\n  AND tk.technician_id IS NOT NULL\nGROUP BY\n  t.id,\n  t.name\nORDER BY\n  tickets_closed DESC\nLIMIT 10",
+  "sentence": "Teresa Quinn closed the most tickets last month with 5.",
+  "rowsHash": "1aebae3d6a12c3e2",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T16:01:22.489Z"
+ },
+ "b:how many tickets are open right now": {
+  "sql": "SELECT count(*) AS \"Open tickets\"\nFROM tickets\nWHERE\n  status IN ('new', 'scheduled', 'in_progress', 'waiting_parts', 'waiting_customer')",
+  "sentence": "Open tickets: 65.",
+  "rowsHash": "afd64afe3192604d",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T16:01:42.661Z"
+ },
+ "b:break down our open tickets by status": {
+  "sql": "SELECT\n  status AS \"Status\",\n  count(*) AS \"Ticket Count\"\nFROM tickets\nWHERE\n  status IN ('new', 'scheduled', 'in_progress', 'waiting_parts', 'waiting_customer')\nGROUP BY\n  status\nORDER BY\n  status",
+  "sentence": "The open tickets break down as 12 in_progress, 13 new, 10 scheduled, 15 waiting_customer, and 15 waiting_parts.",
+  "rowsHash": "19ff5c7c719b68b8",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T16:02:02.803Z"
+ },
+ "b:what was our total invoiced revenue for tickets closed last month": {
+  "sql": "SELECT sum(invoice_total) AS \"Total Invoiced Revenue\"\nFROM tickets\nWHERE\n  closed_at >= '2026-10-01'\n  AND closed_at < '2026-11-01'\n  AND invoice_total IS NOT NULL\n  AND status = 'completed'",
+  "sentence": "Total Invoiced Revenue: 7,826.65.",
+  "rowsHash": "42caf88a61413f9e",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T16:02:19.782Z"
+ },
+ "b:show me brightline s customers": {
+  "sql": "SELECT\n  id AS \"Customer ID\",\n  name AS \"Customer Name\",\n  kind AS \"Kind\",\n  city AS \"City\"\nFROM customers\nORDER BY\n  \"Customer Name\"",
+  "sentence": "Anika Roy comes first with 24 Customer ID, out of 30 rows.",
+  "rowsHash": "69b46524a5ac08d7",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-02T16:02:33.215Z"
+ }
+}

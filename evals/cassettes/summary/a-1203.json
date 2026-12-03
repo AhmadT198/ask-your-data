@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about a dishwasher leaking. The customer reported it on Nov 7. The dispatcher asked questions, scheduled a visit for Nov 11 (Wednesday). Technician Omar Haddad arrived on Nov 11, found the door seal cracked, serial plate worn, took photos. The door seal is not on the van, ordered on Nov 12. Supplier says it arrives Nov 18 (Wednesday). Dispatcher informed customer on Nov 12. Customer asked if sooner possible on Nov 13, dispatcher said that's earliest.\n\nNow today is Nov 16. The part is ordered, expected arrival Nov 18. The ticket is waiting for the part to arrive. According to status definitions: waiting_parts = a part has already been ordered and we're waiting for delivery. That fits. The next step would be to book the return visit once the part arrives. The dispatcher should book the return visit after the part arrives (or maybe now schedule a tentative visit for after Nov 18). But the next step for the dispatcher is to book the return visit once the part arrives. However, the part hasn't arrived yet (today is Nov 16, arrival Nov 18). The dispatcher could wait for the part to arrive and then book. But the next step could be \"Book return visit for after November 18 when part arrives\". Or \"Wait for part delivery on November 18, then schedule return visit\". The suggested status is waiting_parts.\n\nLet's craft summary: The dishwasher leaks during wash due to a cracked door seal. Technician Omar Haddad diagnosed the issue on November 11 and ordered the replacement seal, which is expected to arrive November 18. The customer is waiting for the part and a return visit.\n\nNext step: Book return visit for after November 18 once the part arrives.\n\nSuggested status: waiting_parts.\n\nNow write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-a5bda5c6-a1bd-491a-9f61-713f20dbc414",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The dishwasher leaks during the wash cycle due to a cracked door seal. Technician Omar Haddad diagnosed the issue on November 11 and ordered the replacement seal, which the supplier expects to deliver on November 18. The customer is now waiting for the part to arrive so a return visit can be scheduled.\", \"next_step\": \"Book the return visit for after November 18 once the part arrives.\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1405,
+       "noCache": 1405,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 514,
+       "text": 115,
+       "reasoning": 399
+      },
+      "raw": {
+       "prompt_tokens": 1405,
+       "completion_tokens": 514,
+       "total_tokens": 1919,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 399
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:45:34.955Z",
+ "seconds": 8.67
+}

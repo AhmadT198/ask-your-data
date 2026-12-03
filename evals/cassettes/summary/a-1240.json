@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize ticket #1240: water under dishwasher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: verb. Suggested status: based on thread. The visit is booked for Tuesday 17 November (which is tomorrow relative to today 2026-11-16). Actually today is 2026-11-16, the visit is scheduled for Tuesday 17 November (tomorrow). So status should be \"scheduled\". Next step: maybe \"Confirm arrival\" or \"Perform inspection\". Starting with verb: \"Confirm\" or \"Prepare\". Probably \"Confirm arrival with customer\". But next step should be something the dispatcher should do next, starting with a verb. Since the visit is booked, maybe \"Confirm the appointment\" but already confirmed? The customer said perfect. Maybe \"Prepare technician visit\". But next step likely \"Perform the inspection on Tuesday\". However the dispatcher's next step might be \"Schedule the visit\" but it's already scheduled. Could be \"Send technician\" but already booked. The status is \"scheduled\". Next step could be \"Conduct the on-site inspection\". Starting verb: \"Conduct\". But maybe better: \"Confirm technician arrival\". Let's read the statuses: scheduled = a visit is booked. So next step after scheduled maybe \"in_progress\" when work starts. So next step for dispatcher now: maybe \"Notify technician of visit\". But the dispatcher already booked. The next step could be \"Prepare parts\" but not needed. I'll choose \"Conduct the inspection\". Starting verb \"Conduct\". Provide summary: problem: dishwasher leaks during wash, water under left front corner. What happened: dispatcher Priya Nair arranged a visit with technician Grace Lindqvist on Tuesday 17 Nov 8-10am, customer confirmed. Currently status: scheduled. Next step: Conduct the on-site inspection. Suggested status: scheduled.\n\nLet's output function call."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-94b2cf9d-f8e3-4529-85fb-6d60023bdd12",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ticket #1240 involves a leak of water under the dishwasher at Pine Street Laundry, occurring during the wash cycle about ten minutes in. Dispatcher Priya Nair scheduled a visit with technician Grace Lindqvist for Tuesday 17 November between 8:00 and 10:00, and the customer confirmed the appointment.\", \"next_step\": \"Conduct the on-site inspection\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 958,
+       "noCache": 958,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 546,
+       "text": 126,
+       "reasoning": 420
+      },
+      "raw": {
+       "prompt_tokens": 958,
+       "completion_tokens": 546,
+       "total_tokens": 1504,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 420
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:50:52.672Z",
+ "seconds": 5.103
+}

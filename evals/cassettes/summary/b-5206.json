@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #5206: extractor fan dead at Hillcrest School. Technician Kirsten Vogel visited on Friday 13 November, found fan bearings are gone. Dispatcher Ben Adeyemi sent quote $290 including fan assembly, asking to go ahead. Today is 2026-11-16. So status? The ticket currently: a visit happened, quote given, waiting for customer decision. According to status definitions: waiting_customer = we are waiting for the customer's reply or decision. So suggested_status = \"waiting_customer\". Next step: probably ask customer if they want to proceed with quote, or arrange replacement. The next step should be a verb: e.g., \"Contact customer to confirm quote approval\". Or \"Arrange parts ordering if approved\". The instruction: \"the one thing the dispatcher should do next, starting with a verb\". So maybe \"Contact Hillcrest School to approve the $290 quote\". That starts with verb \"Contact\". So next_step: \"Contact Hillcrest School to approve the $290 quote\". Summary: 2-3 sentences: problem, what happened, where it stands now. Let's craft: \"The extractor fan at Hillcrest School failed suddenly on 13 November; technician Kirsten Vogel inspected and found the fan bearings are beyond repair. A quote of $290 for replacing the actuator and fan assembly has been provided, and the ticket is now waiting for the customer's approval.\" That's 2 sentences maybe 3. Provide summary.\n\nNow call write_summary with those fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-d7f9e6a8-071a-426f-ac39-0728028655f9",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The extractor fan at Hillcrest School failed suddenly on 13 November; technician Kirsten Vogel inspected and found the fan bearings are beyond repair. A quote of $290 for replacing the actuator and fan assembly has been provided, and the ticket is now waiting for the customer's approval.\", \"next_step\": \"Contact Hillcrest School to approve the $290 quote\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1012,
+       "noCache": 1012,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 469,
+       "text": 120,
+       "reasoning": 349
+      },
+      "raw": {
+       "prompt_tokens": 1012,
+       "completion_tokens": 469,
+       "total_tokens": 1481,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 349
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:57:34.220Z",
+ "seconds": 5.75
+}

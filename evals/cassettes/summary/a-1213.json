@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about a dishwasher leaking. The customer reported it on Nov 9. Dispatcher asked questions, got details about parking and timing. Technician Omar Haddad was scheduled for Nov 12 (Thursday) between 14:00-16:00. The visit happened on Nov 12: technician arrived, found drain hose split near clamp, serial plate worn, took photos. Customer expressed concern about age of unit (second time this year). Dispatcher said Omar will explain options before extra costs. Dispatcher sent quote for replacing worn seal and hose: $920 including drain hose. Customer said \"let me talk it over at home first\" on Nov 14. Today is Nov 16. So the ticket is waiting for customer's decision on the quote. The status should be \"waiting_customer\" because we are waiting for the customer's reply or decision. The next step: dispatcher should follow up with customer for decision on quote. Let's write summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-e14f041d-7c12-4b88-8f9e-241fbc3c4597",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported a dishwasher leak, mostly during drain. Technician Omar Haddad visited on 12 Nov, found a split drain hose near the clamp and a worn serial plate. A quote for replacing the seal and hose ($920) was sent on 13 Nov; the customer said they need to discuss it at home and has not yet replied.\", \"next_step\": \"Follow up with Beth Underwood for a decision on the $920 quote.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1333,
+       "noCache": 1333,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 337,
+       "text": 126,
+       "reasoning": 211
+      },
+      "raw": {
+       "prompt_tokens": 1333,
+       "completion_tokens": 337,
+       "total_tokens": 1670,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 211
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:47:16.304Z",
+ "seconds": 8.173
+}

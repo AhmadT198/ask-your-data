@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported AC blowing warm air on 2026-11-14, and added that it's louder at night on 2026-11-15. No staff response yet. The ticket is new (nobody at the company has replied). The next step should be for the dispatcher to respond to the customer, likely to gather more info or schedule a visit. The suggested status is \"new\". The summary should capture the problem and current state. Let's write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-f9e17dce-23c2-4d1b-8867-846f94691f13",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Data Harbor LLC reports their AC is blowing warm air and making louder noise at night. No technician has been assigned and the company has not yet responded to the customer.\", \"next_step\": \"Contact the customer to gather more details and schedule a diagnostic visit.\", \"suggested_status\": \"new\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 768,
+       "noCache": 768,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 185,
+       "text": 79,
+       "reasoning": 106
+      },
+      "raw": {
+       "prompt_tokens": 768,
+       "completion_tokens": 185,
+       "total_tokens": 953,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 106
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:04:09.952Z",
+ "seconds": 4.77
+}

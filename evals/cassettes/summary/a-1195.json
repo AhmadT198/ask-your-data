@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about no hot water. The customer Helen Fischer reported hot water lasts only 2 minutes then cold. Dispatcher Theo Marsh asked about gas/electric, parking, etc. Technician Elena Petrova visited on 2026-11-10 (Tuesday) and found lower heating element burnt through. Also noted shut-off valve stiff. Customer has guests this weekend. Technician ordered heating element on 2026-11-12, supplier says arrives Monday 16 November (today is 2026-11-16). Dispatcher informed customer on 2026-11-12 that element ordered, arrives Monday 16 Nov, then they'll book return visit. Customer asked if sooner, dispatcher said earliest.\n\nNow today is 2026-11-16. The part should arrive today. The next step is to book the return visit once the part arrives. The ticket status currently: waiting_parts? Actually the part has been ordered and we're waiting for delivery. The thread shows the part was ordered on 2026-11-12, supplier says arrives Monday 16 November. Today is 2026-11-16, so the part should be arriving today. The status should be \"waiting_parts\" because we're waiting for the part delivery. However, the part might have arrived today. The dispatcher needs to book the return visit once the part arrives. The next step: \"Book return visit for Elena Petrova to install the heating element once it arrives.\" Or \"Confirm part delivery and schedule return visit.\"\n\nThe suggested status: waiting_parts (since part is ordered and we're waiting for delivery). But today is the delivery day. The thread ends on 2026-11-13. No update on 2026-11-16. So as of now, the ticket is waiting for the part to arrive. The dispatcher should follow up with supplier to confirm delivery and then schedule return visit.\n\nThus summary: Customer reported gas water heater only provides hot water for 2 minutes. Technician diagnosed burnt lower heating element and ordered replacement, expected to arrive Monday 16 November. Currently awaiting part delivery to schedule return visit.\n\nNext step: Confirm part delivery with supplier and book return visit for Elena Petrova to install the heating element.\n\nSuggested status: waiting_parts.\n\nLet's write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-42a96de0-56db-46a7-82a2-3b0b2ea08e5e",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Helen Fischer reported her gas water heater only provides hot water for about two minutes. Technician Elena Petrova visited on 10 November, found the lower heating element burnt through, and ordered a replacement. The supplier indicated the part would arrive on Monday 16 November (today), after which a return visit will be scheduled.\", \"next_step\": \"Confirm part delivery with the supplier and book the return visit for Elena Petrova to install the heating element.\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1383,
+       "noCache": 1383,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 637,
+       "text": 123,
+       "reasoning": 514
+      },
+      "raw": {
+       "prompt_tokens": 1383,
+       "completion_tokens": 637,
+       "total_tokens": 2020,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 514
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:44:13.389Z",
+ "seconds": 10.145
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported AC not cooling in server room (29°C) on Nov 12\n2. Dispatcher asked if outdoor unit running - customer confirmed yes\n3. Dispatcher scheduled Kirsten Vogel for Saturday Nov 14 between 11-13\n4. Customer confirmed and asked to be called before arrival\n5. Visit booked for Nov 14\n6. Technician arrived Nov 14 at 12:01, found condenser fan motor seized\n7. Dispatcher sent quote for replacing failed capacitor ($530 including fan motor) and asked if they should proceed\n\nCurrent status: The technician has diagnosed the issue (seized condenser fan motor) and a quote has been sent to the customer. The dispatcher is waiting for customer approval to proceed with the repair. This is \"waiting_customer\" status because they're waiting for the customer's reply/decision on the quote.\n\nNext step: The dispatcher should follow up with the customer for approval on the quote.\n\nSummary: The AC in the server room was blowing warm air. Technician Kirsten Vogel diagnosed a seized condenser fan motor on November 14. A quote for $530 (including fan motor replacement) has been sent to the customer, and we're awaiting their approval to proceed."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-09ed9a64-a9f3-4c75-8886-e43fa4684502",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The AC in the server room was blowing warm air. Technician Kirsten Vogel diagnosed a seized condenser fan motor on November 14. A quote for $530 (including fan motor replacement) has been sent to the customer, and we're awaiting their approval to proceed.\", \"next_step\": \"Follow up with the customer for approval on the $530 quote to replace the condenser fan motor.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1015,
+       "noCache": 1015,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 380,
+       "text": 111,
+       "reasoning": 269
+      },
+      "raw": {
+       "prompt_tokens": 1015,
+       "completion_tokens": 380,
+       "total_tokens": 1395,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 269
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:02:08.491Z",
+ "seconds": 5.975
+}

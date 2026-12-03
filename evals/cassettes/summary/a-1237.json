@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #1237: Dishwasher leaking. Customer Maple Court Residences. Technician Grace Lindqvist. Today is 2026-11-16.\n\nThread shows initial complaint on 2026-11-12. Dispatcher asked about leak timing. Customer said mostly when it drains, also gets worse in evening. Dispatcher asked about parking and someone being in all morning. Customer provided parking info and that someone's here until 1. Then later dispatcher scheduled Grace Lindqvist for Wednesday 18 November between 12:00 and 14:00. Customer accepted. Visit booked.\n\nToday is 2026-11-16, which is after the booking (18 Nov is future). So ticket status currently: scheduled (visit booked). Next step: maybe confirm with customer reminder or ensure technician has access, but the next step for dispatcher likely is to remind customer or prepare technician. But per instructions: \"the one thing the dispatcher should do next, starting with a verb\". Could be \"Confirm\" or \"Remind\". Since visit is booked for Wednesday 18 November, and today is 16 Nov, next step could be \"Remind customer of the appointment\". Or \"Prepare technician with access details\". Choose one.\n\nSuggested status: \"scheduled\" because visit booked but not yet happened.\n\nNow we need to call write_summary with fields.\n\nLet's craft summary: 2-3 sentences: problem: dishwasher leaking, mostly when draining, worse in evening. Technician Grace scheduled for Wed 18 Nov 12-14. Customer confirmed. Currently waiting for appointment.\n\nNext step: \"Remind\" starting verb: \"Remind\" or \"Confirm\". Choose \"Remind\". Actually next step maybe \"Confirm access details\". But start with verb: \"Confirm\". Let's decide: \"Confirm parking and access arrangements\". That starts with verb \"Confirm\". Good.\n\nSuggested status: \"scheduled\".\n\nNow call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-25031cf6-df80-447f-9171-a5a69a81cf2a",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ticket #1237 involves a dishwasher leaking at Maple Court Residences, primarily during drainage and worsening in the evening. Technician Grace Lindqvist has been scheduled for a visit on Wednesday 18 November between 12:00 and 14:00, which the customer confirmed.\", \"next_step\": \"Confirm parking and access arrangements with the customer before the appointment\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1110,
+       "noCache": 1110,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 566,
+       "text": 121,
+       "reasoning": 445
+      },
+      "raw": {
+       "prompt_tokens": 1110,
+       "completion_tokens": 566,
+       "total_tokens": 1676,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 445
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:50:27.897Z",
+ "seconds": 9.029
+}

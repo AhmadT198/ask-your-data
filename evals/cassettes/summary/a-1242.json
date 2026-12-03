@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n- Customer reported oven not heating properly on Nov 13\n- Dispatcher asked clarifying questions (which elements, parking, availability)\n- Customer responded with details\n- Dispatcher scheduled a visit with technician Elena Petrova for Tuesday Nov 17 between 15:00-17:00\n- Customer confirmed with \"ok 👍\"\n- System shows visit booked\n\nToday is Nov 16, 2026. The visit is scheduled for tomorrow (Nov 17). The ticket status should be \"scheduled\" since a visit is booked but hasn't happened yet.\n\nSummary: Customer reported oven not heating (both top and bottom elements). Dispatcher gathered details and scheduled technician Elena Petrova for Tuesday Nov 17, 15:00-17:00. Customer confirmed.\n\nNext step: The dispatcher should ensure the technician is prepared for the visit tomorrow, or perhaps confirm the appointment with the technician. Since the visit is scheduled for tomorrow, the next step could be \"Confirm visit details with technician Elena Petrova\" or \"Prepare for scheduled visit tomorrow\". Let me think about what the dispatcher should do next. The visit is booked for tomorrow. The dispatcher might want to confirm with the technician or ensure they have the job details. But the thread shows the system already booked it. The next step could be \"Confirm technician Elena Petrova has the job details for tomorrow's visit\" or simply \"Proceed with scheduled visit tomorrow\". However, the next step should be actionable for the dispatcher now. Since the visit is tomorrow, the dispatcher might want to send a reminder or confirm with the technician. I'll go with \"Confirm visit details with technician Elena Petrova for tomorrow's appointment\"."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-7d2f61ec-7814-4340-ba27-28072f29aa19",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Bakery Saint-Luc reported their oven not heating properly (both top and bottom elements). Dispatcher Theo Marsh gathered details about parking and availability, then scheduled technician Elena Petrova for Tuesday 17 November 15:00-17:00. Customer confirmed the appointment.\", \"next_step\": \"Confirm visit details with technician Elena Petrova for tomorrow's appointment\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1100,
+       "noCache": 1100,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 466,
+       "text": 105,
+       "reasoning": 361
+      },
+      "raw": {
+       "prompt_tokens": 1100,
+       "completion_tokens": 466,
+       "total_tokens": 1566,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 361
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:51:07.342Z",
+ "seconds": 7.044
+}

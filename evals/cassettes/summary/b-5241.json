@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported an issue with an extractor fan on 2026-11-12. The dispatcher asked a follow-up question about whether it stopped suddenly or faded over time, and then followed up again on 2026-11-14. The customer hasn't responded yet. The ticket is currently in a state where the dispatcher is waiting for the customer's answer. According to the status definitions, \"waiting_customer\" is when we are waiting for the customer's reply or decision, even if no technician is assigned. That fits here. The summary should capture the problem (extractor fan dead, steam in back rooms), what has happened (dispatcher asked clarifying question, followed up), and where it stands now (waiting for customer response). The next step is for the dispatcher to continue waiting for the customer's reply, or perhaps follow up again? The next step should be an action the dispatcher should do next. Since the customer hasn't replied, the dispatcher could follow up again or wait. But the instruction says \"the one thing the dispatcher should do next, starting with a verb\". Probably \"Wait for customer's response\" or \"Follow up with customer\". However, the dispatcher already followed up once. Might be appropriate to wait a bit more. But the next step could be \"Follow up with customer again\" or \"Wait for customer reply\". I think \"Wait for customer's response\" is appropriate. The suggested status is \"waiting_customer\". Let's write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-b16f6804-7f7b-4d7e-8891-4d6343a485e9",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Mohamed Aziz reports no airflow in back rooms due to a dead extractor fan causing steam buildup. Dispatcher Mia Sorensen asked whether the fan stopped suddenly or faded over time, and followed up on 2026-11-14, but the customer has not yet responded.\", \"next_step\": \"Wait for customer's response\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 824,
+       "noCache": 824,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 413,
+       "text": 102,
+       "reasoning": 311
+      },
+      "raw": {
+       "prompt_tokens": 824,
+       "completion_tokens": 413,
+       "total_tokens": 1237,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 311
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:03:25.113Z",
+ "seconds": 8.59
+}

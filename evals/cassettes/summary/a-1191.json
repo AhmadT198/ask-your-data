@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n- Customer reported washer making loud noise and stopping halfway through on Nov 3\n- Dispatcher asked about error code, customer said no code, light blinks\n- Dispatcher asked about parking and availability, customer provided details\n- Dispatcher scheduled Sam Okafor for Monday Nov 9 between 11:00-13:00\n- Technician arrived Nov 9, found drive belt worn smooth, serial plate worn\n- Customer mentioned guests this weekend, asked to be kept posted\n- Dispatcher said Sam will explain options before extra costs\n- Dispatcher provided quote for replacing belt and pump: $720 including drive belt\n- Customer approved quote on Nov 11\n\nCurrent date is Nov 16, 2026. The customer approved the quote on Nov 11. The technician needs to order parts and perform the repair. Since the quote was approved but parts haven't been ordered yet (or at least not mentioned as ordered), the next step would be to order the parts. The status should be \"in_progress\" because work is underway (quote approved, parts need to be ordered). However, if parts have been ordered and we're waiting for delivery, it would be \"waiting_parts\". The thread doesn't mention parts being ordered yet. The technician diagnosed the issue on Nov 9, quote sent Nov 10, approved Nov 11. Today is Nov 16. Likely parts need to be ordered. The next step is to order the drive belt and pump. The status is \"in_progress\" because it's our move to order parts.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-1c8635f2-63ee-48c8-91e7-1c93009c7687",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Wendy Zhao reported a washer making loud banging noises and stopping mid-cycle. Technician Sam Okafor diagnosed a worn drive belt and worn serial plate on November 9. A quote for replacing the belt and pump ($720) was approved by the customer on November 11.\", \"next_step\": \"Order the drive belt and pump parts for the repair.\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1316,
+       "noCache": 1316,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 450,
+       "text": 105,
+       "reasoning": 345
+      },
+      "raw": {
+       "prompt_tokens": 1316,
+       "completion_tokens": 450,
+       "total_tokens": 1766,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 345
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:43:42.671Z",
+ "seconds": 7.757
+}

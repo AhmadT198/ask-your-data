@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported furnace won't start (clicks but never lights)\n2. Dispatcher asked about blinking light on control board\n3. Customer said light stays on\n4. Dispatcher scheduled Kirsten Vogel for Monday 2 November 8-10 AM\n5. Customer confirmed and asked to ring before coming\n6. Visit booked for Kirsten Vogel on Monday 2 November\n7. Technician arrived, found flame sensor coated and pressure switch weak\n8. Technician fixed it, furnace lit first time, ran three full cycles, tested before leaving\n9. Customer confirmed all working again\n10. Invoice sent\n\nThe work is complete - the furnace was fixed on November 2nd, customer confirmed it's working on November 2nd evening, and invoice was sent on November 3rd. Today is November 16th, so this is well past completion.\n\nThe suggested status should be \"completed\" since the work is done and confirmed. The next step would be something like \"close ticket\" or \"archive ticket\" but since it's already completed, maybe \"no further action needed\" or similar. However, the next_step should be a verb phrase for what the dispatcher should do next. Since it's completed, the dispatcher might just need to mark it as completed in the system or close it out.\n\nLet me write the summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-298948d3-1b22-4d5c-9700-136e3acac45d",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Crown Cinema reported their furnace clicking but not lighting. Technician Kirsten Vogel visited on 2 November, found a coated flame sensor and weak pressure switch, cleaned/repaired them, and verified the furnace ran three full cycles. The customer confirmed it was working again that evening and an invoice was sent the next day.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1062,
+       "noCache": 1062,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 385,
+       "text": 101,
+       "reasoning": 284
+      },
+      "raw": {
+       "prompt_tokens": 1062,
+       "completion_tokens": 385,
+       "total_tokens": 1447,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 284
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:53:02.410Z",
+ "seconds": 5.186
+}

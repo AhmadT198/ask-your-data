@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. The user gave ticket #5169 with details. We need to produce a summary using the write_summary function. The summary should be 2-3 sentences: problem, what happened, where it stands now. Next step: a verb starting. Suggested status: appropriate based on current state.\n\nLet's analyze thread: Initially no heat, furnace clicks but won't light, three blinks. Technician Frank Delgado visited on Mon 2 Nov, found flame sensor coated and pressure switch weak, ordered new pressure switch. Supplier arrived Monday 9 Nov (stock received). Scheduled return visit Thu 12 Nov. Technician fitted new pressure switch, tested, lights first time, ran cycles. Customer said great job, everything normal on 13 Nov. However, customer later on 15 Nov says not fixed, same issue again this morning.\n\nCurrent date is 2026-11-16 (today). The last entry is 15 Nov customer complaining not fixed. So ticket status? The work was completed but now issue reoccurred. Likely status should be \"in_progress\" or \"waiting_customer\"? The problem reoccurred, need further diagnosis. Since technician already fixed but problem persists, maybe need new visit. The suggested status says where ticket stands now, before next step. Since customer says not fixed, we might set status \"in_progress\" or \"waiting_parts\"? No parts left. Probably \"in_progress\" as work under way? Or \"waiting_customer\" as waiting for customer reply? But the customer already replied that it's not fixed. Next step maybe schedule a follow-up visit. So next step verb: \"Schedule\" or \"Arrange\". Starting with verb: \"Schedule\" a follow-up visit. Or \"Investigate\". Probably \"Schedule\" a return visit.\n\nThus summary: problem: furnace won't light, clicking, flame sensor coated, pressure switch weak. Technician replaced pressure switch, appeared fixed, but customer reports issue recurring same morning. Currently awaiting follow-up diagnosis. Next step: Schedule a follow-up visit to diagnose possible flame sensor or other issue. Suggested status: \"in_progress\" (since work not completed) or \"waiting_customer\"? The status before next step: maybe \"in_progress\" because technician may need to revisit. I'll choose \"in_progress\".\n\nNow call write_summary with those fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-a39a5a2e-68fd-4999-9e1c-cf37266bcb81",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The furnace clicks but won’t light; technician Frank Delgado replaced a weak pressure switch on 2 Nov, which restored heat temporarily, but on 15 Nov the customer reported the same problem recurring that morning. The ticket now reflects a recurrence of the no‑heat issue after a previous repair.\", \"next_step\": \"Schedule a follow‑up visit to diagnose why the furnace is failing again\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1314,
+       "noCache": 1314,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 623,
+       "text": 121,
+       "reasoning": 502
+      },
+      "raw": {
+       "prompt_tokens": 1314,
+       "completion_tokens": 623,
+       "total_tokens": 1937,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 502
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:52:10.429Z",
+ "seconds": 4.5
+}

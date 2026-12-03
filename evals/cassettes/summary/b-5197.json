@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about an AC unit in a server room that's not cooling. The technician Teresa Quinn visited on November 12th, found a failed capacitor on the outdoor unit, but needs roof access with building manager's key. The capacitor was ordered on November 13th, with expected delivery on Tuesday November 17th. The customer asked about cost and if it can be sooner, but supplier says earliest is November 17th. Today is November 16th (2026-11-16). The capacitor should arrive tomorrow (November 17th). The ticket is currently waiting for the part to arrive. The next step would be to book the return visit once the part arrives. The status should be \"waiting_parts\" because a part has been ordered and we're waiting for delivery. The summary should capture the problem, what happened, and current status. Next step: book return visit once capacitor arrives. Let me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-cae5dfe6-9d77-4dcf-aaf3-98e555290da7",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The server room AC at Golden Wok has a failed capacitor on the outdoor unit. Technician Teresa Quinn diagnosed the issue on 12 Nov but needs roof access (building manager's key) to replace it. The capacitor was ordered on 13 Nov with expected delivery on 17 Nov (tomorrow).\", \"next_step\": \"Book the return visit once the capacitor arrives tomorrow.\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1389,
+       "noCache": 1389,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 312,
+       "text": 110,
+       "reasoning": 202
+      },
+      "raw": {
+       "prompt_tokens": 1389,
+       "completion_tokens": 312,
+       "total_tokens": 1701,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 202
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:56:36.981Z",
+ "seconds": 6.545
+}

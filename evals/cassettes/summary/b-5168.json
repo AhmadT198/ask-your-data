@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows the furnace issue has been resolved. The technician Teresa Quinn visited on Oct 30, diagnosed the problem (flame sensor coated, pressure switch weak), ordered the pressure switch, received it on Nov 5, returned on Nov 7 to install it, tested it successfully, and the customer confirmed it works perfectly. An invoice was sent on Nov 7. The current date is 2026-11-16, which is after all these events. The ticket appears to be completed. The next step would be to close the ticket or mark as completed. The suggested status should be \"completed\". The summary should capture the problem, what happened, and current status. Next step: \"Close the ticket\" or \"Mark as completed\". Let's write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-17f7f8d4-fef6-4924-8f57-79b860c33dd0",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The furnace had a coated flame sensor and a weak pressure switch. Technician Teresa Quinn diagnosed the issue on 30 Oct, ordered the pressure switch, installed it on 7 Nov, and confirmed the furnace runs correctly. The customer verified it works perfectly and an invoice was sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1305,
+       "noCache": 1305,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 258,
+       "text": 95,
+       "reasoning": 163
+      },
+      "raw": {
+       "prompt_tokens": 1305,
+       "completion_tokens": 258,
+       "total_tokens": 1563,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 163
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:52:04.415Z",
+ "seconds": 3.38
+}

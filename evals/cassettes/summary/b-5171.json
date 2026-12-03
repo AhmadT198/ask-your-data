@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status from enum.\n\nWe have ticket #5171: No heat. The thread shows initial problem heating cuts out, then later no heat returned after fix. Currently after 2026-11-14 customer says problem returned. Dispatcher notified Mateo. Likely status waiting_parts? Actually they need to diagnose again. Part may need ordering? The previous pressure switch was replaced and worked few days, now no heat. Need to determine cause. Possibly new part needed or further diagnosis. Status maybe \"in_progress\" or \"waiting_parts\"? Since technician not yet assigned? Actually dispatcher says letting Mateo know. So likely status \"in_progress\" or \"waiting_customer\"? The customer hasn't replied after dispatcher notified. Probably status \"in_progress\" as technician will investigate. Next step: \"schedule a diagnostic visit\" or \"dispatch technician to inspect\". Starting verb: \"Schedule\" or \"Arrange\". Let's pick \"Schedule\". Suggested status maybe \"in_progress\". Provide summary.\n\nWe need to call write_summary function with those fields.\n\nLet's craft summary: \"The furnace at Hillcrest School initially had intermittent heating due to a coated flame sensor and weak pressure switch; a new pressure switch was installed on 9 Nov and the system worked for several days, but the same no‑heat problem has returned. Dispatcher Mia Sorensen has informed technician Mateo Cruz, who is now investigating the recurring fault.\"\n\nNext step: \"Schedule a diagnostic visit\". Suggested status: \"in_progress\"."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-0f9ce7c6-f932-45f6-864f-f8ae201c4107",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The furnace at Hillcrest School initially had intermittent heating due to a coated flame sensor and weak pressure switch; a new pressure switch was installed on 9 Nov and the system worked for several days, but the same no‑heat problem has returned. Dispatcher Mia Sorensen has informed technician Mateo Cruz, who is now investigating the recurring fault.\", \"next_step\": \"Schedule a diagnostic visit\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1628,
+       "noCache": 1628,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 469,
+       "text": 120,
+       "reasoning": 349
+      },
+      "raw": {
+       "prompt_tokens": 1628,
+       "completion_tokens": 469,
+       "total_tokens": 2097,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 349
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:52:26.541Z",
+ "seconds": 9.407
+}

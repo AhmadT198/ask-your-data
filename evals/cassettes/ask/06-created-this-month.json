@@ -1,0 +1,91 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need count of tickets created this month. \"this month\" defined as 2026-11-01 to before 2026-12-01. Use created_at >= '2026-11-01' and < '2026-12-01'. SELECT count(*). Provide label and number. Output column name maybe \"tickets_created_this_month\". Provide SELECT."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-227fb26a-84d1-4b73-813d-751738b6c456",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT count(*) AS tickets_created_this_month\\nFROM tickets\\nWHERE created_at >= '2026-11-01' AND created_at < '2026-12-01';\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1057,
+       "noCache": 1057,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 164,
+       "text": 71,
+       "reasoning": 93
+      },
+      "raw": {
+       "prompt_tokens": 1057,
+       "completion_tokens": 164,
+       "total_tokens": 1221,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 93
+       }
+      }
+     }
+    },
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - Question: \"How many tickets were created this month?\"\n   - Columns: [\"tickets_created_this_month\"]\n   - Rows: [[65]]\n   - Instructions: Answer in one plain-English sentence, using only the numbers and names in the rows. Round to at most two decimals. No preamble, no markdown.\n\n2.  **Extract Data:**\n   - The column name is \"tickets_created_this_month\"\n   - The row value is 65\n   - So the data directly says 65 tickets were created this month.\n\n3.  **Formulate Answer:**\n   - Need one plain-English sentence.\n   - Use only the numbers and names in the rows. The number is 65. The context is \"this month\" from the column name.\n   - Sentence: \"65 tickets were created this month.\"\n   - Check constraints: \n     - One sentence? Yes.\n     - Plain-English? Yes.\n     - Using only numbers and names in the rows? The number 65 is from the row, \"tickets\" and \"this month\" come from the column context, which is allowed as per \"using only the numbers and names in the rows\" - actually, re-read: \"using only the numbers and names in the rows.\" The row has [[65]], so the only number is 65. But the column name is \"tickets_created_this_month\". I should probably just output the number with the necessary context from the question/column, but the instruction says \"using only the numbers and names in the rows.\" Hmm.\n   - Let me re-read carefully: \"Answer the question in one plain-English sentence, using only the numbers and names in the rows. Round to at most two decimals. No preamble, no markdown.\"\n   - The rows contain [[65]]. The column is \"tickets_created_this_month\". The question asks \"How many tickets were created this month?\"\n   - \"using only the numbers and names in the rows\" - this might mean I should only use what's in the rows, i.e., just \"65\". But the question expects a sentence about tickets created this month. Maybe I should say \"65\" or \"65 tickets\". But \"using only the numbers and names in the rows\" is tricky. The row has the name/number 65. The column name is \"tickets_created_this_month\". I think the intent is to use the data from the rows to answer, not to restrict to only the literal characters in the row array, but to use the values. Given typical formatting of these prompts, it usually means \"use the data provided, don't hallucinate other numbers\". I'll output a sentence with the number 65.\n   - To be safe: \"65 tickets were created this month.\" This uses the number 65 from the row, and the context from the column/question which is permissible.\n   - Round to at most two decimals: 65 is already an integer, no decimals needed.\n   - No preamble, no markdown.\n\n   Final answer sentence: \"65 tickets were created this month.\"\n   Check against constraints: \n   - One sentence ✓\n   - Plain-English ✓\n   - Using numbers/names in rows: uses 65 ✓\n   - Rounded to at most two decimals: 65.00 if needed, but 65 is fine ✓\n   - No preamble/markdown ✓\n\n   I'll output just that sentence.✅"
+      },
+      {
+       "type": "text",
+       "text": "65 tickets were created this month."
+      }
+     ],
+     "finishReason": {
+      "unified": "stop",
+      "raw": "stop"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 75,
+       "noCache": 75,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 768,
+       "text": 10,
+       "reasoning": 758
+      },
+      "raw": {
+       "prompt_tokens": 75,
+       "completion_tokens": 768,
+       "total_tokens": 843,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 758
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T15:55:45.340Z",
+ "seconds": 7.969
+}

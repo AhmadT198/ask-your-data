@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. The ticket #1223: Oven not heating. Customer Nadia Rahman, technician Sam Okafor. Today is 2026-11-16.\n\nWe have thread: initial complaint 2026-11-10, dispatcher asks which part, customer says both. Then on 2026-11-13 14:36 dispatcher Priya Nair says: \"No problem, Nadia. I'll cancel this for you, and there's nothing to pay.\" So it appears the ticket was cancelled. However there is also a customer message on 2026-11-12 23:15: \"We need to cancel this one, the landlord is sending his own people.\" Then dispatcher responded on 2026-11-13 cancelling.\n\nThus the ticket status likely \"cancelled\". The summary should be 2-3 sentences: problem, what happened, where it stands now. Next step: maybe nothing, but we need to provide a next step starting with a verb. Since it's cancelled, maybe \"Close the ticket\" or \"Confirm cancellation with customer\". But the next step should be appropriate before next step done. Since it's cancelled, maybe next step is \"Close the ticket\". Suggested status: \"cancelled\". The summary should reflect that the customer requested cancellation due to landlord sending own people, dispatcher confirmed cancellation, no charge.\n\nThus we need to call write_summary with summary, next_step, suggested_status.\n\nLet's craft summary: \"Customer Nadia Rahman reported oven not heating (both top and bottom) on 2026-11-10. After she requested cancellation because the landlord is sending his own technician, dispatcher Priya Nair cancelled the ticket on 2026-11-13, assuring no charge.\"\n\nNext step: \"Close the ticket\" or \"Confirm cancellation with customer\". Starting verb: \"Close\". Suggested status: \"cancelled\".\n\nWe must call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-5f83f4dc-5b2e-4814-932b-b268d8e54d4a",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Nadia Rahman reported oven not heating (both top and bottom) on 2026-11-10. After she requested cancellation because the landlord is sending his own technician, dispatcher Priya Nair cancelled the ticket on 2026-11-13, assuring no charge.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"cancelled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 904,
+       "noCache": 904,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 553,
+       "text": 115,
+       "reasoning": 438
+      },
+      "raw": {
+       "prompt_tokens": 904,
+       "completion_tokens": 553,
+       "total_tokens": 1457,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 438
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:48:42.843Z",
+ "seconds": 4.454
+}

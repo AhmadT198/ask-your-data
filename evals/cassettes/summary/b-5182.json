@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported ice on heat pump on Nov 2\n2. Dispatcher asked about ice melting, customer replied partly\n3. Dispatcher scheduled visit for Nov 5 (Thursday) with Kirsten Vogel\n4. Technician arrived Nov 5, found reversing valve sticks, defrosts on schedule, heating normally, tested before leaving\n5. Customer confirmed works fine on Nov 5 evening\n6. Invoice sent Nov 6\n\nThe work is done and confirmed by customer. The ticket should be completed. The next step would be to close the ticket or mark as completed. Since the work is done and customer confirmed, the status is completed. The next step could be \"Close ticket\" or \"Mark as completed\". But the suggested status should be where it stands right now - which is completed. The next step is what the dispatcher should do next - probably \"Close ticket\" or \"Archive ticket\". However, the invoice was already sent. The ticket appears fully resolved.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-d871c45c-0f72-4663-aab2-a83b8d229045",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Crown Cinema reported thick ice on their outdoor heat pump with poor heating. Technician Kirsten Vogel visited on 5 November, diagnosed a sticking reversing valve, and confirmed the system defrosts on schedule and heats normally after testing. The customer confirmed the heat pump works fine the same evening, and an invoice has been sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1056,
+       "noCache": 1056,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 314,
+       "text": 104,
+       "reasoning": 210
+      },
+      "raw": {
+       "prompt_tokens": 1056,
+       "completion_tokens": 314,
+       "total_tokens": 1370,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 210
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:54:29.132Z",
+ "seconds": 7.083
+}

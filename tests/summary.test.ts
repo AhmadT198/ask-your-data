@@ -40,6 +40,13 @@ describe("the summary", () => {
     const r = await run(t, byStatus("waiting_parts").id, fake("m", [say("waiting_customer")]));
     expect(r).toMatchObject({ suggested: null, note: expect.stringContaining("can't follow") });
   });
+  it("Scheduled is only offered when an upcoming visit is booked", async () => {
+    const t = await copy();
+    const r = await run(t, A.tickets.find((x) => x.status === "new")!.id, fake("m", [say("scheduled")]));
+    expect(r).toMatchObject({ suggested: null, note: expect.stringContaining("no upcoming visit") });
+    const booked = A.tickets.find((x) => x.status === "waiting_customer" && x.scheduledFor && x.scheduledFor > new Date(`${BASE_TODAY}T00:00:00Z`));
+    if (booked) expect(await run(t, booked.id, fake("m", [say("scheduled")]))).toMatchObject({ suggested: "scheduled" });
+  });
   it("suggesting the status it already has offers no change", async () => {
     const t = await copy();
     expect(await run(t, byStatus("scheduled").id, fake("m", [say("scheduled")]))).toMatchObject({ kind: "summary", suggested: null });
@@ -47,6 +54,12 @@ describe("the summary", () => {
   it("a reply in the wrong shape moves on to the next model", async () => {
     const t = await copy();
     const r = await summarize({ tenantId: t, ticketId: byStatus("new").id, actor: "x", user: "u" }, { chain: [fake("bad", [{ tool: "write_summary", input: { summary: "x" } }]), fake("good", [say("scheduled")])], mode: "live" });
+    expect(r).toMatchObject({ kind: "summary", model: "good" });
+  });
+  it("a one-word next step isn't accepted; the next model answers", async () => {
+    const t = await copy();
+    const bad = { tool: "write_summary", input: { summary: "The customer reported a leak and a part is on order.", next_step: "Install", suggested_status: "waiting_parts" } };
+    const r = await summarize({ tenantId: t, ticketId: byStatus("waiting_parts").id, actor: "x", user: "u" }, { chain: [fake("terse", [bad]), fake("good", [say("waiting_parts")])], mode: "live" });
     expect(r).toMatchObject({ kind: "summary", model: "good" });
   });
   it("another tenant's ticket number finds nothing", async () => {
@@ -84,6 +97,22 @@ describe("applying a status", () => {
     const both = await Promise.all([apply(t, k.id, "in_progress"), apply(t, k.id, "in_progress")]);
     expect(both.map((x) => x.kind).sort()).toEqual(["already", "applied"]);
     expect(await apply(t, k.id, "in_progress")).toMatchObject({ kind: "already" });
+    expect((await auditOf(t)).length).toBe(1);
+  });
+  it("two clicks released at the same instant still change it once", async () => {
+    const t = await copy();
+    const k = byStatus("waiting_parts");
+    // Hold the row so both clicks start, read and wait together; then let them go at once.
+    const holder = new pg.Client({ connectionString: ADMIN_URL.replace(/\/postgres$/, `/${TEST_DB}`) });
+    await holder.connect();
+    await holder.query("begin");
+    await holder.query("select 1 from fd.tickets where tenant_id = $1 and id = $2 for update", [t, k.id]);
+    const both = Promise.all([apply(t, k.id, "in_progress"), apply(t, k.id, "in_progress")]);
+    await new Promise((r) => setTimeout(r, 400));
+    await holder.query("commit");
+    await holder.end();
+    expect((await both).map((x) => x.kind).sort()).toEqual(["already", "applied"]);
+    expect((await admin.query("select version from fd.tickets where tenant_id = $1 and id = $2", [t, k.id])).rows[0].version).toBe(2);
     expect((await auditOf(t)).length).toBe(1);
   });
   it("refuses if the ticket changed after the person looked", async () => {

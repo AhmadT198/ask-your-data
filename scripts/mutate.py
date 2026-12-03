@@ -51,6 +51,10 @@ M = [
   ("status: row not locked", "src/core/summary/summary.ts", "from fd.tickets where id = $1 for update", "from fd.tickets where id = $1"),
   ("summary: impossible suggestion kept", "src/core/summary/summary.ts", "if (!canMove(ticket.status, s)) return", "if (false) return"),
   ("limits: fail open", "src/core/limits/limits.ts", "throw new LimitsDownError({ cause: e });\n  } finally", "return;\n  } finally"),
+  ("plan: LIMIT 1 not widened", "src/core/ask/plan.ts", "if (/\\bORDER BY\\b/.test(q.sql) && /\\nLIMIT 1$/.test(q.sql))", "if (false)"),
+  ("ask: hidden tie accepted", "src/core/ask/ask.ts", "&& !tieCheck(s.text, p.result)", ""),
+  ("summary: one-word next step accepted", "src/core/summary/summary.ts", ".length >= 3,", ".length >= 1,"),
+  ("summary: Scheduled without a booked visit", "src/core/summary/summary.ts", 'if (s === "scheduled" && !(ticket.scheduledFor', 'if (false && !(ticket.scheduledFor'),
   ("answer: row count counts as a known number", "src/core/ask/answer.ts", "const known: number[] = [];", "const known: number[] = [r.rows.length];"),
 ]
 

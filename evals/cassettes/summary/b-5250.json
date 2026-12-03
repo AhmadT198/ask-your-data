@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported AC not cooling (warm air only) on 2026-11-15. They also requested to call mobile number, not office number. No technician assigned yet. No response from company yet. So status is \"new\" because nobody at the company has replied to the customer yet. Next step: dispatcher should contact customer (call mobile) to gather more info or schedule visit. Let's write summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-db6add56-212a-4330-848b-f6f79e36f3af",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Ferris Auto Shop reports AC running but only warm air coming out. They requested to be contacted on their mobile number rather than the office line. No technician has been assigned and the company has not yet responded.\", \"next_step\": \"Call the customer's mobile number to discuss the issue and schedule a service visit.\", \"suggested_status\": \"new\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 774,
+       "noCache": 774,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 181,
+       "text": 91,
+       "reasoning": 90
+      },
+      "raw": {
+       "prompt_tokens": 774,
+       "completion_tokens": 181,
+       "total_tokens": 955,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 90
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:04:32.176Z",
+ "seconds": 6.977
+}

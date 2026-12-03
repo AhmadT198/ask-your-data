@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The user wants me to summarize the ticket and provide the next step and suggested status. Let me analyze the thread.\n\nThe customer reported no airflow in back rooms, extractor fan dead, full of steam. Dispatcher asked questions, got answers about parking, gate code, system installed around 2014. Then dispatcher scheduled Teresa Quinn for Monday 16 November between 15:00 and 17:00. Customer confirmed and asked to ring before coming. System shows visit booked: Teresa Quinn, Monday 16 November.\n\nToday is 2026-11-16. The visit is scheduled for today (Monday 16 November) between 15:00 and 17:00. The ticket status should be \"scheduled\" because a visit is booked but hasn't happened yet. The next step would be for the technician to go on site, or for the dispatcher to ensure the technician goes. Since the visit is booked for today, the next step is likely \"Dispatch Teresa Quinn to Hillcrest School for the scheduled visit\" or \"Technician Teresa Quinn to attend the scheduled visit\". The suggested status is \"scheduled\".\n\nI need to write a summary of 2-3 sentences: the problem, what has happened, where it stands now.\n\nProblem: No airflow in back rooms, extractor fan dead, steam buildup at Hillcrest School.\n\nWhat happened: Dispatcher gathered details, scheduled technician Teresa Quinn for Monday 16 November 15:00-17:00, customer confirmed and requested a call before arrival.\n\nWhere it stands now: Visit is booked for today (2026-11-16) between 15:00-17:00, awaiting technician dispatch/attendance.\n\nNext step: \"Dispatch Teresa Quinn to Hillcrest School for the scheduled visit\" or \"Technician Teresa Quinn to attend the scheduled visit\". Since the dispatcher is the one who would dispatch, maybe \"Dispatch Teresa Quinn to the site for the scheduled visit\". Or \"Ensure Teresa Quinn attends the scheduled visit\". I'll use \"Dispatch Teresa Quinn to Hillcrest School for the scheduled visit\".\n\nSuggested status: \"scheduled\".\n\nNow I'll call the write_summary function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-ac430fe5-6623-4500-88bf-e2287d5ff57e",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Hillcrest School reports no airflow in back rooms with a dead extractor fan causing steam buildup. Dispatcher Ben Adeyemi gathered details (sudden failure, parking behind building, gate code at reception, system installed ~2014) and scheduled technician Teresa Quinn for Monday 16 November 15:00–17:00. The customer confirmed and requested a call before arrival.\", \"next_step\": \"Dispatch Teresa Quinn to Hillcrest School for the scheduled visit\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1098,
+       "noCache": 1098,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 607,
+       "text": 133,
+       "reasoning": 474
+      },
+      "raw": {
+       "prompt_tokens": 1098,
+       "completion_tokens": 607,
+       "total_tokens": 1705,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 474
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:01:10.851Z",
+ "seconds": 13.142
+}

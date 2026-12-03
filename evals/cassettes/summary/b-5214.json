@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about a heating issue at Beacon Church. The customer reported heating cuts out every 20 minutes. Dispatcher Mia asked about blinking lights, customer said it stays on. Then Mia scheduled Nils Berger for Thursday 12 November (which is 2026-11-12) between 16:00-18:00. Customer confirmed and asked to ring before coming. Visit was booked. However, on 2026-11-13 (which is Friday, not Thursday? Wait: 2026-11-12 is Thursday, 2026-11-13 is Friday. The technician note says \"On site. No answer at the door, and the phone went to voicemail. Waited 20 minutes, left a card.\" That's dated 2026-11-13 12:37. That's the day after the scheduled visit? Actually the visit was booked for Thursday 12 November. But the technician note is dated 2026-11-13 (Friday). Maybe the visit was on Thursday but the note was written Friday? Or maybe the visit was rescheduled? The thread shows dispatcher Mia on 2026-11-13 15:02 says \"Hi Beacon, Nils Berger came today but couldn't reach you. Which day suits you for a new visit?\" So the technician came on 2026-11-13 (today? Actually today is 2026-11-16 per the ticket header). The thread shows events up to 2026-11-13. Today is 2026-11-16. So the dispatcher asked for a new visit day on 2026-11-13. No further response from customer yet. So the ticket is waiting for customer to reply with a new day. The status should be \"waiting_customer\" because we are waiting for the customer's reply or decision. The next step is for the dispatcher to follow up with the customer to schedule a new visit. The summary should capture the problem, what happened, and current state. Let's write summary: \"Beacon Church reports heating cuts out every 20 minutes; control board light stays on. Technician Nils Berger visited on 2026-11-13 but could not gain access (no answer, phone to voicemail). Dispatcher has asked customer to suggest a new visit day; awaiting customer response.\" Next step: \"Contact customer to confirm a new appointment date.\" Suggested status: \"waiting_customer\". Let's call the function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-5063fcfc-fbeb-4e8e-8815-9760b6e1b2a0",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Beacon Church reports heating cuts out every 20 minutes; control board light stays on. Technician Nils Berger visited on 2026-11-13 but could not gain access (no answer, phone to voicemail). Dispatcher has asked customer to suggest a new visit day; awaiting customer response.\", \"next_step\": \"Contact customer to confirm a new appointment date.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1028,
+       "noCache": 1028,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 687,
+       "text": 110,
+       "reasoning": 577
+      },
+      "raw": {
+       "prompt_tokens": 1028,
+       "completion_tokens": 687,
+       "total_tokens": 1715,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 577
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:58:33.125Z",
+ "seconds": 14.453
+}

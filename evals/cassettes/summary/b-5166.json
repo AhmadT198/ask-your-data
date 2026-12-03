@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows the full lifecycle: customer reported extractor fan dead, dispatcher asked questions, scheduled visit for Oct 31, technician found stuck damper actuator, needed roof access key, ordered new damper actuator, part arrived Nov 5, scheduled return visit for Nov 9, technician fitted new actuator and tested, customer confirmed working Nov 10, invoice sent Nov 11. Today is 2026-11-16. The work is done and confirmed. The ticket should be completed. The next step would be to close the ticket or mark as completed. But the suggested status should reflect where it stands right now: completed. The next step could be \"Close the ticket\" or \"Mark as completed\". However, the ticket appears already completed. The dispatcher might need to ensure payment or finalize. But based on thread, invoice sent, customer happy. So status: completed. Next step: \"Close the ticket\" or \"No further action needed\". Let's write summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-bac8be6f-e3f3-4765-8c40-8432a84efed4",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The extractor fan at Summit Fitness had a stuck damper actuator. Technician Mateo Cruz diagnosed the issue on 31 October, ordered the replacement part, and installed it on 9 November. The customer confirmed the system is working again on 10 November, and an invoice was sent on 11 November.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1555,
+       "noCache": 1555,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 310,
+       "text": 103,
+       "reasoning": 207
+      },
+      "raw": {
+       "prompt_tokens": 1555,
+       "completion_tokens": 310,
+       "total_tokens": 1865,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 207
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:51:54.664Z",
+ "seconds": 5.004
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported no airflow in back rooms on Nov 6\n2. Dispatcher asked about sudden vs gradual - customer said sudden on Monday\n3. Dispatcher scheduled Nils Berger for Monday Nov 9 (8-10am)\n4. Customer confirmed and asked for a call before arrival\n5. Visit booked for Nov 9\n6. Technician arrived Nov 9, found fan bearings gone\n7. Technician balanced airflow in all rooms, tested before leaving\n8. Customer confirmed everything back to normal on Nov 10\n9. Invoice sent on Nov 10\n\nToday is Nov 16, 2026. The work appears to be completed - technician fixed the issue, customer confirmed it's working, invoice sent. The ticket should be marked as completed.\n\nNext step: Since work is done and confirmed, the dispatcher should close the ticket or mark as completed. But the suggested status should reflect current state before next step. The current state is completed work, customer confirmed, invoice sent. So suggested_status should be \"completed\". Next step could be \"Close ticket\" or \"Archive ticket\" but since it's already completed, maybe \"No further action needed\" or \"Mark as completed\". However, the status \"completed\" means work is done and confirmed. The ticket appears to be in completed state already. The next step for dispatcher might be to formally close the ticket in the system.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-cb125b8e-a88f-4a1d-99e8-04aa55eb595a",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported sudden loss of airflow in two back rooms. Technician Nils Berger visited on 9 November, found failed fan bearings, balanced airflow in all rooms, and tested the system. Customer confirmed on 10 November that everything is back to normal and an invoice was sent.\", \"next_step\": \"Close the ticket in the system\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1044,
+       "noCache": 1044,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 397,
+       "text": 95,
+       "reasoning": 302
+      },
+      "raw": {
+       "prompt_tokens": 1044,
+       "completion_tokens": 397,
+       "total_tokens": 1441,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 302
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:55:44.416Z",
+ "seconds": 6.105
+}

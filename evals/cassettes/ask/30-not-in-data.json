@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to answer question about weather in Riverton tomorrow. The data source is Northwind Repairs, a field service company, with tables tickets, customers, technicians, ticket_messages. No weather data. So we must decline because tables can't answer. According to instructions: If these tables can't answer the question, call decline. So we should respond with decline, reason: no weather data."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-5e568500-e8d9-49b3-a0a0-480e60fa0dbf",
+       "toolName": "decline",
+       "input": "{\"reason\": \"The available data from Northwind Repairs does not contain weather information, so the question cannot be answered.\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1059,
+       "noCache": 1059,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 126,
+       "text": 46,
+       "reasoning": 80
+      },
+      "raw": {
+       "prompt_tokens": 1059,
+       "completion_tokens": 126,
+       "total_tokens": 1185,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 80
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T16:00:51.415Z",
+ "seconds": 1.893
+}

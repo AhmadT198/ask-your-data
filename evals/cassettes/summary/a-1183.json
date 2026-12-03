@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n- Customer reported oven temperature issue (40 degrees off, bottom element not heating)\n- Dispatcher asked clarifying question\n- Customer confirmed bottom element issue\n- Dispatcher scheduled technician Omar Haddad for Monday 2 November (which appears to be 2026-11-02)\n- Visit was booked\n- Technician arrived, found bake element with visible break\n- Technician fixed it, tested, holds temperature within 3 degrees\n- Customer confirmed it's good on 2026-11-03\n- Invoice sent\n\nThe work is done and confirmed by customer. The ticket should be completed. The next step would be to close the ticket or mark as completed. Since the customer confirmed it's working and invoice sent, the status is completed.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-19e3b6e2-9dd3-4a45-b034-50a132f16f95",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported oven temperature was 40 degrees off with bottom element not heating. Technician Omar Haddad visited on 2026-11-02, found a broken bake element, replaced it, and verified the oven holds temperature within 3 degrees. Customer confirmed the fix works on 2026-11-03 and invoice was sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1071,
+       "noCache": 1071,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 288,
+       "text": 115,
+       "reasoning": 173
+      },
+      "raw": {
+       "prompt_tokens": 1071,
+       "completion_tokens": 288,
+       "total_tokens": 1359,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 173
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:42:27.154Z",
+ "seconds": 3.545
+}

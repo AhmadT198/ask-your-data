@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported heating cutting out every 20 minutes on Nov 11. Dispatcher Mia asked about blinking light on control board on Nov 12, then followed up on Nov 14. No response from customer yet. The ticket is still waiting for customer's answer. So status should be \"waiting_customer\". Next step: dispatcher should follow up again or maybe try another contact method. But the next step should be something like \"Follow up with customer for blinking light code\" or \"Contact customer again for diagnostic info\". The summary: Customer reports heating cuts out every 20 minutes. Dispatcher asked for blinking light code on control board, but customer hasn't responded yet. Ticket is waiting for customer reply. Next step: Follow up with customer to get blinking light code. Suggested status: waiting_customer. Let's write."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-e5a49655-9044-4e09-998b-63f05586a075",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Mariam Saleh reports heating cuts out every 20 minutes. Dispatcher asked for blinking light code on control board on Nov 12 and followed up Nov 14, but customer has not yet responded.\", \"next_step\": \"Follow up with customer to obtain blinking light code for diagnosis\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 839,
+       "noCache": 839,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 264,
+       "text": 91,
+       "reasoning": 173
+      },
+      "raw": {
+       "prompt_tokens": 839,
+       "completion_tokens": 264,
+       "total_tokens": 1103,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 173
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:00:56.196Z",
+ "seconds": 6.602
+}

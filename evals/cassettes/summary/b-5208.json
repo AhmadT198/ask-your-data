@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #5208: furnace won't start. Customer Ivan Horvat, technician Kirsten Vogel. Today is 2026-11-16. The thread shows events.\n\nWe need to produce a summary: problem, what happened, where it stands now.\n\nCurrent status: A visit was booked for Thursday 12 November (which is past; today is 2026-11-16, so the visit already happened on 12 Nov). Technician arrived, found igniter cracked. Provided quote $600 for replacing igniter. Customer said let me talk it over at home first (as of 2026-11-14 00:57). No further updates. So ticket currently waiting for customer decision.\n\nThus suggested status: waiting_customer (since we are waiting for customer's reply or decision). Next step: perhaps follow up with customer to confirm if they want to proceed with igniter replacement. So next step starting with verb: \"Follow up with Ivan\" or \"Contact Ivan\". Should be a verb.\n\nThus we will call write_summary with summary: something like \"Furnace clicks but won't start; technician found cracked ignitor and provided $600 quote; customer needs to decide whether to proceed.\" Next step: \"Contact customer to confirm acceptance of quote\". Suggested status: \"waiting_customer\".\n\nLet's produce that."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-af64f97f-c9c6-410b-99f0-44e308356e61",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Furnace clicks but won't start; technician Kirsten Vogel found a cracked ignitor and provided a $600 quote for replacement. Customer Ivan Horvat needs to decide whether to approve the repair.\", \"next_step\": \"Contact customer to confirm acceptance of the igniter replacement quote\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1306,
+       "noCache": 1306,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 415,
+       "text": 99,
+       "reasoning": 316
+      },
+      "raw": {
+       "prompt_tokens": 1306,
+       "completion_tokens": 415,
+       "total_tokens": 1721,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 316
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:57:43.853Z",
+ "seconds": 3.354
+}

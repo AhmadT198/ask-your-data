@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n- Customer reported washer making loud noise and stopping halfway with error code E21\n- Dispatcher Theo Marsh asked about error code, customer confirmed E21\n- Dispatcher scheduled Grace Lindqvist for Saturday 14 November 9-11am\n- Customer confirmed the time\n- System shows visit booked for Grace Lindqvist on Saturday 14 November\n- On 2026-11-14, technician Grace Lindqvist arrived and found drive belt worn smooth\n- Dispatcher Theo Marsh sent quote for replacing belt and pump: $540 including drive belt, asking if they should go ahead\n\nToday is 2026-11-16. The last message was on 2026-11-14 from dispatcher asking for approval on the quote. The customer hasn't replied yet. So we're waiting for customer's decision on the quote.\n\nThe status should be \"waiting_customer\" because we're waiting for the customer's reply/decision on the quote.\n\nNext step: The dispatcher should follow up with the customer for their decision on the quote.\n\nSummary: The washer has a worn drive belt causing loud noise and E21 error. Technician diagnosed it on Nov 14 and dispatcher sent a $540 quote for belt and pump replacement. Awaiting customer approval.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-ce5734c9-13e6-4616-8079-42d857cb7ad1",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The washer at Pine Street Laundry was making loud banging noises and stopping mid-cycle with error code E21. Technician Grace Lindqvist diagnosed a worn drive belt on November 14 and dispatcher Theo Marsh provided a $540 quote for replacing both the belt and pump. The customer has not yet responded to the quote.\", \"next_step\": \"Follow up with Pine Street Laundry for their decision on the $540 quote for belt and pump replacement.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1016,
+       "noCache": 1016,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 419,
+       "text": 128,
+       "reasoning": 291
+      },
+      "raw": {
+       "prompt_tokens": 1016,
+       "completion_tokens": 419,
+       "total_tokens": 1435,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 291
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:50:03.832Z",
+ "seconds": 7.307
+}

@@ -7,7 +7,7 @@ import { check } from "./check";
 import { QUESTIONS } from "./questions";
 
 const IDS = /^(01|05|07|10|12|13|20|24|26|30)-/;
-const keys = { nvidia: process.env.NVIDIA_API_KEY ?? "", google: process.env.GOOGLE_API_KEY ?? "" };
+const keys = { nvidia: process.env.NVIDIA_API_KEY ?? "", google: process.env.GOOGLE_API_KEY ?? "", openrouter: process.env.OPENROUTER_API_KEY ?? "" };
 for (const spec of process.argv.slice(2)) {
   let right = 0, infra = 0;
   const secs: number[] = [];

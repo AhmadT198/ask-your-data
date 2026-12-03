@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported dishwasher leak on 2026-11-11\n2. Dispatcher asked clarifying question, customer responded\n3. Dispatcher scheduled visit for Saturday 14 November (2026-11-14) with technician Grace Lindqvist\n4. Technician arrived and found drain hose split near clamp\n5. Dispatcher sent quote for $700 for replacing seal and hose\n6. Customer said they need to talk it over at home first (2026-11-15)\n\nToday is 2026-11-16. The customer hasn't responded to the quote yet. The dispatcher is waiting for customer's decision. So the status should be \"waiting_customer\". The next step is for the dispatcher to follow up with the customer for their decision on the quote.\n\nLet me write the summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-aafc97bf-d618-41fc-823d-c05ba8019166",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Wendy Zhao reported a dishwasher leak during draining. Technician Grace Lindqvist visited on 2026-11-14 and found a split in the drain hose near the clamp. A quote for $700 to replace the worn seal and hose was sent, and the customer said they need to discuss it at home before deciding.\", \"next_step\": \"Follow up with Wendy Zhao for a decision on the $700 quote for the drain hose and seal replacement.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1066,
+       "noCache": 1066,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 325,
+       "text": 130,
+       "reasoning": 195
+      },
+      "raw": {
+       "prompt_tokens": 1066,
+       "completion_tokens": 325,
+       "total_tokens": 1391,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 195
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:49:02.373Z",
+ "seconds": 5.225
+}

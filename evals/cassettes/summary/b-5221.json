@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. The ticket #5221: Heat pump noise. Customer Cedar Hill Library. Technician Kirsten Vogel. Today is 2026-11-16.\n\nWe have a thread of messages. The last message on 2026-11-13 14:03: dispatcher Mia Sorensen says: \"No problem, Cedar. I'll cancel this for you, and there's nothing to pay.\" So the ticket was cancelled.\n\nBut we need to produce a summary: 2 or 3 sentences: the problem, what has happened, where it stands now. Next step: the one thing the dispatcher should do next, starting with a verb. Suggested status: fits where the ticket stands right now, before next step is done.\n\nGiven the thread ends with cancellation, the status should be \"cancelled\". However the instructions: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done. A booked visit that hasn't happened yet is scheduled, not completed.\"\n\nSince the ticket was cancelled, the status is \"cancelled\". Next step? If it's cancelled, maybe no next step, but we need to provide a next step starting with a verb. Perhaps \"Close the ticket\" or \"Inform customer of cancellation\". But since it's already cancelled, maybe \"Confirm cancellation with customer\". However the next step should be something the dispatcher should do next. Since the cancellation was already done by dispatcher Mia Sorensen on 2026-11-13, but today is 2026-11-16, maybe we need to ensure it's closed. So next step: \"Notify the customer that the ticket has been cancelled\". Starting verb: \"Notify\". Or \"Confirm\". Let's choose \"Confirm cancellation with the customer\".\n\nBut we need to output a call to write_summary with fields summary, next_step, suggested_status.\n\nThus:\n\nsummary: \"Customer reported a grinding noise from the heat pump and a cold house at Cedar Hill Library. After back‑and‑forth about ice melt and parking, the landlord decided to send his own people, so the dispatcher cancelled the ticket on 13 Nov with no charge.\"\n\nnext_step: \"Confirm cancellation with the customer\"\n\nsuggested_status: \"cancelled\"\n\nLet's produce the function call."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-896d31f1-1176-49c4-b01e-2a242acbd4eb",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported a grinding noise from the heat pump and a cold house at Cedar Hill Library. After back‑and‑forth about ice melt and parking, the landlord decided to send his own people, so the dispatcher cancelled the ticket on 13 Nov with no charge.\", \"next_step\": \"Confirm cancellation with the customer\", \"suggested_status\": \"cancelled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1044,
+       "noCache": 1044,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 616,
+       "text": 107,
+       "reasoning": 509
+      },
+      "raw": {
+       "prompt_tokens": 1044,
+       "completion_tokens": 616,
+       "total_tokens": 1660,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 509
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:59:25.725Z",
+ "seconds": 3.586
+}

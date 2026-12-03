@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #1215: slow drain. Customer ACME Dental. Technician Sam Okafor. Today is 2026-11-16.\n\nThread shows: initial complaint Nov 9. Dispatcher asked about other drains, customer responded. Dispatcher asked about parking and availability. Customer said loading bay, someone will be in. Also unit about 8 years old.\n\nDispatcher noted job sheet. On Nov 11, dispatcher scheduled Sam Okafor to come on Saturday 14 November between 10:00 and 12:00. Customer accepted.\n\nOn Nov 14, technician Sam Okafor arrived on site but no answer at door, phone went to voicemail. Waited 20 minutes, left a card.\n\nDispatcher then contacted customer: \"Hi ACME, Sam Okafor came today but couldn't reach you. Which day suits you for a new visit?\" The thread ends there. Today is 2026-11-16, so the ticket is after that.\n\nWe need to summarize: problem: slow drain with smell in prep area, also bathroom slow. Technician attempted visit but couldn't access. Need to reschedule.\n\nCurrent status: Since technician visited but couldn't meet customer, ticket is waiting for customer to schedule new visit. According to status definitions: \"waiting_customer\" we are waiting for customer's reply or decision. So suggested_status = \"waiting_customer\". Next step: contact customer to reschedule a visit (verb: \"Contact\" or \"Arrange\"). Probably \"Contact ACME Dental to reschedule the service visit\". Next step should start with a verb: \"Contact\". Or \"Reschedule\". Provide summary 2-3 sentences.\n\nThus we need to call write_summary with summary, next_step, suggested_status.\n\nLet's craft summary: \"The ACME Dental prep area drain is slow and odorous; a follow‑up bathroom drain issue was also reported. Technician Sam Okafor arrived on 14 Nov but could not access the site, left a card, and the dispatcher is now waiting for the customer to propose a new visit time.\"\n\nNext step: \"Contact ACME Dental to arrange a new service appointment.\"\n\nSuggested status: \"waiting_customer\".\n\nNow call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-af7a6f75-cee4-4a0c-8d27-c790f78f1e6e",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The ACME Dental prep area drain is slow and odorous; a follow‑up bathroom drain issue was also reported. Technician Sam Okafor arrived on 14 Nov but could not access the site, left a card, and the dispatcher is now waiting for the customer to propose a new visit time.\", \"next_step\": \"Contact ACME Dental to arrange a new service appointment\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1185,
+       "noCache": 1185,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 620,
+       "text": 121,
+       "reasoning": 499
+      },
+      "raw": {
+       "prompt_tokens": 1185,
+       "completion_tokens": 620,
+       "total_tokens": 1805,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 499
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:47:30.303Z",
+ "seconds": 6.639
+}

@@ -15,7 +15,11 @@ function columns(r: QueryResult) {
     const vals = r.rows.map((row) => row[i]).filter((v) => v !== null);
     return vals.length && vals.every((v) => typeof v === "number") ? "num" : "text";
   });
-  return { label: kinds.indexOf("text"), value: kinds.indexOf("num") };
+  const text = kinds.indexOf("text");
+  if (text >= 0) return { label: text, value: kinds.indexOf("num") };
+  // Only numbers, like ticket number and message count: the first one names the row, the next is the value.
+  const nums = kinds.flatMap((k, i) => (k === "num" ? [i] : []));
+  return nums.length >= 2 && r.rows.length > 1 ? { label: nums[0]!, value: nums[1]! } : { label: -1, value: nums[0] ?? -1 };
 }
 const nice = (n: string) => n.replace(/_/g, " ");
 
@@ -70,4 +74,13 @@ export function numbersCheck(sentence: string, r: QueryResult, question: string)
     if (!ok) return `the sentence says ${m[0]}, which isn't in the rows`;
   }
   return null;
+}
+
+/** A tie at the top must be named as one: "1170 has the most" hides that 1179 has as many. */
+export function tieCheck(sentence: string, r: QueryResult): string | null {
+  const { label, value } = columns(r);
+  const [a, b] = r.rows;
+  if (label < 0 || value < 0 || !a || !b || a[value] !== b[value]) return null;
+  const named = (row: Cell[]) => sentence.toLowerCase().includes(String(row[label]).trim().toLowerCase());
+  return named(a) && named(b) ? null : `the top rows are tied, and the sentence doesn't name both`;
 }

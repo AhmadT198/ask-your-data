@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about a slow drain at Brightline Cafe. The customer reported kitchen sink backing up and bathroom drain slow. Dispatcher Theo Marsh asked about parking and availability, customer confirmed loading bay and availability. Technician Jess Nakamura was scheduled for Friday 13 November between 11:00-13:00. On that day, Jess arrived, found trap cracked and partly collapsed, noted access is tight and unit has to be pulled out next time. Customer asked about cost, dispatcher said Jess will explain options before extra costs. Dispatcher provided quote for clearing line and replacing trap: $770 including inlet valve. Customer said they need to talk it over at home first.\n\nCurrent status: The visit happened (scheduled visit completed), but the work is not done because the customer hasn't approved the quote. The technician found the issue but needs to pull out the unit next time. The customer is considering the quote. So the ticket is waiting for customer decision. The next step is for the dispatcher to follow up with the customer for approval. The suggested status should be \"waiting_customer\" because we are waiting for the customer's reply or decision.\n\nSummary: The kitchen sink and bathroom drain are slow; technician found a cracked trap that requires pulling out the unit for replacement. A quote of $770 was provided, and the customer is considering it.\n\nNext step: Follow up with the customer for approval of the quote.\n\nSuggested status: waiting_customer.\n\nLet's write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-30a68128-51ed-439a-ac56-746b6332c2b0",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The kitchen sink and bathroom drain at Brightline Cafe are slow; technician Jess Nakamura found a cracked and partly collapsed trap that requires pulling out the unit for replacement. A quote of $770 for clearing the line and replacing the trap (including inlet valve) was provided, and the customer is considering it.\", \"next_step\": \"Follow up with the customer for approval of the quote.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1306,
+       "noCache": 1306,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 414,
+       "text": 107,
+       "reasoning": 307
+      },
+      "raw": {
+       "prompt_tokens": 1306,
+       "completion_tokens": 414,
+       "total_tokens": 1720,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 307
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:46:51.471Z",
+ "seconds": 9.025
+}

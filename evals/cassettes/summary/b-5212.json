@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported heat pump icing up on Nov 9\n2. Dispatcher asked if ice melts during day on Nov 10\n3. Customer replied partly, comes back at night on Nov 10\n4. Dispatcher scheduled Kirsten Vogel for Friday Nov 13 between 14:00-16:00 on Nov 11\n5. Customer confirmed on Nov 11\n6. System shows visit booked for Nov 13\n7. Technician Kirsten Vogel arrived and checked on Nov 13 at 16:35, found reversing valve sticks\n8. Dispatcher sent quote for replacing defrost board ($200 including reversing valve) on Nov 13 at 17:03, asking if they should go ahead\n\nToday is Nov 16, 2026. The last message was the dispatcher asking for approval to proceed with the quote on Nov 13. The customer hasn't replied yet. So we're waiting for the customer's decision.\n\nThe status should be \"waiting_customer\" because we're waiting for the customer's reply/decision on the quote.\n\nNext step: The dispatcher should follow up with the customer for their decision on the quote.\n\nSummary: The heat pump has a sticking reversing valve causing icing. Technician diagnosed the issue on Nov 13 and dispatcher provided a $200 quote for replacing the defrost board including the reversing valve. Awaiting customer approval to proceed."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-47537fee-aaa4-496f-808f-79a26f756f20",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The heat pump's reversing valve is sticking, causing ice buildup. Technician Kirsten Vogel diagnosed the issue on November 13 and the dispatcher provided a $200 quote to replace the defrost board including the reversing valve. The customer has not yet responded to approve the repair.\", \"next_step\": \"Follow up with the customer for their decision on the quote.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1016,
+       "noCache": 1016,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 422,
+       "text": 105,
+       "reasoning": 317
+      },
+      "raw": {
+       "prompt_tokens": 1016,
+       "completion_tokens": 422,
+       "total_tokens": 1438,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 317
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:58:07.117Z",
+ "seconds": 6.644
+}

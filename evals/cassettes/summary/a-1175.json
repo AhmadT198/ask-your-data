@@ -1,0 +1,98 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported fridge not cooling (12 degrees) on 2026-10-26\n2. Dispatcher asked about fan, customer said it runs then clicks off\n3. Dispatcher scheduled Hannah Cole for Saturday 31 October 9-11am\n4. Customer confirmed\n5. Technician arrived 2026-10-31, found evaporator fan motor seized\n6. Technician fixed it, back to 4 degrees and holding, tested before leaving\n7. Customer confirmed works fine on 2026-11-01\n8. Invoice sent on 2026-11-01\n\nToday is 2026-11-16. The work is done, customer confirmed it works, invoice sent. The ticket should be completed.\n\nSummary: The display fridge had a seized evaporator fan motor. Technician Hannah Cole replaced/repaired it on 31 October, restoring cooling to 4 degrees. Customer confirmed it works fine on 1 November and invoice was sent.\n\nNext step: Nothing needed - work is complete. But the tool requires a next_step starting with a verb. Could be \"Close ticket\" or \"Mark as completed\". Since status is completed, next step could be \"Archive ticket\" or \"No further action needed\". But must start with verb.\n\nSuggested status: completed\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-eb93b9e9-7126-467e-bc64-84c04bde630b",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The display fridge had a seized evaporator fan motor. Technician Hannah Cole repaired it on 31 October, restoring cooling to 4 degrees. Customer confirmed it works fine on 1 November and invoice was sent.\", \"next_step\": \"Close ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1048,
+       "noCache": 1048,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 383,
+       "text": 79,
+       "reasoning": 304
+      },
+      "raw": {
+       "prompt_tokens": 1048,
+       "completion_tokens": 383,
+       "total_tokens": 1431,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 304
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: the one thing dispatcher should do next, starting with a verb. Suggested status: fits where ticket stands now, before next step is done.\n\nWe have ticket details: Fridge not cold. Customer Sofia Moreno. Technician Hannah Cole. Today is 2026-11-16 (but thread dates are Oct-31 etc). The thread shows initial complaint, dispatcher asked about fan, customer responded, scheduled visit on Saturday 31 Oct between 9-11, customer accepted, visit booked. Technician Hannah Cole arrived on 31 Oct, found evaporator fan motor seized, fixed, fridge now at 4 degrees, tested. Customer confirmed works fine on Nov 1, invoice sent.\n\nNow status: The work is completed; the ticket is resolved. However, the status categories: completed = the work is done and confirmed. The ticket currently is completed, as customer said works fine now, and invoice sent. So suggested_status should be \"completed\". Next step: maybe nothing; but we need to provide a next step for dispatcher. Since it's completed, maybe \"close the ticket\" or \"send confirmation\". But the instruction: \"the one thing the dispatcher should do next, starting with a verb\". Since it's completed, maybe \"archive the ticket\" or \"notify customer\". But we can say \"close the ticket\" starting with verb. Or \"archive\". Let's decide: next step: \"Archive the ticket\". Starting verb \"Archive\". Or \"Send a follow-up\". But given it's completed, maybe \"Close the ticket\". We'll output using write_summary function.\n\nWe need to call functions.write_summary with summary, next_step, suggested_status.\n\nSummary: 2-3 sentences: problem: fridge not cooling, evaporator fan motor seized; technician Hannah Cole diagnosed and replaced the fan, fridge now working at 4°C; customer confirmed resolution and invoice sent.\n\nNext step: \"Archive the ticket\" (or \"Close the ticket\"). Starting with verb \"Archive\". Or \"Close the ticket\". We'll use \"Close the ticket\". Actually \"Close the ticket\" starts with C, okay.\n\nSuggested_status: \"completed\".\n\nLet's call the function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-c41fec22-edb2-4b08-85e8-22d4e36bd9ec",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The customer reported a display fridge not cooling, showing 12 °C. Technician Hannah Cole diagnosed a seized evaporator fan motor, replaced it, and the fridge now holds 4 °C. The customer confirmed the fix and the invoice has been sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1048,
+       "noCache": 1048,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 585,
+       "text": 101,
+       "reasoning": 484
+      },
+      "raw": {
+       "prompt_tokens": 1048,
+       "completion_tokens": 585,
+       "total_tokens": 1633,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 484
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:05:46.291Z",
+ "seconds": 18.488
+}

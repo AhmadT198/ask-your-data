@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. We have ticket details: #1248, oven temperature way off, customer Andre Silva, technician not assigned, date 2026-11-16. There's a thread: customer says oven takes forever to heat and never reaches set temperature. Dispatcher Priya Nair responded asking if it's top, bottom, or both not heating. So currently the ticket is waiting for customer reply. According to statuses: new = nobody at company has replied yet; waiting_customer = we are waiting for customer's reply or decision. Since dispatcher asked a question, it's now waiting_customer. So we need to produce a summary with problem, what happened, where it stands now, next step (verb) for dispatcher, and suggested status.\n\nThus we need to call write_summary with summary: something like \"Customer Andre Silva reports oven heats slowly and never reaches set temperature. Dispatcher Priya Nair asked whether top, bottom, or both elements are faulty; awaiting customer reply.\" Next step: \"Ask customer to specify which heating element(s) are affected\" or \"Confirm which oven element(s) are not heating\". Starting with verb: \"Confirm\" or \"Ask\". Maybe \"Ask Andre to specify...\" but next step should be a verb starting the action the dispatcher should do next. Could be \"Ask\" or \"Clarify\". I'll use \"Ask\". Suggested status: \"waiting_customer\".\n\nLet's call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-3f8252be-0cfc-47b5-98f5-cc048d7d9cd0",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Andre Silva reports that the oven takes a long time to heat and never reaches the set temperature. Dispatcher Priya Nair replied asking whether the top, bottom, or both heating elements are faulty, and is now waiting for Andre's response.\", \"next_step\": \"Ask Andre Silva to specify which oven element(s) are not heating properly\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 788,
+       "noCache": 788,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 419,
+       "text": 111,
+       "reasoning": 308
+      },
+      "raw": {
+       "prompt_tokens": 788,
+       "completion_tokens": 419,
+       "total_tokens": 1207,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 308
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:51:37.635Z",
+ "seconds": 2.943
+}

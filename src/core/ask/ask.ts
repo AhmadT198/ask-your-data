@@ -12,7 +12,7 @@ import { recordedAsk } from "../recorded/store";
 import { guard, GuardError } from "../sql/guard";
 import { QueryError, runGuarded, type QueryResult } from "../sql/run";
 import { company, possessive } from "../tenant";
-import { chartFor, keyNumber, numbersCheck, templateSentence, type ChartSpec, type KeyNumber } from "./answer";
+import { chartFor, keyNumber, numbersCheck, tieCheck, templateSentence, type ChartSpec, type KeyNumber } from "./answer";
 import { plan, type Usage } from "./plan";
 
 export type AskInput = { tenantId: string; actor: string; user: string; ip?: string; question: string; token?: { id: string; perMinute: number } };
@@ -81,7 +81,7 @@ export async function ask(input: AskInput, deps: { chain?: Link[]; mode?: "live"
     const s = await sentence(link.llm, question, p.result).catch(() => null);
     usage.calls++;
     if (s) { usage.input += s.input; usage.output += s.output; }
-    const checked = s && !numbersCheck(s.text, p.result, question) ? s.text : templateSentence(p.result);
+    const checked = s && !numbersCheck(s.text, p.result, question) && !tieCheck(s.text, p.result) ? s.text : templateSentence(p.result);
     await log({ outcome: "ok", detail: { sql: p.sql, rows: p.result.rows.length, model, ms: p.result.ms, sentenceFromModel: checked === s?.text }, inputTokens: usage.input, outputTokens: usage.output });
     return { kind: "answer", sentence: checked, key: keyNumber(p.result), chart: chartFor(p.result), table: p.result, sql: p.sql, source: "live", model, company: me.name };
   } catch (e) {

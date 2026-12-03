@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows the entire history. Let me analyze the current status:\n\n1. Customer reported AC not cooling on Nov 1\n2. Dispatcher asked questions, got answers\n3. Visit booked for Nov 7 (Saturday) - technician arrived, diagnosed failed capacitor\n4. Capacitor ordered on Nov 9, expected delivery Nov 13\n5. Capacitor received Nov 13\n6. Return visit booked for Nov 14 (Saturday) - technician fitted new capacitor, tested, cooling properly\n7. Customer confirmed Nov 15 everything back to normal\n8. Invoice sent Nov 15\n\nToday is Nov 16, 2026. The work is complete, customer confirmed it's working, invoice sent. The ticket should be completed.\n\nThe next step would be to close the ticket or mark as completed. Since the work is done and confirmed, the suggested status is \"completed\". The next step for dispatcher would be to close the ticket or confirm completion.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-284b5f49-1757-4a46-a8e5-e6d89b6bab4e",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The AC in the server room was diagnosed with a failed capacitor on the outdoor unit during the first visit on 7 November. The capacitor was ordered, received on 13 November, and replaced during a return visit on 14 November. The system is now cooling properly (12°C drop at vents), and the customer confirmed on 15 November that everything is back to normal. An invoice has been sent.\", \"next_step\": \"Close the ticket as completed.\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1551,
+       "noCache": 1551,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 337,
+       "text": 123,
+       "reasoning": 214
+      },
+      "raw": {
+       "prompt_tokens": 1551,
+       "completion_tokens": 337,
+       "total_tokens": 1888,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 214
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:54:20.540Z",
+ "seconds": 6.437
+}

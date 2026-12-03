@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing dispatcher should do next, starting with a verb. Suggested status: fit where ticket stands now.\n\nWe have ticket details: customer The Copper Kettle, slow drain kitchen and bathroom. Technician Omar Haddad visited on Thu 12 Nov, found trap cracked and partly collapsed. Quote $940 including inlet valve. Customer approved on 13 Nov. So work likely hasn't been done yet; need to schedule the clearing and trap replacement. Status likely \"scheduled\" or \"in_progress\"? The quote accepted; next step is to perform the work. Since visit hasn't happened yet? Actually visit already happened on 12 Nov, technician arrived and checked. Now need to do the work. So status maybe \"in_progress\" if work is about to start, but maybe \"waiting_parts\" if part needs ordering. But part may be included in quote; maybe they need to order the trap and inlet valve. The quote includes those, but not yet ordered. So could be \"waiting_parts\". However the status definitions: waiting_parts = a part has already been ordered and we're waiting for delivery (a part that still has to be ordered is our move: in_progress). Since part not yet ordered, status should be \"in_progress\"? Actually \"in_progress = work is under way, or it's our move\". Since we have quote accepted, next step is to order parts and schedule the work. The dispatcher needs to arrange the work. So maybe next step: \"Order the replacement trap and inlet valve\". Or \"Schedule the repair work\". The prompt: \"You summarize one service ticket for a dispatcher.\" So we need to output summary and next step and suggested status.\n\nWe need to call function write_summary with appropriate fields.\n\nLet's craft summary: Problem: kitchen and bathroom sinks slow due to cracked/collapsed trap. Technician found issue, provided quote $940, customer approved. Currently waiting for parts/ work to be scheduled.\n\nNext step: \"Order the replacement trap and inlet valve\" or \"Schedule the repair work\". Starting with verb: \"Order\". Suggested status: maybe \"waiting_parts\" if we order parts, but part not yet ordered, so maybe \"in_progress\". According to definitions: \"in_progress = work is under way, or it's our move\". Since we haven't started work, but we need to move forward; it's our move. So status \"in_progress\" fits. However the ticket currently after customer approval maybe \"scheduled\"? But a booked visit already happened earlier; now we need to do the work. I'd set status \"in_progress\". Next step: \"Order the replacement trap and inlet valve\". Let's do that.\n\nWe'll call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-56571e86-9c60-4531-94c6-747fe67b1d3e",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The Copper Kettle reported slow drains in the kitchen and bathroom; technician Omar Haddad found a cracked, partly collapsed trap on 12 Nov and provided a $940 quote covering line clearing and trap replacement, including an inlet valve. The customer approved the quote on 13 Nov.\", \"next_step\": \"Order the replacement trap and inlet valve\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1057,
+       "noCache": 1057,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 715,
+       "text": 117,
+       "reasoning": 598
+      },
+      "raw": {
+       "prompt_tokens": 1057,
+       "completion_tokens": 715,
+       "total_tokens": 1772,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 598
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:48:36.861Z",
+ "seconds": 11.398
+}

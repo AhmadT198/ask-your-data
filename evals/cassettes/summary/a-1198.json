@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a dishwasher leak. The dispatcher asked questions, scheduled a visit for Nov 10. Technician Omar Haddad arrived on Nov 10, found a split drain hose near the clamp, noted access is tight and unit needs to be pulled out next time. Customer asked if safe to use until then. Dispatcher said Omar will explain options before extra costs. Then dispatcher sent a quote for replacing worn seal and hose: $880 including drain hose, asking if they should go ahead. Customer replied \"Thanks, let me talk it over at home first.\" That was on Nov 12. Today is Nov 16. No further response from customer. The ticket is waiting for customer's decision on the quote. So status should be \"waiting_customer\". Next step: follow up with customer for decision on quote. Summary: Dishwasher leak diagnosed as split drain hose; quote provided for $880 to replace seal and hose; awaiting customer approval. Next step: Contact customer for decision on quote. Suggested status: waiting_customer. Let's write summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-0c861c28-f670-420c-b098-7936f7a822c2",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Technician Omar Haddad diagnosed a split drain hose near the clamp on 10 Nov; access is tight so the unit must be pulled out for the repair. A quote of $880 for replacing the worn seal and hose was sent on 11 Nov, and the customer said she would discuss it at home. No further response has been received.\", \"next_step\": \"Follow up with Marta Kowalska for a decision on the $880 quote.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1335,
+       "noCache": 1335,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 351,
+       "text": 125,
+       "reasoning": 226
+      },
+      "raw": {
+       "prompt_tokens": 1335,
+       "completion_tokens": 351,
+       "total_tokens": 1686,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 226
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:44:39.929Z",
+ "seconds": 4.894
+}

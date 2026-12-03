@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported AC not cooling in server room on 2026-11-12. Dispatcher Ben asked if outdoor unit is running on 2026-11-12 and followed up on 2026-11-14. No response from customer yet. Today is 2026-11-16. The ticket is still waiting for customer's answer. Status should be \"waiting_customer\". Next step: follow up with customer again or wait for response. Since dispatcher already followed up once, maybe next step is to follow up again or wait. But the dispatcher should do something: \"Follow up with customer for response\" or \"Contact customer again\". Let's write summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-06ae5313-d755-4d35-915c-e05dca3b0bef",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Tessa Monroe reported the server room AC is not cooling, with temperature at 29°C and rising. Dispatcher Ben Adeyemi asked if the outdoor unit runs when the AC is on, and followed up two days later, but the customer has not yet replied.\", \"next_step\": \"Follow up with the customer again for a response\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 836,
+       "noCache": 836,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 254,
+       "text": 100,
+       "reasoning": 154
+      },
+      "raw": {
+       "prompt_tokens": 836,
+       "completion_tokens": 254,
+       "total_tokens": 1090,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 154
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:03:35.172Z",
+ "seconds": 8.544
+}

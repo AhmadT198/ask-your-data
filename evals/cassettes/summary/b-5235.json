@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a heat pump issue on 2026-11-12. The dispatcher asked a follow-up question on the same day and again on 2026-11-13. The customer hasn't responded yet. The ticket is still new because the dispatcher has asked a question and is waiting for the customer's answer. According to the status definitions: \"once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned\". So the suggested status should be \"waiting_customer\". The next step is to wait for the customer's response, but the dispatcher might need to follow up again or maybe the next step is \"Wait for customer's response about ice melting\". However, the next_step should be an action the dispatcher should do next. Since they've already asked twice, maybe the next step is \"Follow up with customer if no response by end of day\" or \"Wait for customer response\". But the instruction says \"the one thing the dispatcher should do next, starting with a verb\". The dispatcher has already asked the question; they are waiting for the answer. The next step could be \"Wait for customer's reply\" but that's not an action. Perhaps \"Follow up with customer if no response by tomorrow\". However, the thread shows the last message was 2026-11-13 14:12, and today is 2026-11-16. It's been a few days. The dispatcher should probably follow up again. But the status is waiting_customer. The next step could be \"Contact customer again for response\". Let's think: The ticket is waiting_customer. The dispatcher should wait for the customer's reply, but if it's been days, they might need to follow up. The next step could be \"Follow up with customer for response\". I'll write a summary and next step accordingly."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-dc273be2-02de-47a3-ae00-bc69f1305715",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Luis Ortega reported a heat pump making grinding noise and the house being cold on 2026-11-12. Dispatcher Mia Sorensen asked if the ice ever melts off during the day, and followed up on 2026-11-13. The customer has not yet responded.\", \"next_step\": \"Follow up with customer for response to the ice melting question\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 825,
+       "noCache": 825,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 516,
+       "text": 114,
+       "reasoning": 402
+      },
+      "raw": {
+       "prompt_tokens": 825,
+       "completion_tokens": 516,
+       "total_tokens": 1341,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 402
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:02:25.453Z",
+ "seconds": 10.763
+}

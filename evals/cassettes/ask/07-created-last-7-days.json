@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need count of tickets created in last 7 days before today (today is 2026-11-16). So last 7 days: from 2026-11-09 to 2026-11-15? Actually before today, last 7 days including? \"before today\" and \"last 7 days\" likely meaning the 7 days preceding today, not including today. So date range: created_at >= '2026-11-09' and created_at < '2026-11-16'. Use timestamptz literals.\n\nWe need count. SELECT count(*) as \"Tickets in last 7 days\". Provide column label.\n\nLet's craft query:\n\nSELECT count(*) AS \"Tickets in last 7 days\"\n\nFROM tickets\n\nWHERE created_at >= timestamptz '2026-11-09' AND created_at < timestamptz '2026-11-16';\n\nCheck rules: at most 20 columns, ok. No *, but we can use count(*). That's fine.\n\nWe need to output with label first and number next. The label \"Tickets in last 7 days\" and number.\n\nWe'll run query."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-09dde5ab-f1fd-4dcf-85db-5e19064a68d6",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT count(*) AS \\\"Tickets in last 7 days\\\"\\nFROM tickets\\nWHERE created_at >= timestamptz '2026-11-09' AND created_at < timestamptz '2026-11-16'\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1064,
+       "noCache": 1064,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 355,
+       "text": 82,
+       "reasoning": 273
+      },
+      "raw": {
+       "prompt_tokens": 1064,
+       "completion_tokens": 355,
+       "total_tokens": 1419,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 273
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T15:56:00.093Z",
+ "seconds": 13.251
+}

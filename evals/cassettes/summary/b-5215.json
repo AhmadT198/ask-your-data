@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status.\n\nWe have ticket #5215: smart thermostat offline. Customer Summit Fitness. Technician Dev Patel. Today is 2026-11-16.\n\nThread: initial complaint about thermostat reading 24 but freezing. Dispatcher asked about batteries; customer says wired. Dispatcher scheduled Dev Patel for Friday 13 Nov between 13:00-15:00. Customer okay, ring before coming. System booked visit. Technician Dev Patel arrived and checked; thermostat's sensor has failed. Then later technician says reads correctly and controls both stages. Tested before leaving. Dispatcher then contacted customer: \"Hi Summit, Dev Patel marked this as fixed. Is everything working on your side?\" We don't see customer reply in thread; thread ends there. Today is 2026-11-16, so ticket likely waiting for customer response.\n\nStatus: According to rules: waiting_customer if we are waiting for customer reply or decision. The last message is dispatcher asking if everything working; no reply yet. So status should be waiting_customer. Suggested status: waiting_customer.\n\nNext step: The dispatcher should follow up with customer to confirm fix. So next step verb: \"Follow up\" or \"Contact\". Starting with verb: \"Follow up with Summit Fitness to confirm ...\". Maybe \"Confirm resolution\".\n\nWrite summary: problem: thermostat showing incorrect temperature, sensor failure. Technician diagnosed and repaired, tested, marked fixed. Dispatcher contacted customer for confirmation but awaiting reply. Where stands: waiting for customer confirmation.\n\nNow call write_summary with those fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-568dede5-4f13-4a0b-adef-c8be4f00b736",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The customer at Summit Fitness reported a smart thermostat showing an incorrect temperature and feeling cold. Technician Dev Patel diagnosed a failed sensor, replaced/repaired it, verified the thermostat now reads correctly and controls both stages, and marked the ticket as fixed. Dispatcher Mia Sorensen subsequently contacted the customer to confirm the repair is working, but no response has been received yet.\", \"next_step\": \"Follow up with Summit Fitness to confirm the thermostat is functioning properly\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1037,
+       "noCache": 1037,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 503,
+       "text": 135,
+       "reasoning": 368
+      },
+      "raw": {
+       "prompt_tokens": 1037,
+       "completion_tokens": 503,
+       "total_tokens": 1540,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 368
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:58:45.318Z",
+ "seconds": 10.669
+}

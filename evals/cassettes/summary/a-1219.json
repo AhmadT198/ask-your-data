@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a washing machine issue on 2026-11-10. The dispatcher asked about error codes on 2026-11-10 and followed up on 2026-11-12. The customer hasn't responded yet. The ticket is currently waiting for customer response. The next step is to wait for the customer's reply about error codes. The status should be \"waiting_customer\". Let me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-31e6aff2-b6f6-4f9c-bda4-8052b021a658",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Rachel Stone reports washing machine bangs loudly and stops mid-cycle. Dispatcher Theo Marsh asked about error codes on 2026-11-10 and followed up on 2026-11-12, but customer has not yet responded.\", \"next_step\": \"Wait for customer to reply with error code information\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 823,
+       "noCache": 823,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 201,
+       "text": 101,
+       "reasoning": 100
+      },
+      "raw": {
+       "prompt_tokens": 823,
+       "completion_tokens": 201,
+       "total_tokens": 1024,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 100
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:48:07.981Z",
+ "seconds": 3.569
+}

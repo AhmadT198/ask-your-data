@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for dispatcher. Provide summary, next step, suggested status. Use write_summary function.\n\nWe have ticket #5243: Furnace won't start. Customer: Cedar Hill Library. Technician: not assigned. Today is 2026-11-16.\n\nThread: [2026-11-13 02:32] customer Cedar Hill Library: Heating cuts out every twenty minutes or so. [2026-11-13 15:16] customer Cedar Hill Library: We have a service contract I think.\n\nWe need to produce summary: problem, what happened, where it stands now.\n\nProblem: furnace won't start; also heating cuts out every 20 min. Customer mentions service contract. Technician not assigned. Status likely \"new\" or \"waiting_customer\"? Since no technician assigned, and we have not yet scheduled a visit. The customer hasn't replied maybe. The thread shows customer initially reported heating cuts out, then mentions service contract. No action yet. So suggested status: \"new\" (nobody at company has replied). Or perhaps \"waiting_customer\"? But definition: new = nobody at the company has replied to the customer yet (once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned). Since we have not yet asked any question; the thread is just customer initial reports. So status \"new\". Next step: assign technician or contact customer to schedule visit. The next step should be a verb: \"Assign technician\" or \"Schedule a service visit\". Probably \"Schedule a service visit\". The instruction: \"the one thing the dispatcher should do next, starting with a verb\". So maybe \"Schedule a visit\". Let's decide.\n\nWe need to output the function call. Use write_summary with summary 2-3 sentences, next_step starting with verb, suggested_status.\n\nSummary: \"Furnace at Cedar Hill Library will not start; customer previously reported heating cuts out every twenty minutes and mentions having a service contract. No technician has been assigned and the company has not yet responded.\"\n\nNext step: \"Schedule a service visit\". Status: \"new\".\n\nLet's call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-cd30577d-a8d9-4529-9fc3-371bf0527245",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Furnace at Cedar Hill Library will not start; customer previously reported heating cuts out every twenty minutes and mentions having a service contract. No technician has been assigned and the company has not yet responded.\", \"next_step\": \"Schedule a service visit\", \"suggested_status\": \"new\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 770,
+       "noCache": 770,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 559,
+       "text": 89,
+       "reasoning": 470
+      },
+      "raw": {
+       "prompt_tokens": 770,
+       "completion_tokens": 559,
+       "total_tokens": 1329,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 470
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:03:44.152Z",
+ "seconds": 7.474
+}

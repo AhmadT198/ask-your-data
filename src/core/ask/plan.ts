@@ -60,7 +60,10 @@ export async function plan(o: { llm: LanguageModel; tenantId: string; company: s
     const sql = String((call.input as { sql?: string }).sql ?? "");
     let error: string;
     try {
-      const q = await guard(sql);
+      let q = await guard(sql);
+      // "Which one has the most" written as ORDER BY ... LIMIT 1 hides a tie. Show the top ten instead, so a
+      // tie is visible in the table and in the sentence. (Asked in the prompt too; models don't always listen.)
+      if (/\bORDER BY\b/.test(q.sql) && /\nLIMIT 1$/.test(q.sql)) q = await guard(q.sql.replace(/\nLIMIT 1$/, "\nLIMIT 10"));
       return { kind: "rows", sql: q.sql, result: await runGuarded(o.tenantId, q), usage };
     } catch (e) {
       if (e instanceof GuardError) {

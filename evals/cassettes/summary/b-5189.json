@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #5189: Heat pump icing up. Customer Owen Gallagher, Technician Paolo Ricci. Today is 2026-11-16. The thread shows initial complaint about grinding noise and cold house, then dispatcher asked about ice melting, customer said no ice builds up. Scheduled visit Saturday 7 November between 11:00 and 13:00, customer okay. Visit booked. On 2026-11-07 technician arrived, checked it, reversing valve sticks. Defrosts on schedule, heating normally. Tested before leaving. Customer confirmed good, thanks. Invoice sent on 2026-11-08.\n\nThus the ticket is now completed. The status should be \"completed\". Next step? Probably none, but we need to provide a next step for dispatcher. Since work is done and confirmed, maybe \"close ticket\" or \"send follow-up\". But next step should be a verb starting: e.g., \"Close the ticket\" or \"Archive the ticket\". However guidelines: \"the one thing the dispatcher should do next, starting with a verb\". Since ticket is completed, maybe \"Archive the ticket\" or \"Confirm completion with customer\". Choose \"Archive the ticket\". Suggested status: \"completed\".\n\nNow we need to call write_summary with fields summary (2-3 sentences: problem, what happened, where it stands now), next_step (verb), suggested_status.\n\nLet's craft summary: \"The heat pump was making a grinding noise and the house was cold; ice was building up. Technician Paolo Ricci diagnosed a sticking reversing valve, performed repairs, and confirmed normal defrost and heating. The customer confirmed the issue is resolved and the invoice has been sent.\"\n\nNext step: \"Archive the ticket\". Or \"Close the ticket\". We'll use \"Archive the ticket\". Suggested_status: \"completed\".\n\nNow call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-ad499844-8dd8-4f91-99f9-23d381713c95",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The heat pump was making a grinding noise and the house was cold; ice was building up. Technician Paolo Ricci diagnosed a sticking reversing valve, performed repairs, and confirmed normal defrost and heating. The customer confirmed the issue is resolved and the invoice has been sent.\", \"next_step\": \"Archive the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1058,
+       "noCache": 1058,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 521,
+       "text": 102,
+       "reasoning": 419
+      },
+      "raw": {
+       "prompt_tokens": 1058,
+       "completion_tokens": 521,
+       "total_tokens": 1579,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 419
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:55:36.800Z",
+ "seconds": 3.718
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported the hot water issue is back again on Nov 13. The dispatcher acknowledged on Nov 14 and is letting the technician know. The ticket is currently in a state where the work was completed but the problem recurred. The dispatcher needs to schedule a follow-up visit. The status should be \"in_progress\" because it's the company's move to arrange a return visit. The next step is to schedule a return visit with the technician. Let me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-801049dd-d794-48bb-884b-5e4048050312",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The hot water heater at Sunrise Nursery School was repaired on 11 November with a new heating element, but the customer reported on 13 November that the hot water is out again. The dispatcher acknowledged the issue on 14 November and is informing the technician.\", \"next_step\": \"Schedule a return visit with Grace Lindqvist to diagnose and fix the recurring issue.\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1648,
+       "noCache": 1648,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 204,
+       "text": 105,
+       "reasoning": 99
+      },
+      "raw": {
+       "prompt_tokens": 1648,
+       "completion_tokens": 204,
+       "total_tokens": 1852,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 99
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:41:55.293Z",
+ "seconds": 4.802
+}

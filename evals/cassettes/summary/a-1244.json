@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The user wants me to summarize the ticket and provide next steps. Let me analyze the thread:\n\n1. Customer (Corner Deli) reported on 2026-11-13 that fridge is warm since last night but freezer works, food going bad.\n2. Dispatcher Priya Nair replied on 2026-11-13 asking if they can hear the fan inside running.\n\nToday is 2026-11-16. The dispatcher asked a question and is waiting for customer's answer. According to the status definitions: \"once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned.\"\n\nSo the current status should be \"waiting_customer\". The next step would be to follow up with the customer for their response about the fan. The summary should capture the problem, what happened, and current state.\n\nLet me write the summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-b493daef-2618-46dc-a3c0-adbc9fe26c25",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Corner Deli reports their fridge has been warm since last night while the freezer still works, causing food spoilage. Dispatcher Priya Nair responded asking if the customer can hear the fan running inside, and is now awaiting their reply.\", \"next_step\": \"Follow up with Corner Deli for their response about whether the fridge fan is running.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 791,
+       "noCache": 791,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 301,
+       "text": 100,
+       "reasoning": 201
+      },
+      "raw": {
+       "prompt_tokens": 791,
+       "completion_tokens": 301,
+       "total_tokens": 1092,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 201
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:51:17.414Z",
+ "seconds": 3.745
+}

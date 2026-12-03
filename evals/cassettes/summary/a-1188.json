@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows a complete service cycle. Let me trace through:\n\n1. Customer reported slow drain on Nov 2\n2. Dispatcher asked questions, customer responded\n3. Visit booked for Nov 5 (Thursday) - technician Jess Nakamura arrived, found grease blockage 4m in, access tight, unit needs to be pulled out next time\n4. Customer expressed concern about unit age (second time this year)\n5. Technician determined needs new drain trap, ordered it (not on van)\n6. Dispatcher informed customer trap ordered, arriving Nov 12, then will book return visit\n7. Stock received Nov 12\n8. Return visit booked for Nov 14 (Saturday)\n9. Technician fitted new drain trap, tested twice, line cleared\n10. Customer confirmed it's good\n11. Invoice sent Nov 15\n\nToday is Nov 16. The work is done and confirmed. The invoice has been sent. The ticket should be completed.\n\nThe next step for the dispatcher would be to close the ticket or mark as completed, but since the work is done and customer confirmed, the status is completed. The next step might be to confirm payment or close the ticket, but the suggested status is where it stands right now: completed.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-581402e7-3190-4370-b555-dba3a42f7031",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Technician Jess Nakamura diagnosed a grease blockage 4 metres in on 5 November, determined a new drain trap was needed, and ordered the part. The trap arrived 12 November, and Jess returned on 14 November to install it, clearing the line. The customer confirmed the fix works and an invoice was sent on 15 November.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1577,
+       "noCache": 1577,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 383,
+       "text": 111,
+       "reasoning": 272
+      },
+      "raw": {
+       "prompt_tokens": 1577,
+       "completion_tokens": 383,
+       "total_tokens": 1960,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 272
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:43:10.842Z",
+ "seconds": 6.477
+}

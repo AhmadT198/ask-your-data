@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to count tickets where category is null. Use SELECT count(*) from tickets where category is null. Provide column label maybe \"Tickets with no category\". The output should have short readable name, label first and number next. Probably output one row with count. Let's craft query:\n\nSELECT count(*) AS \"Tickets with no category\"\n\nBut rule: \"Give every output column a short readable name. Put the label first and the number next.\" Might mean column heading first then value? Actually \"Put the label first and the number next.\" In output, they want label then number. In SQL, we can alias as \"No category\" maybe. But output will show column name as alias and value. That should satisfy.\n\nLet's run query."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-0aafa70e-3aad-425f-a140-6c581ab179f1",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT count(*) AS \\\"Tickets with no category\\\"\\nFROM tickets\\nWHERE category IS NULL;\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1056,
+       "noCache": 1056,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 193,
+       "text": 43,
+       "reasoning": 150
+      },
+      "raw": {
+       "prompt_tokens": 1056,
+       "completion_tokens": 193,
+       "total_tokens": 1249,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 150
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T15:58:44.907Z",
+ "seconds": 14.018
+}

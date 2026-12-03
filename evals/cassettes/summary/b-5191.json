@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about a smart thermostat offline. The thread shows:\n- Customer reported blank screen on Nov 6\n- Dispatcher asked about batteries, customer said it's wired\n- Dispatcher asked about parking/availability, customer provided details\n- Visit booked for Teresa Quinn on Wednesday Nov 11 (11:00-13:00)\n- Technician arrived Nov 11, found common wire broken at furnace end, replaced clogged filter\n- Customer asked if safe to use until then (Nov 11 16:44)\n- Dispatcher said Teresa will explain options before extra costs (Nov 11 17:05)\n- Technician Nov 12: needs new thermostat, not on van, ordering now\n- Dispatcher Nov 12: thermostat ordered, supplier says arrives Wednesday Nov 18, then will book return visit\n- Customer Nov 13: asked if can get sooner\n- Dispatcher Nov 13: supplier says earliest is Nov 18\n\nToday is Nov 16. The thermostat is ordered, arriving Nov 18 (two days from now). The ticket is waiting for the part to arrive. The status should be \"waiting_parts\" because a part has been ordered and we're waiting for delivery. The next step would be to book the return visit once the part arrives. The summary should capture: thermostat offline due to broken common wire, technician found issue and ordered replacement thermostat, part arriving Nov 18, waiting for delivery to schedule return visit.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-9bd46c49-bfa0-4269-8eb3-f64fe98e1997",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The smart thermostat is offline due to a broken common wire at the furnace. Technician Teresa Quinn diagnosed the issue on 11 Nov, replaced a clogged filter, and ordered a replacement thermostat. The part is expected to arrive on 18 Nov, after which a return visit will be scheduled.\", \"next_step\": \"Book the return visit once the thermostat arrives on 18 November.\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1393,
+       "noCache": 1393,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 449,
+       "text": 114,
+       "reasoning": 335
+      },
+      "raw": {
+       "prompt_tokens": 1393,
+       "completion_tokens": 449,
+       "total_tokens": 1842,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 335
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:55:51.677Z",
+ "seconds": 5.748
+}

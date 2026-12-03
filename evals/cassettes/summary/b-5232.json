@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a thermostat issue (blank screen, wired unit). The dispatcher asked about batteries, parking, and access. The customer provided details about parking and mentioned a service contract. Then on 2026-11-14, the customer requested cancellation because the landlord is sending their own people. The dispatcher confirmed cancellation and no charge.\n\nThe ticket is now cancelled. The status should be \"cancelled\". The summary should reflect the problem, what happened, and current status. Next step: since it's cancelled, maybe no further action needed, but the dispatcher might need to formally close the ticket or confirm cancellation. However, the dispatcher already said \"I'll cancel this for you\". The next step could be \"Confirm cancellation in system\" or \"Close ticket\". But the suggested status is \"cancelled\". The next step should be something the dispatcher should do next. Since the dispatcher already said they'll cancel, maybe the next step is \"Process cancellation in system\" or \"Mark ticket as cancelled\". But the thread shows the dispatcher said \"I'll cancel this for you\". That implies they will do it. The next step could be \"Complete cancellation in the system\". However, the ticket is already cancelled from the customer's request. The dispatcher's response indicates they will cancel. So the next step is to actually cancel the ticket in the system.\n\nLet's write summary: Customer reported thermostat with blank screen (wired unit). Dispatcher gathered access details. Customer later requested cancellation as landlord will send own technicians. Dispatcher agreed to cancel with no charge.\n\nNext step: Cancel the ticket in the system.\n\nSuggested status: cancelled.\n\nNow call write_summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-d7aaecc7-8bbc-47ec-a23a-89c4945332ac",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported a wired thermostat with a blank screen. Dispatcher gathered access details (loading bay, front desk) and noted a service contract. Customer then requested cancellation because the landlord is sending their own technicians. Dispatcher confirmed cancellation with no charge.\", \"next_step\": \"Cancel the ticket in the system\", \"suggested_status\": \"cancelled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1047,
+       "noCache": 1047,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 434,
+       "text": 91,
+       "reasoning": 343
+      },
+      "raw": {
+       "prompt_tokens": 1047,
+       "completion_tokens": 434,
+       "total_tokens": 1481,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 343
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:02:01.008Z",
+ "seconds": 16.637
+}

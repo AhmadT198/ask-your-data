@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported no heat on Nov 5\n2. Dispatcher asked about blinking light, customer said it stays on\n3. Dispatcher scheduled Aisha Conteh for Monday Nov 9 (9-11am)\n4. Customer confirmed and asked to ring before coming\n5. Visit booked for Nov 9\n6. Technician arrived Nov 9, found cracked igniter\n7. Technician fixed it, lights first time, ran three cycles, tested before leaving\n8. Customer confirmed Nov 10 it works fine\n9. Invoice sent Nov 10\n\nToday is Nov 16, 2026. The work is done and confirmed by customer. Invoice sent. The ticket should be completed.\n\nSummary: The furnace had a cracked igniter. Technician Aisha Conteh replaced it on Nov 9, tested three cycles, and the customer confirmed it works fine on Nov 10. Invoice has been sent.\n\nNext step: Since work is complete and confirmed, the next step would be to close the ticket or mark as completed. But the suggested status should be \"completed\" as it stands now.\n\nThe dispatcher should probably just close the ticket or confirm completion. But the next step should be something like \"Close the ticket\" or \"Mark as completed\". However, the status is already completed, so maybe no next step needed? But the tool requires a next_step. Could be \"No further action needed\" but must start with a verb. \"Close ticket\" or \"Confirm completion\". Since invoice sent and customer confirmed, the ticket is done.\n\nI'll write summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-20389ec3-8bb4-4747-a117-fce5f16bee64",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The furnace had a cracked igniter. Technician Aisha Conteh replaced it on 9 November, tested three full cycles, and the customer confirmed on 10 November that it works fine. An invoice has been sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1061,
+       "noCache": 1061,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 420,
+       "text": 82,
+       "reasoning": 338
+      },
+      "raw": {
+       "prompt_tokens": 1061,
+       "completion_tokens": 420,
+       "total_tokens": 1481,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 338
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:55:16.700Z",
+ "seconds": 8.294
+}

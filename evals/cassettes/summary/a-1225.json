@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. The user gave ticket #1225: Fridge warm, freezer ok. Customer Rachel Stone, Technician Grace Lindqvist. Today is 2026-11-16. There's a thread of messages.\n\nWe need to produce a summary using the write_summary function. The summary should be 2 or 3 sentences: the problem, what has happened, where it stands now. Next step: the one thing the dispatcher should do next, starting with a verb. Suggested status: fits where the ticket stands right now, before next step is done.\n\nWe need to interpret the thread. The thread shows:\n\n- 2026-11-11 02:07: customer reports fridge not cooling, reads 12 degrees.\n- 2026-11-11 09:56: dispatcher asks about fan.\n- 2026-11-11 16:11: customer says fan runs minute then clicks off.\n- 2026-11-12 10:14: dispatcher asks parking and if someone will be in all morning.\n- 2026-11-12 14:19: customer says loading bay, ask at front desk.\n- 2026-11-12 18:11: customer offers photo.\n- 2026-11-13 15:31: dispatcher notes on job sheet.\n- 2026-11-14 03:01: customer says please cancel, brother-in-law sorted it out this weekend.\n- 2026-11-14 13:31: dispatcher says will cancel, no problem, nothing to pay.\n\nThus the ticket appears to have been cancelled per customer request. The latest status is cancelled. However the user says \"Ticket #1225: Fridge warm, freezer ok\". The thread shows cancellation. The suggested status should reflect where the ticket stands now: cancelled. But we need to check the statuses definitions: new, scheduled, in_progress, waiting_parts, waiting_customer, completed, cancelled. The thread ends with cancellation. So the current status is cancelled.\n\nBut the user might want a summary reflecting that the customer cancelled, and next step perhaps nothing? But the next step should be a verb starting something the dispatcher should do next. If ticket is cancelled, maybe \"close the ticket\" or \"confirm cancellation\". But the instructions: \"the one thing the dispatcher should do next, starting with a verb\". Since it's cancelled, maybe \"notify the customer\" but they already responded. Could be \"archive the ticket\". But we need to produce a summary and next step.\n\nBetter to set suggested_status = \"cancelled\". Next step maybe \"close the ticket\" or \"send confirmation\". Starting with verb: \"Close the ticket\". Or \"Confirm cancellation\". Let's pick \"Close the ticket\". The summary: 2-3 sentences: problem: fridge warm, freezer ok; initial troubleshooting; customer cancelled because brother-in-law fixed it; ticket now cancelled.\n\nWrite summary using function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-1e002093-7181-4ea4-9385-e236c97aae38",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The customer reported that the display fridge was warm (12 °C) while the freezer was functioning. Technician Grace Lindqvist gathered details (fan runs then clicks off, parking availability). The customer later requested cancellation because her brother‑in‑law had already fixed the issue over the weekend.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"cancelled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1043,
+       "noCache": 1043,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 792,
+       "text": 109,
+       "reasoning": 683
+      },
+      "raw": {
+       "prompt_tokens": 1043,
+       "completion_tokens": 792,
+       "total_tokens": 1835,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 683
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:48:55.635Z",
+ "seconds": 5.317
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #1227: water heater keeps going out. Customer Peter Novak, technician Grace Lindqvist. Today is 2026-11-16. Thread shows initial complaint, dispatcher asked gas or electric, customer said gas 10 years old. Scheduled visit on Friday 13 November between 16:00-18:00, customer accepted. Technician arrived and checked, found lower heating element burnt through. Dispatcher sent quote $650 including element. Customer approved on 2026-11-15. So currently work probably hasn't been done yet; maybe scheduled to replace element. Since quote accepted, next step likely to schedule the replacement or parts ordering. Status currently maybe \"waiting_parts\"? Actually part needs to be ordered. The technician found faulty element; quote includes element. Customer approved. So next step: order part and schedule replacement, or perhaps \"in_progress\" if technician will replace soon. But given today is 2026-11-16, the visit was scheduled for 13 Nov (past). So likely they need to reschedule or the technician already came but part not yet ordered. The thread shows technician arrived on 13 Nov and checked; then quote sent; customer approved on 15 Nov. So now we need to do the repair. Since part is known, but not yet ordered? Actually quote includes the heating element, so they need to order it. So status could be \"waiting_parts\". Next step: order the replacement heating element and schedule the repair visit.\n\nThus we produce summary: problem: gas water heater, lower heating element burnt out, causing hot water to stop after two minutes. What happened: technician diagnosed, quote approved, awaiting part. Where stands now: waiting for replacement element to be ordered/install. Next step: order the heating element and schedule repair visit. Suggested status: \"waiting_parts\".\n\nWe need to call write_summary with those fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-fa7573a0-379e-4681-8719-9b46458151cb",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ticket #1227: Peter Novak’s gas water heater (≈10 years old) loses hot water after about two minutes. Technician Grace Lindqvist inspected on 13 Nov and found the lower heating element burnt through. A quote of $650 for a replacement element was sent and approved by the customer on 15 Nov. The ticket now awaits ordering the part before the repair can be completed.\", \"next_step\": \"Order the replacement heating element and schedule the repair visit.\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1042,
+       "noCache": 1042,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 586,
+       "text": 149,
+       "reasoning": 437
+      },
+      "raw": {
+       "prompt_tokens": 1042,
+       "completion_tokens": 586,
+       "total_tokens": 1628,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 437
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:49:08.326Z",
+ "seconds": 4.438
+}

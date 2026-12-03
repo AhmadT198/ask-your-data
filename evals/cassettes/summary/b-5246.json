@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We have a ticket summary request. Need to summarize one service ticket for a dispatcher. Provided ticket details: #5246 heat pump not keeping up. Customer Ferris Auto Shop. Technician not assigned. Today is 2026-11-16. There's a thread: customer reported thick ice on outdoor heat pump and it barely heats. Dispatcher Mia Sorensen replied on 2026-11-14 15:49 asking if ice ever melts off during the day. No further replies shown. We need to produce a summary: 2 or 3 sentences: problem, what happened, where it stands now. Next step: verb starting. Suggested status: one of the enumerated.\n\nWe need to decide status. Currently: technician not assigned, dispatcher asked a question waiting for customer answer. According to status definitions: \"new = nobody at the company has replied to the customer yet (once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned)\". So since dispatcher replied and waiting for customer answer, status should be \"waiting_customer\". The suggested status says where the ticket stands now, not future. So we set suggested_status = \"waiting_customer\". Next step: something like \"ask customer if ice melts during day\" but dispatcher already asked that. Actually the next step could be \"await customer response\" but that's not a verb starting? The next step should be the one thing dispatcher should do next, starting with a verb. Since we are waiting for customer reply, maybe \"monitor customer response\" but that's not a verb? Could be \"wait for customer reply\". But verb: \"await\". Or \"follow up\". Might be \"follow up with customer\". But we need a single next step. Since the dispatcher already asked a question, the next step is to wait for customer answer; but maybe we need to schedule a technician after we get info. However the instruction: \"the one thing the dispatcher should do next, starting with a verb\". So maybe \"Contact customer to confirm if ice melts\". But that's similar to already done. Could be \"Check if ice melts\". But we can propose \"Ask customer whether ice melts during daylight\". However that's already asked. Maybe the next step is \"Schedule a technician visit once the issue is clarified\". But that's not immediate.\n\nGiven the ticket status is waiting_customer, the next step could be \"await customer reply\". Starting verb: \"Await\". So next_step: \"Await customer response\". That fits.\n\nNow we need to call write_summary with summary, next_step, suggested_status.\n\nSummary: 2-3 sentences: problem: thick ice on outdoor heat pump, barely heating. What happened: dispatcher asked if ice melts during day. Currently standing: waiting for customer answer, no technician assigned.\n\nLet's craft summary: \"The customer reports thick ice on the outdoor heat pump and insufficient heating. Dispatcher Mia Sorensen asked whether the ice melts off during the day. The ticket is now waiting for the customer’s reply before a technician can be assigned.\"\n\nThat's 2 sentences? Actually three: problem, what happened, where it stands. Good.\n\nNow call write_summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-060417cd-ab73-44dd-95d4-5e83e8cd6dc8",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The customer reports thick ice on the outdoor heat pump and insufficient heating. Dispatcher Mia Sorensen asked whether the ice melts off during the day. The ticket is now waiting for the customer’s reply before a technician can be assigned.\", \"next_step\": \"Await customer response\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 789,
+       "noCache": 789,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 777,
+       "text": 98,
+       "reasoning": 679
+      },
+      "raw": {
+       "prompt_tokens": 789,
+       "completion_tokens": 777,
+       "total_tokens": 1566,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 679
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:04:03.669Z",
+ "seconds": 6.626
+}

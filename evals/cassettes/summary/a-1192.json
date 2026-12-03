@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about an oven not heating. The customer reported the issue on Nov 4. The dispatcher asked clarifying questions, got details about parking and access. A visit was booked for Nov 11 (Wednesday) between 15:00-17:00 with technician Grace Lindqvist. On Nov 11, the technician arrived, found a visible break in the bake element, but access is tight and the unit needs to be pulled out next time. The customer asked if it's safe to use until then. The dispatcher responded that Grace will explain options before doing anything that costs extra. Then on Nov 12, the dispatcher sent a quote for replacing the element and calibrating: $590 including the bake element, asking if they should go ahead. The customer replied on Nov 13 saying they'll talk it over at home first.\n\nToday is Nov 16. The customer hasn't responded to the quote yet. The ticket is waiting for the customer's decision on the quote. The status should be \"waiting_customer\" because we're waiting for the customer's reply or decision. The next step is for the dispatcher to follow up with the customer for a decision on the quote. The summary should capture the problem, what happened, and current state.\n\nLet me write the summary: The oven's bake element has a visible break, causing heating issues. Technician Grace Lindqvist diagnosed the problem on Nov 11 but noted tight access requiring the unit to be pulled out for repair. A quote of $590 for element replacement and calibration was sent on Nov 12; the customer is considering it and hasn't responded yet.\n\nNext step: Follow up with the customer for a decision on the quote.\n\nSuggested status: waiting_customer.\n\nNow I'll call the write_summary function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-8509e263-553b-4895-8947-a05450cdac0e",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The oven's bake element has a visible break, causing heating issues. Technician Grace Lindqvist diagnosed the problem on 11 Nov but noted tight access requiring the unit to be pulled out for repair. A quote of $590 for element replacement and calibration was sent on 12 Nov; the customer is considering it and hasn't responded yet.\", \"next_step\": \"Follow up with the customer for a decision on the quote.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1306,
+       "noCache": 1306,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 492,
+       "text": 118,
+       "reasoning": 374
+      },
+      "raw": {
+       "prompt_tokens": 1306,
+       "completion_tokens": 492,
+       "total_tokens": 1798,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 374
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:43:50.214Z",
+ "seconds": 6.037
+}

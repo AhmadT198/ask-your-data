@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported an urgent fridge cooling issue on 2026-11-12. The dispatcher Theo Marsh asked a diagnostic question about the fan on 2026-11-13, and followed up on 2026-11-14. The customer hasn't responded yet. The ticket is still new because the dispatcher has asked a question and is waiting for the customer's answer. According to the status definitions: \"once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned\". So the status should be waiting_customer. The next step is to wait for the customer's response about the fan. However, the dispatcher already asked twice. The next step could be to follow up again or wait for response. But the instruction says \"the one thing the dispatcher should do next, starting with a verb\". Since the customer hasn't replied, the dispatcher should wait for the customer's reply. But maybe they should send another follow-up? The thread shows two messages from dispatcher, last on 2026-11-14. Today is 2026-11-16. It's been two days. The dispatcher should probably follow up again. But the status is waiting_customer. The next step: \"Wait for customer's response about fan operation\" or \"Follow up with customer for fan status\". I think \"Follow up with customer for fan status\" is appropriate. Let's craft summary: The customer reported a display fridge not cooling (reading 12°C). Dispatcher asked if the fan is running, followed up once, but customer hasn't responded. Ticket is awaiting customer reply. Next step: Follow up with customer for fan status. Suggested status: waiting_customer. Let's write."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-d796792b-ebdd-484e-8b06-ab1af4339465",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Beth Underwood reported an urgent issue with a display fridge not cooling (reading 12°C). Dispatcher Theo Marsh asked if the fan inside is running and followed up once, but the customer has not yet responded.\", \"next_step\": \"Follow up with customer for fan status\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 823,
+       "noCache": 823,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 464,
+       "text": 87,
+       "reasoning": 377
+      },
+      "raw": {
+       "prompt_tokens": 823,
+       "completion_tokens": 464,
+       "total_tokens": 1287,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 377
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:50:40.616Z",
+ "seconds": 11.206
+}

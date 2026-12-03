@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to answer: \"Which technicians no longer work here?\" The technicians table has active boolean false: no longer works here. So we need to select technicians where active = false. Provide output column short readable name, label first and number next. Probably show name. The question: \"Which technicians no longer work here?\" So we need to list technicians with active false.\n\nWe need to write SELECT. At most 20 columns. We'll just select id, name maybe. Provide label \"Technician ID\" and \"Name\". But rule: \"Give every output column a short readable name. Put the label first and the number next.\" Means column heading first then number? Actually \"Put the label first and the number next.\" Might mean column alias like \"ID id\"? Not sure. Probably they want output column heading as label, and then the data. Usually we alias as \"ID\". But they said \"Give every output column a short readable name. Put the label first and the number next.\" Could be like \"ID id\". Might be they want the alias to be \"ID\" (label) and the column is id? Actually typical: \"Give every output column a short readable name. Put the label first and the number next.\" Might refer to naming like \"1. ID\". But unclear. I'd output columns: id as \"ID\", name as \"Name\". That should satisfy.\n\nWe need to SELECT from technicians where active = false.\n\nLet's construct query:\n\nSELECT id AS \"ID\", name AS \"Name\" FROM technicians WHERE active = FALSE;\n\nBut need to ensure no schema names, just table name technicians. Use only SELECT.\n\nWe'll run it."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-a95c66ab-29b1-4b1f-865e-0fc2be455f55",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT id AS \\\"ID\\\", name AS \\\"Name\\\" FROM technicians WHERE active = FALSE\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1056,
+       "noCache": 1056,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 383,
+       "text": 43,
+       "reasoning": 340
+      },
+      "raw": {
+       "prompt_tokens": 1056,
+       "completion_tokens": 383,
+       "total_tokens": 1439,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 340
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T15:59:41.233Z",
+ "seconds": 14.346
+}

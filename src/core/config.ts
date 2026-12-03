@@ -13,9 +13,13 @@ const Env = z.object({
   REDIS_PREFIX: z.string().regex(/^[a-z0-9:-]{1,40}$/).default("ayd"), // the Redis database is shared with other apps
   NVIDIA_API_KEY: z.string().default(""),
   GOOGLE_API_KEY: z.string().default(""),
+  OPENROUTER_API_KEY: z.string().default(""),
   // provider:model, tried in order. Measured 2026-12-02: Lightning 10/10 in ~4 s, Ultra 10/10 in ~5 s, Flash-Lite 8/10 in <1 s.
   LLM_CHAIN: z.string().default("nvidia:nvidia/nemotron-3.5-lightning-30b-a3b,nvidia:nvidia/nemotron-3-ultra-550b-a55b,google:gemini-3.5-flash-lite"),
   // live: models answer. recorded: saved answers only (the public demo: the free tiers' terms don't cover serving visitors).
+  // Summaries judge a ticket's status, where Ultra is much better (22/27 vs 15/27 on the hard kinds, 2026-12-03) and its
+  // ~13 s doesn't matter much: public visitors see recorded summaries. Ultra times out now and then, so Lightning follows.
+  SUMMARY_LLM_CHAIN: z.string().default("nvidia:nvidia/nemotron-3-ultra-550b-a55b,nvidia:nvidia/nemotron-3.5-lightning-30b-a3b,google:gemini-3.5-flash-lite"),
   AI_MODE: z.enum(["live", "recorded"]).default("live"),
   DAILY_LLM_CALLS: z.coerce.number().int().min(0).default(400),
   TURNSTILE_SECRET_KEY: z.string().default(""),

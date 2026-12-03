@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported heat pump icing up on Nov 8\n2. Dispatcher asked if ice melts during day - customer said partly then comes back at night\n3. Dispatcher scheduled Teresa Quinn for Nov 11 (Wednesday) 12-2pm\n4. Customer confirmed\n5. Teresa arrived Nov 11, found reversing valve sticks, defrosts on schedule, heating normally, tested before leaving\n6. Customer said all working again on Nov 12\n7. Customer now says Nov 15: \"Not fixed after all!! Same thing again this morning. The heat pump is icing over.\"\n\nSo the problem recurred after the technician thought it was fixed. The ticket is currently in a state where the customer has reported the issue is back. The technician needs to return. The status should be \"in_progress\" because work is under way/it's our move - we need to schedule another visit or have the technician return. The next step should be to schedule a follow-up visit with Teresa Quinn.\n\nLet me write the summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-efcb0694-b1dd-4425-b6f4-70c6bec1876b",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported heat pump icing up on Nov 8. Technician Teresa Quinn visited Nov 11, found a sticking reversing valve, and reported the system was defrosting on schedule and heating normally. Customer confirmed it was working on Nov 12, but reported on Nov 15 that the icing problem has returned.\", \"next_step\": \"Schedule a follow-up visit with Teresa Quinn to re-diagnose the recurring icing issue.\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1088,
+       "noCache": 1088,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 348,
+       "text": 120,
+       "reasoning": 228
+      },
+      "raw": {
+       "prompt_tokens": 1088,
+       "completion_tokens": 348,
+       "total_tokens": 1436,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 228
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:57:00.958Z",
+ "seconds": 4.842
+}

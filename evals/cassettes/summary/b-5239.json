@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #5239: Heat pump noise? Actually title says Heat pump noise, but thread is about thick ice on outdoor heat pump and heating issues. The thread shows initial complaint about ice, dispatcher asked if ice melts, customer says partly then returns. Then dispatcher scheduled Paolo Ricci for Monday 16 November between 13:00 and 15:00. Customer accepted. Visit booked.\n\nToday is 2026-11-16 (the date given). So the visit is today, presumably. The thread ends with system FieldDesk: Visit booked: Paolo Ricci, Monday 16 November. Since today is 2026-11-16, the visit is scheduled for today. Status likely \"in_progress\" if work is under way, or \"scheduled\" if not yet happened. But we need to decide based on info: The ticket statuses: new = nobody replied; scheduled = a visit is booked; in_progress = work is under way, or it's our move; waiting_parts; waiting_customer; completed; cancelled.\n\nThe visit is booked; but today is the date of the visit. The thread doesn't show that technician has started work yet. We need to set suggested status based on where ticket stands now, before next step. Since visit is booked and today is the day, but we don't know if Paolo has arrived or work started. The last message is system booking confirmation. No further update. So status likely \"scheduled\" because visit is booked but hasn't happened yet? However today is the date; but we are not told if it's morning or afternoon. The time slot 13:00-15:00. If current time unknown, but we can assume it's maybe before the visit. The instruction: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done. A booked visit that hasn't happened yet is scheduled, not completed.\"\n\nThus suggested status: \"scheduled\". Next step: probably \"arrive on site\" or \"perform inspection\". The next step should start with a verb. Could be \"Inspect the heat pump\" or \"Arrive at customer site\". Choose \"Inspect the heat pump\". Or \"Arrive at site\". Let's pick \"Inspect the heat pump\". Provide summary: problem: thick ice on outdoor heat pump causing inadequate heating; technician Paolo Ricci scheduled for Monday 16 Nov 13:00-15:00; customer confirmed; visit booked.\n\nWrite summary 2-3 sentences. Provide next step and suggested status.\n\nWe need to call function write_summary with JSON."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-6c001096-b8fe-44dd-833a-7ac7f7ce7f02",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Summit Fitness reports thick ice on the outdoor heat pump that barely heats; ice partially melts during the day but returns at night. Technician Paolo Ricci has been scheduled for today (2026-11-16) between 13:00 and 15:00, and the customer confirmed the appointment; the visit is now booked.\", \"next_step\": \"Inspect the heat pump\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 930,
+       "noCache": 930,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 718,
+       "text": 128,
+       "reasoning": 590
+      },
+      "raw": {
+       "prompt_tokens": 930,
+       "completion_tokens": 718,
+       "total_tokens": 1648,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 590
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:03:07.132Z",
+ "seconds": 8.587
+}

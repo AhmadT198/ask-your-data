@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n- Customer reported AC not cooling (warm air only) on Nov 9\n- Dispatcher asked about outdoor unit on Nov 10\n- Customer replied outdoor unit hums but fan doesn't turn on Nov 10\n- Dispatcher asked about parking and availability on Nov 10\n- Customer provided parking info (loading bay, ask at front desk) and mobile number preference on Nov 11\n- Dispatcher confirmed details and proposed Monday Nov 16, 8-10am on Nov 11\n- Customer confirmed \"Perfect, thank you!\" on Nov 11\n- System booked visit for Teresa Quinn on Monday 16 November\n\nToday is 2026-11-16, which is the scheduled visit day. The visit is booked but hasn't happened yet (it's scheduled for today between 8-10am). The current time isn't specified, but the visit is scheduled for today.\n\nThe status should be \"scheduled\" because a visit is booked for today but hasn't occurred yet. The next step would be for the technician to perform the visit.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-e741751e-77da-40e7-80c0-b6a9e710c11b",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Julie Arnaud reported AC blowing only warm air; outdoor unit hums but fan doesn't turn. Dispatcher Mia Sorensen gathered access details (loading bay, front desk, mobile number) and booked technician Teresa Quinn for Monday 16 November 8:00–10:00. The visit is scheduled for today.\", \"next_step\": \"Dispatch Teresa Quinn to the scheduled visit at 8:00–10:00 today.\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1068,
+       "noCache": 1068,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 366,
+       "text": 122,
+       "reasoning": 244
+      },
+      "raw": {
+       "prompt_tokens": 1068,
+       "completion_tokens": 366,
+       "total_tokens": 1434,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 244
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:57:50.189Z",
+ "seconds": 4.818
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported fridge not cooling (12°C) on Nov 5\n2. Dispatcher asked about fan - customer said silent\n3. Dispatcher asked about parking/availability - customer provided details\n4. Dispatcher scheduled Rui Tavares for Wednesday Nov 11, 13:00-15:00\n5. Customer confirmed\n6. On Nov 11, technician arrived but no one answered door/phone, waited 20 min, left card\n7. Dispatcher followed up asking for new visit day\n\nCurrent status: The scheduled visit happened but technician couldn't access. Dispatcher is now asking for a new visit day. So the ticket is waiting for customer to respond with a new day. That's \"waiting_customer\" status.\n\nSummary: Customer's display fridge not cooling (12°C), fan silent. Technician Rui Tavares visited on Nov 11 but couldn't access premises. Dispatcher has asked for a new visit day.\n\nNext step: Dispatcher should follow up with customer to confirm a new visit date/time.\n\nSuggested status: waiting_customer (waiting for customer's reply on new visit day)."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-1c386ae5-5787-4fff-a168-82f7f28185e1",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer's display fridge is not cooling (reading 12°C) with a silent fan. Technician Rui Tavares visited on 11 November but could not access the premises after waiting 20 minutes. The dispatcher has since asked the customer to suggest a new day for the visit.\", \"next_step\": \"Follow up with ACME Dental to confirm a new visit date and time.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1200,
+       "noCache": 1200,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 355,
+       "text": 108,
+       "reasoning": 247
+      },
+      "raw": {
+       "prompt_tokens": 1200,
+       "completion_tokens": 355,
+       "total_tokens": 1555,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 247
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:44:01.738Z",
+ "seconds": 3.344
+}

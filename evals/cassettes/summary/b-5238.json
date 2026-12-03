@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #5238: AC dead in server room? Actually description: \"ac dead in server room\" but customer says AC running but only warm air. Technician not assigned. Customer Owen Gallagher. Thread shows dispatcher asked if outdoor unit running, customer hasn't replied yet. So status likely \"waiting_customer\". Next step: ask customer about outdoor unit? Actually dispatcher already asked twice, no reply. So next step could be \"follow up with customer to confirm outdoor unit status\" or \"assign technician after customer response\". The next step should start with a verb. Maybe \"Follow up\" or \"Request\". Since we need to produce a summary 2-3 sentences: problem, what happened, where it stands now.\n\nWe must call write_summary function with appropriate fields.\n\nLet's craft summary: \"Customer Owen Gallagher reports AC running but delivering warm air in the server room. Dispatcher Mia Sorensen has twice asked whether the outdoor unit is running, but no response has been received. Technician not yet assigned.\"\n\nNext step: \"Follow up with the customer to confirm outdoor unit operation.\" Starting verb: \"Follow up\". Suggested status: \"waiting_customer\" because waiting for customer reply.\n\nThus call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-663b1bc9-f82d-4c35-ab09-e65c9ba383ae",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Owen Gallagher reports AC running but delivering warm air in the server room. Dispatcher Mia Sorensen has twice asked whether the outdoor unit is running, but no response has been received. Technician not yet assigned.\", \"next_step\": \"Follow up with the customer to confirm outdoor unit operation\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 825,
+       "noCache": 825,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 371,
+       "text": 100,
+       "reasoning": 271
+      },
+      "raw": {
+       "prompt_tokens": 825,
+       "completion_tokens": 371,
+       "total_tokens": 1196,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 271
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:02:57.031Z",
+ "seconds": 3.605
+}

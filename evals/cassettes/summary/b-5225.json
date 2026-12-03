@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer approved the quote for replacing the igniter. The technician found the cracked igniter on Saturday 14 November. The dispatcher sent a quote for $740 including the igniter, and the customer approved it on 2026-11-15. Now the next step is to order the part and schedule the repair. The ticket is currently in progress (work is under way, or it's our move). The dispatcher needs to order the igniter and schedule the replacement visit. The suggested status should be \"in_progress\" because the work is under way (the quote approved, now need to order part and schedule). The next step: \"Order the igniter and schedule the replacement visit.\" Let's write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-765fc61f-7024-48fb-8d3a-1a767b47459f",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Greta Holm reported heating cutting out every 20 minutes with three blinks on the control board. Technician Kirsten Vogel visited on 14 November and found a cracked igniter. A quote of $740 for igniter replacement was approved by the customer on 15 November.\", \"next_step\": \"Order the igniter and schedule the replacement visit.\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1037,
+       "noCache": 1037,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 256,
+       "text": 103,
+       "reasoning": 153
+      },
+      "raw": {
+       "prompt_tokens": 1037,
+       "completion_tokens": 256,
+       "total_tokens": 1293,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 153
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:00:00.590Z",
+ "seconds": 7.905
+}

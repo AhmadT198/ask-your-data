@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about AC blowing warm air at Summit Fitness. The technician Teresa Quinn visited on 2026-11-12, found a failed capacitor on the outdoor unit and a clogged filter (replaced). The capacitor needs to be ordered, not on van. Supplier says it arrives Monday 16 November (today is 2026-11-16). The dispatcher said they'll book return visit after capacitor arrives. The customer asked if can get sooner, dispatcher said earliest is Monday 16 Nov. Today is 2026-11-16, so capacitor should arrive today. The next step is to book the return visit for capacitor installation. The status currently is waiting_parts (capacitor ordered, waiting for delivery). Since today is the delivery date, but we haven't confirmed receipt yet. The thread ends on 2026-11-14. The next step for dispatcher is to confirm capacitor arrival and schedule return visit. So suggested status: waiting_parts (since part ordered, waiting for delivery). However, today is the delivery date, but we don't know if it arrived. The dispatcher should check with supplier/technician and schedule return visit. So next step: \"Confirm capacitor delivery and schedule return visit for installation.\" Summary: AC blowing warm air due to failed capacitor and clogged filter. Technician replaced filter, ordered capacitor arriving 16 Nov. Awaiting part delivery to schedule return visit. Let's write summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-94ce11cf-f858-462b-95a6-9e304ad5544a",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The AC at Summit Fitness was blowing warm air due to a failed capacitor on the outdoor unit and a clogged filter. Technician Teresa Quinn visited on 12 Nov, replaced the filter, and ordered a new capacitor (not on van). The supplier indicated delivery on Monday 16 Nov, and the dispatcher will book a return visit once the part arrives.\", \"next_step\": \"Confirm capacitor delivery and schedule return visit for installation.\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1379,
+       "noCache": 1379,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 434,
+       "text": 119,
+       "reasoning": 315
+      },
+      "raw": {
+       "prompt_tokens": 1379,
+       "completion_tokens": 434,
+       "total_tokens": 1813,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 315
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:56:11.890Z",
+ "seconds": 5.915
+}

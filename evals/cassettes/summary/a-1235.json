@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize ticket #1235: fridge warm, freezer ok. Customer Nadia Rahman. Technician not assigned. Thread shows initial contact, dispatcher asked about fan, but no reply yet. Today is 2026-11-16. Statuses definitions. We need to produce a summary with problem, what happened, where it stands now. Next step: a verb for dispatcher to do next. Suggested status: likely \"waiting_customer\" because they are waiting for customer reply. Or maybe \"new\"? According to statuses: new = nobody at company has replied yet. But there has been replies from dispatcher, but customer hasn't answered. Since dispatcher asked question and waiting for answer, it is \"waiting_customer\". The instruction: \"once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned\". So status should be \"waiting_customer\". Next step: something like \"ask customer about fan noise\" but they already asked. Maybe \"follow up on fan question\". But next step should be a verb starting: \"Follow up\" or \"Request\". Could be \"Confirm fan status\". Let's propose next step: \"Ask customer if they can hear the fan running\". But they already asked twice. Maybe next step is \"Schedule technician visit after customer responds\". But we need one thing dispatcher should do next. Since we are at waiting_customer, next step could be \"Follow up with customer regarding fan noise\". So we will produce summary: problem: fridge warm at 12 degrees, freezer ok. What happened: dispatcher contacted customer asking about fan; customer hasn't responded. Where stands: waiting for customer reply. Suggested status: waiting_customer. Next step: \"Follow up with customer about fan noise\". Let's produce function call."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-5f4e2e71-93bc-49c0-9daf-a698c4aaa2dc",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ticket #1235: Customer Nadia Rahman reports the display fridge is warm (12 °C) while the freezer is functioning normally. Dispatcher Theo Marsh has twice asked whether the fan inside is running, but the customer has not yet replied.\", \"next_step\": \"Follow up with Nadia Rahman about the fan status\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 822,
+       "noCache": 822,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 488,
+       "text": 108,
+       "reasoning": 380
+      },
+      "raw": {
+       "prompt_tokens": 822,
+       "completion_tokens": 488,
+       "total_tokens": 1310,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 380
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:50:10.196Z",
+ "seconds": 4.852
+}

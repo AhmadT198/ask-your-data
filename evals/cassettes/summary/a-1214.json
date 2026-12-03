@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing dispatcher should do next, starting with a verb. Suggested status: fits where ticket stands now.\n\nWe have ticket #1214: oven door won't close? Wait the title says \"oven door won't close\". But the thread describes oven temperature off, bottom not heating, then bake element break, fixed. Actually the ticket seems about oven temperature, not door. However the user gave title \"oven door won't close\". But the thread is about oven heating. Possibly there is mismatch. We must summarize based on thread content. The thread shows: customer complained oven 40 degrees off, only bottom not heating. Dispatcher scheduled Omar Haddad for Thursday 12 November. Technician arrived 13 Nov, found bake element visible break, tested, temperature within 3 degrees. Customer confirmed it's good now. Invoice sent. So ticket is completed.\n\nCurrent status: The ticket now stands at completed? But the statuses defined: completed = the work is done and confirmed. The thread ends with customer satisfied and invoice sent. So suggested status: completed. However we need to consider \"suggested status says where the ticket stands right now, from what the thread shows has happened.\" So yes completed.\n\nNext step: dispatcher should maybe close the ticket or send confirmation? But next step starting with a verb: \"Close the ticket\" or \"Send confirmation email\". Since work is done, next step could be \"Archive the ticket\" or \"Follow up with customer\". But the instruction: \"the one thing the dispatcher should do next, starting with a verb\". Probably \"Close the ticket\" is appropriate.\n\nBut we need to output a call to write_summary with fields.\n\nThus we will call write_summary with summary: something like \"Oven was heating incorrectly; technician replaced broken bake element, temperature now within spec, customer confirmed fix and invoice sent.\" Next step: \"Close the ticket\". Suggested status: \"completed\".\n\nLet's do that."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-133d0a4d-7021-4197-83be-9fae7da6118c",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The customer reported an oven that was 40 ° off, with only the bottom not heating. Technician Omar Haddad arrived on 13 Nov, found a broken bake element, replaced it, and verified temperature is now within 3 ° of the set point. The customer confirmed the oven works and the invoice has been sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1076,
+       "noCache": 1076,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 554,
+       "text": 119,
+       "reasoning": 435
+      },
+      "raw": {
+       "prompt_tokens": 1076,
+       "completion_tokens": 554,
+       "total_tokens": 1630,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 435
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:47:22.150Z",
+ "seconds": 4.332
+}

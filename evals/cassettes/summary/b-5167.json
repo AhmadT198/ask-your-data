@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status.\n\nFrom thread: problem: furnace clicks but never lights, three blinks. Technician Paolo diagnosed flame sensor coated, pressure switch weak. Ordered pressure switch, received 9 Nov. Visit booked for 12 Nov. Technician fitted new pressure switch, tested, lights first time, ran three cycles. Then dispatcher asked Harriet if everything working. Last message from dispatcher: \"Hi Harriet, Paolo Ricci marked this as fixed. Is everything working on your side?\" No response yet from customer? Not shown after 13:54. So current status: likely waiting for customer confirmation. According to statuses: waiting_customer if waiting for reply. The ticket currently after 12 Nov repair, dispatcher asking if everything working. So status maybe \"waiting_customer\". Suggested status: waiting_customer. Next step: perhaps ask customer confirmation or close ticket. The next step for dispatcher: \"Follow up with Harriet to confirm repair\" or \"Contact customer to verify fix\". Starting verb: \"Follow up\". Or \"Confirm\". Let's choose \"Follow up\". Provide summary.\n\nWe need to call write_summary function with summary, next_step, suggested_status.\n\nSummary: The furnace was clicking and not lighting; technician Paolo Ricci diagnosed a coated flame sensor and a weak pressure switch, ordered a replacement, and on 12 November he installed the new pressure switch and the system now lights and runs cycles. The dispatcher has just asked Harriet whether everything is working, awaiting her response.\n\nNext step: \"Follow up with Harriet to confirm the repair is satisfactory\". Suggested status: \"waiting_customer\"."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-fead3557-433a-4edf-8a9b-6523dec05cc9",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The furnace was clicking and not lighting; technician Paolo Ricci diagnosed a coated flame sensor and a weak pressure switch, ordered a replacement, and on 12 November he installed the new pressure switch and the system now lights and runs cycles. The dispatcher has just asked Harriet whether everything is working, awaiting her response.\", \"next_step\": \"Follow up with Harriet to confirm the repair is satisfactory\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1541,
+       "noCache": 1541,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 478,
+       "text": 119,
+       "reasoning": 359
+      },
+      "raw": {
+       "prompt_tokens": 1541,
+       "completion_tokens": 478,
+       "total_tokens": 2019,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 359
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:51:59.519Z",
+ "seconds": 3.343
+}

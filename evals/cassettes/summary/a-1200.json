@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n- Customer reported kitchen sink backup on Nov 6\n- Dispatcher asked about other drains on Nov 7\n- Customer confirmed only this one on Nov 7\n- Dispatcher scheduled Omar Haddad for Monday Nov 9 (14:00-16:00) on Nov 9\n- Customer confirmed on Nov 9\n- Visit booked on Nov 9\n- Technician arrived Nov 9, found cracked/collapsed trap\n- Technician cleared line, water runs freely, tested before leaving on Nov 9\n- Customer confirmed all working on Nov 10\n- Invoice sent on Nov 10\n\nToday is 2026-11-16. The work is done, customer confirmed it's working, invoice sent. The ticket should be completed.\n\nNext step: Since work is done and confirmed, the next step would be to close the ticket or mark as completed. But the suggested status should be \"completed\" as it stands now.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-11c1b795-f3d1-402d-85a3-c3a5f5ad7257",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported a kitchen sink backup on November 6. Technician Omar Haddad visited on November 9, found a cracked and partly collapsed trap, cleared the line, and confirmed water runs freely. Customer confirmed on November 10 that everything is working again, and an invoice was sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1063,
+       "noCache": 1063,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 314,
+       "text": 97,
+       "reasoning": 217
+      },
+      "raw": {
+       "prompt_tokens": 1063,
+       "completion_tokens": 314,
+       "total_tokens": 1377,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 217
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:44:56.210Z",
+ "seconds": 7.447
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to output customers. Table customers: id, name, kind, city, created_at. Need to show customers. Provide short readable column names, label first then number. Probably select all columns but at most 20 columns. We'll select id, name, kind, city. Provide aliases: \"Customer ID\", \"Customer Name\", \"Kind\", \"City\". Order maybe by name. Let's query."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-7280f79a-61d7-47e7-af9c-6bc09eb453f8",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT id AS \\\"Customer ID\\\",\\n       name AS \\\"Customer Name\\\",\\n       kind AS \\\"Kind\\\",\\n       city AS \\\"City\\\"\\nFROM customers\\nORDER BY \\\"Customer Name\\\";\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1055,
+       "noCache": 1055,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 145,
+       "text": 60,
+       "reasoning": 85
+      },
+      "raw": {
+       "prompt_tokens": 1055,
+       "completion_tokens": 145,
+       "total_tokens": 1200,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 85
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T16:02:33.215Z",
+ "seconds": 11.931
+}

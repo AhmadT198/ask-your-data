@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket details: Oven not heating, customer Amara Diallo, technician Omar Haddad. Today is 2026-11-16. Thread shows initial complaint, dispatcher asked which part not heating, customer said both. Dispatcher asked about parking and someone being in all morning; customer said loading bay and will someone be in all morning? Actually customer said \"Yes there's a loading bay. Ask for me at the front desk.\" Then later dispatcher scheduled visit for Monday 16 November between 17:00 and 19:00, customer accepted. System confirmed visit booked.\n\nNow today is 2026-11-16, which is the day of the visit. The visit is scheduled for between 17:00 and 19:00. We need to summarize the ticket: problem, what happened, where it stands now. Next step: maybe technician will arrive, or dispatcher needs to confirm technician arrival? The suggested status: Since a visit is booked and hasn't happened yet? But today is the day of the visit. The status could be \"scheduled\" if the visit hasn't happened yet, but given today's date, maybe it's \"in_progress\" if work is under way? However we don't know if technician has arrived. The thread ends with visit booked. No further updates. Since today is the date of the visit, but we don't know if it's currently happening. The instruction: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done. A booked visit that hasn't happened yet is scheduled, not completed.\"\n\nThus currently the ticket stands at \"scheduled\" because a visit is booked but hasn't happened yet (assuming current time maybe before 17:00). But we need to decide. The user says \"Today is 2026-11-16.\" The visit is scheduled for Monday 16 November between 17:00 and 19:00. If it's currently some time on 2026-11-16, we don't know the time. But likely the ticket status should be \"scheduled\" because the visit is booked for today but hasn't occurred yet. However could be \"in_progress\" if currently within the time slot. But we have no info. Safer to set status \"scheduled\". Next step: \"Confirm technician arrival or dispatch technician\". Starting with a verb: \"Confirm\" or \"Prepare\". Maybe \"Confirm technician arrival\". The summary: problem: oven not heating both top and bottom; dispatcher gathered details, scheduled visit for Monday 16 Nov 17:00-19:00, customer accepted; ticket currently scheduled for visit.\n\nThus we will call write_summary with summary 2-3 sentences, next_step \"Confirm technician arrival\", suggested_status \"scheduled\"."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-0c4a066a-7c48-47d7-92d9-36662c024035",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Amara Diallo reported that the oven takes a long time to heat and never reaches the set temperature; both the top and bottom elements are affected. Dispatcher Priya Nair gathered additional details, confirmed parking availability, and booked a service visit with technician Omar Haddad for Monday 16 November 2026 between 17:00 and 19:00, which the customer approved.\", \"next_step\": \"Confirm technician arrival\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1093,
+       "noCache": 1093,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 776,
+       "text": 135,
+       "reasoning": 641
+      },
+      "raw": {
+       "prompt_tokens": 1093,
+       "completion_tokens": 776,
+       "total_tokens": 1869,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 641
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:50:17.361Z",
+ "seconds": 5.653
+}

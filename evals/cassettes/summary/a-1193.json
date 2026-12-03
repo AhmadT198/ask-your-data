@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about a washing machine at Hotel Meridian that stops mid-cycle with error E21. The technician Grace Lindqvist visited on Nov 9, found a worn drive belt, and ordered a replacement. The supplier says it arrives Nov 17 (Tuesday). The dispatcher informed the customer and said they'll book a return visit once the part arrives. The customer asked if it can be sooner, but the supplier says that's the earliest.\n\nCurrent status: The part has been ordered and they're waiting for delivery (arriving Nov 17). The next step is to book the return visit once the part arrives. The ticket is in \"waiting_parts\" status because a part has been ordered and they're waiting for delivery.\n\nSummary: The washing machine has a worn drive belt causing error E21. Technician Grace Lindqvist diagnosed the issue on Nov 9 and ordered the replacement belt, which is expected to arrive Nov 17. The dispatcher has informed the customer and will schedule the return visit once the part arrives.\n\nNext step: Book the return visit for after Nov 17 when the part arrives.\n\nSuggested status: waiting_parts."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-e908568e-3bdb-4952-9bbc-f8502930aa6c",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The washing machine at Hotel Meridian stops mid-cycle with error E21 due to a worn drive belt. Technician Grace Lindqvist diagnosed the issue on 9 November and ordered the replacement belt, which the supplier expects to deliver on 17 November. The dispatcher has informed the customer and will schedule the return visit once the part arrives.\", \"next_step\": \"Book the return visit for after 17 November when the drive belt arrives.\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1402,
+       "noCache": 1402,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 359,
+       "text": 120,
+       "reasoning": 239
+      },
+      "raw": {
+       "prompt_tokens": 1402,
+       "completion_tokens": 359,
+       "total_tokens": 1761,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 239
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:43:56.887Z",
+ "seconds": 5.168
+}

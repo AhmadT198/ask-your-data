@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer Yusuf Demir reported no hot water on Oct 21. The dispatcher Priya Nair asked questions, scheduled a visit for Oct 26. Technician Grace Lindqvist arrived, found worn thermocouple, but access was tight, unit needs to be pulled out next time. Thermocouple ordered, received Nov 4. Second visit booked for Nov 6. Grace fitted new thermocouple, tested, hot water back at 55 degrees. Customer confirmed Nov 7 everything back to normal. But on Nov 12, customer says same problem returned, no hot water again. Dispatcher Priya Nair says she's letting Grace know.\n\nNow we need to summarize the ticket and suggest next step and status.\n\nCurrent status: The ticket was presumably completed after Nov 6 visit, but now the problem has recurred. The dispatcher has been informed and is letting the technician know. The ticket is now back to active. The status should be \"in_progress\" because work is under way (technician needs to investigate again). Or maybe \"waiting_customer\"? But the customer has already reported the recurrence, and dispatcher is informing technician. That's our move. So \"in_progress\" seems appropriate.\n\nSummary: The customer's gas water heater had a worn thermocouple replaced on Nov 6, but the same issue (no hot water) returned on Nov 12. The dispatcher has notified the technician Grace Lindqvist.\n\nNext step: The technician should investigate the recurring issue, possibly checking the thermocouple installation, gas supply, or other components.\n\nSuggested status: in_progress.\n\nLet's write the summary in 2-3 sentences."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-aecba7b0-66f7-4542-9e87-107aef2e57eb",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The gas water heater's thermocouple was replaced on 6 November, restoring hot water, but the same failure (no hot water) recurred on 12 November. The dispatcher has alerted technician Grace Lindqvist to investigate the repeat issue.\", \"next_step\": \"Have Grace Lindqvist diagnose why the new thermocouple failed or what other fault is causing the pilot to go out.\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1659,
+       "noCache": 1659,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 456,
+       "text": 110,
+       "reasoning": 346
+      },
+      "raw": {
+       "prompt_tokens": 1659,
+       "completion_tokens": 456,
+       "total_tokens": 2115,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 346
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:40:56.597Z",
+ "seconds": 9.3
+}

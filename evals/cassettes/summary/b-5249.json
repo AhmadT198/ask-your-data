@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported an issue with an extractor fan being dead and the place full of steam. This is a new ticket with no technician assigned yet. The status should be \"new\" since nobody at the company has replied to the customer yet. The next step would be to assign a technician or schedule a visit. Let me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-2e965c85-b4f3-4a52-a912-72866b999971",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Ivan Horvat reports the extractor fan is dead and the back rooms are full of steam, indicating no airflow. No technician has been assigned yet and the company has not yet responded.\", \"next_step\": \"Assign a technician and schedule a site visit to diagnose the extractor fan issue.\", \"suggested_status\": \"new\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 743,
+       "noCache": 743,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 155,
+       "text": 86,
+       "reasoning": 69
+      },
+      "raw": {
+       "prompt_tokens": 743,
+       "completion_tokens": 155,
+       "total_tokens": 898,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 69
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:04:23.687Z",
+ "seconds": 4.296
+}

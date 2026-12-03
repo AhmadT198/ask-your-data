@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a dishwasher leak on 2026-11-10. The dispatcher asked clarifying questions about when the leak occurs and parking/access details. The customer provided details: leak during wash about 10 minutes in, street parking only, home all day, broken bell (knock instead), unit about 8 years old. Then on 2026-11-13, the customer requested cancellation because they decided to replace the whole unit. The dispatcher confirmed cancellation on 2026-11-14, stating no payment needed.\n\nThe ticket is now cancelled. The status should be \"cancelled\". The summary should reflect the problem, what happened, and current status. Next step: since it's cancelled, there's no further action needed, but the dispatcher might need to close the ticket or confirm cancellation. However, the dispatcher already said \"I'll cancel this for you\". The ticket is likely already cancelled. The next step could be \"Confirm cancellation is processed\" or \"No further action needed\". But the instruction says \"the one thing the dispatcher should do next, starting with a verb\". Since the dispatcher already said they'll cancel, maybe the next step is \"Close the ticket\" or \"Mark as cancelled\". However, the status is already cancelled. The suggested status is \"cancelled\". The next step could be \"No further action required\" but that's not a verb. Maybe \"Archive ticket\" or \"Confirm cancellation completed\". I'll write a summary and next step accordingly."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-ebf5c41c-2122-468b-9c96-33b703ec956d",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported a dishwasher leak during the wash cycle. After gathering details about timing, parking, and access, the customer decided to replace the unit entirely and requested cancellation on 2026-11-13. The dispatcher confirmed cancellation on 2026-11-14 with no charge.\", \"next_step\": \"Confirm cancellation is fully processed in the system\", \"suggested_status\": \"cancelled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1076,
+       "noCache": 1076,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 427,
+       "text": 109,
+       "reasoning": 318
+      },
+      "raw": {
+       "prompt_tokens": 1076,
+       "completion_tokens": 427,
+       "total_tokens": 1503,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 318
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:48:17.458Z",
+ "seconds": 7.963
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported washing machine stops mid-cycle, clothes soaking.\n2. Dispatcher asked about error code, customer said no code, light blinks.\n3. Dispatcher scheduled visit for Sam Okafor on Tuesday 10 November 13:00-15:00, customer agreed.\n4. Technician arrived on 10 Nov, found drain pump blocked and motor burnt.\n5. Technician ordered new drain pump (not on van).\n6. Dispatcher informed customer pump ordered, supplier says arrives Saturday 14 November, then will book return visit.\n7. System shows stock: drain pump received on 14 November.\n\nToday is 2026-11-16. The pump has been received. The next step would be to schedule the return visit to install the pump. The ticket is currently waiting for the dispatcher to book the return visit. The status should be \"waiting_parts\"? Wait: The part has been ordered and received. The definition: \"waiting_parts = a part has already been ordered and we're waiting for delivery (a part that still has to be ordered is our move: in_progress)\". The part has been delivered (received). So we are no longer waiting for parts. The next step is to schedule the return visit. That would be \"in_progress\" because it's our move to book the visit. Or maybe \"scheduled\" if a visit is already booked? But no return visit booked yet. The dispatcher said \"then we'll book the return visit.\" That hasn't happened yet. So the ticket is in progress (our move to schedule). However, the status \"in_progress\" is defined as \"work is under way, or it's our move\". Since we need to book the return visit, it's our move. So suggested_status: \"in_progress\". Next step: \"Schedule return visit to install drain pump.\" Summary: The washing machine stops mid-cycle due to blocked drain pump and burnt motor. Technician diagnosed and ordered drain pump, which has now arrived. Need to schedule return visit for installation.\n\nLet's write summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-fa405125-1a9e-49d3-b498-436fb58399ac",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The washing machine stops before the spin cycle, leaving clothes soaking. Technician Sam Okafor diagnosed a blocked drain pump and a burnt motor on 10 November. A replacement drain pump was ordered and has now been received (14 November).\", \"next_step\": \"Schedule the return visit to install the new drain pump.\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1095,
+       "noCache": 1095,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 541,
+       "text": 96,
+       "reasoning": 445
+      },
+      "raw": {
+       "prompt_tokens": 1095,
+       "completion_tokens": 541,
+       "total_tokens": 1636,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 445
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:45:06.726Z",
+ "seconds": 9.01
+}

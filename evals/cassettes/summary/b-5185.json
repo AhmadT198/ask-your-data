@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status. Based on thread: AC not cooling, capacitor failed, ordered, arriving Saturday 14 November (which is 2026-11-14). Today is 2026-11-16, so Saturday passed? Actually today is 2026-11-16 (Sunday). The supplier said arrives on Saturday 14 November, which is two days ago. So likely the part arrived? Not mentioned. The thread ends on 2026-11-12 with dispatcher confirming earliest. No further info about arrival. Status currently: waiting_parts (part ordered, waiting for delivery). Next step: perhaps schedule return visit once part arrives, or follow up on delivery. The next step for dispatcher: \"Follow up on capacitor delivery and schedule return visit\". Starting with verb: \"Follow up\". Suggested status: waiting_parts (since part ordered and awaiting delivery). But if part arrived maybe in_progress? But we don't know. Based on thread, still waiting. So status waiting_parts.\n\nWe need to call write_summary with fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-316de61a-267a-4aa2-9d67-5439b344c2a7",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Parkview Clinic's AC is running but blowing warm air. Technician Mateo Cruz diagnosed a failed capacitor on the outdoor unit on 2026-11-10. The capacitor has been ordered and is expected to arrive on Saturday 14 November; a return visit will be booked once it arrives.\", \"next_step\": \"Follow up on capacitor delivery and schedule the return service visit\", \"suggested_status\": \"waiting_parts\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1385,
+       "noCache": 1385,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 372,
+       "text": 123,
+       "reasoning": 249
+      },
+      "raw": {
+       "prompt_tokens": 1385,
+       "completion_tokens": 372,
+       "total_tokens": 1757,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 249
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:55:01.303Z",
+ "seconds": 5.563
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status from enum.\n\nFrom thread: Customer: thermostat blank, no batteries, it's wired. Dispatcher asked about batteries, customer said none, it's wired. Dispatcher booked visit Monday 16 Nov between 16:00-18:00, customer agreed, said please ring before coming. System booked visit: Nils Berger, Monday 16 November. Today is 2026-11-16 (the date given). So the visit is today. The ticket status likely \"in_progress\" because work is scheduled for today, maybe technician en route? But we need suggested status that fits where ticket stands now, before next step. Since visit is booked and today is the day, maybe \"in_progress\" if technician is on the way or about to start. However we don't have info if technician already there. The thread ends with system booking. No further updates. So status could be \"scheduled\"? But the note: \"A booked visit that hasn't happened yet is scheduled, not completed.\" Since today is 2026-11-16, and the visit is scheduled for Monday 16 November (today). If it's currently maybe earlier in day? Not sure. But we can assume the visit is scheduled for today; if it hasn't happened yet, it's \"scheduled\". But the statuses description: \"scheduled = a visit is booked\". That fits. The next step: \"ring before you come\" from customer. So next step for dispatcher: \"Contact customer to confirm arrival\" or \"Dispatch technician\". Starting with verb: \"Contact\" or \"Arrange\". Probably \"Contact Riverside Motel to confirm arrival time\". Suggested status: \"scheduled\" because visit is booked but not yet completed. Or maybe \"in_progress\" if we assume technician is en route. But given the instruction: \"The suggested status says where the ticket stands right now, from what the thread shows has happened.\" The thread shows visit booked, customer agreed, but no indication technician has arrived. So status \"scheduled\". Next step: \"Contact the customer before the visit\" (verb). So we will produce summary: problem: thermostat blank, no power; technician scheduled to visit Monday 16 Nov 16:00-18:00; customer agreed and requested call before arrival. Currently ticket is scheduled for visit. Next step: Contact customer to confirm arrival. Suggested status: scheduled.\n\nWe need to call write_summary function with those fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-92a6128c-0ab6-4d48-8f8e-974e316d9be2",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The thermostat at Riverside Motel is blank because it is wired with no batteries. A visit has been booked for technician Nils Berger on Monday 16 November between 16:00 and 18:00, and the customer agreed to be contacted before the technician arrives. The ticket currently stands at scheduled status.\", \"next_step\": \"Contact Riverside Motel to confirm the arrival time\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 929,
+       "noCache": 929,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 680,
+       "text": 122,
+       "reasoning": 558
+      },
+      "raw": {
+       "prompt_tokens": 929,
+       "completion_tokens": 680,
+       "total_tokens": 1609,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 558
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:03:55.529Z",
+ "seconds": 5.788
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #5231: No heat. Customer Mariam Saleh, technician Kirsten Vogel. Today is 2026-11-16. The thread shows initial complaint, dispatcher asked about blinking lights, customer gave three blinks. Then dispatcher asked about parking and availability. Customer said street parking, home all day, bell broken. Then dispatcher scheduled visit: Kirsten Vogel can come on Monday 16 November between 14:00 and 16:00. Customer accepted. System note: Visit booked: Kirsten Vogel, Monday 16 November.\n\nThus status: scheduled (visit booked). Next step: maybe technician arrives, or perhaps need to confirm customer presence. The next step for dispatcher: perhaps confirm arrival or dispatch technician. The instruction: \"the one thing the dispatcher should do next, starting with a verb\". So maybe \"Confirm\" or \"Prepare\". Since visit is booked, next step could be \"Confirm technician arrival\" or \"Notify customer of arrival\". But we need a verb starting the next step. Could be \"Confirm\" or \"Arrange\". Let's decide: \"Confirm visit details\" but that's already done. Maybe \"Dispatch technician\". However the ticket status is scheduled; next step could be \"Arrive on site\". But dispatcher's action: maybe \"Send technician\". Starting verb: \"Send\". But we need to reflect what dispatcher should do next given the ticket stands now before next step done. Since visit is booked for today (2026-11-16) and time window 14:00-16:00. It's currently? Today is 2026-11-16 (the date given). No time given but presumably now is maybe morning? The next step likely is \"Technician arrives\" but dispatcher's action maybe \"Notify technician of customer's parking info\". But we need a concise next step for dispatcher.\n\nI'll set next_step: \"Notify technician of parking and access details\". Starting verb \"Notify\". That fits.\n\nSuggested status: \"scheduled\" because visit booked but not yet completed.\n\nNow call write_summary with those fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-1a9d1174-224d-488a-a9ca-08f7de64f91b",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ticket #5231 involves a no‑heat complaint from Mariam Saleh; the furnace clicks but won’t light (three blinks on the control board). Dispatcher Ben Adeyemi scheduled a service visit with technician Kirsten Vogel for Monday 16 November 2026 between 14:00 and 16:00, which the customer confirmed. Parking is street‑side and the customer will be home all day.\", \"next_step\": \"Notify technician of parking and access details\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1096,
+       "noCache": 1096,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 614,
+       "text": 147,
+       "reasoning": 467
+      },
+      "raw": {
+       "prompt_tokens": 1096,
+       "completion_tokens": 614,
+       "total_tokens": 1710,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 467
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:01:42.862Z",
+ "seconds": 30.502
+}

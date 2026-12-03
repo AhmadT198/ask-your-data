@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Use write_summary function. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: a verb starting. Suggested status: based on thread.\n\nLet's analyze thread:\n\n- Customer reported blank thermostat.\n- Dispatcher asked about batteries; customer said changed last week, no difference.\n- Dispatcher scheduled Paolo Ricci visit Saturday 7 Nov 17:00-19:00; customer agreed.\n- Visit booked.\n- Technician Paolo Ricci arrived on 9 Nov (actually 2026-11-09?), checked, sensor failed, but then reads correctly and controls both stages, tested before leaving.\n- Customer confirmed all working again on 10 Nov.\n- Invoice sent.\n\nThus ticket is resolved, work done, confirmed by customer, invoice sent. Status should be \"completed\". However need to consider \"suggested status says where the ticket stands right now, from what the thread shows has happened.\" Since work completed and customer confirmed, status = completed.\n\nNext step: what should dispatcher do next? Since completed, maybe no further action, but next step could be \"close ticket\" or \"send confirmation\". But they want a verb starting. Could be \"Close\" or \"Archive\". But maybe the next step is to follow up for confirmation? However ticket already completed. The instruction: \"the one thing the dispatcher should do next, starting with a verb\". Since it's completed, maybe \"Archive\" or \"Update records\". Choose \"Close\". Starting with verb \"Close\". Or \"Confirm\". But better \"Close\". Let's produce summary: problem: thermostat blank, sensor failed; technician diagnosed and replaced sensor, thermostat now works; customer confirmed all working, invoice sent. Next step: \"Close the ticket\". Suggested status: \"completed\".\n\nWe need to call write_summary with JSON."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-d8b227d8-32ab-4953-8643-ec5e8c99f4ed",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The customer reported a blank thermostat screen; technician Paolo Ricci diagnosed a failed sensor on 7 Nov, replaced/repaired it, and confirmed the thermostat now controls both stages. The customer confirmed on 10 Nov that everything is working and an invoice has been sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1048,
+       "noCache": 1048,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 503,
+       "text": 105,
+       "reasoning": 398
+      },
+      "raw": {
+       "prompt_tokens": 1048,
+       "completion_tokens": 503,
+       "total_tokens": 1551,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 398
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:55:06.895Z",
+ "seconds": 4.078
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows a complete service cycle. Let me trace through:\n\n1. Customer reported thermostat issue on 2026-10-29\n2. Dispatcher asked about batteries, customer said it's wired\n3. Dispatcher asked about parking/availability, customer provided details\n4. Visit booked for Teresa Quinn on Tuesday 3 November (2026-11-03)\n5. Technician arrived, found sensor failed, replaced clogged filter\n6. Customer asked about cost on 2026-11-03\n7. Dispatcher said technician will explain options before extra costs\n8. Technician found needs new control wire, not on van, ordered it on 2026-11-04\n9. Dispatcher informed customer wire ordered, arriving Monday 9 November, will book return visit\n10. Stock received on 2026-11-09\n11. Return visit booked for Friday 13 November (2026-11-13)\n12. Technician fitted new control wire, tested, working correctly on 2026-11-13\n13. Customer confirmed everything back to normal on 2026-11-14\n14. Invoice sent on 2026-11-14\n\nToday is 2026-11-16. The work is complete, customer confirmed it's working, invoice sent. The ticket should be completed. The next step would be to close the ticket or mark as completed. But the suggested status should reflect where it stands right now - which is completed. The next step might be something like \"Close ticket\" or \"Confirm payment\" but the work is done.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-1260d377-0ce5-44c5-ab9d-142f48cc8339",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Thermostat sensor failed and control wire needed replacement. Technician Teresa Quinn diagnosed the issue on 3 Nov, ordered the control wire, and completed the repair on 13 Nov. Customer confirmed everything is back to normal on 14 Nov and invoice has been sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1559,
+       "noCache": 1559,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 478,
+       "text": 94,
+       "reasoning": 384
+      },
+      "raw": {
+       "prompt_tokens": 1559,
+       "completion_tokens": 478,
+       "total_tokens": 2037,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 384
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:52:55.701Z",
+ "seconds": 11.453
+}

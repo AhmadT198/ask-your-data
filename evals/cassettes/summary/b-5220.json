@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about a heat pump icing up at Golden Wok. The customer reported thick ice on the outdoor heat pump that barely heats. The dispatcher asked questions about ice melting, parking, and availability. The customer confirmed parking in loading bay and that someone will be at front desk. The dispatcher scheduled a visit with technician Kirsten Vogel for Monday 16 November between 11:00 and 13:00. The customer confirmed that works. The system shows visit booked.\n\nToday is 2026-11-16, which is the scheduled visit day. The visit hasn't happened yet (it's scheduled for today). The status should be \"scheduled\" because a visit is booked but hasn't occurred yet. The next step would be for the technician to perform the visit. The dispatcher should ensure the technician goes to the appointment.\n\nI need to write a summary of 2-3 sentences: the problem, what has happened, where it stands now. Then next step starting with a verb. Suggested status: scheduled.\n\nLet me craft the summary: \"Golden Wok reports thick ice buildup on their outdoor heat pump that isn't melting and barely heats. Dispatcher Ben Adeyemi gathered details about parking and availability, then scheduled technician Kirsten Vogel for a visit on Monday 16 November between 11:00-13:00. The visit is booked for today but has not yet occurred.\"\n\nNext step: \"Ensure technician Kirsten Vogel attends the scheduled visit today.\" Or \"Dispatch technician Kirsten Vogel for the scheduled visit today.\" Starting with a verb.\n\nSuggested status: scheduled.\n\nNow I'll call the write_summary function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-9a180617-7e22-4554-8a3d-f46f1a4266cf",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Golden Wok reports thick ice buildup on their outdoor heat pump that isn't melting and barely heats. Dispatcher Ben Adeyemi gathered details about parking and availability, then scheduled technician Kirsten Vogel for a visit on Monday 16 November between 11:00-13:00. The visit is booked for today but has not yet occurred.\", \"next_step\": \"Ensure technician Kirsten Vogel attends the scheduled visit today.\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1076,
+       "noCache": 1076,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 471,
+       "text": 121,
+       "reasoning": 350
+      },
+      "raw": {
+       "prompt_tokens": 1076,
+       "completion_tokens": 471,
+       "total_tokens": 1547,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 350
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:59:20.635Z",
+ "seconds": 5.581
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing dispatcher should do next, starting with a verb. Suggested status: fit.\n\nLooking at thread: Initially thermostat reading wrong, customer complained. Technician Dev Patel visited Monday 2 Nov, found common wire broken at furnace end, also checked refrigerant. Then on 4 Nov technician says needs new thermostat, not on van, ordering now. Dispatcher informs customer, order placed, arrives Tuesday 10 Nov. Then on 10 Nov stock received. Then scheduler books visit Saturday 14 Nov between 12-14. Technician Dev Patel fits new thermostat, tests, reads correctly, controls both stages. Customer confirms good. Invoice sent. So ticket is now completed? Actually last status: invoice sent, customer says yes it's good now. So work done, confirmed. Status should be \"completed\". But need to consider suggested status: \"the status that fits where the ticket stands right now, before the next step is done\". Since next step maybe none; but the ticket is completed. However the instructions: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done.\" So currently ticket is completed because work done and confirmed. So suggested_status = \"completed\". Next step: maybe \"contact customer for confirmation\"? But already confirmed. However we need a next step for dispatcher. Could be \"close ticket\" or \"archive\". Starting with verb: \"Close the ticket\" or \"Send completion confirmation\". Since the dispatcher may need to mark as completed. So next_step: \"Close the ticket\". Or \"Archive the ticket\". Choose \"Close the ticket\". Provide summary: problem: thermostat reading wrong temperature, causing building to be freezing. Technician diagnosed broken common wire, then replaced thermostat after ordering new unit; on 14 Nov visit completed, thermostat now works correctly, customer satisfied, invoice sent. Where stands now: ticket resolved and completed. So summary 2-3 sentences.\n\nLet's produce output with function write_summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-a7458098-e2cf-460a-abcd-ab360a8f0c4a",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ticket #5172 began when Beacon Church reported a thermostat reading 24 °F while the building was freezing. Technician Dev Patel diagnosed a broken common wire and, after ordering a new thermostat, installed it on 14 Nov; the unit now reads correctly and controls both stages, and the customer confirmed the fix. The ticket is now resolved with invoice sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1565,
+       "noCache": 1565,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 587,
+       "text": 129,
+       "reasoning": 458
+      },
+      "raw": {
+       "prompt_tokens": 1565,
+       "completion_tokens": 587,
+       "total_tokens": 2152,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 458
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:52:32.312Z",
+ "seconds": 4.257
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows a complete repair process. Let me trace through:\n\n1. Customer reported washing machine stops mid-cycle with error E21 (Oct 31)\n2. Dispatcher asked about error code and parking/availability (Oct 31 - Nov 3)\n3. Visit booked for Nov 4 with Jess Nakamura\n4. Technician arrived Nov 4, found worn drive belt\n5. Technician noted serial plate worn, took photos (Nov 5)\n6. Customer mentioned guests weekend, asked to be kept posted (Nov 5)\n7. Dispatcher confirmed Jess will explain options before extra costs (Nov 6)\n8. Technician ordered drive belt (not on van) (Nov 6)\n9. Dispatcher informed customer belt ordered, arriving Nov 9, then return visit (Nov 6)\n10. Stock received Nov 9\n11. Return visit booked for Nov 12 (Nov 9)\n12. Technician fitted new belt, tested twice, full spin no noise (Nov 12)\n13. Customer confirmed works fine (Nov 13)\n14. Invoice sent (Nov 13)\n\nToday is 2026-11-16. The repair is complete, customer confirmed it works, invoice sent. The ticket should be completed.\n\nNext step: Since work is done and confirmed, the dispatcher should close the ticket or mark as completed. But the suggested status should reflect current state before next step. The current state is completed (work done and confirmed). The next step would be to close the ticket or mark as completed in the system.\n\nWait, the statuses: \"completed = the work is done and confirmed\". That's exactly where we are. The next step for dispatcher would be to formally close the ticket or ensure payment/invoice is processed. But the thread shows invoice sent. So maybe the next step is \"Close the ticket\" or \"Mark as completed\".\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-c9d8acf3-6bf6-4d59-8d9b-dc629d80d6a2",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The washing machine stopped mid-cycle with error E21 due to a worn drive belt. Technician Jess Nakamura diagnosed the issue on 4 November, ordered the replacement belt (received 9 November), and fitted it on 12 November. The customer confirmed the machine works fine on 13 November and an invoice has been sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1573,
+       "noCache": 1573,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 516,
+       "text": 107,
+       "reasoning": 409
+      },
+      "raw": {
+       "prompt_tokens": 1573,
+       "completion_tokens": 516,
+       "total_tokens": 2089,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 409
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:42:36.266Z",
+ "seconds": 7.606
+}

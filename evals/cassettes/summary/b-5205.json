@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported thermostat screen blank on Nov 8\n2. Dispatcher asked about batteries on Nov 9\n3. Customer said it's wired, no batteries on Nov 9\n4. Dispatcher scheduled Mateo Cruz for Friday Nov 13, 15:00-17:00 on Nov 10\n5. Customer confirmed on Nov 10\n6. System shows visit booked for Nov 13\n7. Technician Mateo Cruz arrived on Nov 13 at 17:04 and found common wire broken at furnace end\n8. Dispatcher sent quote for replacing thermostat: $700 including thermostat on Nov 14, asking if they should go ahead\n\nToday is Nov 16. The last action was the dispatcher sending a quote on Nov 14 and asking for approval. The customer hasn't replied yet. So we're waiting for customer's decision on the quote.\n\nThe problem: Smart thermostat offline due to broken common wire at furnace end. Technician diagnosed it on Nov 13. Dispatcher provided quote for replacement on Nov 14. Now waiting for customer approval.\n\nNext step: The dispatcher should follow up with the customer for their decision on the quote.\n\nSuggested status: waiting_customer (we're waiting for customer's reply/decision on the quote).\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-ef9026bc-9cda-4be7-86a8-a2ac681a86a5",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The smart thermostat at Stonebridge Offices is offline due to a broken common wire at the furnace end, diagnosed by technician Mateo Cruz on November 13. A quote for thermostat replacement ($700 including the unit) was sent on November 14, and the dispatcher is awaiting the customer's approval to proceed.\", \"next_step\": \"Follow up with Stonebridge Offices for their decision on the $700 replacement quote.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1017,
+       "noCache": 1017,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 413,
+       "text": 120,
+       "reasoning": 293
+      },
+      "raw": {
+       "prompt_tokens": 1017,
+       "completion_tokens": 413,
+       "total_tokens": 1430,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 293
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:57:26.965Z",
+ "seconds": 7.804
+}

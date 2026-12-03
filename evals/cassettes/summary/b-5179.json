@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status.\n\nWe have ticket #5179. The thread shows problem: heating cuts out every 20 mins, three blinks. Technician Dev Patel diagnosed cracked igniter, replaced filter. Igniter ordered, received, then visit scheduled for Wednesday 11 November. Technician fitted new igniter, tested, customer confirmed all working. Invoice sent. Today is 2026-11-16, after all that. Status likely completed. But need to see where it stands now: The last entry is invoice sent on 2026-11-13. So ticket resolved. So suggested status: completed. Next step: maybe \"close ticket\" or \"follow up with customer\". But next step should be verb: \"Close the ticket\" or \"Send confirmation\". Since work done, next step could be \"Close the ticket\". Provide summary.\n\nWe must call write_summary function with summary, next_step, suggested_status.\n\nSummary: The Ferris Auto Shop heating system was cycling due to a cracked igniter and clogged filter; technician Dev Patel replaced the filter, ordered a new igniter, which arrived, and on 11 November he installed it and confirmed the system runs correctly; the customer confirmed all working and invoice was sent.\n\nNext step: \"Close the ticket\" or \"Confirm completion with customer\". Starting with verb: \"Close\". Suggested status: \"completed\".\n\nLet's call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-08b543fb-ae4c-426e-a027-30ada22fe118",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The Ferris Auto Shop heating system was cycling due to a cracked igniter and a clogged filter; technician Dev Patel replaced the filter, ordered a new igniter, which arrived, and on 11 November he installed it and confirmed the system runs correctly; the customer confirmed all working and an invoice was sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1575,
+       "noCache": 1575,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 445,
+       "text": 113,
+       "reasoning": 332
+      },
+      "raw": {
+       "prompt_tokens": 1575,
+       "completion_tokens": 445,
+       "total_tokens": 2020,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 332
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:54:00.065Z",
+ "seconds": 3.688
+}

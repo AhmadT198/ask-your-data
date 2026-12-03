@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The user wants me to summarize the ticket and provide next steps. Let me analyze the thread:\n\n1. Customer reported oven heating issues on Nov 12\n2. Dispatcher asked clarifying question on Nov 13\n3. Customer responded both ovens affected on Nov 13\n4. Dispatcher scheduled Jess Nakamura for Monday Nov 16 (today) between 16:00-18:00\n5. Customer confirmed the appointment\n6. System shows visit booked\n\nToday is 2026-11-16, which is the scheduled visit day. The visit hasn't happened yet (it's scheduled for 16:00-18:00). The ticket status should be \"scheduled\" since a visit is booked but hasn't occurred yet.\n\nThe next step would be for the technician to perform the visit. Since the visit is today, the dispatcher should ensure the technician goes or check on the visit.\n\nLet me write the summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-760957a1-da5f-4070-83a5-16fda4b90102",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Acme Dental reported their oven takes forever to heat and never reaches set temperature, affecting both top and bottom. Dispatcher Theo Marsh scheduled technician Jess Nakamura for a visit today, Monday 16 November, between 16:00-18:00, which the customer confirmed.\", \"next_step\": \"Ensure Jess Nakamura performs the scheduled visit today between 16:00-18:00\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 939,
+       "noCache": 939,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 327,
+       "text": 117,
+       "reasoning": 210
+      },
+      "raw": {
+       "prompt_tokens": 939,
+       "completion_tokens": 327,
+       "total_tokens": 1266,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 210
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:50:46.053Z",
+ "seconds": 3.91
+}

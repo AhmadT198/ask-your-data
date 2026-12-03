@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a furnace issue on 2026-11-12. The dispatcher asked a diagnostic question about blinking lights on the control board on the same day, and followed up on 2026-11-14. The customer hasn't responded yet. Today is 2026-11-16. The ticket is still waiting for customer response. The status should be \"waiting_customer\" because the dispatcher asked a question and is waiting for the answer. The next step is to follow up with the customer again or wait for their response. Since it's been two days since the follow-up, the dispatcher should probably follow up again. The summary should capture the problem, what happened, and current state. Let me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-efe9b643-56b1-418d-ae73-6100798f7242",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Emily Tran reports furnace clicking but not lighting. Dispatcher Ben Adeyemi asked for diagnostic info (blinking light pattern) on 2026-11-12 and followed up on 2026-11-14. No response from customer yet.\", \"next_step\": \"Follow up with Emily Tran for the blinking light pattern on the furnace control board\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 839,
+       "noCache": 839,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 271,
+       "text": 110,
+       "reasoning": 161
+      },
+      "raw": {
+       "prompt_tokens": 839,
+       "completion_tokens": 271,
+       "total_tokens": 1110,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 161
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:03:15.011Z",
+ "seconds": 6.367
+}

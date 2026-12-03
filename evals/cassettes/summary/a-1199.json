@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n- Customer reported fridge not cooling (12°C) on Nov 6\n- Dispatcher asked about fan, customer said silent\n- Technician Omar scheduled for Nov 9 (Monday) 14:00-16:00\n- On Nov 9, Omar arrived and found evaporator fan motor seized\n- On Nov 10, Omar ordered new fan motor (not on van)\n- On Nov 11, dispatcher informed customer motor ordered, supplier says arrives Friday Nov 13\n- On Nov 13, system shows fan motor received in stock\n\nToday is Nov 16. The part has been received (Nov 13). The next step would be to schedule the return visit to install the fan motor. The ticket is currently waiting for the return visit to be booked. Since the part is now in stock, the dispatcher should schedule the return visit.\n\nStatus: The part has been ordered and received. We're waiting to schedule the return visit. This is \"in_progress\" because work is under way (part received, need to schedule installation). Or could be \"waiting_parts\"? But the part has been received per system on Nov 13. The definition: \"waiting_parts = a part has already been ordered and we're waiting for delivery\". The part has been delivered (received). So not waiting_parts. \"in_progress = work is under way, or it's our move\". It's our move to schedule the return visit. So in_progress.\n\nNext step: Schedule return visit for installation.\n\nSummary: The fridge's evaporator fan motor seized; technician diagnosed on Nov 9, ordered replacement motor which arrived Nov 13. Now need to schedule return visit to install the new motor.\n\nLet's write summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-810cb586-a3ce-4ac9-b3ca-33271659ab14",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The display fridge's evaporator fan motor seized, diagnosed by technician Omar Haddad on 9 November. A replacement motor was ordered and received in stock on 13 November. The repair is pending a return visit to install the new motor.\", \"next_step\": \"Schedule the return visit with the customer to install the fan motor.\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1082,
+       "noCache": 1082,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 470,
+       "text": 95,
+       "reasoning": 375
+      },
+      "raw": {
+       "prompt_tokens": 1082,
+       "completion_tokens": 470,
+       "total_tokens": 1552,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 375
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:44:47.257Z",
+ "seconds": 5.822
+}

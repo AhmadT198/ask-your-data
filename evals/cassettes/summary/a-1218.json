@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket details: Customer Andre Silva, oven not heating bottom only. Technician Elena Petrova visited on Thursday 12 November (which is 2026-11-12). She checked, temperature sensor reads wrong when hot, but holds set temperature within 3 degrees, tested before leaving. Dispatcher Priya Nair followed up on 2026-11-13 asking if everything working. Customer hasn't responded? Thread ends there. So status likely \"completed\"? But need to consider: The technician marked as fixed, but we don't know if customer confirmed. The dispatcher asked if everything working; no reply yet. According to status definitions: \"waiting_customer\" if waiting for customer reply. \"completed\" if work done and confirmed. Since dispatcher asked and no reply, maybe status is \"waiting_customer\". But the instruction: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done.\" So currently, we have technician marked fixed, dispatcher asked customer, but no reply. So status likely \"waiting_customer\". Next step: maybe follow up with customer to confirm. So next step: \"Contact Andre Silva to confirm if the oven is functioning properly.\" Starting with verb.\n\nSummary: 2-3 sentences: problem, what happened, where it stands now.\n\nLet's craft.\n\nSummary: Customer reported oven bottom not heating; technician Elena Petrova visited on 12 Nov, found temperature sensor reads incorrectly when hot but holds set temperature within 3 degrees, marked issue fixed. Dispatcher subsequently emailed customer on 13 Nov to confirm status, awaiting reply.\n\nNext step: \"Contact Andre Silva to verify if the oven is now heating correctly.\" Suggested status: \"waiting_customer\".\n\nNow call write_summary with those fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-0c68aa8a-9c41-44a8-95da-effea0288215",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Andre Silva reported that the oven's bottom element was not heating properly. Technician Elena Petrova visited on 12 November, diagnosed a faulty temperature sensor that reads incorrectly when hot but confirmed the oven holds the set temperature within 3 degrees, and marked the ticket as fixed. On 13 November dispatcher Priya Nair followed up with the customer to verify that everything is working, but has not yet received a reply.\", \"next_step\": \"Contact Andre Silva to verify if the oven is now heating correctly\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1050,
+       "noCache": 1050,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 554,
+       "text": 146,
+       "reasoning": 408
+      },
+      "raw": {
+       "prompt_tokens": 1050,
+       "completion_tokens": 554,
+       "total_tokens": 1604,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 408
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:48:02.898Z",
+ "seconds": 5.264
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a washer that won't spin on 2026-11-11. The dispatcher Priya Nair asked about error codes on 2026-11-12 and followed up on 2026-11-14. The customer hasn't responded yet. The ticket is still new because the dispatcher has asked a question and is waiting for the customer's answer. According to the status definitions: \"new = nobody at the company has replied to the customer yet (once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned)\". So the status should be \"waiting_customer\". The next step is to wait for the customer's response about error codes. The summary should capture the problem, what happened, and current state. Let me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-c60f34ee-1e7d-4b89-b904-13bc5b29fe5c",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The Copper Kettle reports their washing machine stops before the spin cycle, leaving clothes soaking wet. Dispatcher Priya Nair asked on 2026-11-12 and followed up on 2026-11-14 whether an error code appears when it stops, but the customer has not yet replied.\", \"next_step\": \"Wait for the customer to respond with any error code information.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 835,
+       "noCache": 835,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 300,
+       "text": 118,
+       "reasoning": 182
+      },
+      "raw": {
+       "prompt_tokens": 835,
+       "completion_tokens": 300,
+       "total_tokens": 1135,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 182
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:49:41.891Z",
+ "seconds": 11.754
+}

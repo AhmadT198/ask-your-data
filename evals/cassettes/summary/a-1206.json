@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about a fridge not cooling. The customer reported it on Nov 7. Dispatcher asked questions, got answers, booked a visit for Nov 13 with Sam Okafor. Technician arrived on Nov 13, diagnosed start relay failing, compressor fine. Serial plate worn, photos taken. Customer expressed concern about age of unit. Dispatcher sent quote for replacing fan motor ($260 including start relay) on Nov 14. Customer replied Nov 15 saying they need to talk it over at home first. Today is Nov 16. The ticket is waiting for customer's decision on the quote. So status should be \"waiting_customer\". Next step: dispatcher should follow up with customer for decision on quote. Summary: Fridge not cooling, diagnosed as failing start relay, quote provided for fan motor replacement including start relay ($260), customer needs time to decide. Next step: Follow up with customer for decision on quote. Let's write summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-4cd535c0-b4db-47f1-b07f-f11280174371",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The display fridge was diagnosed with a failing start relay (compressor is fine). A quote for replacing the fan motor including the start relay ($260) was sent to the customer, who asked for time to discuss it at home.\", \"next_step\": \"Follow up with the customer for a decision on the quote.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1309,
+       "noCache": 1309,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 298,
+       "text": 95,
+       "reasoning": 203
+      },
+      "raw": {
+       "prompt_tokens": 1309,
+       "completion_tokens": 298,
+       "total_tokens": 1607,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 203
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:46:01.737Z",
+ "seconds": 6.702
+}

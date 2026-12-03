@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket is about an AC in a server room that's blowing warm air. The customer reported it on Nov 7. The dispatcher asked if the outdoor unit is running, customer confirmed. A visit was booked for Monday Nov 9 (but wait, the date says Monday 9 November, but Nov 9, 2026 is a Monday? Let's check: 2026-11-09 is a Monday. The visit was booked for that day. The technician arrived on Nov 10 (Tuesday) and found the condenser fan motor seized. He ordered a new fan motor, not on van. Dispatcher informed customer on Nov 10 that motor ordered, supplier says arrives Friday Nov 13. Then on Nov 13, system shows stock: fan motor received.\n\nToday is 2026-11-16. The part has been received. The next step would be to schedule a return visit to install the fan motor. The ticket status currently: the part has been received, but no return visit booked yet. The dispatcher should book the return visit. The status should be \"waiting_parts\"? Actually, the part has been received, so it's no longer waiting for parts. The part is in stock. The next step is to schedule a visit. The status could be \"in_progress\" because work is under way (part received, need to schedule installation). Or maybe \"scheduled\" if a visit is booked, but it's not booked yet. The status definitions: \"waiting_parts = a part has already been ordered and we're waiting for delivery\". The part has been delivered (received). So not waiting_parts. \"in_progress = work is under way, or it's our move\". It's our move to schedule the return visit. So in_progress seems appropriate. \"scheduled = a visit is booked\". Not yet booked. So suggested_status: in_progress.\n\nSummary: The AC in the server room was blowing warm air. Technician diagnosed a seized condenser fan motor and ordered a replacement. The fan motor has now been received in stock.\n\nNext step: Schedule a return visit for Paolo Ricci to install the fan motor.\n\nLet's write the summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-7ee940b1-504f-4e66-9ab7-70b1d00b4baa",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The AC in the server room was blowing warm air. Technician Paolo Ricci diagnosed a seized condenser fan motor and ordered a replacement part. The fan motor has now been received in stock as of 13 November.\", \"next_step\": \"Schedule a return visit for Paolo Ricci to install the fan motor.\", \"suggested_status\": \"in_progress\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1081,
+       "noCache": 1081,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 551,
+       "text": 89,
+       "reasoning": 462
+      },
+      "raw": {
+       "prompt_tokens": 1081,
+       "completion_tokens": 551,
+       "total_tokens": 1632,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 462
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:56:28.926Z",
+ "seconds": 8.852
+}

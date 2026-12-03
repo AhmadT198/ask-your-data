@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status from enum.\n\nWe have ticket #5192: heat pump not keeping up. Customer Mohamed Aziz, technician Dev Patel. Today is 2026-11-16. Thread shows initial complaint about ice on outdoor heat pump, dispatcher asked about melting, customer says partly then returns. Dispatcher scheduled Dev Patel visit Monday 9 November between 12-14. Customer okay. Visit booked. Technician arrived and checked, found reversing valve sticks. Defrosts on schedule, heating normally. Tested before leaving. Customer tested next morning and works perfectly. Invoice sent.\n\nNow status: The work is done, customer confirmed it works, invoice sent. So ticket should be \"completed\". However need to consider the suggested status: \"the status that fits where the ticket stands right now, before the next step is done\". Since work done and confirmed, status = completed. Next step: maybe nothing, but we need a next step starting with a verb. Could be \"Confirm invoice payment\" or \"Close ticket\". But maybe the next step is \"Send confirmation to customer\". However the ticket is completed; next step could be \"Archive ticket\" but must start with verb. Maybe \"Close the ticket\". Let's choose \"Close the ticket\". Or \"Send completion confirmation\". Choose \"Send completion confirmation\". Starting verb \"Send\". So next_step: \"Send completion confirmation to Mohamed Aziz\". Suggested_status: \"completed\".\n\nNow call write_summary with those fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-14e27cf3-8b71-4f55-b17c-d63e7c0fb9da",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ticket #5192: Customer Mohamed Aziz reported thick ice on the outdoor heat pump causing inadequate heating. Technician Dev Patel visited on Monday 9 November, identified a sticking reversing valve, defrosted and tested the system, and confirmed normal operation. The customer verified the fix this morning and the invoice has been sent.\", \"next_step\": \"Send completion confirmation to Mohamed Aziz\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1061,
+       "noCache": 1061,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 456,
+       "text": 117,
+       "reasoning": 339
+      },
+      "raw": {
+       "prompt_tokens": 1061,
+       "completion_tokens": 456,
+       "total_tokens": 1517,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 339
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:55:57.704Z",
+ "seconds": 4.512
+}

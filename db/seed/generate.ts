@@ -41,6 +41,9 @@ function rng(seed: number) {
   };
   return {
     next,
+    /** Where the sequence is, so the same story can be told again from a different start. */
+    save: () => a,
+    restore: (state: number) => { a = state; },
     int: (lo: number, hi: number) => lo + Math.floor(next() * (hi - lo + 1)),
     pick: <T>(xs: readonly T[]): T => xs[Math.floor(next() * xs.length)]!,
     chance: (p: number) => next() < p,
@@ -106,13 +109,13 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
   th.customer(r.pick(job.reports));
   if (situation === "untriaged") {
     if (long || r.chance(0.4)) th.customer(r.pick(trade.extras), [2, 20]);
-    return done("new", ["new"], /assign|schedul|book|contact|call|triage|respond|reply|visit/i, job.about);
+    return done("new", ["new"], /assign|schedul|book|contact|call|triage|respond|reply|visit|request|ask/i, job.about);
   }
 
   th.desk(`Hi ${firstName}, thanks for getting in touch. ${job.question}`);
   if (situation === "question_open") {
     if (long || r.chance(0.5)) th.desk(`Hi ${firstName}, just checking you saw our question: ${job.question}`, [26, 60]);
-    return done("waiting_customer", ["waiting_customer"], /follow|chase|contact|call|remind|reach|repl|answer|wait|respon|confirm/i, job.about);
+    return done("waiting_customer", ["waiting_customer"], /follow|chase|contact|call|remind|reach|repl|answer|wait|respon|confirm|ask|request|clarif|inquir|enquir/i, job.about);
   }
   th.customer(r.pick(job.answers));
   if (long) {
@@ -134,13 +137,13 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
     th.system(`Visit booked: ${who.tech}, ${day(scheduledFor)}.`);
   };
   book();
-  if (situation === "visit_booked") return done("scheduled", ["scheduled"], /visit|attend|technician|arriv|go |inspect|diagnos|carry|appointment|prepare|confirm/i, job.about);
+  if (situation === "visit_booked") return done("scheduled", ["scheduled"], /visit|attend|technician|arriv|go |inspect|diagnos|carry|appointment|prepare|confirm|dispatch/i, job.about);
 
   th.skipTo(scheduledFor!);
   if (situation === "no_show") {
     th.tech("On site. No answer at the door, and the phone went to voicemail. Waited 20 minutes, left a card.");
     th.desk(`Hi ${firstName}, ${who.tech} came today but couldn't reach you. Which day suits you for a new visit?`);
-    return done("waiting_customer", ["waiting_customer"], /re-?book|re-?schedul|new (visit|date|time|appointment)|contact|call|follow/i, /(no[- ]?(one|body|show|answer|access)|missed|couldn.t reach|could not reach|unable|not (at )?home|unavailable|voicemail|didn.t answer|not reach)/i);
+    return done("waiting_customer", ["waiting_customer"], /re-?book|re-?schedul|new (visit|date|time|appointment)|contact|call|follow/i, /(no[- ]?(one|body|show|answer|access)|missed|couldn.t reach|could not reach|(gain|get|no) (access|entry)|could not access|unable|not (at )?home|unavailable|voicemail|didn.t answer|not reach)/i);
   }
 
   r.next(); // the draw that used to pick the finding: kept so every other seeded value stays the same
@@ -160,7 +163,7 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
       return done("waiting_customer", ["waiting_customer"], /quote|approv|follow|chase|decision|contact|confirm|respon|repl/i, /quote|estimate|approv/i);
     }
     th.customer(r.pick(["Yes, please go ahead with the quote.", "Approved, do it as soon as you can.", "OK that's fine, go ahead."]), [5, 40]);
-    return done("in_progress", ["in_progress"], /order|schedul|book|arrang|proceed|plan|part|repair/i, /approv|accept|go(ing)? ahead|agreed|confirmed/i);
+    return done("in_progress", ["in_progress"], /order|schedul|book|arrang|proceed|plan|part|repair|replac|install|fit/i, /approv|accept|go(ing)? ahead|agreed|confirmed/i);
   }
 
   if (needsPart) {
@@ -169,7 +172,7 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
     th.desk(`Hi ${firstName}, the ${part} is ordered. The supplier says it arrives on ${day(eta)}, and then we'll book the return visit.`);
     if (situation === "part_ordered") {
       if (long) { th.customer("OK. Is there any way to get it sooner?", [2, 20]); th.desk("I asked the supplier. That's the earliest they can do, sorry."); }
-      return done("waiting_parts", ["waiting_parts"], /part|deliver|arriv|supplier|return|order|track|wait/i, new RegExp(`${part.split(" ").pop()}|part`, "i"));
+      return done("waiting_parts", ["waiting_parts"], /part|deliver|arriv|supplier|return|order|track|wait|receiv/i, new RegExp(`${part.split(" ").pop()}|part`, "i"));
     }
     th.skipTo(eta);
     th.system(`Stock: ${part} received.`);
@@ -186,18 +189,18 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
 
   if (situation === "fixed_unconfirmed") {
     th.desk(`Hi ${firstName}, ${who.tech} marked this as fixed. Is everything working on your side?`);
-    return done("waiting_customer", ["waiting_customer", "completed"], /confirm|follow|contact|check|clos|invoice|wait|respon|call/i, /fix|repair|replac|fitted|install|resolv|clean|reset|seal|adjust|tested|complet|working/i, true);
+    return done("waiting_customer", ["waiting_customer", "completed"], /confirm|follow|contact|check|clos|invoice|wait|respon|call/i, /fix|repair|replac|fitted|install|resolv|clean|reset|seal|adjust|tested|complet|working|holds/i, true);
   }
   th.customer(r.pick(trade.thanks), [2, 30]);
   if (situation === "fixed_confirmed") {
     th.system("Invoice sent.", [0.5, 8]);
-    return done("completed", ["completed"], null, /fix|repair|replac|fitted|install|resolv|clean|reset|seal|adjust|complet|working/i, true);
+    return done("completed", ["completed"], null, /fix|repair|replac|fitted|install|resolv|clean|reset|seal|adjust|complet|working|normal operation|serviced|clear|restor|back to normal|balanced/i, true);
   }
   // problem_back
   th.skip(r.int(30, 140));
   th.customer(`${r.pick(trade.backAgain)} ${job.symptom}`);
   if (long) th.desk(`Sorry about that, ${firstName}. I'm letting ${who.tech} know.`);
-  return done("in_progress", ["in_progress"], /return|visit|schedul|book|send|arrang|re-?inspect|technician|call|investigat/i, /again|back|return|recur|still|same|re-?occur|persist|reappear|resum|re-?open/i, true);
+  return done("in_progress", ["in_progress"], /return|visit|schedul|book|send|arrang|re-?inspect|technician|call|investigat|diagnos|coordinat|inspect/i, /again|back|return|recur|still|same|re-?occur|persist|reappear|resum|re-?open/i, true);
 }
 
 const OPEN_MIX: readonly (readonly [Situation, number])[] = [
@@ -241,13 +244,31 @@ export function generate(slot: "a" | "b"): Company {
     const activeTechs = technicians.filter((t) => t.active || (!open && ago > 120));
     // Uneven on purpose, so "who closed the most" has a clear answer
     const tech = r.weighted(activeTechs.map((t, k) => [t, 3 + ((k * 7) % 11) * 3] as const));
-    // A thread may not reach past the seed's "today": move its start back until the whole story fits.
-    let s: Story;
-    for (;;) {
-      const start = new Date(today().getTime() - ago * DAY + r.int(0, 3600) * 1000);
-      s = tell(situation, job, trade, start, r, { customer: customer.name.trim(), dispatcher: r.pick(dispatcher), tech: tech.name }, long);
-      if (s.thread.out.at(-1)!.at < today()) break;
+    // A thread may not reach past the seed's "today". Open work also has to be current: its last message is
+    // from the last few days, so a booked visit or a part's delivery date is still ahead, as in a live system.
+    const who = { customer: customer.name.trim(), dispatcher: r.pick(dispatcher), tech: tech.name };
+    const at = (daysAgo: number) => new Date(today().getTime() - daysAgo * DAY + r.int(0, 3600) * 1000);
+    const state = r.save();
+    let s = tell(situation, job, trade, at(ago), r, who, long);
+    if (open) {
+      const span = s.thread.out.at(-1)!.at.getTime() - s.thread.out[0]!.at.getTime();
+      const end = 0.1 + r.next() * 2.5; // days before today
+      const after = r.save();
+      ago = (span / DAY) + end;
+      for (let tries = 0; ; tries++) {
+        r.restore(state);
+        s = tell(situation, job, trade, at(ago), r, who, long);
+        const ahead = situation !== "visit_booked" || (s.scheduledFor !== null && s.scheduledFor > today());
+        if (tries > 60) throw new Error(`seed: no start fits ticket situation ${situation}`);
+        if (s.thread.out.at(-1)!.at >= today()) ago += 0.25;      // story runs past today: start earlier
+        else if (!ahead) ago -= 0.25;                               // the booked visit is already over: start later
+        else break;
+      }
+      r.restore(after);
+    }
+    while (s.thread.out.at(-1)!.at >= today()) {
       ago += 3;
+      s = tell(situation, job, trade, at(ago), r, who, long);
     }
     const msgs = s.thread.out;
     const last = msgs.at(-1)!;

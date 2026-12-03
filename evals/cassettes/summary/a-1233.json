@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a dishwasher leak on Nov 11. Dispatcher asked clarifying question on Nov 12, customer replied same day. Dispatcher scheduled a visit for Monday Nov 16 (today) between 12:00-14:00 with technician Jess Nakamura. Customer confirmed. System shows visit booked. Today is 2026-11-16, so the visit is scheduled for today but hasn't happened yet. The ticket status should be \"scheduled\" because a visit is booked but not yet completed. The next step would be for the technician to perform the visit. The summary should capture the problem, what happened, and current status. Let me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-ce56b4a6-c047-48fa-9f5b-f8ca8edcec3a",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Vik Sharma reported a dishwasher leak during the wash cycle. Dispatcher Priya Nair scheduled technician Jess Nakamura for a visit today, Monday 16 November, between 12:00 and 14:00, which the customer confirmed.\", \"next_step\": \"Dispatch technician Jess Nakamura to perform the scheduled visit today.\", \"suggested_status\": \"scheduled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 941,
+       "noCache": 941,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 249,
+       "text": 99,
+       "reasoning": 150
+      },
+      "raw": {
+       "prompt_tokens": 941,
+       "completion_tokens": 249,
+       "total_tokens": 1190,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 150
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:49:55.018Z",
+ "seconds": 5.075
+}

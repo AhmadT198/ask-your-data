@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status. Based on thread: customer reported hot water lasts two minutes, gas unit 10 years old. Dispatcher asked type, customer replied. Dispatcher booked visit Thursday 12 Nov between 16-18. Customer accepted. System booked visit. Technician Rui Tavares arrived on 13 Nov (actually 13 Nov is after booking? Wait booking was for Thursday 12 November. But technician arrived 13 Nov? Actually thread shows technician arrived and checked it on 13 Nov. Maybe they visited earlier? But we have info: technician checked lower heating element burnt through. Hot water back at 55 degrees. Tested before leaving. Dispatcher then asked customer if everything working. Customer hasn't responded further in thread. So status likely \"completed\"? But dispatcher is waiting for customer confirmation. According to status definitions: completed = work is done and confirmed. Since dispatcher asked if everything working, but no reply yet. It might be \"waiting_customer\". However the ticket currently: technician marked fixed, hot water back at 55 degrees. The dispatcher is waiting for customer reply. So suggested status: \"waiting_customer\". Next step: ask customer to confirm if heating works properly, or perhaps follow up. The next step should be a verb: \"Follow up with the customer\" or \"Confirm with customer\". The summary: 2-3 sentences: problem, what happened, where it stands now.\n\nThus we need to call write_summary with those fields.\n\nLet's craft summary: \"The Copper Kettle reported that hot water lasted only about two minutes before going cold. Technician Rui Tavares visited on 13 November, found the lower heating element burnt through, repaired it, and confirmed hot water at 55 °C. The dispatcher has asked the customer if everything is working, but is still waiting for a reply.\"\n\nNext step: \"Follow up with the customer to confirm the repair.\" Starting with verb \"Follow up\". Suggested status: \"waiting_customer\".\n\nNow call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-85eefcb9-4be6-45eb-b95a-365beff27abd",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The Copper Kettle reported that hot water lasted only about two minutes before going cold. Technician Rui Tavares visited on 13 November, found the lower heating element burnt through, repaired it, and confirmed hot water at 55 °C. The dispatcher has asked the customer if everything is working, but is still waiting for a reply.\", \"next_step\": \"Follow up with the customer to confirm the repair\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1062,
+       "noCache": 1062,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 566,
+       "text": 128,
+       "reasoning": 438
+      },
+      "raw": {
+       "prompt_tokens": 1062,
+       "completion_tokens": 566,
+       "total_tokens": 1628,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 438
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:47:36.179Z",
+ "seconds": 4.369
+}

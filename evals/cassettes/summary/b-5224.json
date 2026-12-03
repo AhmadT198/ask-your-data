@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status from enum.\n\nWe have ticket #5224: heat pump noise. Customer Harriet Lowe, tech Kirsten Vogel. Today is 2026-11-16. Thread shows initial complaint Nov 11, dispatcher asked about ice melt, customer responded. Then dispatcher asked about parking and someone home. Customer said street parking, home all day, bell broken. Then later dispatcher noted. Then on Nov 12 dispatcher scheduled Kirsten Vogel on Saturday 14 Nov between 8-10. Customer accepted. System booked visit. On Nov 14 technician arrived on site but no answer at door, phone to voicemail, waited 20 min, left a card. Dispatcher then contacted customer asking which day suits for a new visit. Today is 2026-11-16, so the scheduled visit was Nov 14 (Saturday). It missed. Now dispatcher is waiting for customer to respond for a new visit.\n\nThus current status: waiting_customer (we are waiting for customer's reply). The suggested status should reflect where ticket stands now: waiting_customer. Next step: perhaps \"contact customer to reschedule\" or \"arrange new visit\". Starting with verb: \"Contact\" or \"Arrange\". Probably \"Contact Harriet to reschedule\". So next_step: \"Contact Harriet Lowe to reschedule a visit\". Suggested_status: \"waiting_customer\". Summary: problem: heat pump making grinding noise, house cold. Technician attempted visit on Nov 14 but could not reach customer; left card. Currently waiting for customer to respond to reschedule.\n\nWe need to call write_summary function with those fields.\n\nLet's craft summary: 2-3 sentences. Provide.\n\nNow call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-b2c00400-aa3f-4c01-bad7-4954eb5e958c",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ticket #5224: Customer Harriet Lowe reports a grinding noise from the heat pump and a cold house. Technician Kirsten Vogel attempted a site visit on Saturday 14 Nov but could not reach the customer (left a card). The dispatcher is now waiting for Harriet to propose a new visit time.\", \"next_step\": \"Contact Harriet Lowe to reschedule a visit\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1171,
+       "noCache": 1171,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 513,
+       "text": 118,
+       "reasoning": 395
+      },
+      "raw": {
+       "prompt_tokens": 1171,
+       "completion_tokens": 513,
+       "total_tokens": 1684,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 395
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:59:51.177Z",
+ "seconds": 9.109
+}

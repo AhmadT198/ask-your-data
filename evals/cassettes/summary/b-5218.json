@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a heat pump issue with grinding noise and cold house. The dispatcher asked questions about ice melting and parking/access. The customer provided details. Then on 2026-11-13, the customer said they need to cancel because the landlord is sending their own people. The dispatcher confirmed cancellation and said there's nothing to pay.\n\nSo the ticket is cancelled. The summary should reflect the problem, what happened, and current status. The next step is nothing because it's cancelled. The suggested status is \"cancelled\". Let me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-c4868a30-f598-435d-8e02-7fab2dd7db36",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported a heat pump making grinding noise and icing up, causing cold house. Dispatcher gathered details about ice pattern and access. Customer then requested cancellation because landlord is sending their own technicians.\", \"next_step\": \"No further action needed; ticket is cancelled.\", \"suggested_status\": \"cancelled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1056,
+       "noCache": 1056,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 200,
+       "text": 82,
+       "reasoning": 118
+      },
+      "raw": {
+       "prompt_tokens": 1056,
+       "completion_tokens": 200,
+       "total_tokens": 1256,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 118
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:59:06.287Z",
+ "seconds": 5.655
+}

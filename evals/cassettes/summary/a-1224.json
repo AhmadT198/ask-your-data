@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status.\n\nWe have ticket #1224: water heater keeps going out. Customer George Whitfield, tech Grace Lindqvist. Today is 2026-11-16.\n\nThread: initial complaint about electric water heater under stairs. Dispatcher asked gas or electric; customer said electric under stairs. Scheduled visit Friday 13 Nov 14-16. Customer okay. Visit booked. Technician Grace arrived on 13 Nov but no answer, left card. Dispatcher on 14 Nov contacted George to schedule new visit. Today is 2026-11-16, so presumably no new visit yet.\n\nWe need to summarize current status: likely waiting_customer because dispatcher is waiting for customer reply to propose new visit. Or maybe status is \"waiting_customer\". The suggested status should reflect where ticket stands now, before next step. Since dispatcher asked which day suits, and we have no reply yet (today is 16 Nov, thread ends at 14 Nov). So status = waiting_customer. Next step: contact customer to schedule new visit (verb: \"Contact\" or \"Arrange\"). Maybe \"Arrange a new visit\". Next step starting with a verb: \"Contact George to confirm a new visit date.\" Or \"Propose alternative dates.\"\n\nWe need to call write_summary with fields.\n\nLet's craft summary: \"Electric water heater under stairs loses heat after ~2 minutes. Technician Grace Lindqvist visited on 13 Nov but could not reach customer, left a card. Dispatcher now awaiting George's reply to propose a new visit date.\"\n\nNext step: \"Contact George Whitfield to schedule a new visit.\"\n\nSuggested status: \"waiting_customer\".\n\nNow call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-b2651095-d1d9-4e78-964a-84e03229bc03",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Electric water heater under stairs loses heat after about two minutes. Technician Grace Lindqvist visited on 13 November but could not reach George Whitfield, left a card. Dispatcher is now waiting for George to propose a new visit date.\", \"next_step\": \"Contact George Whitfield to schedule a new visit\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1027,
+       "noCache": 1027,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 500,
+       "text": 105,
+       "reasoning": 395
+      },
+      "raw": {
+       "prompt_tokens": 1027,
+       "completion_tokens": 500,
+       "total_tokens": 1527,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 395
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:48:48.807Z",
+ "seconds": 4.449
+}

@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported a washer that won't spin (stops before spin cycle, clothes soaking). The dispatcher asked about error codes on Nov 11 and followed up on Nov 13. No response from customer yet. The ticket is still waiting for customer's answer. So status should be \"waiting_customer\". Next step: dispatcher should follow up again or maybe try another contact method. But the next step should be something like \"Follow up with customer for error code information\" or \"Contact customer again to get error code\". The summary: Customer reports washer stops before spin cycle, clothes soaking wet. Dispatcher asked for error code twice, no response yet. Currently waiting for customer reply. Next step: Follow up with customer to obtain error code details. Suggested status: waiting_customer. Let's write."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-e6cb15cf-4c96-4234-98fd-a2aca23a52f3",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Ines Castellano reports her washing machine stops before the spin cycle, leaving clothes soaking wet. Dispatcher Theo Marsh has asked twice (on 2026-11-11 and 2026-11-13) whether an error code appears when it stops, but the customer has not yet replied.\", \"next_step\": \"Follow up with the customer again to obtain the error code information.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 831,
+       "noCache": 831,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 287,
+       "text": 118,
+       "reasoning": 169
+      },
+      "raw": {
+       "prompt_tokens": 831,
+       "completion_tokens": 287,
+       "total_tokens": 1118,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 169
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:49:22.141Z",
+ "seconds": 5.884
+}

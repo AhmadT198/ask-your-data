@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize ticket #5234: Heat pump icing up. Customer Ferris Auto Shop. Technician not assigned. Thread shows initial customer complaint on 2026-11-12, dispatcher asked if ice melts during day on same day, then follow-up on 2026-11-14 asking same question, no reply yet. So ticket is waiting for customer reply. Status should be \"waiting_customer\". Next step: maybe ask customer again or follow up. The next step should be a verb, e.g., \"Follow up\" or \"Check with customer\". Probably \"Follow up with customer\". Provide summary 2-3 sentences: problem, what happened, where it stands now.\n\nWe need to call write_summary with fields summary, next_step, suggested_status.\n\nLet's craft summary: \"Ferris Auto Shop reports thick ice on outdoor heat pump causing poor heating. Dispatcher Mia Sorensen has asked twice (on 11-12 and 11-14) whether the ice melts during the day, but no response received yet.\" Next step: \"Follow up with the customer to determine if ice melts.\" Suggested status: \"waiting_customer\"."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-8bd55ff5-eab4-4677-8745-2f5fdfa5592c",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ferris Auto Shop reports thick ice on outdoor heat pump causing poor heating. Dispatcher Mia Sorensen has asked twice (on 11-12 and 11-14) whether the ice melts during the day, but no response received yet.\", \"next_step\": \"Follow up with the customer to determine if the ice melts during the day\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 833,
+       "noCache": 833,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 372,
+       "text": 116,
+       "reasoning": 256
+      },
+      "raw": {
+       "prompt_tokens": 833,
+       "completion_tokens": 372,
+       "total_tokens": 1205,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 256
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-03T00:02:13.177Z",
+ "seconds": 3.182
+}

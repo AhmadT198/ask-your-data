@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported kitchen sink blockage on Oct 31\n2. Dispatcher asked about other drains on Nov 2\n3. Customer confirmed bathroom drain also slow on Nov 2\n4. Dispatcher scheduled Elena Petrova for Nov 5 (Thursday) 8-10am\n5. Customer confirmed appointment\n6. Technician arrived Nov 5, found grease blockage 4m in\n7. Technician cleared line, water runs freely, tested before leaving\n8. Customer confirmed it works fine on Nov 5 evening\n9. Invoice sent on Nov 6\n\nThe work is completed and confirmed by customer. The invoice has been sent. The ticket should be marked as completed. The next step would be to close the ticket or mark as completed. Since the work is done and confirmed, the suggested status is \"completed\". The next step could be \"Close ticket\" or \"Mark as completed\". But the ticket is already completed in reality. The dispatcher might need to update the status to completed. Let's write summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-41c6b67c-4210-49b6-b5c9-aea097a9a4f7",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported kitchen sink blockage with slow bathroom drain. Technician Elena Petrova visited on 5 November, found and cleared a grease blockage 4 metres in the line. Water flows freely and customer confirmed the fix works.\", \"next_step\": \"Mark ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1056,
+       "noCache": 1056,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 306,
+       "text": 84,
+       "reasoning": 222
+      },
+      "raw": {
+       "prompt_tokens": 1056,
+       "completion_tokens": 306,
+       "total_tokens": 1362,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 222
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:42:42.329Z",
+ "seconds": 4.552
+}

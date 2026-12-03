@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket thread shows:\n1. Customer reported thermostat reading wrong (24 but freezing)\n2. Dispatcher asked about batteries, customer said changed last week no difference\n3. Dispatcher scheduled Dev Patel for Saturday 31 Oct 13:00-15:00\n4. Customer confirmed\n5. Technician arrived, found common wire broken at furnace end\n6. Technician fixed it, reads correctly and controls both stages, tested before leaving\n7. Customer confirmed it works perfectly next morning\n8. Invoice sent\n\nThe work is done and confirmed by customer. Invoice sent. This appears to be completed.\n\nNext step: Probably just close the ticket or mark as completed. But the suggested status should be where it stands right now - which is completed.\n\nLet me write the summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-58ce9460-8a80-40c7-834b-b326e9459c58",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported thermostat reading 24°F but room was freezing. Technician Dev Patel visited on 2026-10-31, found a broken common wire at the furnace end, repaired it, and verified the thermostat reads correctly and controls both stages. Customer confirmed the fix works perfectly the next morning, and an invoice has been sent.\", \"next_step\": \"Close the ticket as completed.\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1065,
+       "noCache": 1065,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 279,
+       "text": 113,
+       "reasoning": 166
+      },
+      "raw": {
+       "prompt_tokens": 1065,
+       "completion_tokens": 279,
+       "total_tokens": 1344,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 166
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:52:37.621Z",
+ "seconds": 3.797
+}

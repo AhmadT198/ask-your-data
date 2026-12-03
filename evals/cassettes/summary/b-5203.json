@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing dispatcher should do next, starting with a verb. Suggested status: fits where ticket stands now.\n\nWe have ticket #5203: Heat pump icing up. Customer: Cedar Hill Library. Technician: Dev Patel. Today is 2026-11-16.\n\nThread: initial complaint about grinding noise and cold house. Dispatcher asked about ice melting; customer says partly melts then returns at night. Scheduled visit Friday 13 November between 14:00-16:00, customer accepted. Visit booked. Technician Dev Patel arrived on 13 Nov, checked it, found reversing valve sticks. Dispatcher Ben Adeyemi sent quote for replacing the defrost board: $690 including the reversing valve. Customer says thanks, let me talk it over at home first. Today is 2026-11-16, so customer hasn't yet decided.\n\nThus current status: waiting_customer (we are waiting for customer's reply or decision). The suggested status should reflect that. Next step: dispatcher should follow up with customer to get decision on the quote. So next_step: \"Contact customer to confirm approval of the repair quote\". Starting verb \"Contact\". Or \"Follow up with customer\". Must start with a verb.\n\nThus we will call write_summary with summary 2-3 sentences, next_step, suggested_status \"waiting_customer\"."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-b00c3178-2c82-456b-bde7-db4eecf876ef",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The Cedar Hill Library heat pump was making a grinding noise and the house was cold due to ice buildup. Technician Dev Patel diagnosed a sticking reversing valve on Friday 13 Nov and provided a $690 quote to replace the defrost board. The customer has not yet responded, so the ticket is currently waiting for their decision.\", \"next_step\": \"Contact the customer to confirm approval of the repair quote\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1048,
+       "noCache": 1048,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 454,
+       "text": 128,
+       "reasoning": 326
+      },
+      "raw": {
+       "prompt_tokens": 1048,
+       "completion_tokens": 454,
+       "total_tokens": 1502,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 326
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:57:11.858Z",
+ "seconds": 3.398
+}

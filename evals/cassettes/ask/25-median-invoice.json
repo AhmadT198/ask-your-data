@@ -1,0 +1,91 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need median invoice amount from tickets where invoice_total is not null. Compute median. PostgreSQL: percentile_cont(0.5) within group (order by invoice_total). Or use ordering and row_number. Use SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY invoice_total) AS median_invoice_amount FROM tickets WHERE invoice_total IS NOT NULL. That's one column. Must give short readable name: median_invoice_amount. Provide label first and number next? Rule: \"Give every output column a short readable name. Put the label first and the number next.\" So output column heading: \"Median invoice amount\" and value. So SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY invoice_total) AS \"Median invoice amount\" FROM tickets WHERE invoice_total IS NOT NULL. Ensure at most 20 columns. That's fine.\n\nLet's run query."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-d069aa27-4b5b-45dc-aacc-9c0b7c507610",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY invoice_total) AS \\\"Median invoice amount\\\" FROM tickets WHERE invoice_total IS NOT NULL\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1056,
+       "noCache": 1056,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 243,
+       "text": 60,
+       "reasoning": 183
+      },
+      "raw": {
+       "prompt_tokens": 1056,
+       "completion_tokens": 243,
+       "total_tokens": 1299,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 183
+       }
+      }
+     }
+    },
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - Question: \"What's the median invoice amount?\"\n   - Columns: [\"Median invoice amount\"]\n   - Rows: [[466.95]]\n   - Instructions: Answer in one plain-English sentence, using only the numbers and names in the rows. Round to at most two decimals. No preamble, no markdown.\n\n2.  **Extract Data:**\n   - The column name is \"Median invoice amount\"\n   - The row value is 466.95\n   - This is a simple 1x1 table.\n\n3.  **Formulate Answer:**\n   - I need to answer plainly: \"The median invoice amount is 466.95.\"\n   - Must use only the numbers and names in the rows. The column name is \"Median invoice amount\", the value is 466.95.\n   - Round to at most two decimals: 466.95 is already at two decimals.\n   - No preamble, no markdown.\n\n4.  **Check Constraints:**\n   - One plain-English sentence: \"The median invoice amount is 466.95.\"\n   - Using only the numbers and names in the rows: Yes, I'm using \"Median invoice amount\" and \"466.95\".\n   - Round to at most two decimals: 466.95 fits.\n   - No preamble, no markdown: Okay.\n\n   Everything matches. I'll output exactly that sentence.✅"
+      },
+      {
+       "type": "text",
+       "text": "The median invoice amount is 466.95."
+      }
+     ],
+     "finishReason": {
+      "unified": "stop",
+      "raw": "stop"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 77,
+       "noCache": 77,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 349,
+       "text": 15,
+       "reasoning": 334
+      },
+      "raw": {
+       "prompt_tokens": 77,
+       "completion_tokens": 349,
+       "total_tokens": 426,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 334
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T16:00:15.755Z",
+ "seconds": 6.024
+}

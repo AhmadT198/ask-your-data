@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The customer reported hot water running out fast. The dispatcher asked questions, scheduled a visit for Monday 9 November (which has already happened). Technician Leah Brandt arrived on 9 Nov, found thermocouple worn out, noted access is tight and unit needs to be pulled out next time. Customer expressed concern about unit age. Dispatcher provided quote for replacing faulty element ($730 including thermocouple). Customer said they'll talk it over at home first. Today is 2026-11-16. The last message was 2026-11-11 from customer saying they'll talk it over. No further response. The ticket is waiting for customer decision on the quote. So status should be waiting_customer. Next step: follow up with customer for decision on quote. Let's write summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-0f5b82a0-f800-4e66-a532-5a13001ee6d0",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer Nadia Rahman reported hot water running out after two minutes. Technician Leah Brandt visited on 9 Nov, found a worn thermocouple and noted tight access requiring the unit to be pulled out next visit. A quote of $730 for replacing the faulty element (including thermocouple) was provided on 10 Nov. The customer said they would discuss it at home and has not yet responded.\", \"next_step\": \"Follow up with Nadia Rahman for a decision on the $730 quote.\", \"suggested_status\": \"waiting_customer\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1313,
+       "noCache": 1313,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 308,
+       "text": 135,
+       "reasoning": 173
+      },
+      "raw": {
+       "prompt_tokens": 1313,
+       "completion_tokens": 308,
+       "total_tokens": 1621,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 173
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:44:33.529Z",
+ "seconds": 6.183
+}

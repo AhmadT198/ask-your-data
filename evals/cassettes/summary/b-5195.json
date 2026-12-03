@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "The ticket shows a customer reported no airflow in back rooms due to a dead extractor fan. The dispatcher scheduled a visit for November 11th, technician Kirsten Vogel arrived, found fan bearings were gone, balanced airflow in all rooms, tested before leaving. Customer confirmed it works fine on November 12th, and invoice was sent. The work appears completed. The current status should be \"completed\" as the work is done and confirmed by customer. The next step would be to close the ticket or mark as completed. However, the suggested status should reflect where it stands right now before next step. Since customer confirmed it works and invoice sent, it's completed. Next step could be \"Close ticket\" or \"Mark as completed\". But the status is already completed. Let's think: The thread shows the work is done, customer confirmed, invoice sent. So the ticket is completed. The next step might be \"Archive ticket\" or \"No further action needed\". But the dispatcher might need to update status to completed if not already. The suggested status is \"completed\". Next step: \"Close ticket\" or \"Mark as completed\". However, the statuses include \"completed\". The ticket likely is already completed. The next step could be \"Confirm completion with customer\" but customer already confirmed. Maybe \"File invoice\" or \"Archive ticket\". I'll write summary and next step."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-f2c88289-4829-4a47-b266-351a22b1bf5b",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Customer reported no airflow due to a failing extractor fan. Technician Kirsten Vogel visited on 11 November, found worn fan bearings, balanced airflow in all rooms, and tested the system. Customer confirmed on 12 November that everything works fine, and an invoice has been sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1062,
+       "noCache": 1062,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 376,
+       "text": 96,
+       "reasoning": 280
+      },
+      "raw": {
+       "prompt_tokens": 1062,
+       "completion_tokens": 376,
+       "total_tokens": 1438,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 280
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T23:56:18.568Z",
+ "seconds": 5.171
+}

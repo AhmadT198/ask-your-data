@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to count tickets opened by \"Brightline Cafe\". Likely customers table has name. We need to find tickets where customer_id corresponds to customer named Brightline Cafe. So first find customer id. Use SELECT? We can query tickets join customers. Let's do SELECT count(*) FROM tickets JOIN customers ON tickets.customer_id = customers.id WHERE customers.name = 'Brightline Cafe'; but need to consider possible spaces/capitals. We'll just query."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-d77e41d6-1b88-4aef-964f-3fe050aa71b7",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT count(*) AS ticket_count\\nFROM tickets\\nJOIN customers ON tickets.customer_id = customers.id\\nWHERE customers.name = 'Brightline Cafe';\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1058,
+       "noCache": 1058,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 147,
+       "text": 55,
+       "reasoning": 92
+      },
+      "raw": {
+       "prompt_tokens": 1058,
+       "completion_tokens": 147,
+       "total_tokens": 1205,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 92
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-02T16:00:44.932Z",
+ "seconds": 12.078
+}

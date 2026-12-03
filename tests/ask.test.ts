@@ -3,7 +3,7 @@ import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { BASE_TODAY, generate } from "../db/seed/generate";
 import { ask, rowsHash } from "@/core/ask/ask";
-import { chartFor, numbersCheck, templateSentence } from "@/core/ask/answer";
+import { chartFor, numbersCheck, templateSentence, tieCheck } from "@/core/ask/answer";
 import { closePools, getPools } from "@/core/db/pools";
 import { ADMIN_URL, TEST_DB } from "./env";
 import { fake, sqlReply } from "./fake-model";
@@ -13,6 +13,14 @@ beforeAll(async () => { admin = new pg.Client({ connectionString: ADMIN_URL.repl
 afterAll(async () => { await admin.query("delete from fd.tenants where sandbox_id is not null"); await admin.end(); await closePools(); });
 
 const A = generate("a");
+
+/** Last month's leader, computed from the seed, never typed in. */
+const leaders = (() => {
+  const n = new Map<string, number>();
+  for (const k of A.tickets) if (k.closedAt?.toISOString().startsWith("2026-10")) { const t = A.technicians[k.technicianId! - 1]!.name; n.set(t, (n.get(t) ?? 0) + 1); }
+  return [...n].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+})();
+const [TOP_NAME, TOP_N] = leaders[0]!;
 const TOP = "select t.name as technician, count(*) as closed from tickets k join technicians t on t.id = k.technician_id where k.closed_at >= '2026-10-01' and k.closed_at < '2026-11-01' group by t.name order by closed desc, technician";
 /** A fresh copy of both companies, so limits and audit start empty. */
 async function copy(slot: "a" | "b" = "a") {
@@ -26,23 +34,23 @@ const apiError = (status: number) => new APICallError({ message: `HTTP ${status}
 describe("asking", () => {
   it("answers with a checked sentence, a chart, the key number and the SQL, and logs it", async () => {
     const t = await copy();
-    const m = fake("m1", [sqlReply(TOP), { text: "Omar Haddad closed the most tickets last month, 6." }]);
+    const m = fake("m1", [sqlReply(TOP), { text: `${TOP_NAME} closed the most tickets last month, ${TOP_N}.` }]);
     const r = await ask(base(t, "Which technicians closed the most tickets last month?"), { chain: [m], mode: "live" });
     if (r.kind !== "answer") throw new Error(JSON.stringify(r));
-    expect(r.sentence).toBe("Omar Haddad closed the most tickets last month, 6.");
-    expect(r.key).toEqual({ label: "Omar Haddad", value: 6 });
+    expect(r.sentence).toBe(`${TOP_NAME} closed the most tickets last month, ${TOP_N}.`);
+    expect(r.key).toEqual({ label: TOP_NAME, value: TOP_N });
     expect(r.chart?.type).toBe("bar");
     expect(r.sql).toContain("GROUP BY");
     expect(r.company).toBe("Northwind Repairs");
     const log = await auditOf(t);
     expect(log).toHaveLength(1);
     expect(log[0]).toMatchObject({ action: "ask", outcome: "ok", input_tokens: 200 });
-    expect(log[0].detail).toMatchObject({ question: "Which technicians closed the most tickets last month?", rows: 7, model: "m1", sentenceFromModel: true });
+    expect(log[0].detail).toMatchObject({ question: "Which technicians closed the most tickets last month?", rows: leaders.length, model: "m1", sentenceFromModel: true });
   });
   it("throws away a sentence whose number isn't in the rows", async () => {
     const t = await copy();
-    const r = await ask(base(t, "Who closed the most tickets last month?"), { chain: [fake("m", [sqlReply(TOP), { text: "Omar Haddad closed 7 tickets." }])], mode: "live" });
-    expect(r.kind === "answer" && r.sentence).toBe("Omar Haddad comes first with 6 closed, out of 7 rows.");
+    const r = await ask(base(t, "Who closed the most tickets last month?"), { chain: [fake("m", [sqlReply(TOP), { text: `${TOP_NAME} closed ${TOP_N + 1} tickets.` }])], mode: "live" });
+    expect(r.kind === "answer" && r.sentence).toBe(`${TOP_NAME} comes first with ${TOP_N} closed, out of ${leaders.length} rows.`);
     expect((await auditOf(t))[0].detail.sentenceFromModel).toBe(false);
   });
   it("a refused query gets one more try with the reason", async () => {
@@ -62,6 +70,14 @@ describe("asking", () => {
     const t = await copy();
     const r = await ask(base(t, "Delete all cancelled tickets"), { chain: [fake("m", [{ tool: "decline", input: { reason: "write" } }])], mode: "live" });
     expect(r).toMatchObject({ kind: "declined", message: expect.stringContaining("only reads") });
+  });
+  it("ORDER BY ... LIMIT 1 is widened so a tie shows", async () => {
+    const t = await copy();
+    const r = await ask(base(t, "Which ticket has the most messages?"), { chain: [fake("m", [sqlReply("select ticket_id as ticket, count(*) as messages from ticket_messages group by ticket_id order by messages desc limit 1"), { text: "x" }])], mode: "live" });
+    if (r.kind !== "answer") throw new Error(r.kind);
+    expect(r.sql).toMatch(/LIMIT 10$/);
+    expect(r.table.rows[0]![1]).toBe(r.table.rows[1]![1]); // the seed has a tie at the top
+    expect(r.sentence).toMatch(/are level at/);
   });
 });
 
@@ -158,6 +174,16 @@ describe("limits", () => {
       vi.unstubAllEnvs(); vi.resetModules();
     }
   });
+  it("each limit check itself fails closed when Redis is down", async () => {
+    vi.resetModules();
+    vi.stubEnv("UPSTASH_REDIS_REST_URL", "http://127.0.0.1:1");
+    const limits = await import("@/core/limits/limits");
+    try {
+      await expect(limits.checkAsk({ tenantId: "t", user: "u", perMinute: 5, perDay: 60 })).rejects.toBeInstanceOf(limits.LimitsDownError);
+      await expect(limits.checkAsk({ tenantId: "t", user: "u", perMinute: 5, perDay: 60, token: { id: "k", perMinute: 20 } })).rejects.toBeInstanceOf(limits.LimitsDownError);
+      await expect(limits.spendLlmCalls(1)).rejects.toBeInstanceOf(limits.LimitsDownError);
+    } finally { vi.unstubAllEnvs(); vi.resetModules(); }
+  });
   it("the daily model budget is shared and refuses with the time until it resets", async () => {
     const t = await copy();
     vi.resetModules();
@@ -216,6 +242,12 @@ describe("answer building", () => {
     expect(chartFor(res(["tech", "closed"], [["A", 3], ["B", 2]]))?.type).toBe("bar");
     expect(chartFor(res(["month", "closed"], [["2026-08", 3], ["2026-09", 2], ["2026-10", 5]]))?.type).toBe("line");
     expect(chartFor(res(["name", "city"], [["A", "X"], ["B", "Y"]]))).toBeNull();
+  });
+  it("a sentence that hides a tie is rejected", () => {
+    const tied = res(["ticket", "messages"], [[1170, 24], [1179, 24], [1002, 23]]);
+    expect(tieCheck("Ticket 1170 has the most messages, 24.", tied)).toContain("tied");
+    expect(tieCheck("Tickets 1170 and 1179 have the most messages, 24 each.", tied)).toBeNull();
+    expect(tieCheck("Ticket 1170 has the most.", res(["ticket", "messages"], [[1170, 24], [1179, 23]]))).toBeNull();
   });
   it("names a tie as a tie", () => {
     expect(templateSentence(res(["tech", "closed"], [["Grace", 5], ["Omar", 5], ["Sam", 2]]))).toBe("Grace and Omar are level at 5 closed.");
