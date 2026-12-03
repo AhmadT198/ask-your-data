@@ -14,6 +14,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "db:up": "docker compose -f infra/docker-compose.yml up -d --wait",
     "db:migrate": "tsx --env-file-if-exists=.env db/migrate.ts",
     "db:seed": "tsx --env-file-if-exists=.env db/seed.ts"
@@ -25,8 +26,11 @@
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
     "ai": "^7.0.186",
+    "jose": "^6.2.19",
     "libpg-query": "^18.3.0",
+    "lucide-react": "^1.86.0",
     "mcp-handler": "^2.5.0",
+    "motion": "^14.14.0",
     "next": "16.4.6",
     "pg": "^8.23.1",
     "pgsql-parser": "^18.4.9",
@@ -35,11 +39,15 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@modelcontextprotocol/client": "^2.4.0",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^22.20.7",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

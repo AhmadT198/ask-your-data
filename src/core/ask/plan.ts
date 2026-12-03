@@ -23,7 +23,7 @@ Rules
 - Call run_readonly_query with the SELECT. Only SELECT, only these tables, no *, no schema names, at most 20 columns.
 - No regular expressions, string_agg, array_agg, generate_series or rollup. For durations in hours use extract(epoch from (a - b)) / 3600.
 - Give every output column a short readable name. Put the label first and the number next. Show names, not ids, unless a ticket number is asked for.
-- For "which" or "who" questions about the most or least, return up to 10 rows in order, so ties and runners-up are visible. Months as to_char(x, 'YYYY-MM').
+- For "which" or "who" questions about the most or least, return up to 10 rows in order, so ties and runners-up are visible. Break ties by name. Months as to_char(x, 'YYYY-MM').
 - If a query fails, fix it and call the tool again.
 - If these tables can't answer the question, call decline. Never guess.`;
 }

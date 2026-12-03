@@ -54,6 +54,11 @@ export async function checkAsk(l: AskLimits) {
   if (l.ip) await hit("ip", 40, "1 h", l.ip, "ip");
 }
 
+/** New private copies per network: far above a person, low enough to stop a script filling the database. */
+export async function checkNewSandbox(ip: string) {
+  await hit("sandbox", 20, "1 h", ip, "ip");
+}
+
 /** Counts model calls against one daily budget for the whole app, in UTC days. */
 export async function spendLlmCalls(n: number) {
   const budget = config().DAILY_LLM_CALLS;

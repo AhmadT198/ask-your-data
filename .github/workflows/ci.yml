@@ -43,6 +43,8 @@ jobs:
       - name: Eval replay (30 questions + ticket summaries, recorded model replies, live database)
         run: npx tsx --env-file=.env evals/run.ts --mode replay
       - run: pnpm build
+      - name: Browser tests (recorded mode, what public visitors get)
+        run: pnpm exec playwright install --with-deps chromium && pnpm exec playwright test
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: eval-replay-results, path: evals/results-replay.json, if-no-files-found: ignore }
+        with: { name: test-results, path: "evals/results-replay.json\ntest-results/**", if-no-files-found: ignore }
