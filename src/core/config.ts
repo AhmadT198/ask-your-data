@@ -24,6 +24,8 @@ const Env = z.object({
   DAILY_LLM_CALLS: z.coerce.number().int().min(0).default(400),
   TURNSTILE_SECRET_KEY: z.string().default(""),
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().default(""),
+  // Vercel sends it as a bearer token on its cron calls; the cleanup route refuses anything else.
+  CRON_SECRET: z.string().default(""),
 });
 export type Config = z.infer<typeof Env>;
 
@@ -48,6 +50,7 @@ export function parseConfig(env: Record<string, string | undefined>): Config {
     }
     if (c.AI_MODE !== "recorded") throw new Error("Bad configuration: deployments use AI_MODE=recorded; the free model tiers may not serve visitors");
     if (!c.TURNSTILE_SECRET_KEY) throw new Error("Bad configuration: TURNSTILE_SECRET_KEY is required in production");
+    if (c.CRON_SECRET.length < 32) throw new Error("Bad configuration: CRON_SECRET (32+ characters) is required in production");
   }
   return c;
 }

@@ -65,3 +65,21 @@ describe("outages versus answers", () => {
     expect(asOutage(sqlError)).toBe(sqlError);
   });
 });
+
+describe("daily cleanup cron", () => {
+  it("runs only with the cron secret", async () => {
+    const { vi } = await import("vitest");
+    vi.resetModules();
+    vi.stubEnv("CRON_SECRET", "c".repeat(40));
+    const { GET } = await import("@/app/api/cron/cleanup/route");
+    try {
+      const call = (auth?: string) => GET(new Request("http://x/api/cron/cleanup", { headers: auth ? { authorization: auth } : {} }));
+      expect((await call()).status).toBe(401);
+      expect((await call("Bearer wrong")).status).toBe(401);
+      expect((await call(`Bearer ${"c".repeat(39)}d`)).status).toBe(401);
+      const ok = await call(`Bearer ${"c".repeat(40)}`);
+      expect(ok.status).toBe(200);
+      expect(typeof (await ok.json()).deleted).toBe("number");
+    } finally { await (await import("@/core/db/pools")).closePools(); vi.unstubAllEnvs(); vi.resetModules(); }
+  });
+});
