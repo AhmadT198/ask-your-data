@@ -1,5 +1,6 @@
 // Loads the two template companies. Visitors never see these rows: they get copies.
 import pg from "pg";
+import { pgConfig } from "../src/core/db/tls";
 import { generate, type Company } from "./seed/generate";
 
 /** Deletes and reloads the templates. Needs the admin login. */
@@ -42,7 +43,7 @@ async function load(c: Company, bulk: (t: string, cols: string[], rows: unknown[
 if (process.argv[1] === import.meta.filename) {
   const url = process.env.DATABASE_URL_ADMIN;
   if (!url) throw new Error("DATABASE_URL_ADMIN is not set");
-  const admin = new pg.Client({ connectionString: url });
+  const admin = new pg.Client(pgConfig(url));
   await admin.connect();
   try {
     await seed(admin);

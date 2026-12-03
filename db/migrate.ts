@@ -4,6 +4,7 @@ import { createHash, createHmac, pbkdf2Sync, randomBytes } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import pg from "pg";
+import { pgConfig } from "../src/core/db/tls";
 
 const need = (name: string) => {
   const v = process.env[name];
@@ -65,7 +66,7 @@ export async function setSecrets(admin: pg.Client, v: { app: string; query: stri
 }
 
 if (process.argv[1] === import.meta.filename) {
-  const admin = new pg.Client({ connectionString: need("DATABASE_URL_ADMIN") });
+  const admin = new pg.Client(pgConfig(need("DATABASE_URL_ADMIN")));
   await admin.connect();
   try {
     const warnings = await migrate(admin, console.log);

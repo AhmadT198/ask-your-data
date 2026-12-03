@@ -1,13 +1,14 @@
 import pg from "pg";
 import { config } from "../config";
 import { signScope } from "../scope/scope";
+import { pgConfig } from "./tls";
 
 let pools: { app: pg.Pool; query: pg.Pool } | undefined;
 export function getPools() {
   if (pools) return pools;
   const c = config();
   const make = (connectionString: string, max: number) => {
-    const p = new pg.Pool({ connectionString, max, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 5_000 });
+    const p = new pg.Pool({ ...pgConfig(connectionString), max, idleTimeoutMillis: 10_000, connectionTimeoutMillis: 5_000 });
     p.on("error", (e) => console.error("idle database connection lost:", e.message));
     // Without this, a connection that dies while in use ends the whole process.
     p.on("connect", (client) => { client.on("error", (e) => console.error("database connection lost:", e.message)); });
