@@ -31,11 +31,20 @@ export class BusyError extends Error {
   }
 }
 /** The deepest error's code: "connect ECONNREFUSED" hides inside an AggregateError. */
-const rootCode = (e: unknown): string => {
+export const rootCode = (e: unknown): string => {
   let c = e as { code?: string; cause?: unknown; errors?: unknown[] } | undefined, code = "";
   while (c) { code = c.code ?? code; c = (c.cause ?? c.errors?.[0]) as typeof c; }
   return code;
 };
+
+/** The error as a BusyError if it means the database couldn't be reached or couldn't take the work (no
+ *  connection, connection lost, too many connections, shutting down); otherwise the error unchanged. */
+export function asOutage(e: unknown): unknown {
+  if (e instanceof BusyError) return e;
+  const code = rootCode(e), msg = String((e as Error)?.message ?? "");
+  const outage = /^E[A-Z]+$/.test(code) || /^(08|53|57P)/.test(code) || /timeout exceeded when trying to connect|Connection terminated/i.test(msg);
+  return outage ? new BusyError(code || msg, { cause: e }) : e;
+}
 
 /** Runs `work` on one connection, inside begin/commit or begin/rollback, within `ms` overall. A connection whose
  *  state isn't certain afterwards is closed instead of going back to the pool, where the next tenant would get it. */

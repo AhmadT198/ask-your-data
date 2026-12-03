@@ -57,10 +57,14 @@ export async function ask(input: AskInput, deps: { chain?: Link[]; mode?: "live"
 
   let usage: Usage = { calls: 0, input: 0, output: 0 };
   try {
-    await spendLlmCalls(2);
+    // Each model tried is charged up front for a plan step and the sentence; extra plan steps are charged after.
     const chain = deps.chain ?? chainFromConfig();
-    const { value: p, model } = await withChain(chain, (l) => plan({ llm: l.llm, tenantId: input.tenantId, company: me.name, today: AS_OF, question }));
+    const { value: p, model } = await withChain(chain, async (l) => {
+      await spendLlmCalls(2);
+      return plan({ llm: l.llm, tenantId: input.tenantId, company: me.name, today: AS_OF, question });
+    });
     usage = p.usage;
+    if (usage.calls > 1) await spendLlmCalls(usage.calls - 1);
     if (p.kind === "refused") {
       const blocked = p.refusal.kind !== "shape";
       await log({ outcome: blocked ? "blocked" : "failed", detail: { reason: p.refusal.message, refusal: p.refusal.kind, model }, inputTokens: usage.input, outputTokens: usage.output });
@@ -85,6 +89,13 @@ export async function ask(input: AskInput, deps: { chain?: Link[]; mode?: "live"
     await log({ outcome: "ok", detail: { sql: p.sql, rows: p.result.rows.length, model, ms: p.result.ms, sentenceFromModel: checked === s?.text }, inputTokens: usage.input, outputTokens: usage.output });
     return { kind: "answer", sentence: checked, key: keyNumber(p.result), chart: chartFor(p.result), table: p.result, sql: p.sql, source: "live", model, company: me.name };
   } catch (e) {
+    // No model to ask (all down, or today's budget used up): a suggested question still gets its saved plan,
+    // run live on this visitor's copy and labelled as recorded.
+    const noModel = e instanceof AiUnavailable || (e instanceof LimitedError && e.scope === "budget");
+    if (noModel && recordedAsk(me.slot, question)) {
+      await log({ outcome: "failed", detail: { reason: e.message, tried: e instanceof AiUnavailable ? e.tried : undefined, fallback: "saved plan" } });
+      return answerRecorded(input, me, question, log);
+    }
     if (e instanceof LimitedError) {
       await log({ outcome: "limited", detail: { scope: e.scope } });
       return { kind: "limited", message: e.message, retryAfterS: e.retryAfterS };

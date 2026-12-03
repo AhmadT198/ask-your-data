@@ -5,7 +5,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { generate } from "../db/seed/generate";
 import { POST, GET } from "@/app/api/mcp/route";
 import { closePools, getPools } from "@/core/db/pools";
-import { createToken, listTokens, revokeToken, verifyToken } from "@/core/mcp/tokens";
+import { createToken, listTokens, MAX_ACTIVE_TOKENS, revokeToken, TooManyTokensError, verifyToken } from "@/core/mcp/tokens";
 import { ADMIN_URL, TEST_DB } from "./env";
 
 let admin: pg.Client;
@@ -43,6 +43,29 @@ const call = async (c: Client, name: string, args: Record<string, unknown>) => {
 };
 
 describe("tokens", () => {
+  it("a company can hold at most 10 active tokens, even when created all at once", async () => {
+    const { a } = await pair();
+    const results = await Promise.allSettled(Array.from({ length: 14 }, (_, i) => createToken(a, `t${i}`, "x")));
+    expect(results.filter((r) => r.status === "fulfilled")).toHaveLength(MAX_ACTIVE_TOKENS);
+    expect(results.filter((r) => r.status === "rejected").every((r) => (r as PromiseRejectedResult).reason instanceof TooManyTokensError)).toBe(true);
+    const first = (await listTokens(a))[0]!;
+    await revokeToken(a, first.id, "x");
+    await expect(createToken(a, "after revoke", "x")).resolves.toBeTruthy();
+  });
+  it("too many requests from one network are refused before any token is looked up", async () => {
+    vi.resetModules();
+    vi.stubEnv("REDIS_PREFIX", `ayd-test-mcpnet-${Date.now()}`);
+    const fresh = await import("@/app/api/mcp/route");
+    try {
+      const req = () => new Request("http://test.local/api/mcp", { method: "POST", headers: { "x-real-ip": "2001:db8:1:2:aaaa::1", "content-type": "application/json", authorization: "Bearer fdk_" + "x".repeat(43) }, body: "{}" });
+      const codes: number[] = [];
+      for (let i = 0; i < 121; i++) codes.push((await fresh.POST(req())).status);
+      expect(codes.slice(0, 120).every((c) => c === 401)).toBe(true);
+      const last = await fresh.POST(new Request("http://test.local/api/mcp", { method: "POST", headers: { "x-real-ip": "2001:db8:1:2:bbbb::9" }, body: "{}" })); // same /64
+      expect(last.status).toBe(429);
+      expect(last.headers.get("retry-after")).toMatch(/^\d+$/);
+    } finally { await (await import("@/core/db/pools")).closePools(); vi.unstubAllEnvs(); vi.resetModules(); }
+  });
   it("are shown once, stored as a hash, and lead to their own tenant only", async () => {
     const { a, b } = await pair();
     const { token, info } = await createToken(a, "  My   laptop ", "web:admin");

@@ -64,7 +64,7 @@ ${lines.join("\n")}
 </thread>`;
 }
 
-export async function summarize(o: { tenantId: string; ticketId: number; actor: string; user: string; ip?: string }, deps: { chain?: Link[]; mode?: "live" | "recorded" } = {}): Promise<SummaryOutcome> {
+export async function summarize(o: { tenantId: string; ticketId: number; actor: string; user: string; ip?: string; token?: { id: string; perMinute: number } }, deps: { chain?: Link[]; mode?: "live" | "recorded" } = {}): Promise<SummaryOutcome> {
   const found = await getTicket(o.tenantId, o.ticketId);
   if (!found) return { kind: "not_found", message: "There's no such ticket." };
   const { ticket, messages } = found;
@@ -82,7 +82,7 @@ export async function summarize(o: { tenantId: string; ticketId: number; actor: 
   };
 
   try {
-    await checkAsk({ tenantId: o.tenantId, user: o.user, ip: o.ip, perMinute: me.perMinute, perDay: me.perDay });
+    await checkAsk({ tenantId: o.tenantId, user: o.user, ip: o.ip, perMinute: me.perMinute, perDay: me.perDay, token: o.token });
   } catch (e) {
     if (e instanceof LimitedError) {
       await log({ actor: o.actor, action: "summary", outcome: "limited", detail: { ticket: ticket.id, scope: e.scope } });
@@ -103,8 +103,8 @@ export async function summarize(o: { tenantId: string; ticketId: number; actor: 
   }
 
   try {
-    await spendLlmCalls(1);
     const { value, model } = await withChain(deps.chain ?? chainFromConfig("summary"), async (l) => {
+      await spendLlmCalls(1); // every model tried counts against the day's budget
       const r = await generateText({
         model: l.llm, temperature: 0, maxRetries: 0, abortSignal: AbortSignal.timeout(25_000), toolChoice: "required",
         tools: { write_summary: writeSummary }, instructions: "You summarize one service ticket for a dispatcher.", prompt: prompt(ticket, messages),

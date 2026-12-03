@@ -55,6 +55,16 @@ M = [
   ("ask: hidden tie accepted", "src/core/ask/ask.ts", "&& !tieCheck(s.text, p.result)", ""),
   ("summary: one-word next step accepted", "src/core/summary/summary.ts", ".length >= 3,", ".length >= 1,"),
   ("summary: Scheduled without a booked visit", "src/core/summary/summary.ts", 'if (s === "scheduled" && !(ticket.scheduledFor', 'if (false && !(ticket.scheduledFor'),
+  ("step8: cross-site writes allowed", "src/lib/http.ts", 'if (req.headers.get("sec-fetch-site") === "cross-site") return false;\n  const origin = req.headers.get("origin");\n  return !origin || originHost(origin) === req.headers.get("host");', "return true;"),
+  ("step8: huge ticket ids reach Postgres", "src/lib/http.ts", "return n <= 2_147_483_647 ? n : null;", "return n;"),
+  ("step8: IPv6 not grouped by /64", "src/core/limits/limits.ts", "if (!ip.includes(\":\")) return ip;", "return ip;"),
+  ("step8: no token cap", "src/core/mcp/tokens.ts", "if (active.rows[0].n >= MAX_ACTIVE_TOKENS) throw new TooManyTokensError();", ""),
+  ("step8: token cap without lock", "src/core/mcp/tokens.ts", '    await tx.query("select 1 from fd.tenant_limits where tenant_id = $1 for update", [tenantId]);\n', ""),
+  ("step8: MCP network not limited", "src/app/api/mcp/route.ts", "await checkMcpNetwork(ipOf(req));", ""),
+  ("step8: database outage looks like an answer", "src/core/db/pools.ts", "return outage ? new BusyError(code || msg, { cause: e }) : e;", "return e;"),
+  ("step8: revoked key stops the chain", "src/core/llm/chain.ts", "[401, 403, 404, 408, 429].includes(e.statusCode)", "[408, 429].includes(e.statusCode)"),
+  ("step8: no saved plan when models are down", "src/core/ask/ask.ts", "if (noModel && recordedAsk(me.slot, question)) {", "if (false) {"),
+  ("step8: NUL kept", "src/lib/http.ts", 'export const storable = (s: string) => s.replace(/\\u0000/g, "").toWellFormed();', "export const storable = (s: string) => s;"),
   ("answer: row count counts as a known number", "src/core/ask/answer.ts", "const known: number[] = [];", "const known: number[] = [r.rows.length];"),
 ]
 

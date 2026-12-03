@@ -126,6 +126,26 @@ describe("when models fail", () => {
     const t = await copy();
     await expect(ask(base(t, "How many?"), { chain: [fake("m", [{ error: apiError(400) }])], mode: "live" })).rejects.toThrow(/400/);
   });
+  it("a revoked key or a withdrawn model moves on like an outage", async () => {
+    const t = await copy();
+    const good = fake("good", [sqlReply("select count(id) as tickets from tickets"), { text: "There are 250 tickets." }]);
+    const r = await ask(base(t, "How many tickets are there?"), { chain: [fake("a", [{ error: apiError(401) }]), fake("b", [{ error: apiError(403) }]), fake("c", [{ error: apiError(404) }]), good], mode: "live" });
+    expect(r.kind === "answer" && r.model).toBe("good");
+  });
+  it("with every model down, a suggested question still gets its saved plan, run live", async () => {
+    const t = await copy();
+    vi.resetModules();
+    const store = await import("@/core/recorded/store");
+    vi.spyOn(store, "recordedAsk").mockImplementation((_slot, q) => q === "How many tickets are open right now?"
+      ? { sql: "select count(id) as open from tickets where status not in ('completed','cancelled')", sentence: "x", rowsHash: "no", model: "m", recordedAt: "x" } : undefined);
+    const fresh = await import("@/core/ask/ask");
+    try {
+      const down = () => [fake("a", [{ error: apiError(401) }]), fake("b", [{ error: apiError(503) }])];
+      expect(await fresh.ask(base(t, "How many tickets are open right now?"), { chain: down(), mode: "live" })).toMatchObject({ kind: "answer", source: "recorded", sentence: "Open: 66." });
+      expect(await fresh.ask(base(t, "Which customer has the most tickets?"), { chain: down(), mode: "live" })).toMatchObject({ kind: "unavailable" });
+      expect((await auditOf(t)).slice(0, 2).map((x) => [x.outcome, x.detail.fallback ?? null])).toEqual([["failed", "saved plan"], ["ok", null]]);
+    } finally { vi.restoreAllMocks(); await (await import("@/core/db/pools")).closePools(); vi.resetModules(); }
+  });
   it("with every model down, says so and logs it", async () => {
     const t = await copy();
     const r = await ask(base(t, "How many tickets?"), { chain: [fake("a", [{ error: apiError(429) }]), fake("b", [{ error: apiError(500) }])], mode: "live" });

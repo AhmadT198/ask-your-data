@@ -1,8 +1,9 @@
 import { usage } from "@/core/data/admin";
-import { getSession } from "@/lib/session";
+import { adminPageSession } from "@/lib/page";
 
 export default async function UsagePage() {
-  const s = (await getSession())!;
+  const s = await adminPageSession();
+  if (!s) return null;
   const u = await usage(s.tenantId);
   const t = u.today;
   const max = Math.max(1, ...u.days.map((d) => d.questions));

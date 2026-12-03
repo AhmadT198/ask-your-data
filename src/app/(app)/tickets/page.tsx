@@ -3,7 +3,7 @@ import { listTickets, PAGE } from "@/core/data/tickets";
 import { AS_OF } from "@/core/demo";
 import { LABEL, STATUSES } from "@/core/summary/status";
 import { StatusPill } from "@/components/StatusPill";
-import { getSession } from "@/lib/session";
+import { pageSession } from "@/lib/page";
 
 const ago = (iso: string) => {
   const d = (Date.parse(`${AS_OF}T00:00:00Z`) - Date.parse(iso)) / 864e5; // the demo's "today"
@@ -11,10 +11,10 @@ const ago = (iso: string) => {
 };
 
 export default async function TicketsPage({ searchParams }: { searchParams: Promise<{ status?: string; q?: string; page?: string }> }) {
-  const s = (await getSession())!;
+  const s = await pageSession();
   const sp = await searchParams;
   const status = sp.status === "all" ? "" : sp.status && (STATUSES as readonly string[]).includes(sp.status) ? sp.status : "open";
-  const page = Math.max(1, Number(sp.page) || 1);
+  const page = Math.min(1000, Math.max(1, Math.trunc(Number(sp.page)) || 1)); // a page past the end just shows no rows
   const { rows, total, counts } = await listTickets(s.tenantId, { status, q: sp.q, page });
   const open = Object.entries(counts).filter(([k]) => k !== "completed" && k !== "cancelled").reduce((n, [, v]) => n + v, 0);
   const all = Object.values(counts).reduce((n, v) => n + v, 0);

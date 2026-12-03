@@ -1,10 +1,11 @@
 import { headers } from "next/headers";
 import { listTokens } from "@/core/mcp/tokens";
 import { McpConnect } from "@/components/McpConnect";
-import { getSession } from "@/lib/session";
+import { adminPageSession } from "@/lib/page";
 
 export default async function McpPage() {
-  const s = (await getSession())!;
+  const s = await adminPageSession();
+  if (!s) return null;
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") || host.startsWith("127.") ? "http" : "https");

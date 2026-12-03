@@ -4,7 +4,7 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { config } from "../config";
 
-export type Scope = "user" | "tenant" | "ip" | "token" | "budget";
+export type Scope = "user" | "tenant" | "ip" | "token" | "budget" | "write";
 export class LimitedError extends Error {
   constructor(readonly scope: Scope, readonly retryAfterS: number) {
     super(MESSAGES[scope](retryAfterS));
@@ -19,6 +19,7 @@ const MESSAGES: Record<Scope, (s: number) => string> = {
   tenant: (s) => `Your company has used today's questions. More are available in ${wait(s)}.`,
   ip: (s) => `Too many questions from your network. You can ask again in ${wait(s)}.`,
   token: (s) => `This MCP token has reached its limit. It can be used again in ${wait(s)}.`,
+  write: (s) => `Too many changes in a short time. You can make more in ${wait(s)}.`,
   budget: (s) => `Today's AI budget for the demo is used up. It resets in ${wait(s)}. The video shows the full flow.`,
 };
 
@@ -46,17 +47,41 @@ async function hit(name: string, n: number, window: `${number} ${"s" | "m" | "h"
   } finally { clearTimeout(timer); }
 }
 
+/**
+ * The key a network is limited under. An IPv6 visitor usually controls a whole /64, so that is one network.
+ * No address at all (only possible off Vercel) shares one "unknown" bucket rather than skipping the limit.
+ */
+export function networkKey(ip: string | undefined): string {
+  if (!ip) return "unknown";
+  if (!ip.includes(":")) return ip;
+  const [head = "", tail = ""] = ip.toLowerCase().split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const full = ip.includes("::") ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right] : left;
+  return `${full.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
 export type AskLimits = { tenantId: string; user: string; ip?: string; perMinute: number; perDay: number; token?: { id: string; perMinute: number } };
 export async function checkAsk(l: AskLimits) {
   if (l.token) await hit("token", l.token.perMinute, "1 m", l.token.id, "token");
   await hit("user", l.perMinute, "1 m", `${l.tenantId}:${l.user}`, "user");
   await hit("tenant", l.perDay, "1 d", l.tenantId, "tenant");
-  if (l.ip) await hit("ip", 40, "1 h", l.ip, "ip");
+  if (l.ip) await hit("ip", 40, "1 h", networkKey(l.ip), "ip"); // web requests always pass one (see lib/http.ts networkOf)
+}
+
+/** Changes (status, tokens, limits) per visitor copy: far above a person clicking, stops a script filling the audit log. */
+export async function checkWrite(sandbox: string) {
+  await hit("write", 30, "1 m", sandbox, "write");
+}
+
+/** MCP requests per network, checked before a token is even looked up, so guessing tokens can't tie up the database. */
+export async function checkMcpNetwork(ip: string | undefined) {
+  await hit("mcp", 120, "1 m", networkKey(ip), "ip");
 }
 
 /** New private copies per network: far above a person, low enough to stop a script filling the database. */
-export async function checkNewSandbox(ip: string) {
-  await hit("sandbox", 20, "1 h", ip, "ip");
+export async function checkNewSandbox(ip: string | undefined) {
+  await hit("sandbox", 20, "1 h", networkKey(ip), "ip");
 }
 
 /** Counts model calls against one daily budget for the whole app, in UTC days. */

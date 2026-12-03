@@ -1,4 +1,4 @@
-import { getPools } from "./db/pools";
+import { asOutage, getPools } from "./db/pools";
 
 export const SANDBOX_TTL = "24 hours";
 export const SANDBOX_CAP = 150; // measured: ~1.4 MB each, so about 215 MB of Supabase's 500 MB
@@ -14,6 +14,6 @@ export async function createSandbox(): Promise<{ sandbox: string; a: string; b: 
     return { sandbox: r.rows[0].sandbox, a: r.rows.find((x) => x.tenant_slot === "a").tenant, b: r.rows.find((x) => x.tenant_slot === "b").tenant };
   } catch (e) {
     if ((e as { code?: string }).code === "FD001") throw new DemoFullError();
-    throw e;
+    throw asOutage(e);
   }
 }

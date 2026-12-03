@@ -38,7 +38,8 @@ export function parseConfig(env: Record<string, string | undefined>): Config {
   if (user(c.DATABASE_URL_APP) !== "fd_app" || user(c.DATABASE_URL_QUERY) !== "fd_query") {
     throw new Error("Bad configuration: DATABASE_URL_APP must log in as fd_app and DATABASE_URL_QUERY as fd_query (AI-written SQL never uses the app's login)");
   }
-  if (env.VERCEL_ENV) { // any deployment, previews included
+  if (c.SCOPE_SECRET === c.SESSION_SECRET) throw new Error("Bad configuration: SCOPE_SECRET and SESSION_SECRET must differ (one leaking mustn't give the other)");
+  if (env.VERCEL_ENV) { // any deployment, previews included (the app is built for Vercel; elsewhere set VERCEL_ENV too)
     for (const k of ["DATABASE_URL_APP", "DATABASE_URL_QUERY"] as const) {
       if (!/[?&]sslmode=(require|verify-full|verify-ca)/.test(c[k])) throw new Error(`Bad configuration: ${k} must set sslmode`);
     }

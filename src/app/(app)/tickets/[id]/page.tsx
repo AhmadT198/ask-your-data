@@ -4,15 +4,16 @@ import { ChevronLeft } from "lucide-react";
 import { getTicket } from "@/core/summary/summary";
 import { StatusPill } from "@/components/StatusPill";
 import { SummaryCard } from "@/components/SummaryCard";
-import { getSession } from "@/lib/session";
+import { ticketId } from "@/lib/http";
+import { pageSession } from "@/lib/page";
 
 const KIND: Record<string, string> = { customer: "Customer", dispatcher: "Dispatcher", technician: "Technician", system: "FieldDesk" };
 const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
 
 export default async function TicketPage({ params }: { params: Promise<{ id: string }> }) {
-  const s = (await getSession())!;
-  const id = Number((await params).id);
-  const found = Number.isInteger(id) && id > 0 ? await getTicket(s.tenantId, id) : null;
+  const s = await pageSession();
+  const id = ticketId((await params).id);
+  const found = id === null ? null : await getTicket(s.tenantId, id);
   if (!found) notFound();
   const { ticket: t, messages } = found;
   return (

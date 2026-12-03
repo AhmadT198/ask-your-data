@@ -6,7 +6,8 @@ import { generate } from "../../db/seed/generate";
 
 export default async function Landing({ searchParams }: { searchParams: Promise<{ ended?: string; stay?: string }> }) {
   const sp = await searchParams;
-  if (!sp.stay && (await getSession())) redirect("/tickets");
+  // If the database is down the landing page still shows; entering then explains the outage.
+  if (!sp.stay && (await getSession().catch(() => null))) redirect("/tickets");
   const asOf = new Date(`${AS_OF}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   return (
     <main id="main" className="min-h-dvh flex flex-col">

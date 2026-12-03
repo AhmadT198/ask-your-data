@@ -3,7 +3,7 @@
 import { jwtVerify, SignJWT } from "jose";
 import { cookies } from "next/headers";
 import { config } from "@/core/config";
-import { getPools } from "@/core/db/pools";
+import { asOutage, getPools } from "@/core/db/pools";
 
 export const COOKIE = "fd_session";
 export type Role = "admin" | "member";
@@ -22,22 +22,32 @@ export async function setSessionCookie(s: Omit<Session, "tenantId" | "userId">) 
   });
 }
 
-/** The session, or null if there is none, it's forged, or its copy has been deleted. */
+/**
+ * The session, or null if there is none, it's forged or expired, or its copy has been deleted.
+ * If the database can't be asked, this throws a BusyError: an outage is not a "no", and visitors
+ * mustn't be told their copy is gone when it isn't.
+ */
 export async function getSession(): Promise<Session | null> {
   const raw = (await cookies()).get(COOKIE)?.value;
   if (!raw) return null;
+  let p;
   try {
-    const { payload: p } = await jwtVerify(raw, key(), { algorithms: ["HS256"] });
-    const slot = p.slot === "b" ? "b" : "a";
-    const s = { sandbox: String(p.sb), a: String(p.a), b: String(p.b), slot, role: p.role === "member" ? "member" : "admin" } as const;
-    const tenantId = slot === "a" ? s.a : s.b;
-    const alive = await getPools().app.query("select fd.sandbox_alive($1, $2) as ok", [tenantId, s.sandbox]);
-    if (!alive.rows[0]?.ok) return null;
-    // Demo users from the seed: 1 is the company's admin, 2 a dispatcher.
-    return { ...s, tenantId, userId: s.role === "admin" ? 1 : 2 };
+    p = (await jwtVerify(raw, key(), { algorithms: ["HS256"] })).payload;
   } catch {
     return null;
   }
+  const slot = p.slot === "b" ? "b" : "a";
+  const s = { sandbox: String(p.sb), a: String(p.a), b: String(p.b), slot, role: p.role === "admin" ? "admin" : "member" } as const;
+  const tenantId = slot === "a" ? s.a : s.b;
+  let alive;
+  try {
+    alive = await getPools().app.query("select fd.sandbox_alive($1, $2) as ok", [tenantId, s.sandbox]);
+  } catch (e) {
+    throw asOutage(e);
+  }
+  if (!alive.rows[0]?.ok) return null;
+  // Demo users from the seed: 1 is the company's admin, 2 a dispatcher.
+  return { ...s, tenantId, userId: s.role === "admin" ? 1 : 2 };
 }
 
 export const actor = (s: Session) => `web:${s.role === "admin" ? "admin" : "dispatcher"}`;

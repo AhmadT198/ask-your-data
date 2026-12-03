@@ -14,7 +14,13 @@ export class AiUnavailable extends Error {
 
 export function isServiceError(e: unknown): boolean {
   if (e instanceof ModelFailure) return true;
-  if (APICallError.isInstance(e)) return e.statusCode === undefined || e.statusCode === 408 || e.statusCode === 429 || e.statusCode >= 500;
+  // 401/403: the key was revoked or the trial ended; 404: the model was withdrawn (free models come and go).
+  // None of those says anything about the question, so they move on like an outage does.
+  if (APICallError.isInstance(e)) {
+    // Google answers a bad key with 400 rather than 401.
+    if (e.statusCode === 400 && /API[_ ]?KEY[_ ]?INVALID|API key not valid/i.test(`${e.message} ${e.responseBody ?? ""}`)) return true;
+    return e.statusCode === undefined || [401, 403, 404, 408, 429].includes(e.statusCode) || e.statusCode >= 500;
+  }
   const name = (e as { name?: string })?.name ?? "";
   if (/^(AbortError|TimeoutError|AI_RetryError|AI_NoContentGeneratedError|AI_NoOutputGeneratedError|AI_ToolChoiceViolationError|AI_NoSuchToolError|AI_InvalidToolInputError|AI_InvalidResponseDataError|AI_JSONParseError|AI_TypeValidationError)$/.test(name)) return true;
   return /fetch failed|ECONNRESET|ETIMEDOUT|ENOTFOUND|Cannot connect/i.test(String((e as Error)?.message ?? ""));
