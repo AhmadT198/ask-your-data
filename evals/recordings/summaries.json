@@ -296,7 +296,7 @@
   "recordedAt": "2026-12-02T23:46:40.942Z"
  },
  "a:1211": {
-  "summary": "The kitchen sink and bathroom drain at Brightline Cafe are slow; technician Jess Nakamura found a cracked and partly collapsed trap that requires pulling out the unit for replacement. A quote of $770 for clearing the line and replacing the trap (including inlet valve) was provided, and the customer is considering it.",
+  "summary": "The kitchen sink and bathroom drain at Lighthouse Cafe are slow; technician Jess Nakamura found a cracked and partly collapsed trap that requires pulling out the unit for replacement. A quote of $770 for clearing the line and replacing the trap (including inlet valve) was provided, and the customer is considering it.",
   "nextStep": "Follow up with the customer for approval of the quote.",
   "suggestedStatus": "waiting_customer",
   "threadHash": "11947695ac2433a6",
@@ -1040,7 +1040,7 @@
   "recordedAt": "2026-12-02T23:59:06.291Z"
  },
  "b:5219": {
-  "summary": "The heat pump at Northwind Books is icing up and making a grinding noise, leaving the house cold. Dispatcher Mia Sorensen gathered details and scheduled technician Kirsten Vogel for a visit on Tuesday 17 November between 16:00 and 18:00, which the customer confirmed. The ticket currently stands with a booked visit awaiting the technician's arrival.",
+  "summary": "The heat pump at Weston Books is icing up and making a grinding noise, leaving the house cold. Dispatcher Mia Sorensen gathered details and scheduled technician Kirsten Vogel for a visit on Tuesday 17 November between 16:00 and 18:00, which the customer confirmed. The ticket currently stands with a booked visit awaiting the technician's arrival.",
   "nextStep": "Ring the customer before the visit",
   "suggestedStatus": null,
   "threadHash": "1e85ccc99587c1ca",

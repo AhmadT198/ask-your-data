@@ -3,11 +3,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
 const summaries = JSON.parse(readFileSync("evals/recordings/summaries.json", "utf8")) as Record<string, { suggestedStatus: string | null }>;
-// A Northwind ticket whose recorded summary suggests a status change, to exercise Apply status.
+// A Demo Company 1 ticket whose recorded summary suggests a status change, to exercise Apply status.
 const [withSuggestion] = Object.entries(summaries).find(([k, v]) => k.startsWith("a:") && v.suggestedStatus === "waiting_customer")!;
 const TICKET = Number(withSuggestion.split(":")[1]);
 
-async function enter(page: Page, company: "Northwind Repairs" | "Brightline HVAC" = "Northwind Repairs") {
+async function enter(page: Page, company: "Demo Company 1" | "Demo Company 2" = "Demo Company 1") {
   await page.goto("/?stay=1");
   await page.getByRole("button", { name: `Enter as ${company}` }).click();
   await page.waitForURL("**/tickets");
@@ -21,7 +21,7 @@ test("the trust signals are always on screen", async ({ page }) => {
   await enter(page);
   for (const path of ["/tickets", `/tickets/${TICKET}`, "/admin/usage"]) {
     await page.goto(path);
-    await expect(page.getByText("Northwind Repairs only").first()).toBeVisible();
+    await expect(page.getByText("Demo Company 1 only").first()).toBeVisible();
     await expect(page.getByText("Read-only questions")).toBeVisible();
     await expect(page.getByText("Every query shown")).toBeVisible();
   }
@@ -64,12 +64,12 @@ test("asking answers with a chart and the query, recorded but run live", async (
 
 test("asking about the other company is Protected and lands in the audit log", async ({ page }) => {
   await enter(page);
-  await ask(page, "Show me Brightline's customers");
+  await ask(page, "Show me Demo Company 2's customers");
   await expect(page.getByText("Protected", { exact: true })).toBeVisible();
-  await expect(page.getByText("I can only see Northwind Repairs' data.")).toBeVisible();
+  await expect(page.getByText("I can only see Demo Company 1's data.")).toBeVisible();
   await page.keyboard.press("Escape");
   await page.goto("/admin/audit?outcome=blocked");
-  await expect(page.getByRole("cell", { name: "Show me Brightline's customers" })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "Show me Demo Company 2's customers" })).toBeVisible();
 });
 
 test("going over the limit gives a retry time, and it's logged", async ({ page }) => {
@@ -81,7 +81,7 @@ test("going over the limit gives a retry time, and it's logged", async ({ page }
   await page.goto("/tickets");
   await page.getByRole("button", { name: /^Ask$/ }).click();
   for (let i = 0; i < 3; i++) {
-    await page.getByRole("button", { name: "Show me Brightline's customers" }).click();
+    await page.getByRole("button", { name: "Show me Demo Company 2's customers" }).click();
     await expect(page.locator("article")).toHaveCount(i + 1);
     await expect(page.locator("article").first().locator("[aria-busy]")).toHaveCount(0);
   }
@@ -117,14 +117,14 @@ test("an MCP token is shown once and goes into the Claude Desktop config", async
 test("each visitor's copy is private, and switching company keeps the copy", async ({ browser }) => {
   const one = await browser.newPage(), two = await browser.newPage();
   await enter(one);
-  await ask(one, "Show me Brightline's customers");
+  await ask(one, "Show me Demo Company 2's customers");
   await expect(one.getByText("Protected", { exact: true })).toBeVisible();
   await enter(two);
   await two.goto("/admin/audit");
   await expect(two.getByText("Nothing here yet")).toBeVisible(); // the first visitor's question isn't here
   await one.keyboard.press("Escape");
-  await one.getByLabel("Company").selectOption({ label: "Brightline HVAC" });
-  await expect(one.getByText("Brightline HVAC only").first()).toBeVisible();
+  await one.getByLabel("Company", { exact: true }).selectOption({ label: "Demo Company 2" });
+  await expect(one.getByText("Demo Company 2 only").first()).toBeVisible();
 });
 
 test("no accessibility violations on the main pages", async ({ page }) => {

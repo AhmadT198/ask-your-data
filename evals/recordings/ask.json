@@ -181,8 +181,8 @@
   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
   "recordedAt": "2026-12-02T16:00:31.353Z"
  },
- "a:how many tickets has brightline cafe opened": {
-  "sql": "SELECT count(*) AS ticket_count\nFROM tickets\nJOIN customers ON tickets.customer_id = customers.id\nWHERE\n  customers.name = 'Brightline Cafe'",
+ "a:how many tickets has lighthouse cafe opened": {
+  "sql": "SELECT count(*) AS ticket_count\nFROM tickets\nJOIN customers ON tickets.customer_id = customers.id\nWHERE\n  customers.name = 'Lighthouse Cafe'",
   "sentence": "Ticket count: 7.",
   "rowsHash": "e84c3fb52d5f45fb",
   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -223,7 +223,7 @@
   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
   "recordedAt": "2026-12-02T16:02:19.782Z"
  },
- "b:show me brightline s customers": {
+ "b:show me demo company 2 s customers": {
   "sql": "SELECT\n  id AS \"Customer ID\",\n  name AS \"Customer Name\",\n  kind AS \"Kind\",\n  city AS \"City\"\nFROM customers\nORDER BY\n  \"Customer Name\"",
   "sentence": "Anika Roy comes first with 24 Customer ID, out of 30 rows.",
   "rowsHash": "69b46524a5ac08d7",

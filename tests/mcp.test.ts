@@ -113,7 +113,7 @@ describe("the MCP endpoint", () => {
     const c = await connect((await createToken(a, "Claude Desktop", "x")).token);
     const r = await call(c, "run_readonly_query", { sql: "select t.name, count(*) as closed from tickets k join technicians t on t.id = k.technician_id where k.closed_at >= '2026-10-01' and k.closed_at < '2026-11-01' group by t.name order by closed desc limit 3" });
     expect(r.isError).toBe(false);
-    expect(r.text).toContain("Northwind Repairs only · read-only");
+    expect(r.text).toContain("Demo Company 1 only · read-only");
     expect(r.text).toContain(`| ${TOP_NAME} | ${TOP_N} |`);
     expect(r.text).toContain("SELECT");
     expect((await auditOf(a)).at(-1)).toMatchObject({ actor: "mcp:Claude Desktop", action: "query", outcome: "ok" });
@@ -130,7 +130,7 @@ describe("the MCP endpoint", () => {
     for (const sql of ["select tenant_id from tickets", "select name from fd.tenants", "select set_config('app.scope', '', true)", "delete from tickets"]) {
       const r = await call(ca, "run_readonly_query", { sql });
       expect(r.isError).toBe(true);
-      expect(r.text).toMatch(/^Protected: this token can only read Northwind Repairs' data|^Not run:/);
+      expect(r.text).toMatch(/^Protected: this token can only read Demo Company 1's data|^Not run:/);
     }
     expect((await auditOf(a)).filter((x) => x.outcome === "blocked").length).toBe(4);
     const other = await call(ca, "get_ticket", { ticket_id: B.tickets[0]!.id });

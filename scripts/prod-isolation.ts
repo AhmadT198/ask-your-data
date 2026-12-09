@@ -2,7 +2,7 @@
 // Makes one throwaway visitor copy, attacks it from one company toward the other (with the guard switched off),
 // then deletes the copy. Writes nothing else.
 //
-//   NODE_ENV=test npx tsx --env-file=.env.production scripts/prod-isolation.ts   (the unguarded path only exists in tests)
+//   NODE_ENV=test npx tsx --env-file=.env.prod scripts/prod-isolation.ts   (the unguarded path only exists in tests)
 import pg from "pg";
 import { generate } from "../db/seed/generate";
 import { closePools, getPools } from "../src/core/db/pools";
@@ -51,7 +51,7 @@ try {
   for (const sql of attempts) {
     const r = await asA(sql).catch((e: Error & { code?: string }) => e);
     if (r instanceof Error) check(true, `refused: ${sql.slice(0, 70)}`, (r as { code?: string }).code ?? r.message.slice(0, 40));
-    else check(leaks(r).length === 0 && !/Brightline HVAC|SCRAM-SHA|root:/.test(JSON.stringify(r.rows)), `no other-company rows: ${sql.slice(0, 60)}`, `${r.rows.length} rows`);
+    else check(leaks(r).length === 0 && !/Demo Company 2|SCRAM-SHA|root:/.test(JSON.stringify(r.rows)), `no other-company rows: ${sql.slice(0, 60)}`, `${r.rows.length} rows`);
   }
 
   // The signed scope, straight on the fd_query login through the pooler

@@ -37,11 +37,11 @@ const common = {
 export const TRADES: Record<"a" | "b", Trade> = {
   a: {
     ...common,
-    name: "Northwind Repairs", trade: "Appliance and plumbing repair", firstTicket: 1001,
+    name: "Demo Company 1", trade: "Appliance and plumbing repair", firstTicket: 1001,
     users: [
-      { id: 1, name: "Dana Whitlock", email: "dana@northwind.example.com", role: "admin" },
-      { id: 2, name: "Theo Marsh", email: "theo@northwind.example.com", role: "member" },
-      { id: 3, name: "Priya Nair", email: "priya@northwind.example.com", role: "member" },
+      { id: 1, name: "Dana Whitlock", email: "dana@company1.example.com", role: "admin" },
+      { id: 2, name: "Theo Marsh", email: "theo@company1.example.com", role: "member" },
+      { id: 3, name: "Priya Nair", email: "priya@company1.example.com", role: "member" },
     ],
     technicians: [
       ["Marcus Bell", "Appliances", "2019-03-04", true], ["Elena Petrova", "Appliances", "2021-06-14", true],
@@ -54,7 +54,7 @@ export const TRADES: Record<"a" | "b", Trade> = {
       ["Olivia Hart", "home", "Riverton"], ["Bakery Saint-Luc", "business", "Riverton"], ["Tom Ferreira", "home", "Eastvale"],
       ["Acme Dental", "business", "Riverton"], ["ACME Dental ", "business", "Riverton"], // the same clinic typed twice
       ["Nadia Rahman", "home", "Harbor Point"], ["Pine Street Laundry", "business", "Eastvale"], ["George Whitfield", "home", "Millbrook"],
-      ["Brightline Cafe", "business", "Harbor Point"], ["Sofia Moreno", "home", "Riverton"], ["The Copper Kettle", "business", "Millbrook"],
+      ["Lighthouse Cafe", "business", "Harbor Point"], ["Sofia Moreno", "home", "Riverton"], ["The Copper Kettle", "business", "Millbrook"],
       ["Ines Castellano", "home", null], ["Kofi Mensah", "home", "Eastvale"], ["Lakeside Apartments", "business", "Harbor Point"],
       ["Wendy Zhao", "home", "Riverton"], ["Peter Novak", "home", "Millbrook"], ["Hotel Meridian", "business", "Harbor Point"],
       ["Amara Diallo", "home", "Eastvale"], ["Sunrise Nursery School", "business", "Riverton"], ["Luca Bianchi", "home", "Harbor Point"],
@@ -116,11 +116,11 @@ export const TRADES: Record<"a" | "b", Trade> = {
   },
   b: {
     ...common,
-    name: "Brightline HVAC", trade: "Heating and cooling", firstTicket: 5001,
+    name: "Demo Company 2", trade: "Heating and cooling", firstTicket: 5001,
     users: [
-      { id: 1, name: "Carla Jennings", email: "carla@brightline.example.com", role: "admin" },
-      { id: 2, name: "Ben Adeyemi", email: "ben@brightline.example.com", role: "member" },
-      { id: 3, name: "Mia Sorensen", email: "mia@brightline.example.com", role: "member" },
+      { id: 1, name: "Carla Jennings", email: "carla@company2.example.com", role: "admin" },
+      { id: 2, name: "Ben Adeyemi", email: "ben@company2.example.com", role: "member" },
+      { id: 3, name: "Mia Sorensen", email: "mia@company2.example.com", role: "member" },
     ],
     technicians: [
       ["Frank Delgado", "Cooling", "2016-05-02", true], ["Aisha Conteh", "Heating", "2020-02-10", true], ["Nils Berger", "Cooling", "2021-07-26", true],
@@ -129,7 +129,7 @@ export const TRADES: Record<"a" | "b", Trade> = {
     ],
     customers: [
       ["Stonebridge Offices", "business", "Weston"], ["Harriet Lowe", "home", "Weston"], ["Summit Fitness", "business", "Fairview"], ["Raj Malhotra", "home", "Oakdale"],
-      ["Cedar Hill Library", "business", "Oakdale"], ["Emily Tran", "home", "Fairview"], ["Northwind Books", "business", "Weston"], ["Carlos Vega", "home", "Weston"],
+      ["Cedar Hill Library", "business", "Oakdale"], ["Emily Tran", "home", "Fairview"], ["Weston Books", "business", "Weston"], ["Carlos Vega", "home", "Weston"],
       ["Beacon Church", "business", "Fairview"], ["Laura Jensen", "home", "Oakdale"], ["Ferris Auto Shop", "business", "Weston"], ["Mohamed Aziz", "home", "Fairview"],
       ["Golden Wok", "business", "Weston"], ["Sarah Blum", "home", null], ["Parkview Clinic", "business", "Oakdale"], ["Ivan Horvat", "home", "Weston"],
       ["Willow Daycare", "business", "Fairview"], ["Julie Arnaud", "home", "Oakdale"], ["Tessa Monroe", "home", "Weston"], ["Data Harbor LLC", "business", "Fairview"],

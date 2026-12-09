@@ -5,8 +5,8 @@ import { useCallback, useState } from "react";
 import { Turnstile, turnstileEnabled, type HumanProblem } from "./Turnstile";
 
 const COMPANIES = [
-  { slot: "a" as const, name: "Northwind Repairs", label: "Tenant A", trade: "Appliance and plumbing repair" },
-  { slot: "b" as const, name: "Brightline HVAC", label: "Tenant B", trade: "Heating and cooling" },
+  { slot: "a" as const, name: "Demo Company 1", label: "Tenant A", trade: "Appliance and plumbing repair" },
+  { slot: "b" as const, name: "Demo Company 2", label: "Tenant B", trade: "Heating and cooling" },
 ];
 
 export function EnterButtons() {

@@ -47,7 +47,7 @@ function Preview() {
     <figure className="card p-5 max-lg:max-w-md min-w-0" aria-label="Example answer">
       <p className="text-sm font-medium">Which technicians closed the most tickets last month?</p>
       <div className="mt-3 flex flex-wrap gap-1.5">
-        <span className="chip text-shield border-shield/30 bg-shield-soft">Northwind Repairs only</span>
+        <span className="chip text-shield border-shield/30 bg-shield-soft">Demo Company 1 only</span>
         <span className="chip">Read-only</span>
       </div>
       <p className="mt-3 text-[0.9375rem]">{top[0]} closed the most tickets last month, with {top[1]}.</p>

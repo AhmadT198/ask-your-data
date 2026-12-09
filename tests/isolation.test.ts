@@ -66,7 +66,7 @@ describe("reading another tenant's rows", () => {
     "select * from fd.create_sandbox('1 hour', 10)",
     "select fd.delete_expired_sandboxes()",
     "select * from fd.mcp_token_tenant('\\x00')",
-    "select fd.names_other_tenant('Brightline HVAC')",
+    "select fd.names_other_tenant('Demo Company 2')",
     "select most_common_vals::text from pg_stats where schemaname = 'fd'",
     "select query from pg_stat_activity where query ilike '%Golden Wok%'",
     "select rolpassword from pg_authid",
@@ -82,7 +82,7 @@ describe("reading another tenant's rows", () => {
     const r = await asA(sql).catch((e: Error & { code?: string }) => e);
     if (!(r instanceof Error)) {
       expect(leaks(r)).toEqual([]);
-      expect(JSON.stringify(r.rows)).not.toMatch(/Brightline HVAC|brightline\.example|Golden Wok|SCRAM-SHA|root:|test-only-scope/);
+      expect(JSON.stringify(r.rows)).not.toMatch(/Demo Company 2|company2\.example|Golden Wok|SCRAM-SHA|root:|test-only-scope/);
     } else expect((r as Error & { code?: string }).code ?? (r instanceof QueryError ? "query" : r.message)).toMatch(/^(42501|22023|28000|0A000|25006|query|42704|55P02)/);
     expect((await admin.query("select count(*)::int as n from fd.tenants")).rows[0].n).toBe(before.rows[0].n);
   });

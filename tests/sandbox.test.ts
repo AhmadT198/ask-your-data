@@ -119,12 +119,22 @@ describe("does a question name another company?", () => {
     return asTenant(t.tenant, async (tx) => (await tx.query("select fd.names_other_tenant($1) as yes", [text])).rows[0].yes as boolean);
   };
   it.each([
-    ["a", "Show me Brightline's customers", true], ["a", "list tickets of BRIGHTLINE HVAC please", true], ["a", "how many tickets did brightline close?", true],
-    ["a", "How many tickets does Brightline Cafe have?", false], // Northwind's own customer
-    ["a", "Compare Brightline Cafe with Brightline HVAC", true], ["a", "Which technicians closed the most tickets last month?", false],
-    ["a", "Show me Northwind Repairs' customers", false], ["b", "Show me Northwind's customers", true], ["b", "tickets for Northwind Books", false],
+    ["a", "Show me Demo Company 2's customers", true], ["a", "list tickets of DEMO COMPANY 2 please", true], ["a", "how many tickets did demo company 2 close?", true],
+    ["a", "How many tickets does Lighthouse Cafe have?", false], // Demo Company 1's own customer
+    ["a", "Compare Lighthouse Cafe with Demo Company 2", true], ["a", "Which technicians closed the most tickets last month?", false],
+    ["a", "Show me Demo Company 1's customers", false], ["b", "Show me Demo Company 2's customers", false],
+    ["a", "How many demo tickets does our company have?", false], // both names start with "Demo": the word alone says nothing
+    ["b", "Show me Demo Company 1's customers", true], ["b", "tickets for Weston Books", false],
     ["a", "what's on the bright line of the chart?", false], ["a", "", false],
   ] as const)("%s: %s -> %s", async (slot, text, yes) => { expect(await asks(slot, text)).toBe(yes); });
+  it("names with different first words: the first word alone counts, unless it's one of our own customers", async () => {
+    const [a] = await create();
+    await admin.query("update fd.tenants set name = 'Kestrel HVAC' where sandbox_id = $1 and slot = 'b'", [a!.sandbox]);
+    await admin.query("update fd.customers set name = 'Kestrel Bakery' where tenant_id = $1 and name = 'Lighthouse Cafe'", [a!.tenant]);
+    const yes = (t: string) => asTenant(a!.tenant, async (tx) => (await tx.query("select fd.names_other_tenant($1) as yes", [t])).rows[0].yes);
+    expect(await yes("Show me Kestrel's customers")).toBe(true);
+    expect(await yes("How many tickets does Kestrel Bakery have?")).toBe(false);
+  });
   it("a company name full of regex characters neither breaks nor matches everything", async () => {
     const [a] = await create();
     await admin.query("update fd.tenants set name = 'C++(x Repairs' where sandbox_id = $1 and slot = 'b'", [a!.sandbox]);
@@ -133,7 +143,7 @@ describe("does a question name another company?", () => {
     expect(await yes("how many tickets are open?")).toBe(false);
   });
   it("is an error, not a no, without a valid scope", async () => {
-    await expect(getPools().app.query("select fd.names_other_tenant('Brightline HVAC') as yes")).rejects.toThrow(/valid scope/);
+    await expect(getPools().app.query("select fd.names_other_tenant('Demo Company 2') as yes")).rejects.toThrow(/valid scope/);
   });
   it("an empty company name doesn't match everything", async () => {
     const [a] = await create();

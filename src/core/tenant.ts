@@ -10,5 +10,5 @@ export async function company(tenantId: string): Promise<Company & { perMinute: 
   return { id: row.id, name: row.name, slot: row.slot, perMinute: row.asks_per_minute, perDay: row.asks_per_day };
 }
 
-/** "Northwind Repairs'" and "Brightline HVAC's" */
+/** "Demo Company 1's" and "Demo Company 2's" */
 export const possessive = (name: string) => (/s$/i.test(name) ? `${name}'` : `${name}'s`);

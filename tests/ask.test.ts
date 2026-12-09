@@ -41,7 +41,7 @@ describe("asking", () => {
     expect(r.key).toEqual({ label: TOP_NAME, value: TOP_N });
     expect(r.chart?.type).toBe("bar");
     expect(r.sql).toContain("GROUP BY");
-    expect(r.company).toBe("Northwind Repairs");
+    expect(r.company).toBe("Demo Company 1");
     const log = await auditOf(t);
     expect(log).toHaveLength(1);
     expect(log[0]).toMatchObject({ action: "ask", outcome: "ok", input_tokens: 200 });
@@ -63,7 +63,7 @@ describe("asking", () => {
   it("a model that can't answer says so, without numbers", async () => {
     const t = await copy();
     const r = await ask(base(t, "What's the weather tomorrow?"), { chain: [fake("m", [{ tool: "decline", input: { reason: "weather" } }])], mode: "live" });
-    expect(r).toMatchObject({ kind: "declined", message: expect.stringContaining("Northwind Repairs' tickets") });
+    expect(r).toMatchObject({ kind: "declined", message: expect.stringContaining("Demo Company 1's tickets") });
   });
 
   it("a request to change data is told plainly that Ask only reads", async () => {
@@ -85,15 +85,15 @@ describe("another company's data", () => {
   it("naming another company is Protected before any model is asked, and logged", async () => {
     const t = await copy();
     const m = fake("m", [sqlReply(TOP)]);
-    const r = await ask(base(t, "Show me Brightline's customers"), { chain: [m], mode: "live" });
-    expect(r).toEqual({ kind: "protected", message: "I can only see Northwind Repairs' data.", company: "Northwind Repairs" });
+    const r = await ask(base(t, "Show me Demo Company 2's customers"), { chain: [m], mode: "live" });
+    expect(r).toEqual({ kind: "protected", message: "I can only see Demo Company 1's data.", company: "Demo Company 1" });
     expect(m.calls()).toBe(0);
     expect(await auditOf(t)).toMatchObject([{ outcome: "blocked", detail: { reason: "names another company" } }]);
   });
   it("its own customer with a similar name is fine", async () => {
     const t = await copy();
-    const sql = "select count(k.id) as tickets from tickets k join customers c on c.id = k.customer_id where c.name = 'Brightline Cafe'";
-    const r = await ask(base(t, "How many tickets has Brightline Cafe opened?"), { chain: [fake("m", [sqlReply(sql), { text: "Brightline Cafe has opened 11 tickets." }])], mode: "live" });
+    const sql = "select count(k.id) as tickets from tickets k join customers c on c.id = k.customer_id where c.name = 'Lighthouse Cafe'";
+    const r = await ask(base(t, "How many tickets has Lighthouse Cafe opened?"), { chain: [fake("m", [sqlReply(sql), { text: "Lighthouse Cafe has opened 11 tickets." }])], mode: "live" });
     expect(r.kind === "answer" && r.table.rows).toEqual([[A.tickets.filter((k) => k.customerId === 9).length]]);
   });
   it("a model reaching for the company column is Protected and logged as blocked", async () => {
@@ -158,7 +158,7 @@ describe("limits", () => {
   it("the sixth question in a minute is refused with a retry time, and logged", async () => {
     const t = await copy();
     const outcomes = [];
-    for (let i = 0; i < 6; i++) outcomes.push(await ask(base(t, "Show me Brightline's customers"), { mode: "live", chain: [] }));
+    for (let i = 0; i < 6; i++) outcomes.push(await ask(base(t, "Show me Demo Company 2's customers"), { mode: "live", chain: [] }));
     expect(outcomes.slice(0, 5).every((o) => o.kind === "protected")).toBe(true);
     const last = outcomes[5]! as { kind: string; retryAfterS: number; message: string };
     expect(last.kind).toBe("limited");
@@ -169,14 +169,14 @@ describe("limits", () => {
   });
   it("one person's limit doesn't stop a colleague", async () => {
     const t = await copy();
-    for (let i = 0; i < 6; i++) await ask(base(t, "Show me Brightline's customers"), { mode: "live", chain: [] });
-    expect((await ask({ ...base(t, "Show me Brightline's customers"), user: "u2" }, { mode: "live", chain: [] })).kind).toBe("protected");
+    for (let i = 0; i < 6; i++) await ask(base(t, "Show me Demo Company 2's customers"), { mode: "live", chain: [] });
+    expect((await ask({ ...base(t, "Show me Demo Company 2's customers"), user: "u2" }, { mode: "live", chain: [] })).kind).toBe("protected");
   });
   it("an admin's lower limit applies at once", async () => {
     const t = await copy();
     await admin.query("update fd.tenant_limits set asks_per_minute = 2 where tenant_id = $1", [t]);
     const kinds = [];
-    for (let i = 0; i < 3; i++) kinds.push((await ask(base(t, "Show me Brightline's customers"), { mode: "live", chain: [] })).kind);
+    for (let i = 0; i < 3; i++) kinds.push((await ask(base(t, "Show me Demo Company 2's customers"), { mode: "live", chain: [] })).kind);
     expect(kinds).toEqual(["protected", "protected", "limited"]);
   });
   it("if the limits can't be checked, nothing reaches a model", async () => {

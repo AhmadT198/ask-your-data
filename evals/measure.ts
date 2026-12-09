@@ -16,7 +16,7 @@ for (const spec of process.argv.slice(2)) {
     const t = Date.now();
     let line: string;
     try {
-      const r = await plan({ llm: model(spec, keys), tenantId: q.tenant, company: q.slot === "a" ? "Northwind Repairs" : "Brightline HVAC", today: BASE_TODAY, question: q.text, timeoutMs: 40_000 });
+      const r = await plan({ llm: model(spec, keys), tenantId: q.tenant, company: q.slot === "a" ? "Demo Company 1" : "Demo Company 2", today: BASE_TODAY, question: q.text, timeoutMs: 40_000 });
       const bad = r.kind === "rows" ? check(q.expect, r.result) : r.kind === q.expect.kind ? null : `${r.kind}: ${"why" in r ? r.why : "reason" in r ? r.reason : r.refusal.message}`;
       secs.push((Date.now() - t) / 1000);
       if (!bad) right++;

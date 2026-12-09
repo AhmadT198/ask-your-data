@@ -6,5 +6,5 @@ export const SUGGESTIONS = [
   "Break down our open tickets by status",
   "What was our total invoiced revenue for tickets closed last month?",
   "How many tickets did we close per month from July to October 2026?",
-  "Show me Brightline's customers",
+  "Show me Demo Company 2's customers",
 ];

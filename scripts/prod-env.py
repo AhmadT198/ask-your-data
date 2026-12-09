@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds .env.production (gitignored) without printing any secret.
+"""Builds .env.prod (gitignored) without printing any secret. Not .env.production: Next.js loads that one on every local build.
 
 1st run: fresh secrets, Upstash copied from Ops Agent (shared database, own REDIS_PREFIX), and a blank
 DATABASE_URL_ADMIN for you to fill in with the Supabase *session pooler* string (port 5432).
@@ -8,7 +8,7 @@ import os, re, secrets, sys
 from urllib.parse import urlsplit, urlunsplit, quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROD = os.path.join(ROOT, ".env.production")
+PROD = os.path.join(ROOT, ".env.prod")
 OPS = os.path.expanduser("~/antigravity-demos/ops-agent/.env")
 
 def read(path):
@@ -52,5 +52,5 @@ if admin and not env.get("DATABASE_URL_APP"):
 with open(PROD, "w") as f:
     for k, v in env.items(): f.write(f"{k}={v}\n")
 os.chmod(PROD, 0o600)
-print("wrote .env.production; filled:", ", ".join(k for k, v in env.items() if v))
+print("wrote .env.prod; filled:", ", ".join(k for k, v in env.items() if v))
 print("still empty:", ", ".join(k for k, v in env.items() if not v) or "nothing")
