@@ -123,7 +123,7 @@ Claude Desktop ─MCP───┘   src/app/api/*   src/core├─ SQL guard ─
 - **Ops:**
   - `scripts/prod-env.py` builds `.env.prod` (renamed from `.env.production` on 2026-12-09, see risk 2);
   - `scripts/prod-isolation.ts` runs the isolation attacks through the real Supabase pooler;
-  - `db/migrate.ts` and `db/seed.ts`.
+  - `db/migrate.ts` and `db/seed.ts`. `migrate.ts` re-sets a login's password only if that login fails, or with `--set-passwords`: re-setting a working one made Supabase's pooler refuse it for minutes (2026-12-09).
 
 ---
 

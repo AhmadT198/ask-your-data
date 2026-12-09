@@ -1,5 +1,7 @@
-// Applies db/migrations/*.sql in order, once each, then sets the two logins' passwords and the scope key
-// from the environment. Runs as the admin login; nothing else in the project uses it.
+// Applies db/migrations/*.sql in order, once each, then sets the scope key and any of the two logins'
+// passwords that don't work yet, from the environment. Runs as the admin login; nothing else in the project uses it.
+//   pnpm db:migrate                      normal run
+//   pnpm db:migrate -- --set-passwords   also re-set passwords that already work
 import { createHash, createHmac, pbkdf2Sync, randomBytes } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -55,13 +57,50 @@ export async function migrate(admin: pg.Client, log: (m: string) => void = () =>
   return warnings;
 }
 
+/** Sets both passwords and the scope key unconditionally (a fresh database, as in the tests). */
 export async function setSecrets(admin: pg.Client, v: { app: string; query: string; scope: string }) {
-  const key = Buffer.from(v.scope, "utf8");
-  if (key.length < 32 || key.length > 64) throw new Error("SCOPE_SECRET must be 32 to 64 bytes");
+  await setScopeKey(admin, v.scope);
   for (const [role, password] of [["fd_app", v.app], ["fd_query", v.query]] as const) {
     if (!password) throw new Error(`the connection string for ${role} has no password`);
     await admin.query(`alter role ${role} password ${pg.escapeLiteral(scramVerifier(password))}`);
   }
+}
+
+/** Whether this connection string logs in now. Only a refused password counts as "no"; any other error is thrown. */
+export async function loginWorks(url: string): Promise<boolean> {
+  const c = new pg.Client(pgConfig(url));
+  try {
+    await c.connect();
+    await c.query("select 1");
+    return true;
+  } catch (e) {
+    if ((e as { code?: string }).code === "28P01") return false;
+    throw e;
+  } finally {
+    await c.end().catch(() => {});
+  }
+}
+
+type Role = "fd_app" | "fd_query";
+/** Sets the passwords of the logins that don't work yet (or of both, with force). Returns the roles it set.
+ *  Re-setting a working password gives it a new salt, and Supabase's pooler then refused that login for
+ *  minutes (2026-12-09), so a normal run leaves working passwords alone. */
+export async function syncPasswords(admin: pg.Client, urls: Record<Role, string>, o: { force?: boolean } = {}): Promise<Role[]> {
+  const roles: Role[] = [];
+  for (const role of ["fd_app", "fd_query"] as const) {
+    if (o.force || !(await loginWorks(urls[role]))) roles.push(role);
+  }
+  for (const role of roles) {
+    const password = passwordOf(urls[role]);
+    if (!password) throw new Error(`the connection string for ${role} has no password`);
+    await admin.query(`alter role ${role} password ${pg.escapeLiteral(scramVerifier(password))}`);
+  }
+  return roles;
+}
+
+export async function setScopeKey(admin: pg.Client, scope: string) {
+  const key = Buffer.from(scope, "utf8");
+  if (key.length < 32 || key.length > 64) throw new Error("SCOPE_SECRET must be 32 to 64 bytes");
   await admin.query("insert into fd_private.scope_key (key) values ($1) on conflict (only_row) do update set key = excluded.key", [key]);
 }
 
@@ -70,9 +109,12 @@ if (process.argv[1] === import.meta.filename) {
   await admin.connect();
   try {
     const warnings = await migrate(admin, console.log);
-    await setSecrets(admin, {
-      app: passwordOf(need("DATABASE_URL_APP")), query: passwordOf(need("DATABASE_URL_QUERY")), scope: need("SCOPE_SECRET"),
-    });
+    // --set-passwords: re-set both even if they work (after changing them in the env). Expect the pooler to
+    // refuse the logins for a few minutes afterwards.
+    const set = await syncPasswords(admin, { fd_app: need("DATABASE_URL_APP"), fd_query: need("DATABASE_URL_QUERY") },
+      { force: process.argv.includes("--set-passwords") });
+    console.log(set.length ? `passwords set: ${set.join(", ")}` : "passwords already work; left unchanged");
+    await setScopeKey(admin, need("SCOPE_SECRET"));
     for (const w of warnings) console.warn(`WARNING: ${w}`);
     console.log(warnings.length ? "database is up to date, with the warnings above" : "database is up to date");
   } finally {
