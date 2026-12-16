@@ -66,6 +66,17 @@ describe("outages versus answers", () => {
   });
 });
 
+describe("health check", () => {
+  it("answers with a real database query and no secret", async () => {
+    const { GET } = await import("@/app/api/health/route");
+    try {
+      const res = await GET();
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ ok: true });
+    } finally { await (await import("@/core/db/pools")).closePools(); }
+  });
+});
+
 describe("daily cleanup cron", () => {
   it("runs only with the cron secret", async () => {
     const { vi } = await import("vitest");
