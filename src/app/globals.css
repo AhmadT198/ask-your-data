@@ -107,6 +107,7 @@ html {
   scroll-padding-top: 4.5rem;
   color-scheme: light dark; /* native pickers and lists follow the theme too */
   background: var(--bg);
+  overscroll-behavior-y: none; /* scrolling past the top or bottom must not pull the page off its background */
   color: var(--text);
   -webkit-font-smoothing: antialiased;
 }

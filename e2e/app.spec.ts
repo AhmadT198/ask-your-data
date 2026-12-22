@@ -275,3 +275,10 @@ test("the price list: its suggestions say so, the answer names the file, and Dat
   await expect(page.getByRole("heading", { name: "price-list.xlsx" })).toBeVisible();
   await expect(page.getByText("24 rows")).toBeVisible();
 });
+
+test("scrolling past the top doesn't pull the page away and show a blank strip", async ({ page }) => {
+  for (const path of ["/?stay=1", "/ask"]) {
+    if (path === "/ask") await enter(page); else await page.goto(path);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overscrollBehaviorY), path).toBe("none");
+  }
+});
