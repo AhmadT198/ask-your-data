@@ -12,7 +12,8 @@ export function check(expect: Expect, r: QueryResult): string | null {
     if (r.rows.length !== 1) return `expected one row, got ${r.rows.length}`;
     return r.rows[0]!.some((v) => same(v, expect.value, expect.tolerance ?? 0)) ? null : `expected ${expect.value}, got ${JSON.stringify(r.rows[0])}`;
   }
-  if (expect.kind === "labels") {
+  if (expect.kind === "exactly" && r.rows.length !== expect.values.length) return `expected ${expect.values.length} rows, got ${r.rows.length}`;
+  if (expect.kind === "labels" || expect.kind === "exactly") {
     const missing = expect.values.filter((l) => !r.rows.some((row) => hasLabel(row, l)));
     if (missing.length) return `missing ${missing.join(", ")}`;
     return null;
@@ -29,6 +30,10 @@ export function check(expect: Expect, r: QueryResult): string | null {
   for (const [label, value] of expect.rows) {
     const row = r.rows.find((x) => hasLabel(x, label));
     if (!row || !row.some((v) => same(v, value, tol))) return `expected ${label} ${value}, got ${JSON.stringify(row)}`;
+  }
+  for (const [label, value] of expect.also ?? []) {
+    const row = r.rows.find((x) => hasLabel(x, label));
+    if (!row?.some((v) => same(v, value, tol))) return `expected ${label} to have ${value} too, got ${JSON.stringify(row)}`;
   }
   // Extra rows are fine only when they say zero or "unknown" (a technician without open tickets, a null city)
   const extra = r.rows.filter((row) => !expect.rows.some(([l]) => hasLabel(row, l)) && !row.some((v) => v === 0) && !row.some((v) => v === null || /^(unknown|none|no )/i.test(String(v))));

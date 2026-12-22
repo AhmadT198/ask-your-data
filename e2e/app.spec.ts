@@ -7,7 +7,10 @@ const summaries = JSON.parse(readFileSync("evals/recordings/summaries.json", "ut
 const [withSuggestion] = Object.entries(summaries).find(([k, v]) => k.startsWith("a:") && v.suggestedStatus === "waiting_customer")!;
 const TICKET = Number(withSuggestion.split(":")[1]);
 
+let visitors = 0;
 async function enter(page: Page) {
+  // Each visitor comes from their own address: the app allows 20 new copies an hour from one, and there are more tests than that.
+  await page.setExtraHTTPHeaders({ "x-real-ip": `198.51.100.${++visitors}` });
   await page.goto("/?stay=1");
   await page.getByRole("button", { name: "Try the demo" }).click();
   await page.waitForURL("**/ask");
@@ -112,6 +115,9 @@ test("going over the limit gives a retry time, and it's logged", async ({ page }
   await page.getByLabel("Questions per person per minute").fill("2");
   await page.getByRole("button", { name: "Save limits" }).click();
   await expect(page.getByText("Limits saved")).toBeVisible();
+  // The limiter counts by the clock minute and only estimates across its edge, where a third question can slip through.
+  const left = 60_000 - (Date.now() % 60_000);
+  if (left < 10_000) await page.waitForTimeout(left + 500);
   for (let i = 0; i < 3; i++) {
     await ask(page, "How many tickets are open right now?");
     await expect(page.locator("article")).toHaveCount(i + 1);
@@ -236,7 +242,7 @@ test("each visitor's copy is private", async ({ browser }) => {
 
 test("no accessibility violations on the main pages", async ({ page }) => {
   await enter(page);
-  for (const scheme of ["light", "dark"] as const) for (const path of ["/?stay=1", "/ask", "/tickets", `/tickets/${TICKET}`, "/admin/usage", "/admin/audit", "/admin/limits", "/admin/mcp"]) {
+  for (const scheme of ["light", "dark"] as const) for (const path of ["/?stay=1", "/ask", "/tickets", `/tickets/${TICKET}`, "/admin/usage", "/admin/sources", "/admin/audit", "/admin/limits", "/admin/mcp"]) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto(path);
     if (path === "/ask" && scheme === "light") await ask(page, "Break down our open tickets by status"); // kept for the dark round
@@ -249,8 +255,23 @@ test("no accessibility violations on the main pages", async ({ page }) => {
 test("every main page fits a 320 px screen without sideways scrolling", async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
   await enter(page);
-  for (const path of ["/?stay=1", "/ask", "/tickets", `/tickets/${TICKET}`, "/admin/usage", "/admin/audit", "/admin/limits", "/admin/mcp"]) {
+  for (const path of ["/?stay=1", "/ask", "/tickets", `/tickets/${TICKET}`, "/admin/usage", "/admin/sources", "/admin/audit", "/admin/limits", "/admin/mcp"]) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(320);
   }
+});
+
+test("the price list: its suggestions say so, the answer names the file, and Data sources lists it", async ({ page }) => {
+  await enter(page);
+  const q = page.getByRole("button", { name: /5 most expensive parts in our price list/ });
+  await expect(q).toContainText("Uses the Excel price list");
+  await q.click();
+  await expect(page.getByText("From: price-list.xlsx (Excel)")).toBeVisible();
+  await expect(page.getByText("Refrigerator compressor").first()).toBeVisible();
+  await ask(page, "How many open tickets do we have per category, and what is the hourly labour rate for each?");
+  await expect(page.getByText("From: company database + price-list.xlsx (Excel)")).toBeVisible();
+  await expect(page.getByRole("row", { name: "Water heater 12 98" })).toBeVisible(); // the rate was asked for too: no click needed
+  await page.goto("/admin/sources");
+  await expect(page.getByRole("heading", { name: "price-list.xlsx" })).toBeVisible();
+  await expect(page.getByText("24 rows")).toBeVisible();
 });

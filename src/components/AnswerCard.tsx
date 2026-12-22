@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Clock, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
+import { chartHidesNumbers } from "@/core/ask/answer";
 import type { AskOutcome } from "@/core/ask/ask";
 import { Chip } from "./Badges";
 import { Chart } from "./Chart";
@@ -42,7 +43,7 @@ function body(o: AskOutcome, company: string, at: number, fresh: boolean) {
 
 function Answer({ o, fresh }: { o: Extract<AskOutcome, { kind: "answer" }>; fresh: boolean }) {
   const [showSql, setShowSql] = useState(false);
-  const [showTable, setShowTable] = useState(!o.chart); // with no chart, the rows are the answer
+  const [showTable, setShowTable] = useState(!o.chart || chartHidesNumbers(o.table)); // the rows are the answer, or part of it
   return (
     <div>
       <h2 className="font-display text-xl sm:text-[1.625rem] font-bold leading-tight max-w-[34ch] [overflow-wrap:anywhere]">{o.sentence}</h2>
@@ -50,6 +51,7 @@ function Answer({ o, fresh }: { o: Extract<AskOutcome, { kind: "answer" }>; fres
       <div className="flex flex-wrap gap-1.5 mt-5">
         <Chip>Read-only</Chip>
         <Chip tone={o.source === "recorded" ? "warn" : "neutral"}>{o.source === "recorded" ? "Recorded answer, live query" : "Live answer"}</Chip>
+        {o.from && <Chip>From: {o.from}</Chip>}
       </div>
       <div className="mt-2 flex flex-wrap gap-1 -ml-3">
         <button className="btn btn-quiet !px-3" aria-expanded={showSql} onClick={() => setShowSql((v) => !v)}>

@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to answer question: \"What will the weather be in Riverton tomorrow?\" The data source is Demo Company 1, a field service company, with tables tickets, customers, technicians, ticket_messages. No weather data. So we cannot answer from this data. According to rules, if these tables can't answer the question, call decline. So we should decline with reason: no weather data."
+       "text": "The user asks: \"What will the weather be in Riverton tomorrow?\" The data source is Demo Company 1, a field service company, with tables tickets, customers, technicians, ticket_messages, price_list. There's no weather data. So we cannot answer. According to instructions, if these tables can't answer the question, call decline. So we should respond with decline, reason: no weather data."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-0a611bca-9ab1-409e-955f-7551ffa06db1",
+       "toolCallId": "call-dd45302a-2153-4229-bf4e-4cb57dfea4b7",
        "toolName": "decline",
-       "input": "{\"reason\": \"The available tables (tickets, customers, technicians, ticket_messages) do not contain weather information, so the question cannot be answered from this data.\"}"
+       "input": "{\"reason\": \"The available data tables (tickets, customers, technicians, ticket_messages, price_list) do not contain any weather information, so the question cannot be answered from this dataset.\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1163,
-       "noCache": 1163,
+       "total": 1467,
+       "noCache": 1467,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 134,
-       "text": 53,
-       "reasoning": 81
+       "total": 141,
+       "text": 58,
+       "reasoning": 83
       },
       "raw": {
-       "prompt_tokens": 1163,
-       "completion_tokens": 134,
-       "total_tokens": 1297,
+       "prompt_tokens": 1467,
+       "completion_tokens": 141,
+       "total_tokens": 1608,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 81
+        "reasoning_tokens": 83
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-22T10:22:28.620Z",
- "seconds": 1.765
+ "recordedAt": "2026-12-22T20:58:46.858Z",
+ "seconds": 2.151
 }

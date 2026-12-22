@@ -30,12 +30,14 @@ function Bars({ spec, fresh }: { spec: Series; fresh: boolean }) {
   const points = spec.points.slice(0, 12);
   const max = Math.max(...points.map((p) => p.value), 0) || 1;
   const top = points[0]?.value;
+  // Long names get more room, up to about a third of the card; past that they are cut and the rows have them whole.
+  const labels = `clamp(11rem, ${Math.max(...points.map((p) => name(p.label).length)) * 0.58}rem, 17rem)`;
   return (
     <figure>
       <figcaption className="sr-only">{spec.value} by {spec.label}</figcaption>
-      <ol className="space-y-2">
+      <ol className="space-y-2" style={{ "--labels": labels } as React.CSSProperties}>
         {points.map((p, i) => (
-          <li key={`${p.label}-${i}`} className="grid grid-cols-[1fr_auto] sm:grid-cols-[11rem_1fr_minmax(2.5rem,auto)] items-center gap-x-3 gap-y-0.5">
+          <li key={`${p.label}-${i}`} className="grid grid-cols-[1fr_auto] sm:grid-cols-[var(--labels)_1fr_minmax(2.5rem,auto)] items-center gap-x-3 gap-y-0.5">
             <span className={`truncate max-sm:col-span-2 ${p.value === top ? "font-semibold" : ""}`} title={name(p.label)}>{name(p.label)}</span>
             <span className="h-4 sm:h-6 rounded-[7px] bg-track overflow-hidden">
               <motion.span

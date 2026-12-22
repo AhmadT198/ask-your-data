@@ -339,7 +339,7 @@ describe("the roles themselves", () => {
   });
   it("every table in fd has forced row-level security and belongs to fd_owner", async () => {
     const r = await admin.query("select relname, relrowsecurity, relforcerowsecurity, pg_get_userbyid(relowner) as owner from pg_class where relnamespace = 'fd'::regnamespace and relkind in ('r','p')");
-    expect(r.rows.length).toBe(9);
+    expect(r.rows.length).toBe(11);
     for (const x of r.rows) expect([x.relname, x.relrowsecurity, x.relforcerowsecurity, x.owner]).toEqual([x.relname, true, true, "fd_owner"]);
   });
   it("fd_query can read exactly the columns the AI is told about, and nothing else", async () => {
@@ -348,9 +348,9 @@ describe("the roles themselves", () => {
     const told = ENTITIES.flatMap((e) => e.columns.map((c) => `${e.name}.${c.name}`));
     expect(r.rows.map((x) => x.col).sort()).toEqual(told.sort());
   });
-  it("fd_query can run exactly one of our functions", async () => {
-    const r = await admin.query("select proname from pg_proc where pronamespace in ('fd'::regnamespace, 'fd_private'::regnamespace) and has_function_privilege('fd_query', oid, 'execute')");
-    expect(r.rows.map((x) => x.proname)).toEqual(["scope_tenant"]);
+  it("fd_query can run only the two functions row-level security needs", async () => {
+    const r = await admin.query("select proname from pg_proc where pronamespace in ('fd'::regnamespace, 'fd_private'::regnamespace) and has_function_privilege('fd_query', oid, 'execute') order by 1");
+    expect(r.rows.map((x) => x.proname)).toEqual(["scope_tenant", "source_tenant"]);
   });
   it("the app can't delete, or rewrite the audit log", async () => {
     for (const sql of ["delete from fd.audit_log", "update fd.audit_log set outcome = 'ok'", "delete from fd.tickets", "update fd.tickets set tenant_id = tenant_id"]) {

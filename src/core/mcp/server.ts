@@ -64,7 +64,7 @@ export function registerTools(server: McpServer) {
 
   server.registerTool("run_readonly_query", {
     title: "Run a read-only query",
-    description: "Run one PostgreSQL SELECT over this company's tickets, customers, technicians and ticket_messages. Read-only, up to 200 rows, 3 seconds. No *, no schema names, at most 20 columns. Call list_entities first.",
+    description: "Run one PostgreSQL SELECT over this company's tickets, customers, technicians, ticket_messages and price_list. Read-only, up to 200 rows, 3 seconds. No *, no schema names, at most 20 columns. Call list_entities first.",
     inputSchema: z.object({ sql: z.string().max(4000).transform((s) => s.replace(/\u0000/g, "").toWellFormed()) }),
   }, async ({ sql }, ctx) => {
     const who = whoFrom(ctx);

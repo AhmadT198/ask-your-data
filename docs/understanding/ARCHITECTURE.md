@@ -46,7 +46,9 @@ Claude Desktop ─MCP───┘   src/app/api/*   src/core├─ SQL guard ─
 - **Key files:**
   - `src/core/sql/guard.ts`: parse with libpg-query, allowlists, rebuild;
   - `src/core/sql/run.ts`: the read-only transaction;
-  - `src/core/sql/schema.ts`: the entity list shown to models.
+  - `src/core/sql/schema.ts`: the entity list shown to models. Columns marked `listValues` also show their real values (`src/core/ask/values.ts`), so models don't guess category names.
+  - `src/core/sources/`: brings spreadsheets in. `spreadsheet.ts` reads and checks, `mappings.ts` says which column goes where, `google.ts` fetches a shared sheet, `load.ts` swaps the rows in one transaction. Run by `scripts/import.ts` and `db/seed.ts`, never by the site.
+  - `db/migrations/006_price_list.sql`: imported rows are stored once, on the template company. `fd.source_tenant()` lets every visitor's copy of that company read them, and no login can change them.
 - **How it works:**
   - `guard()` refuses empty or over-long input, parses, checks the tree, deparses, then re-checks the rebuilt text and compares skeletons (`guard.ts:309-322`).
   - Only that rebuilt text can run. `runGuarded` refuses any object the guard didn't produce (`run.ts:38`, `guard.ts:299`).
@@ -118,7 +120,7 @@ Claude Desktop ─MCP───┘   src/app/api/*   src/core├─ SQL guard ─
 
 ### 10. Evals, tests and ops scripts
 - **Evals:**
-  - `evals/questions.ts`: 30 questions, with answers computed in TypeScript from the seed;
+  - `evals/questions.ts`: 38 questions, with answers computed in TypeScript from the seed;
   - `evals/run.ts`: `--mode replay` (recorded model replies) or `--mode live` (which rewrites `evals/recordings/`; `EVAL_AT_ONCE` runs several side by side);
   - `evals/cassettes/**`.
 - **Tests:**
@@ -153,8 +155,8 @@ Claude Desktop ─MCP───┘   src/app/api/*   src/core├─ SQL guard ─
 3. `fd.names_other_tenant(question)` as `fd_app`. If true, return **Protected** and log `blocked` (`:49-53`; function in `005_shared_first_word.sql`)
 4. Mode switch (`:58-66`): recorded goes to step 8. Public does too for a suggested question; for any other it first takes one custom question from the allowance
 5. `withChain` tries each model. Each attempt is charged 2 budget calls first (`:62-65`) → `plan()` gives the model up to 3 tool steps (`plan.ts:38-81`)
-6. Model SQL → `guard()` → `ORDER BY … LIMIT 1` widened to 10 so ties show → `runGuarded` as `fd_query` → a lookup-only result goes back to the model (`plan.ts`)
-7. A second model call writes one sentence. Code keeps it only if every number appears in the rows and ties are named; otherwise it uses a template (`ask.ts:85-88`, `answer.ts:63-86`). Audit `ok`, return the chart and key number built by code (`:89-90`)
+6. Model SQL → `guard()` → `ORDER BY … LIMIT 1` widened to 10 so ties show → `runGuarded` as `fd_query` → the model marks each query `final` or not: rows of a first step go back to it and are never shown. Lookups, peeks at a table, `LEFT JOIN` with `count(*)` and labour rates read from part prices also go back (`plan.ts`). `guard()` sorts missing values last
+7. A second model call writes one sentence. The highest and lowest are worked out in code and given to it. Code keeps the sentence only if it reads as one, every number is in the rows, ties are named, the "most" or "least" is the right row, and a short list is complete; otherwise it uses a template (`answerLive` in `ask.ts`, checks in `answer.ts`). Audit `ok`, return the chart and key number built by code
 8. *Recorded or no model:* look up the saved plan → guard → run live → reuse the saved sentence only if the rows hash matches (`ask.ts:111-123`). If every model is down or the budget is spent, chips still get this path (`:94-98`)
 
 ### B. Entering the demo

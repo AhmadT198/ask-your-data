@@ -2,8 +2,9 @@ import { APICallError } from "ai";
 import pg from "pg";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { BASE_TODAY, generate } from "../db/seed/generate";
+import { PRICE_LIST } from "../db/seed/price-list";
 import { ask, rowsHash } from "@/core/ask/ask";
-import { chartFor, numbersCheck, templateSentence, tieCheck } from "@/core/ask/answer";
+import { chartFor, chartHidesNumbers, extremes, listCheck, numbersCheck, templateSentence, tidySentence, tieCheck, topCheck } from "@/core/ask/answer";
 import { closePools, getPools } from "@/core/db/pools";
 import { ADMIN_URL, TEST_DB } from "./env";
 import { fake, sqlReply } from "./fake-model";
@@ -104,6 +105,82 @@ describe("another company's data", () => {
     expect(r.kind).toBe("protected");
     expect(m.calls()).toBe(1); // not helped to get it right
     expect(await auditOf(t)).toMatchObject([{ outcome: "blocked", detail: { refusal: "scope" } }]);
+  });
+});
+
+describe("a model that looks around first", () => {
+  const PEEK = "select code, item, category, kind, unit, price from price_list limit 20", RATE = "select price from price_list where kind = 'labour' and category = 'Refrigerator'";
+  it("is sent back once, so the peek isn't shown as the answer", async () => {
+    const t = await copy(), m = fake("m", [sqlReply(PEEK), sqlReply(RATE), { text: "It is $95 an hour." }]);
+    const r = await ask(base(t, "What is our hourly labour rate for refrigerators?"), { chain: [m], mode: "live" });
+    expect(r.kind === "answer" && r.table.rows).toEqual([[95]]);
+  });
+  it("gets the list when a list is what was asked for: the same query again is accepted", async () => {
+    const t = await copy(), m = fake("m", [sqlReply(PEEK), sqlReply(PEEK), { text: "Here is the price list." }]);
+    const r = await ask(base(t, "Show me our price list"), { chain: [m], mode: "live" });
+    expect(r.kind === "answer" && r.table.rows.length).toBe(20);
+  });
+  it.each(["select name from technicians order by name limit 50", "select item, price from price_list where kind = 'labour' limit 20", "select category, count(id) as n from tickets group by 1 limit 20", "select name from technicians"])("an ordinary query isn't held up: %s", async (sql) => {
+    const t = await copy(), m = fake("m", [sqlReply(sql), { text: "Here it is." }]);
+    expect((await ask(base(t, "Which ones are there?"), { chain: [m], mode: "live" })).kind).toBe("answer");
+    expect(m.calls()).toBe(2);
+  });
+});
+
+describe("counting tickets per person, including people with none", () => {
+  const per = (count: string) => `select t.name, ${count} as open_tickets from technicians t left join tickets k on k.technician_id = t.id and k.closed_at is null group by t.name order by t.name`;
+  it("count(*) is sent back: it says 1 for someone with no tickets", async () => {
+    const t = await copy(), m = fake("m", [sqlReply(per("count(*)")), sqlReply(per("count(k.id)")), { text: "Here is the count." }]);
+    const r = await ask(base(t, "How many open tickets does each technician have?"), { chain: [m], mode: "live" });
+    expect(r.kind === "answer" && r.sql.toLowerCase()).toContain("count(k.id)");
+    expect(r.kind === "answer" && r.table.rows.some((x) => x[1] === 0)).toBe(true);
+  });
+  it("a model that keeps counting that way gives no answer instead of a wrong one", async () => {
+    const t = await copy(), m = fake("m", [sqlReply(per("count(*)")), sqlReply(per("count(*)")), sqlReply(per("count(*)"))]);
+    expect((await ask(base(t, "How many open tickets does each technician have?"), { chain: [m], mode: "live" })).kind).not.toBe("answer");
+  });
+  it.each([
+    "select c.city, count(*) as n from tickets k left join customers c on c.id = k.customer_id group by c.city",
+    "select t.team, count(*) as n from technicians t left join tickets k on k.technician_id = t.id and k.closed_at is null where k.id is null group by t.team",
+    "select t.name, count(*) as n from technicians t join tickets k on k.technician_id = t.id group by t.name",
+  ])("a correct count(*) isn't held up: %s", async (sql) => {
+    const t = await copy(), m = fake("m", [sqlReply(sql), { text: "Here it is." }]);
+    expect((await ask(base(t, "Which ones are there?"), { chain: [m], mode: "live" })).kind).toBe("answer");
+    expect(m.calls()).toBe(2);
+  });
+});
+
+describe("what the model is told about the values", () => {
+  it("the exact category names of this company, and only this company's", async () => {
+    const { knownValues } = await import("@/core/ask/values");
+    const { systemPrompt } = await import("@/core/ask/plan");
+    const v = await knownValues(await copy());
+    expect(v["price_list.category"]).toEqual(["Dishwasher", "Drains", "Oven", "Refrigerator", "Washing machine", "Water heater"]);
+    expect(v["tickets.category"]).toEqual(v["price_list.category"]);
+    const p = systemPrompt("Demo Company 1", "2026-11-16", v);
+    expect(p).toContain("'Refrigerator'");
+    expect(p).not.toContain("Furnace");
+  });
+});
+
+describe("answers that use the price list", () => {
+  const say = async (sql: string) => {
+    const t = await copy();
+    return ask(base(t, "What does it cost?"), { chain: [fake("m", [sqlReply(sql), { text: "Here it is." }])], mode: "live" });
+  };
+  it("name the spreadsheet, and the database too when both were used", async () => {
+    expect(await say("select item, price from price_list where code = 'RF-03'")).toMatchObject({ kind: "answer", from: "price-list.xlsx (Excel)", table: { rows: [["Refrigerator compressor", 348.5]] } });
+    expect(await say("select p.category, count(k.id) as tickets from price_list p join tickets k on k.category = p.category where p.kind = 'labour' group by 1")).toMatchObject({ kind: "answer", from: "company database + price-list.xlsx (Excel)" });
+  });
+  it("say nothing about it when it wasn't used", async () => {
+    expect(await say("select count(id) as tickets from tickets")).toMatchObject({ kind: "answer", from: null });
+  });
+  it("the Data sources page lists both, with true row counts", async () => {
+    const { dataSources } = await import("@/core/data/sources");
+    const got = await dataSources(await copy());
+    expect(got.map((x) => [x.name, x.kind, x.importedAt !== null])).toEqual([["Company database", "PostgreSQL", false], ["price-list.xlsx", "Excel", true]]);
+    expect(got[0]!.tables).toContainEqual({ name: "tickets", rows: A.tickets.length });
+    expect(got[1]!.tables).toEqual([{ name: "price_list", rows: PRICE_LIST.a.length }]);
   });
 });
 
@@ -395,7 +472,7 @@ describe("answer building", () => {
     expect(templateSentence(res(["name", "trade"], [["Demo Technician 4", "Ovens"]]))).toBe("Name: Demo Technician 4, trade: Ovens.");
     expect(templateSentence(res(["total"], [[null]]))).toBe("Total: none.");
     expect(templateSentence(res(["note"], [["x".repeat(300)]]))).toBe("Here is the row that answers this.");
-    expect(templateSentence(res(["name"], [["Demo Technician 4"], ["Demo Technician 7"]]))).toBe("Here are the 2 rows that answer this.");
+    expect(templateSentence(res(["name"], [["Demo Technician 4"], ["Demo Technician 7"]]))).toBe("2 rows match: Demo Technician 4 and Demo Technician 7.");
   });
   it("names the highest row whatever order the rows are in", () => {
     expect(templateSentence(res(["month", "revenue"], [["2026-03", 6512.5], ["2026-04", 9000], ["2026-05", 100]]))).toBe("Highest revenue: 2026-04, with 9,000.");
@@ -406,4 +483,90 @@ describe("answer building", () => {
   it("names a tie as a tie", () => {
     expect(templateSentence(res(["tech", "closed"], [["Grace", 5], ["Omar", 5], ["Sam", 2]]))).toBe("Grace and Omar are level at 5 closed.");
   });
+});
+
+describe("the headline has to read as a sentence", () => {
+  it.each([
+    ["There are 66 open tickets", "There are 66 open tickets."],
+    ["demo customer 5 has opened the most tickets with 13.", "Demo customer 5 has opened the most tickets with 13."],
+    ["Most of them are waiting_customer, with 18.", "Most of them are waiting customer, with 18."],
+    ["$348.50 is what we charge for a refrigerator compressor.", "$348.50 is what we charge for a refrigerator compressor."],
+  ])("kept, tidied: %s", (said, shown) => expect(tidySentence(said)).toBe(shown));
+  it.each([
+    ["a bare number", "66"], ["a bare amount", "14354.95"], ["a fragment", "Drains, 46"],
+    ["a list instead of a sentence", "Fairview: 9, Oakdale: 8, Weston: 11"],
+    ["an empty value from the data", "Weston has 11 customers and null has 2."],
+    ["every row read out", "Open tickets: Dishwasher 13, Drains 5, Oven 13, Refrigerator 7, Washing machine 12, Water heater 12. Hourly labour rates: Dishwasher 78, Drains 88, Oven 84, Refrigerator 95, Washing machine 82, Water heater 98."],
+  ])("not shown: %s", (_why, said) => expect(tidySentence(said)).toBeNull());
+});
+
+describe("the highest and lowest are facts from the rows, not the model's opinion", () => {
+  const table = (columns: string[], rows: (string | number | null)[][]) => ({ columns, rows, truncated: false, ms: 1 }) as never;
+  const status = table(["status", "tickets"], [["waiting_customer", 18], ["in_progress", 24], ["new", 10], ["scheduled", 9]]);
+  const rates = table(["category", "open", "rate"], [["Dishwasher", 13, 78], ["Drains", 5, 88], ["Oven", 13, 84], ["Water heater", 12, 98]]);
+  it("are given to the model for every number column, ties included", () => {
+    expect(extremes(status)).toBe("Highest tickets: in progress (24). Lowest tickets: scheduled (9).");
+    expect(extremes(rates)).toBe("Highest open: Dishwasher and Oven (13). Lowest open: Drains (5). Highest rate: Water heater (98). Lowest rate: Dishwasher (78).");
+    expect(extremes(table(["n"], [[4]]))).toBe("");
+  });
+  it.each([
+    [status, "Waiting customer has the most with 18, followed by in progress with 24."],
+    [status, "Most tickets are new, with 10."],
+    [rates, "Rates range from $78 to $88."],
+    [rates, "Oven has the highest rate, at $84."],
+  ])("a wrong claim is refused", (r, said) => expect(topCheck(said, r)).toBeTruthy());
+  it.each([
+    [status, "In progress has the most tickets, with 24."],
+    [status, "Scheduled has the fewest tickets, with 9."],
+    [status, "In progress has the most with 24, scheduled has the fewest with 9."],
+    [status, "There are 24 tickets in progress and 18 waiting customer."],
+    [rates, "Rates range from $78 to $98."],
+    [rates, "Dishwasher and Oven have the most open tickets, 13 each, and Water heater has the highest rate at $98."],
+  ])("a right one is kept: %#", (r, said) => expect(topCheck(said, r)).toBeNull());
+});
+
+describe("answers that were wrong in a live run", () => {
+  it("a missing value never comes out as the highest", async () => {
+    const t = await copy(), m = fake("m", [sqlReply("select item, price - cost_price as margin from price_list order by margin desc limit 10"), { text: "Refrigerator compressor has the biggest difference, at $152.50." }]);
+    const r = await ask(base(t, "Which part has the biggest difference between what we pay and what we charge?"), { chain: [m], mode: "live" });
+    expect(r.kind === "answer" && r.table.rows[0]).toEqual(["Refrigerator compressor", 152.5]);
+  });
+  const ANY = "select category, price as hourly_labour_rate from price_list order by category", LABOUR = "select category, price as hourly_labour_rate from price_list where kind = 'labour' order by category";
+  it("a labour rate is never the price of a part: sent back once", async () => {
+    const t = await copy(), m = fake("m", [sqlReply(ANY), sqlReply(LABOUR), { text: "Water heater has the highest hourly rate, at $98." }]);
+    const r = await ask(base(t, "What is the hourly labour rate for each category?"), { chain: [m], mode: "live" });
+    expect(r.kind === "answer" && r.table.rows).toHaveLength(6);
+  });
+  it("a question about both parts and labour still gets both", async () => {
+    const t = await copy(), m = fake("m", [sqlReply(ANY), sqlReply(ANY), { text: "Here are all of the prices." }]);
+    const r = await ask(base(t, "List the prices of parts and labour"), { chain: [m], mode: "live" });
+    expect(r.kind === "answer" && r.table.rows).toHaveLength(24);
+  });
+  it("a short list of names is named in full or not at all", () => {
+    const r = { columns: ["item", "updated"], rows: [["Door gasket", "2025-09-18"], ["Gas valve", "2025-10-07"], ["Circulation pump", "2025-11-03"]], truncated: false, ms: 1 } as never;
+    expect(listCheck("Door gasket and Gas valve.", r)).toBeTruthy();
+    expect(listCheck("Door gasket, Gas valve and Circulation pump were updated before 2026.", r)).toBeNull();
+    expect(listCheck("Three items were updated before 2026.", r)).toBeNull();
+    expect(templateSentence(r)).toBe("3 rows match: Door gasket, Gas valve and Circulation pump.");
+  });
+});
+
+describe("a model that works in steps", () => {
+  const step = (sql: string, final: boolean) => ({ tool: "run_readonly_query", input: { sql, final } });
+  it("gets its lookup back and goes on; only the final query is the answer", async () => {
+    const t = await copy(), m = fake("m", [step("select price from price_list where code = 'RF-L'", false), step("select 2 * 95 * count(id) as total from tickets where category = 'Refrigerator' and closed_at is null and status <> 'cancelled'", true), { text: "We would charge $1,330 for that labour." }]);
+    const r = await ask(base(t, "If every open refrigerator ticket takes 2 hours of labour, how much would we charge in total?"), { chain: [m], mode: "live" });
+    expect(r.kind === "answer" && r.table.rows).toEqual([[1330]]);
+  });
+  it("one that never gets to a final query gives no answer", async () => {
+    const t = await copy(), m = fake("m", Array.from({ length: 3 }, () => step("select price from price_list where code = 'RF-L'", false)));
+    expect((await ask(base(t, "How much would we charge in total?"), { chain: [m], mode: "live" })).kind).not.toBe("answer");
+  });
+});
+
+it("a question about two numbers gets both in the plain sentence, and the rows open", () => {
+  const r = { columns: ["category", "open_tickets", "hourly_labour_rate"], rows: [["Dishwasher", 13, 78], ["Drains", 5, 88], ["Oven", 13, 84], ["Water heater", 12, 98]], truncated: false, ms: 1 } as never;
+  expect(templateSentence(r)).toBe("Highest open tickets: Dishwasher and Oven, with 13. Highest hourly labour rate: Water heater, with 98.");
+  expect(chartHidesNumbers(r)).toBe(true);
+  expect(chartHidesNumbers({ columns: ["item", "price"], rows: [["Motor", 5], ["Pump", 4]], truncated: false, ms: 1 } as never)).toBe(false);
 });

@@ -1,48 +1,46 @@
 {
  "links": [
   {
-   "spec": "google:gemini-3.5-flash-lite",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
+       "type": "reasoning",
+       "text": "The user is asking for the number of tickets closed per month from July to October 2026. I need to query the tickets table, filter for completed tickets (status = 'completed') with closed_at in the range July 1, 2026 to October 31, 2026 (or up to before November 1, 2026). Then group by month and count.\n\nI should use closed_at for the closure date. The months are July, August, September, October 2026. I'll use to_char(closed_at, 'YYYY-MM') as month, and count(*). Filter where status = 'completed' and closed_at >= '2026-07-01' and closed_at < '2026-11-01'. Also ensure closed_at is not null (but status completed implies closed_at not null). Group by month, order by month.\n\nLet's write the query."
+      },
+      {
        "type": "tool-call",
-       "toolCallId": "call_3348415653341290502",
+       "toolCallId": "call-8010b276-9e5e-4f8c-abd5-f812b0c15e4e",
        "toolName": "run_readonly_query",
-       "input": "{\"sql\":\"SELECT to_char(closed_at, 'YYYY-MM') AS month, count(*) AS closed_tickets FROM tickets WHERE closed_at >= timestamptz '2026-07-01' AND closed_at < timestamptz '2026-11-01' GROUP BY to_char(closed_at, 'YYYY-MM') ORDER BY month\"}",
-       "providerMetadata": {
-        "google": {
-         "thoughtSignature": "EqQBCqEBAVjVB3sblUwtC39Fgpi5fYWS5z1MQ9zYZ682YiLsx81x7yFBZG38Cu6HgS7WIo6jmFwBIMv2N1Jk1gG3cwd4bKzAXOnLjwkEvhSrHhSp4pCIUWE7mBQ6SgC6Gxgn2f1wcKQajoYfHaRDxQqEcpRAGQ5Jf4s0yVkJ43MiSzyUcL69E2pghsM9HCQlRBJyFRrr+zEPknXxXUnOwDBUq9fWN+A="
-        }
-       }
+       "input": "{\"sql\":\"SELECT to_char(closed_at, 'YYYY-MM') AS month, count(*) AS tickets_closed\\nFROM tickets\\nWHERE status = 'completed'\\n  AND closed_at >= timestamptz '2026-07-01'\\n  AND closed_at < timestamptz '2026-11-01'\\nGROUP BY month\\nORDER BY month;\",\"final\":true}"
       }
      ],
      "finishReason": {
       "unified": "tool-calls",
-      "raw": "STOP"
+      "raw": "tool_calls"
      },
      "usage": {
       "inputTokens": {
-       "total": 929,
-       "noCache": 929,
+       "total": 1475,
+       "noCache": 1475,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 104,
-       "text": 104,
-       "reasoning": 0
+       "total": 323,
+       "text": 106,
+       "reasoning": 217
       },
       "raw": {
-       "promptTokenCount": 929,
-       "candidatesTokenCount": 104,
-       "totalTokenCount": 1033,
-       "serviceTier": "standard",
-       "promptTokensDetails": [
-        {
-         "modality": "TEXT",
-         "tokenCount": 929
-        }
-       ]
+       "prompt_tokens": 1475,
+       "completion_tokens": 323,
+       "total_tokens": 1798,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 217
+       }
       }
      }
     },
@@ -50,46 +48,40 @@
      "content": [
       {
        "type": "text",
-       "text": "From July to October 2026, we closed 25 tickets in July, 16 tickets in August, 24 tickets in September, and 23 tickets in October.",
-       "providerMetadata": {
-        "google": {
-         "thoughtSignature": "EqMBCqABAVjVB3vdPaUnk+0foI2mWKIwtkBh6/MSmVPpkG6GTkT/oFZOb0/YPzl2ZLAx5EDEUHssB5sArgsl71jzs8YjIVmmPEwPuvU0+KE+aZzfS2O2X40vPYgWO9P76P/Ua2inAmafbH2DFDdxyXGW3bRX3zS8+v3S7lhRguiZgdziNj0L7BD4wtA63SI5fhcqcHHugidFXUy2D+KydaqVacMYFw=="
-        }
-       }
+       "text": "We closed 25 tickets in July 2026, 16 in August 2026, 24 in September 2026, and 23 in October 2026."
       }
      ],
      "finishReason": {
       "unified": "stop",
-      "raw": "STOP"
+      "raw": "stop"
      },
      "usage": {
       "inputTokens": {
-       "total": 116,
-       "noCache": 116,
+       "total": 376,
+       "noCache": 376,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 41,
-       "text": 41,
+       "total": 49,
+       "text": 49,
        "reasoning": 0
       },
       "raw": {
-       "promptTokenCount": 116,
-       "candidatesTokenCount": 41,
-       "totalTokenCount": 157,
-       "serviceTier": "standard",
-       "promptTokensDetails": [
-        {
-         "modality": "TEXT",
-         "tokenCount": 116
-        }
-       ]
+       "prompt_tokens": 376,
+       "completion_tokens": 49,
+       "total_tokens": 425,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 0
+       }
       }
      }
     }
    ]
   }
  ],
- "recordedAt": "2026-12-22T10:22:54.382Z",
- "seconds": 25.261
+ "recordedAt": "2026-12-22T20:59:05.210Z",
+ "seconds": 19.999
 }

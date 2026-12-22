@@ -17,7 +17,8 @@
     "test:e2e": "playwright test",
     "db:up": "docker compose -f infra/docker-compose.yml up -d --wait",
     "db:migrate": "tsx --env-file-if-exists=.env db/migrate.ts",
-    "db:seed": "tsx --env-file-if-exists=.env db/seed.ts"
+    "db:seed": "tsx --env-file-if-exists=.env db/seed.ts",
+    "data:import": "tsx --env-file-if-exists=.env scripts/import.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.129",
@@ -50,6 +51,7 @@
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }

@@ -40,7 +40,7 @@ jobs:
         run: scripts/test-like-supabase.sh
       - name: Load the demo data
         run: pnpm db:migrate && pnpm db:seed
-      - name: Eval replay (30 questions + ticket summaries, recorded model replies, live database)
+      - name: Eval replay (38 questions + ticket summaries, recorded model replies, live database)
         run: npx tsx --env-file=.env evals/run.ts --mode replay
       - run: pnpm build
       - name: Browser tests (recorded mode, what public visitors get)

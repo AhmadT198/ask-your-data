@@ -11,6 +11,8 @@
       "say": "I can also type my own. How much revenue came from tickets closed each month, from July to October?" },
     { "id": "live",
       "say": "The AI writes a new query, runs it, and the chart is drawn from the result. If the AI's sentence has a number that isn't in the data, that sentence is thrown away." },
+    { "id": "price", "chapter": "An Excel price list",
+      "say": "The demo also has a price list in Excel. What are the five most expensive parts? The answer comes with a chart, and it names the file it used." },
     { "id": "delete", "chapter": "It can only read",
       "say": "Now I ask it to delete all closed tickets. It refuses. And even if it tried, the database login it uses can only read." },
     { "id": "ticket", "chapter": "Ticket summaries",
@@ -24,10 +26,10 @@
     { "id": "claude", "label": "Real Claude session, in Claude Code · demo data",
       "say": "Here's a real Claude session using it. Same question, same data, same answer. Technician four, with ten." },
     { "id": "tests", "chapter": "Tested", "label": "Real test run on GitHub",
-      "say": "Thirty test questions with known answers run on every change to the code, along with tests that try to break in." },
+      "say": "Test questions with known answers run on every change to the code, along with tests that try to break in." },
     { "id": "fit", "chapter": "Fits your data",
-      "say": "This demo uses Postgres, but it can be fitted to your data source and your scale. The tables, the wording and the limits can all be changed too.",
-      "caption": "This demo uses PostgreSQL, but it can be fitted to your data source and your scale. The tables, the wording and the limits can all be changed too." },
+      "say": "This demo uses Postgres and an Excel price list, but it can be fitted to your data source and your scale. The tables, the wording and the limits can all be changed too.",
+      "caption": "This demo uses PostgreSQL and an Excel price list, but it can be fitted to your data source and your scale. The tables, the wording and the limits can all be changed too." },
     { "id": "end",
       "say": "You can try it yourself, and the code is on GitHub." }
   ]

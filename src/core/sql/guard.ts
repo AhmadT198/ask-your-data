@@ -291,6 +291,16 @@ function checkTree(sql: string): { tree: unknown; tables: string[] } {
   return { tree, tables: [...c.tables].sort() };
 }
 
+/** PostgreSQL puts missing values first when sorting from high to low, so "the highest" would be a row with no value. */
+function missingLast(t: unknown): void {
+  if (Array.isArray(t)) return t.forEach(missingLast);
+  if (!t || typeof t !== "object") return;
+  for (const [k, v] of Object.entries(t)) {
+    if (k === "SortBy" && v.sortby_dir === "SORTBY_DESC" && v.sortby_nulls === "SORTBY_NULLS_DEFAULT") v.sortby_nulls = "SORTBY_NULLS_LAST";
+    missingLast(v);
+  }
+}
+
 // Everything but positions in the text: the deparser must not change what the query means.
 const skeleton = (t: unknown) => JSON.stringify(t, (k, v) => (/^(location|rexpr_list_start|rexpr_list_end|stmt_len|stmt_location|version)$/.test(k) ? undefined : v));
 
@@ -311,6 +321,7 @@ export async function guard(sql: string): Promise<GuardedSql> {
   if (sql.length > MAX_LENGTH) throw shape(`The query is longer than ${MAX_LENGTH} characters.`);
   await loadModule();
   const first = checkTree(sql);
+  missingLast(first.tree);
   // Models like to end with a semicolon; inside the runner's wrapper it would be a syntax error.
   const rebuilt = (await deparse(first.tree as Parameters<typeof deparse>[0])).replace(/[\s;]+$/, "");
   // The rebuilt text is what runs, so it has to pass too, in case the deparser ever gets something wrong.

@@ -1,0 +1,87 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to answer: \"What is our hourly labour rate for furnace work?\" The data includes price_list table with categories including 'Furnace', kind 'labour' gives hourly rate. So we need to select price numeric from price_list where category = 'Furnace' and kind = 'labour'. Possibly there is one row. Provide column name like \"hourly_labour_rate_furnace\". Use SELECT.\n\nWe need to output one SELECT. Ensure final = true. Let's craft:\n\nSELECT price AS hourly_labour_rate_furnace\nFROM price_list\nWHERE category = 'Furnace' AND kind = 'labour';\n\nBut need to ensure only one row. Provide final true.\n\nLet's run query."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-95877011-2d6a-46a7-9a63-52073c6dfec1",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT price AS hourly_labour_rate_furnace\\nFROM price_list\\nWHERE category = 'Furnace' AND kind = 'labour'\", \"final\": true}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1457,
+       "noCache": 1457,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 221,
+       "text": 68,
+       "reasoning": 153
+      },
+      "raw": {
+       "prompt_tokens": 1457,
+       "completion_tokens": 221,
+       "total_tokens": 1678,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 153
+       }
+      }
+     }
+    },
+    {
+     "content": [
+      {
+       "type": "text",
+       "text": "Our hourly labour rate for furnace work is $118."
+      }
+     ],
+     "finishReason": {
+      "unified": "stop",
+      "raw": "stop"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 293,
+       "noCache": 293,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 14,
+       "text": 14,
+       "reasoning": 0
+      },
+      "raw": {
+       "prompt_tokens": 293,
+       "completion_tokens": 14,
+       "total_tokens": 307,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-22T20:58:42.686Z",
+ "seconds": 5.496
+}

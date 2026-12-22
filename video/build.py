@@ -26,7 +26,7 @@ FPS = 30
 LEAD = 0.35  # a scene's line starts shortly after the scene does
 HOOK_CUT = 0.8
 HOOKS = [("line", 0.5, 0.4), ("refusal", 0.5, 0.6), ("summary", 0.8, 0.5), ("mcp", 0.4, 0.5)]  # moment, where the push heads
-SIDE = {"pick", "query", "own", "live", "delete"}  # scenes on the Ask page
+SIDE = {"pick", "query", "own", "live", "price", "delete"}  # scenes on the Ask page
 
 
 def run(*args: str) -> None:
@@ -158,7 +158,7 @@ def main() -> None:
                 e.seg(pa, min(pb, b), x)
                 a = min(pb, b)
         e.seg(a, b)
-    voice = [(s["id"], out(starts[s["id"]]) + LEAD + (0.45 if s["id"] == "delete" else 0)) for s in scenes]  # "It refuses" lands with the refusal
+    voice = [(s["id"], out(starts[s["id"]]) + LEAD + (0.8 if s["id"] == "delete" else 0)) for s in scenes]  # "It refuses" lands with the refusal
 
     # join the pieces
     e.wait()
@@ -185,6 +185,9 @@ def main() -> None:
             chapters.append((t, s["chapter"]))
             # one text move for every label: rise 12 px and fade in (300 ms), fade out (200 ms)
             lines.append(f"Dialogue: 1,{ts(t + 0.2)},{ts(t + 2.2)},Chap,,0,0,0,,{{\\fad(300,200)\\move(36,84,36,72,0,300)}}{s['chapter']}")
+    for x in ev:
+        if x["kind"] == "note":
+            lines.append(f"Dialogue: 1,{ts(out(x['t']) + 0.3)},{ts(out(x['t']) + 0.3 + x['dur'])},Note,,0,0,0,,{{\\fad(200,200)}}{x['text']}")
     for a, b in waits:  # say so where a wait was cut
         lines.append(f"Dialogue: 1,{ts(out(a) - 0.25)},{ts(out(b) + 1.8)},Note,,0,0,0,,{{\\fad(200,200)}}Wait for the AI shortened ({b - a:.0f} s cut)")
     ass = WORK / "captions.ass"
@@ -233,12 +236,12 @@ def main() -> None:
         filters.append(f"[voice]{''.join(slabels)}amix=inputs={1 + len(slabels)}:normalize=0[mix]")
     else:
         filters.append("[voice]anull[mix]")
-    filters.append("[mix]loudnorm=I=-16:TP=-2:LRA=11[aout]")
+    filters.append("[mix]loudnorm=I=-16:TP=-2:LRA=11,aresample=48000,alimiter=limit=0.63:level=false[aout]")  # headroom: AAC can push a sharp consonant several dB over
     filters.append(f"[0:v]ass={ass}[vout]")
     final = OUT / "ask-your-data-demo.mp4"
     run(*inputs, "-filter_complex", ";".join(filters), "-map", "[vout]", "-map", "[aout]",
         "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{e.length:.2f}", str(final))
+        "-c:a", "aac", "-b:a", "224k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{e.length:.2f}", str(final))
 
     # poster: the closing card, without captions
     run("-ss", f"{out(starts['end']) + 3:.2f}", "-i", str(picture), "-frames:v", "1", "-q:v", "3", str(OUT / "video-poster.jpg"))

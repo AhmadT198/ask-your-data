@@ -1,7 +1,13 @@
 // Loads the two template companies. Visitors never see these rows: they get copies.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import pg from "pg";
 import { pgConfig } from "../src/core/db/tls";
+import { importRows } from "../src/core/sources/load";
+import { PRICE_LIST_MAP } from "../src/core/sources/mappings";
+import { readRows } from "../src/core/sources/spreadsheet";
 import { generate, type Company } from "./seed/generate";
+import { PRICE_FILES } from "./seed/price-list";
 
 /** Deletes and reloads the templates. Needs the admin login. */
 export async function seed(admin: pg.Client) {
@@ -16,9 +22,15 @@ export async function seed(admin: pg.Client) {
   try {
     await admin.query("delete from fd.tenants where sandbox_id is null");
     for (const c of [generate("a"), generate("b")]) await load(c, bulk, admin);
+    // The sample price lists come in the way a client's would: from the spreadsheet, through the importer.
+    for (const slot of ["a", "b"] as const) {
+      const name = PRICE_FILES[slot];
+      const rows = readRows(readFileSync(join(import.meta.dirname, "samples", name)), name, PRICE_LIST_MAP);
+      await importRows(admin, { slot, map: PRICE_LIST_MAP, rows, source: { name, kind: name.endsWith(".csv") ? "CSV" : "Excel" } });
+    }
     await admin.query("commit");
     // The cost check in src/core/sql/run.ts relies on the planner knowing how big these are.
-    await admin.query("analyze fd.tickets, fd.ticket_messages, fd.customers, fd.technicians");
+    await admin.query("analyze fd.tickets, fd.ticket_messages, fd.customers, fd.technicians, fd.price_list");
   } catch (e) {
     await admin.query("rollback");
     throw e;

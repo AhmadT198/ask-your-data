@@ -7,4 +7,8 @@ export const SUGGESTIONS = [
   "What was our total invoiced revenue for tickets closed last month?",
   "How many tickets did we close per month from July to October 2026?",
   "Which customers opened the most tickets?",
+  "What are the 5 most expensive parts in our price list?",
+  "How many open tickets do we have per category, and what is the hourly labour rate for each?",
 ];
+/** Which suggestions use the spreadsheet, so the page can say so. */
+export const FROM_SPREADSHEET = new Set(SUGGESTIONS.slice(-2));

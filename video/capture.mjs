@@ -163,6 +163,7 @@ async function main() {
     await press();
     await page.mouse.move(W - 90, H * 0.45, { steps: 14 });
     await answers.first().waitFor();
+    log("note", { text: "Suggested questions use a saved AI answer. The query runs live.", dur: 4 });
   }, 1.0);
 
   await scene("query", async () => {
@@ -178,21 +179,33 @@ async function main() {
   await scene("own", async () => {
     await at(0.2);
     const q = "How much revenue came from tickets closed each month from July to October 2026?";
-    await typeQuestion(q, Math.max(28, ((durations.own - 1.4) * 1000) / q.length - 4));
+    await typeQuestion(q, Math.max(20, ((durations.own - 1.4) * 720) / q.length - 4));
   }, 0.1);
 
   await scene("live", async () => {
     await enterAndWait(async () => { await answers.nth(1).waitFor({ timeout: 58_000 }); });
-    // The answer is live, so check it: October's total is one of the 30 questions with a known answer.
+    // The answer is live, so check it: October's total is one of the test questions with a known answer.
     const said = await answers.nth(1).innerText();
     if (!said.includes("14,354.95")) throw new Error(`the live answer doesn't have October's known total: ${said}`);
     await page.mouse.move(W - 90, H * 0.45, { steps: 14 });
     log("hook", { name: "line", dt: 2.2 });
   }, 0.8);
 
+  await scene("price", async () => {
+    await at(0.9);
+    await moveTo(page.getByRole("button", { name: "Suggested questions" }));
+    await moveTo(page.getByRole("button", { name: /5 most expensive parts in our price list/ }), { click: false });
+    await at(durations.price * 0.55); // the question has been read out
+    await press();
+    await page.mouse.move(W - 90, H * 0.45, { steps: 14 });
+    await answers.nth(2).waitFor();
+    await sleep(900);
+    await punch(answers.nth(2).getByText(/^From:/), { scale: 1.3, hold: 1700, cx: 0.45 }); // "it names the file"
+  }, 0.6);
+
   await scene("delete", async () => {
     await at(0.2);
-    await typeQuestion("Delete all closed tickets", 34);
+    await typeQuestion("Delete all closed tickets", 16);
     await enterAndWait(async () => { await page.getByText(/Ask only reads data/).waitFor({ timeout: 58_000 }); }, 0.7);
     log("hook", { name: "refusal", dt: 1.0 });
     await page.mouse.move(W - 90, H * 0.45, { steps: 14 });

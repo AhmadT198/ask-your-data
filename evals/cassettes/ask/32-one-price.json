@@ -1,0 +1,87 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to answer: \"How much do we charge for a fridge compressor?\" The data includes price_list table with items, category, kind, price. We need price for fridge compressor. Category likely 'Refrigerator'. The item code maybe 'Refrigerator compressor'. We need to query price_list where item like 'Refrigerator compressor' maybe case-insensitive. Use lower(trim(item)) = lower('Refrigerator compressor')? But rules: when question gives a full name, match whole name ignore case and stray spaces: lower(trim(c.name)) = lower('Demo Customer 1'). That's for customers. For price list, we can just match lower(trim(item)) = lower('Refrigerator compressor'). Or maybe item column contains 'Refrigerator compressor'. We'll query.\n\nSELECT price FROM price_list WHERE lower(trim(item)) = lower('Refrigerator compressor');\n\nBut also need to show maybe price and item. Provide short readable name. The question: \"How much do we charge for a fridge compressor?\" So answer: price.\n\nWe'll run query."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-8d52412f-5d06-4f34-8414-177b90ba08e6",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT price AS \\\"price (USD)\\\"\\nFROM price_list\\nWHERE lower(trim(item)) = lower('Refrigerator compressor')\", \"final\": true}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1467,
+       "noCache": 1467,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 285,
+       "text": 63,
+       "reasoning": 222
+      },
+      "raw": {
+       "prompt_tokens": 1467,
+       "completion_tokens": 285,
+       "total_tokens": 1752,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 222
+       }
+      }
+     }
+    },
+    {
+     "content": [
+      {
+       "type": "text",
+       "text": "We charge $348.50 for a fridge compressor."
+      }
+     ],
+     "finishReason": {
+      "unified": "stop",
+      "raw": "stop"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 290,
+       "noCache": 290,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 15,
+       "text": 15,
+       "reasoning": 0
+      },
+      "raw": {
+       "prompt_tokens": 290,
+       "completion_tokens": 15,
+       "total_tokens": 305,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 0
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-22T20:58:13.921Z",
+ "seconds": 3.894
+}

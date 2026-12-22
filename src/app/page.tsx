@@ -49,7 +49,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
 
 const FIT: [string, string][] = [
   ["Customisable", "The tables it can read, the wording, the suggested questions, the limits and the look."],
-  ["Your data source", "This demo runs on PostgreSQL. It can be fitted to the data source you use."],
+  ["Your data source", "This demo uses PostgreSQL and an Excel price list. CSV and Google Sheets work too, and it can be fitted to the source you use."],
   ["Your scale", "The limits and the setup can be sized to your data and your team."],
 ];
 

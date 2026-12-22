@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "The user is asking for the count of urgent tickets that are still open. According to the schema, \"Open means not completed and not cancelled\". So I need to count tickets where priority = 'urgent' and status is not 'completed' and not 'cancelled'. Let me write a query."
+       "text": "We need to count urgent tickets that are still open. Open means not completed and not cancelled. Statuses: new, scheduled, in_progress, waiting_parts, waiting_customer, completed, cancelled. Open means not completed and not cancelled, so any status except completed and cancelled. Also urgent priority. So count tickets where priority = 'urgent' and status not in ('completed','cancelled'). Or status is open defined as not completed and not cancelled. So we need count.\n\nWe need to write a SELECT that returns a single row with count, with a short readable name. Something like:\n\nSELECT count(*) AS \"Urgent open tickets\"\n\nBut need to follow rules: give every output column a short readable name. Put the label first and the number next. Show names, not ids, unless a ticket number is asked for.\n\nThus final query:\n\nSELECT count(*) AS \"Urgent open tickets\"\n\nBut maybe they want \"Urgent open tickets: 123\". The column name should be something like \"Urgent open tickets\". We'll output one row.\n\nWe need to ensure we only use allowed tables: tickets, customers, technicians, ticket_messages, price_list. We can just query tickets.\n\nThus:\n\nSELECT count(*) AS \"Urgent open tickets\"\nFROM tickets\nWHERE priority = 'urgent'\n  AND status NOT IN ('completed','cancelled');\n\nCheck if any statuses that are considered open but maybe also 'waiting_parts' etc are open. Yes.\n\nThus run."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-c053d050-2ebb-4e46-8292-a383ed088e86",
+       "toolCallId": "call-8facda9d-69fe-43f6-ad44-aa68299a8067",
        "toolName": "run_readonly_query",
-       "input": "{\"sql\":\"SELECT COUNT(*) AS urgent_open_tickets\\nFROM tickets\\nWHERE priority = 'urgent'\\n  AND status NOT IN ('completed', 'cancelled');\"}"
+       "input": "{\"sql\": \"SELECT count(*) AS \\\"Urgent open tickets\\\"\\nFROM tickets\\nWHERE priority = 'urgent'\\n  AND status NOT IN ('completed','cancelled')\", \"final\": true}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1161,
-       "noCache": 1161,
+       "total": 1455,
+       "noCache": 1455,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 119,
-       "text": 45,
-       "reasoning": 74
+       "total": 372,
+       "text": 68,
+       "reasoning": 304
       },
       "raw": {
-       "prompt_tokens": 1161,
-       "completion_tokens": 119,
-       "total_tokens": 1280,
+       "prompt_tokens": 1455,
+       "completion_tokens": 372,
+       "total_tokens": 1827,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 74
+        "reasoning_tokens": 304
        }
       }
      }
@@ -47,12 +47,8 @@
     {
      "content": [
       {
-       "type": "reasoning",
-       "text": "The user is asking for the number of urgent tickets that are still open. The data provided shows a column \"urgent_open_tickets\" with a single row containing the value 4. So the answer should be 4. The user wants the answer in one plain-English sentence, using only the numbers and names in the rows, rounded to at most two decimals. No preamble, no markdown. So I should output something like \"There are 4 urgent open tickets.\" But the instruction says \"using only the numbers and names in the rows.\" The column name is \"urgent_open_tickets\". The row value is 4. So I can say \"4 urgent open tickets.\" Or \"There are 4 urgent open tickets.\" The user wants one plain-English sentence. I'll output: \"There are 4 urgent open tickets.\" That uses the number and the column name. It's plain English. No markdown. No preamble."
-      },
-      {
        "type": "text",
-       "text": "There are 4 urgent open tickets."
+       "text": "There are 4 urgent tickets still open."
       }
      ],
      "finishReason": {
@@ -61,24 +57,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 74,
-       "noCache": 74,
+       "total": 284,
+       "noCache": 284,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 202,
-       "text": 5,
-       "reasoning": 197
+       "total": 10,
+       "text": 10,
+       "reasoning": 0
       },
       "raw": {
-       "prompt_tokens": 74,
-       "completion_tokens": 202,
-       "total_tokens": 276,
+       "prompt_tokens": 284,
+       "completion_tokens": 10,
+       "total_tokens": 294,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 197
+        "reasoning_tokens": 0
        }
       }
      }
@@ -86,6 +82,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-22T10:21:39.512Z",
- "seconds": 16.599
+ "recordedAt": "2026-12-22T20:57:34.486Z",
+ "seconds": 5.161
 }

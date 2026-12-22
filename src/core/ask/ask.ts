@@ -6,13 +6,14 @@ import { config, type AiMode } from "../config";
 import { asTenant } from "../db/pools";
 import { AS_OF } from "../demo";
 import { auditNow, type Entry } from "../audit/audit";
+import { answerSource } from "../data/sources";
 import { checkAsk, CUSTOM_PER_NETWORK, CUSTOM_PER_VISITOR, LimitedError, LimitsDownError, reserveCustom, spendLlmCalls } from "../limits/limits";
 import { AiUnavailable, chainFromConfig, ModelFailure, withChain, type Link } from "../llm/chain";
 import { normalize, recordedAsk } from "../recorded/store";
 import { guard, GuardError } from "../sql/guard";
 import { QueryError, runGuarded, type QueryResult } from "../sql/run";
 import { company, possessive } from "../tenant";
-import { chartFor, keyNumber, numbersCheck, tieCheck, templateSentence, type ChartSpec, type KeyNumber } from "./answer";
+import { chartFor, extremes, keyNumber, listCheck, numbersCheck, templateSentence, tidySentence, tieCheck, topCheck, type ChartSpec, type KeyNumber } from "./answer";
 import { plan, type Usage } from "./plan";
 import { SUGGESTIONS } from "./suggestions";
 
@@ -20,7 +21,7 @@ export type AskInput = { tenantId: string; actor: string; user: string; ip?: str
   /** Whose custom-question allowance to use in public mode. Without one, only saved answers are given. */
   visitor?: string };
 export type AskOutcome =
-  | { kind: "answer"; sentence: string; key: KeyNumber | null; chart: ChartSpec | null; table: QueryResult; sql: string; source: "live" | "recorded"; model: string; company: string; customLeft?: number }
+  | { kind: "answer"; sentence: string; key: KeyNumber | null; chart: ChartSpec | null; table: QueryResult; sql: string; source: "live" | "recorded"; /** Named when a spreadsheet was used. */ from: string | null; model: string; company: string; customLeft?: number }
   | { kind: "protected" | "declined" | "limited" | "unavailable" | "failed" | "used_up"; message: string; customLeft?: number; retryAfterS?: number; company?: string; sql?: string };
 
 export const rowsHash = (r: QueryResult) => createHash("sha256").update(JSON.stringify([r.columns, r.rows])).digest("hex").slice(0, 16);
@@ -118,7 +119,7 @@ async function answerLive(input: AskInput, me: Me, question: string, log: Log, g
       const change = /^\s*(delete|remove|drop|update|change|set|close|cancel|assign|create|add|insert|mark|reopen)\b/i.test(question);
       return { kind: "declined", company: me.name, message: change
         ? "Ask only reads data. It can't change, add or delete anything; ticket changes are made on the ticket page."
-        : `I can only answer from ${possessive(me.name)} tickets, customers and technicians, and they don't cover that.` };
+        : `I can only answer from ${possessive(me.name)} tickets, customers, technicians and price list, and they don't cover that.` };
     }
     if (p.kind === "failed") {
       await log({ outcome: "failed", detail: { reason: p.why.slice(0, 300), model }, inputTokens: usage.input, outputTokens: usage.output });
@@ -128,9 +129,11 @@ async function answerLive(input: AskInput, me: Me, question: string, log: Log, g
     const s = await sentence(link.llm, question, p.result).catch(() => null);
     usage.calls++;
     if (s) { usage.input += s.input; usage.output += s.output; }
-    const checked = s && !numbersCheck(s.text, p.result, question) && !tieCheck(s.text, p.result) ? s.text : templateSentence(p.result);
-    await log({ outcome: "ok", detail: { sql: p.sql, rows: p.result.rows.length, model, ms: p.result.ms, sentenceFromModel: checked === s?.text }, inputTokens: usage.input, outputTokens: usage.output });
-    return { kind: "answer", sentence: checked, key: keyNumber(p.result), chart: chartFor(p.result), table: p.result, sql: p.sql, source: "live", model, company: me.name };
+    const said = s && tidySentence(s.text);
+    const trusted = said && !numbersCheck(said, p.result, question) && !tieCheck(said, p.result) && !topCheck(said, p.result) && !listCheck(said, p.result);
+    const checked = trusted ? said : templateSentence(p.result);
+    await log({ outcome: "ok", detail: { sql: p.sql, rows: p.result.rows.length, model, ms: p.result.ms, sentenceFromModel: Boolean(trusted) }, inputTokens: usage.input, outputTokens: usage.output });
+    return { kind: "answer", sentence: checked, key: keyNumber(p.result), chart: chartFor(p.result), table: p.result, sql: p.sql, source: "live", from: await answerSource(input.tenantId, p.tables), model, company: me.name };
   } catch (e) {
     // No model to ask (all down, or today's budget used up): a suggested question still gets its saved plan,
     // run live on this visitor's copy and labelled as recorded.
@@ -163,7 +166,7 @@ async function answerRecorded(input: AskInput, me: Me, question: string, log: Lo
     // The recorded sentence describes the recorded rows. If this visitor changed tickets since, describe the new rows instead.
     const text = rowsHash(result) === rec.rowsHash ? rec.sentence : templateSentence(result);
     await log({ outcome: "ok", detail: { sql: q.sql, rows: result.rows.length, model: `recorded: ${rec.model}`, ms: result.ms } });
-    return { kind: "answer", sentence: text, key: keyNumber(result), chart: chartFor(result), table: result, sql: q.sql, source: "recorded", model: rec.model, company: me.name };
+    return { kind: "answer", sentence: text, key: keyNumber(result), chart: chartFor(result), table: result, sql: q.sql, source: "recorded", from: await answerSource(input.tenantId, q.tables), model: rec.model, company: me.name };
   } catch (e) {
     if (!(e instanceof GuardError || e instanceof QueryError)) throw e;
     await log({ outcome: "failed", detail: { reason: e.message, sql: rec.sql } });
@@ -171,12 +174,18 @@ async function answerRecorded(input: AskInput, me: Me, question: string, log: Lo
   }
 }
 
+const SENTENCE_RULES = `Answer the question in one complete, natural sentence with a verb, the way you would tell the owner of the business. Never reply with only a number or a list.
+Examples of the style: "There are 12 open tickets." "Demo Technician 9 closed the most tickets last month, with 31." "Our total revenue last month was $1,250.40."
+Use only the numbers and names in the rows. Write money with $ and thousands separators, and round to at most two decimals. Write a month such as 2026-03 as March 2026. Never write null.
+When there are more than three rows, a chart beside your sentence already shows them all, so don't go through them: name only the highest, or both when two are level. If the question asks for two things, name the highest of each: "Team Blue has the most jobs, 31, and Team Red has the highest rate, $64."
+If the rows are only names, say what they are: "Three customers have no city: …". At most 25 words. No preamble, no markdown.`;
+
 async function sentence(llm: LanguageModel, question: string, r: QueryResult) {
   const out = await generateText({
     model: llm, temperature: 0, maxRetries: 0, abortSignal: AbortSignal.timeout(10_000),
     providerOptions: { nvidia: { reasoningEffort: "none" } }, // thinking first used up the 10 seconds, so the sentence never arrived
-    instructions: "Answer the question in one plain-English sentence, using only the numbers and names in the rows. Round to at most two decimals. No preamble, no markdown.",
-    prompt: `Question: ${question}\nColumns: ${JSON.stringify(r.columns)}\nRows${r.truncated ? " (first part only)" : ""}: ${JSON.stringify(r.rows.slice(0, 15))}`,
+    instructions: SENTENCE_RULES,
+    prompt: `Question: ${question}\nColumns: ${JSON.stringify(r.columns)}\nRows${r.truncated ? " (first part only)" : ""}: ${JSON.stringify(r.rows.slice(0, 15))}${extremes(r) ? `\n${extremes(r)}` : ""}`,
   });
   const text = out.text.trim().replace(/\s+/g, " ");
   if (!text || text.length > 400) throw new ModelFailure("empty or long sentence");

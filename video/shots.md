@@ -12,11 +12,12 @@ real Claude Code session, word for word, and the public GitHub test run.
 | What it is | Landing page, press Try the demo | |
 | Ask a question | Suggested question, chart, then its query | zoom on the query |
 | Your own question | Typed live; the wait is cut and a note says by how much | the recorder stops if October's total isn't the known one |
+| An Excel price list | A suggested question, its chart, then the file name | zoom on "From: price-list.xlsx (Excel)" |
 | It can only read | "Delete all closed tickets" is refused | the refusal lands on "It refuses" |
 | Ticket summaries | Summary, suggested status, confirm, audit log | zoom on the summary and the log |
 | Ask from Claude | Create a token, then the real session | the page shows the live site's address |
 | Tested | Steps of a real GitHub run | |
-| Fits your data | Landing section on databases | captions sit above it |
+| Fits your data | Landing section on data sources | captions sit above it |
 | End card | Demo and code links | poster frame |
 
 On the Ask page the question box is at the bottom, so captions sit in the empty left column.

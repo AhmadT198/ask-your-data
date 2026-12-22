@@ -91,6 +91,7 @@ if (only !== "summary") {
       recorded[`${q.slot}:${normalize(q.text)}`] = { sql: out.sql, sentence: out.sentence, rowsHash: rowsHash(out.table), model: out.model, recordedAt: new Date().toISOString() };
     }
     console.log(`${why ? "WRONG" : "ok   "} ${q.id.padEnd(26)} ${got.seconds.toFixed(1)}s ${why ?? (out.kind === "answer" ? out.sentence : out.kind)}`.slice(0, 260));
+    if (why && out.kind === "answer") console.log(`      ${out.sql.replace(/\s+/g, " ")}\n      ${JSON.stringify(out.table.rows.slice(0, 5))}`); // enough to see what went wrong
     await pause();
   }, Math.min(AT_ONCE, 2)); // the app runs at most 2 queries per company at once and refuses a third
   results.ask.sort(byId);

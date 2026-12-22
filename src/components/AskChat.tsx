@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, ChevronDown, LoaderCircle } from "lucide-react";
+import { ArrowUp, ChevronDown, FileSpreadsheet, LoaderCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AnswerCard } from "./AnswerCard";
 import { useChat } from "./AskProvider";
@@ -8,7 +8,7 @@ import { useChat } from "./AskProvider";
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** The Ask page: a conversation, oldest first, with the question box fixed at the bottom. */
-export function AskChat({ company, suggestions }: { company: string; suggestions: string[] }) {
+export function AskChat({ company, suggestions, fromSpreadsheet = [] }: { company: string; suggestions: string[]; fromSpreadsheet?: string[] }) {
   const { turns, busy, left, ask } = useChat();
   const [text, setText] = useState("");
   const [more, setMore] = useState(false);
@@ -41,7 +41,7 @@ export function AskChat({ company, suggestions }: { company: string; suggestions
         <p className="mt-1.5 text-muted">Answers use {company} data only. Questions can read, never change anything.</p>
         {turns.length === 0 && (
           <ul className="mt-4 grid sm:grid-cols-2 gap-2">
-            {suggestions.map((s) => <li key={s} className="flex"><button type="button" className="suggest w-full" onClick={() => send(s)} disabled={busy}>{s}</button></li>)}
+            {suggestions.map((s) => <Suggestion key={s} text={s} sheet={fromSpreadsheet.includes(s)} onPick={send} disabled={busy} />)}
           </ul>
         )}
       </section>
@@ -59,7 +59,7 @@ export function AskChat({ company, suggestions }: { company: string; suggestions
         {turns.length > 0 && (more ? (
           <div className="mb-2.5" id="more-questions">
             <ul className="grid sm:grid-cols-2 gap-2 max-h-[40dvh] overflow-y-auto">
-              {suggestions.map((s) => <li key={s} className="flex"><button type="button" className="suggest w-full" onClick={() => send(s)} disabled={busy}>{s}</button></li>)}
+              {suggestions.map((s) => <Suggestion key={s} text={s} sheet={fromSpreadsheet.includes(s)} onPick={send} disabled={busy} />)}
             </ul>
           </div>
         ) : (
@@ -86,6 +86,17 @@ export function AskChat({ company, suggestions }: { company: string; suggestions
         </div>
       </div>
     </div>
+  );
+}
+
+function Suggestion({ text, sheet, onPick, disabled }: { text: string; sheet: boolean; onPick: (q: string) => void; disabled: boolean }) {
+  return (
+    <li className="flex">
+      <button type="button" className="suggest w-full" onClick={() => onPick(text)} disabled={disabled}>
+        {text}
+        {sheet && <span className="mt-1 flex items-center gap-1.5 text-sm font-normal text-muted"><FileSpreadsheet size={15} aria-hidden />Uses the Excel price list</span>}
+      </button>
+    </li>
   );
 }
 

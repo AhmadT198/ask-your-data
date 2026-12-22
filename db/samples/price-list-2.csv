@@ -1,0 +1,13 @@
+Code,Item,Category,Type,Unit,Cost (USD),Price (USD),Price updated
+AC-01,Air conditioning capacitor,Air conditioning,part,each,11,39,2026-04-02
+AC-02,Air conditioning compressor,Air conditioning,part,each,612,989,2026-04-02
+AC-L,Air conditioning labour,Air conditioning,labour,hour,,125,2026-01-12
+FN-01,Furnace igniter,Furnace,part,each,19.5,61,2026-04-02
+FN-02,Furnace flame sensor,Furnace,part,each,8.25,33,2025-12-01
+FN-L,Furnace labour,Furnace,labour,hour,,118,2026-01-12
+HP-01,Heat pump defrost board,Heat pump,part,each,97,186,2026-04-02
+HP-L,Heat pump labour,Heat pump,labour,hour,,132,2026-01-12
+TH-01,"Thermostat, smart",Thermostat,part,each,74,149,2026-04-02
+TH-L,Thermostat labour,Thermostat,labour,hour,,92,2026-01-12
+VN-01,Extractor fan motor,Ventilation,part,each,41,88,2026-04-02
+VN-L,Ventilation labour,Ventilation,labour,hour,,96,2026-01-12
