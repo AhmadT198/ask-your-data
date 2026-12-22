@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { auditLog } from "@/core/data/admin";
+import { LABEL, type Status } from "@/core/summary/status";
 import { pageSession } from "@/lib/page";
 
 const ACTION: Record<string, string> = {
@@ -9,9 +10,10 @@ const ACTION: Record<string, string> = {
 };
 const OUTCOME: Record<string, string> = { ok: "Done", blocked: "Protected", limited: "Rate-limited", failed: "Not answered" };
 
+const status = (s: unknown) => LABEL[s as Status] ?? String(s);
 function what(a: { action: string; detail: Record<string, unknown> }) {
   const d = a.detail;
-  if (a.action === "status_change") return `Ticket #${d.ticket}: ${d.from} → ${d.to}`;
+  if (a.action === "status_change") return `Ticket #${d.ticket}: ${status(d.from)} → ${status(d.to)}`;
   if (a.action === "summary" || a.action === "get_ticket") return `Ticket #${d.ticket}`;
   if (a.action.startsWith("token")) return `${d.name} (…${d.hint})`;
   if (a.action === "limits_changed") return `${(d.to as Record<string, number>)?.asks_per_minute}/min, ${(d.to as Record<string, number>)?.asks_per_day}/day`;
@@ -25,12 +27,12 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
   const rows = await auditLog(s.tenantId, filter);
   return (
     <>
-      <h1 className="text-2xl font-semibold tracking-tight">Audit log</h1>
+      <h1 className="font-display text-[1.75rem] leading-tight font-bold">Audit log</h1>
       <p className="mt-1 text-sm text-muted">Every question, query, summary, status change and token event for this company. Newest first.</p>
-      <nav className="mt-5 flex gap-1 text-sm" aria-label="Filter by outcome">
+      <nav className="mt-5 flex flex-wrap gap-1 text-[0.9375rem]" aria-label="Filter by outcome">
         {[["", "All"], ["blocked", "Protected"], ["limited", "Rate-limited"], ["failed", "Not answered"]].map(([k, label]) => (
           <Link key={k} href={k ? `/admin/audit?outcome=${k}` : "/admin/audit"} aria-current={(filter ?? "") === k ? "page" : undefined}
-            className={`px-3 py-1.5 rounded-control ${(filter ?? "") === k ? "bg-surface-2 text-text" : "text-muted hover:text-text"}`}>{label}</Link>
+            className={`px-3 py-1.5 rounded-control whitespace-nowrap ${(filter ?? "") === k ? "bg-ink-fill text-on-ink font-semibold" : "text-muted hover:text-text"}`}>{label}</Link>
         ))}
       </nav>
       {rows.length === 0 ? <p className="py-12 text-muted">Nothing here yet. Ask a question or summarize a ticket, and it shows up here.</p> : (

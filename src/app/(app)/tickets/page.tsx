@@ -29,7 +29,7 @@ export default async function TicketsPage({ searchParams }: { searchParams: Prom
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Tickets</h1>
+          <h1 className="font-display text-[1.75rem] leading-tight font-bold">Tickets</h1>
           <p className="text-sm text-muted mt-1 tabular">{open} open of {all}</p>
         </div>
         <form action="/tickets" className="w-full sm:w-72">

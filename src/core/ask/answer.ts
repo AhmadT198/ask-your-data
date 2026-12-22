@@ -56,7 +56,10 @@ export function templateSentence(r: QueryResult): string {
     if (r.rows.length === 1) return `${a![label]}: ${fmt(a![value] as number)} ${what}.`;
     return `${a![label]} comes first with ${fmt(a![value] as number)} ${what}, out of ${r.rows.length} rows.`;
   }
-  return `Here ${r.rows.length === 1 ? "is the 1 row" : `are the ${r.rows.length} rows`} that answer this.`;
+  if (r.rows.length > 1) return `Here are the ${r.rows.length} rows that answer this.`;
+  // One row of text, such as a count the query wrapped in words: say what it holds.
+  const said = r.columns.map((c, i) => `${nice(c)}: ${r.rows[0]![i] ?? "none"}`).join(", ").replace(/^./, (x) => x.toUpperCase());
+  return said.length <= 160 ? `${said}.` : "Here is the row that answers this.";
 }
 
 /** Finds a name as a whole: "Demo Technician 1" is not in "Demo Technician 10". */

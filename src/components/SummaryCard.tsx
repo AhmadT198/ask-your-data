@@ -48,7 +48,7 @@ export function SummaryCard({ ticketId, status, version }: { ticketId: number; s
   return (
     <section className="card p-5" aria-labelledby="summary-title">
       <div className="flex items-center justify-between gap-3">
-        <h2 id="summary-title" className="font-semibold flex items-center gap-2"><Sparkles size={16} className="text-accent" aria-hidden />AI summary</h2>
+        <h2 id="summary-title" className="font-display text-lg font-bold flex items-center gap-2"><Sparkles size={16} className="text-accent" aria-hidden />AI summary</h2>
         {s && <Chip tone={s.source === "recorded" ? "warn" : "neutral"}>{s.source === "recorded" ? "Recorded" : "Live"}</Chip>}
       </div>
 
@@ -60,8 +60,8 @@ export function SummaryCard({ ticketId, status, version }: { ticketId: number; s
       )}
       {state === "loading" && (
         <div className="mt-4 space-y-2" aria-busy="true" aria-live="polite">
-          <div className="h-3.5 rounded bg-surface-2 animate-pulse" /><div className="h-3.5 w-5/6 rounded bg-surface-2 animate-pulse" /><div className="h-3.5 w-2/3 rounded bg-surface-2 animate-pulse" />
-          <p className="pt-1 text-xs text-faint">Reading {""}the thread. This takes about 5 to 15 seconds.</p>
+          <div className="h-3.5 rounded bg-inset animate-pulse" /><div className="h-3.5 w-5/6 rounded bg-inset animate-pulse" /><div className="h-3.5 w-2/3 rounded bg-inset animate-pulse" />
+          <p className="pt-1 text-xs text-faint">Reading the thread. This takes about 5 to 15 seconds.</p>
         </div>
       )}
       {state === "done" && out && out.kind !== "summary" && (
@@ -86,12 +86,12 @@ export function SummaryCard({ ticketId, status, version }: { ticketId: number; s
           )}
           <p className="mt-4 text-xs text-faint">A suggestion only. Nothing changes until you confirm.</p>
           {s.suggested && (
-            <dialog ref={dialog} className="card p-6 max-w-sm w-[calc(100%-2rem)] backdrop:bg-black/30 m-auto">
-              <h3 className="font-semibold">Change the status to {LABEL[s.suggested]}?</h3>
+            <dialog ref={dialog} className="card text-text p-6 max-w-md w-[calc(100%-2rem)] backdrop:bg-black/30 m-auto">
+              <h3 className="font-display text-xl font-bold">Change the status to {LABEL[s.suggested]}?</h3>
               <p className="mt-2 text-sm text-muted">Ticket #{ticketId} goes from {LABEL[s.current]} to {LABEL[s.suggested]}. The change is recorded in the audit log.</p>
-              <div className="mt-5 flex justify-end gap-2">
+              <div className="mt-5 flex flex-wrap-reverse justify-end gap-2">
                 <button className="btn btn-quiet" onClick={() => dialog.current?.close()} autoFocus>Keep {LABEL[s.current]}</button>
-                <button className="btn btn-primary" disabled={applying} onClick={() => apply(s.suggested!, s.version)}>{applying ? "Changing…" : `Change to ${LABEL[s.suggested]}`}</button>
+                <button className="btn btn-primary !whitespace-normal" disabled={applying} onClick={() => apply(s.suggested!, s.version)}>{applying ? "Changing…" : `Change to ${LABEL[s.suggested]}`}</button>
               </div>
             </dialog>
           )}

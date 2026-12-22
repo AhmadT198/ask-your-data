@@ -388,6 +388,14 @@ describe("answer building", () => {
     expect(numbersCheck("Demo Technician 4 closed the most tickets, 10.", r, "who?")).toBeNull();
     expect(numbersCheck("Demo Technician 4 closed 7 tickets.", r, "who?")).toContain("7");
   });
+  it("says the answer even when the query returned it as text", () => {
+    expect(templateSentence(res(["info"], [["Technicians 12"]]))).toBe("Info: Technicians 12.");
+    expect(templateSentence(res(["total_revenue"], [["1,205.50"]]))).toBe("Total revenue: 1,205.50.");
+    expect(templateSentence(res(["name", "trade"], [["Demo Technician 4", "Ovens"]]))).toBe("Name: Demo Technician 4, trade: Ovens.");
+    expect(templateSentence(res(["total"], [[null]]))).toBe("Total: none.");
+    expect(templateSentence(res(["note"], [["x".repeat(300)]]))).toBe("Here is the row that answers this.");
+    expect(templateSentence(res(["name"], [["Demo Technician 4"], ["Demo Technician 7"]]))).toBe("Here are the 2 rows that answer this.");
+  });
   it("names a tie as a tie", () => {
     expect(templateSentence(res(["tech", "closed"], [["Grace", 5], ["Omar", 5], ["Sam", 2]]))).toBe("Grace and Omar are level at 5 closed.");
   });

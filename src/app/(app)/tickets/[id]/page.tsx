@@ -20,7 +20,7 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
     <>
       <Link href="/tickets" className="inline-flex items-center gap-1 text-sm text-muted hover:text-text -ml-1"><ChevronLeft size={16} aria-hidden />Tickets</Link>
       <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{t.subject}</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-bold">{t.subject}</h1>
         <span className="text-faint tabular">#{t.id}</span>
       </div>
       <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
@@ -48,7 +48,7 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
             </li>
           ))}
         </ol>
-        <div className="order-1 lg:order-2 lg:sticky lg:top-32">
+        <div className="order-1 lg:order-2 lg:sticky lg:top-20">
           <SummaryCard ticketId={t.id} status={t.status} version={t.version} />
         </div>
       </div>

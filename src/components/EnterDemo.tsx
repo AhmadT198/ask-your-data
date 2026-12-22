@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
+import { forgetChat } from "./AskProvider";
 import { Turnstile, turnstileEnabled, type HumanProblem } from "./Turnstile";
 
 export function EnterDemo() {
@@ -17,7 +18,7 @@ export function EnterDemo() {
     setBusy(true); setError(null);
     try {
       const r = await fetch("/api/demo/enter", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ turnstile: token }) });
-      if (r.ok) { router.push("/tickets"); return; }
+      if (r.ok) { forgetChat(); router.push("/ask"); return; }
       setError((await r.json().catch(() => null))?.message ?? "The demo couldn't start. Please try again.");
       setToken(null); setCheck((c) => c + 1); // a bot-check token works once
     } catch {
@@ -27,8 +28,8 @@ export function EnterDemo() {
   }
 
   return (
-    <div className="mt-8">
-      <button className="btn btn-primary !px-6 !py-3 text-base" onClick={enter} disabled={busy || (turnstileEnabled && !token)}>
+    <div className="mt-7">
+      <button className="btn btn-primary !px-7 !py-3.5 text-lg" onClick={enter} disabled={busy || (turnstileEnabled && !token)}>
         {busy ? "Preparing your copy…" : "Try the demo"}
       </button>
       <div className="mt-3"><Turnstile key={check} onToken={setToken} onProblem={onProblem} onInteractive={noop} /></div>

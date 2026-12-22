@@ -2,46 +2,39 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MessageSquareText } from "lucide-react";
-import { useCallback, useState } from "react";
+import { AskProvider } from "./AskProvider";
 import { ScopeStrip } from "./Badges";
-import { AskPanel } from "./AskPanel";
+import { Braid } from "./braid/Braid";
+import { MotionToggle } from "./braid/motion-setting";
 
-type Props = { company: string; suggestions: string[]; customLeft: number | null; children: React.ReactNode };
+const NAV = [{ href: "/ask", label: "Ask" }, { href: "/tickets", label: "Tickets" }, { href: "/admin/usage", label: "Admin" }];
 
-const NAV = [{ href: "/tickets", label: "Tickets" }, { href: "/admin/usage", label: "Admin" }];
-
-export function AppShell({ company, suggestions, customLeft, children }: Props) {
+export function AppShell({ customLeft, children }: { customLeft: number | null; children: React.ReactNode }) {
   const path = usePathname();
-  const [askOpen, setAskOpen] = useState(false);
-  const close = useCallback(() => setAskOpen(false), []);
-
+  const asking = path === "/ask"; // the other pages are for reading tables, so the background holds still there
   return (
-    <>
-      <header className="sticky top-0 z-30 bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] backdrop-blur-xl">
-        <div className="border-b border-line">
-          <nav className="max-w-6xl mx-auto px-4 sm:px-6 min-h-14 py-2 sm:py-0 flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-6">
-            <Link href="/tickets" className="font-semibold tracking-tight whitespace-nowrap">Ask Your Data</Link>
-            <ul className="flex gap-1 text-sm">
-              {NAV.map((l) => {
-                const active = path.startsWith(l.href.split("/").slice(0, 2).join("/"));
-                return (
-                  <li key={l.href}>
-                    <Link href={l.href} aria-current={active ? "page" : undefined}
-                      className={`px-3 py-1.5 rounded-control transition-colors ${active ? "bg-surface-2 text-text" : "text-muted hover:text-text"}`}>{l.label}</Link>
-                  </li>
-                );
-              })}
-            </ul>
-            <button className="btn btn-primary !py-1.5 ml-auto" onClick={() => setAskOpen(true)}>
-              <MessageSquareText size={16} aria-hidden />Ask
-            </button>
-          </nav>
-        </div>
-        <ScopeStrip company={company} />
+    <AskProvider customLeft={customLeft}>
+      <Braid hold={!asking} />
+      <header className="sticky top-0 z-30 glass glass-strong glass-bar">
+        <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-3 sm:gap-8" aria-label="Main">
+          <Link href="/ask" className="font-display text-[1.0625rem] sm:text-[1.375rem] font-bold whitespace-nowrap">Ask Your Data</Link>
+          <ul className="flex gap-0.5 sm:gap-1 max-sm:ml-auto">
+            {NAV.map((l) => {
+              const active = path.startsWith(l.href.split("/").slice(0, 2).join("/"));
+              return (
+                <li key={l.href}>
+                  <Link href={l.href} aria-current={active ? "page" : undefined}
+                    className={`block px-2 sm:px-3.5 py-1.5 rounded-control transition-colors ${active ? "bg-ink-fill text-on-ink font-semibold" : "hover:bg-surface"}`}>{l.label}</Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
       </header>
-      <main id="main" className="max-w-6xl mx-auto px-4 sm:px-6 py-8">{children}</main>
-      <AskPanel open={askOpen} onClose={close} company={company} suggestions={suggestions} customLeft={customLeft} />
-    </>
+      <ScopeStrip>{asking && <MotionToggle short />}</ScopeStrip>
+      <main id="main" className={`max-w-6xl mx-auto px-3 sm:px-6 ${asking ? "pt-5" : "py-5 sm:py-7"}`}>
+        {asking ? children : <div className="glass sheet rounded-card px-4 py-6 sm:p-8">{children}</div>}
+      </main>
+    </AskProvider>
   );
 }

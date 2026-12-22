@@ -44,14 +44,14 @@ export function McpConnect({ endpoint, tokens }: { endpoint: string; tokens: Tok
   return (
     <div className="mt-8 space-y-10 max-w-3xl">
       <section>
-        <h2 className="font-semibold">1. Endpoint</h2>
-        <div className="mt-2 flex items-center gap-2 rounded-panel bg-surface-2 pl-3 pr-1 py-1">
+        <h2 className="font-display text-lg font-bold">1. Endpoint</h2>
+        <div className="mt-2 flex items-center gap-2 rounded-panel bg-inset pl-3 pr-1 py-1">
           <code className="flex-1 truncate">{endpoint}</code><CopyButton text={endpoint} label="Copy the endpoint" />
         </div>
       </section>
 
       <section>
-        <h2 className="font-semibold">2. Token</h2>
+        <h2 className="font-display text-lg font-bold">2. Token</h2>
         {fresh ? (
           <div className="mt-2 rounded-panel border border-accent/40 bg-accent-soft p-3">
             <p className="text-sm text-accent-text font-medium">Copy this token now. It isn&apos;t shown again.</p>
@@ -70,11 +70,11 @@ export function McpConnect({ endpoint, tokens }: { endpoint: string; tokens: Tok
 
       <section>
         <div className="flex items-center justify-between">
-          <h2 className="font-semibold">3. Claude Desktop config</h2>
+          <h2 className="font-display text-lg font-bold">3. Claude Desktop config</h2>
           <CopyButton text={snippet} label="Copy the Claude Desktop config" />
         </div>
         <p className="mt-1 text-sm text-muted">In Claude Desktop: Settings → Developer → Edit Config, paste this into <code>claude_desktop_config.json</code>, then restart. It needs Node.js; Claude Desktop starts the small <code>mcp-remote</code> bridge, which adds your token to each request.</p>
-        <pre className="mt-3 rounded-panel bg-surface-2 p-4 overflow-x-auto text-muted">{snippet}</pre>
+        <pre className="mt-3 rounded-panel bg-inset p-4 overflow-x-auto text-muted">{snippet}</pre>
         <p className="mt-2 text-sm text-muted">Then ask Claude: “Using ask-your-data, which technicians closed the most tickets last month?”</p>
         <details className="mt-3 text-sm text-muted">
           <summary className="cursor-pointer text-text">Using a custom connector instead</summary>
@@ -83,7 +83,7 @@ export function McpConnect({ endpoint, tokens }: { endpoint: string; tokens: Tok
       </section>
 
       <section>
-        <h2 className="font-semibold">Tokens</h2>
+        <h2 className="font-display text-lg font-bold">Tokens</h2>
         {tokens.length === 0 ? <p className="mt-2 text-sm text-muted">No tokens yet.</p> : (
           <table className="mt-2 w-full text-sm">
             <thead><tr className="text-left text-faint"><th className="font-medium py-2 pr-4">Name</th><th className="font-medium py-2 pr-4">Ends in</th><th className="font-medium py-2 pr-4">Last used</th><th className="py-2" /></tr></thead>
@@ -91,7 +91,7 @@ export function McpConnect({ endpoint, tokens }: { endpoint: string; tokens: Tok
               {tokens.map((t) => (
                 <tr key={t.id} className="border-t border-line">
                   <td className="py-2.5 pr-4">{t.name}</td>
-                  <td className="py-2.5 pr-4 tabular text-muted">…{t.hint}</td>
+                  <td className="py-2.5 pr-4 tabular text-muted whitespace-nowrap">…{t.hint}</td>
                   <td className="py-2.5 pr-4 text-muted">{t.revokedAt ? "Revoked" : t.lastUsedAt ? new Date(t.lastUsedAt).toLocaleString("en-GB", { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" }) : "Not yet"}</td>
                   <td className="py-2.5 text-right">{!t.revokedAt && <button className="btn btn-danger !py-1 text-sm" onClick={() => revoke(t.id, t.name)}>Revoke token</button>}</td>
                 </tr>

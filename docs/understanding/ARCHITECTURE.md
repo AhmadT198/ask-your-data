@@ -85,7 +85,7 @@ Claude Desktop ─MCP───┘   src/app/api/*   src/core├─ SQL guard ─
 - **What it does:**
   - `api()` refuses cross-site writes. It maps `LimitedError` to 429 with Retry-After, and `BusyError` or `LimitsDownError` to 503 (`http.ts:63-74`).
   - `getSession` returns null only for a missing, forged or expired cookie or a deleted copy. A database outage throws instead (`getSession`).
-  - Client components call: `/api/demo/enter` (EnterDemo), `/api/ask` (AskPanel), `/api/admin/limits` (LimitsForm), `/api/admin/tokens` (McpConnect). These are [EXTRACTED] from `fetch` calls. SummaryCard calls the ticket summary and status routes [INFERRED from its name and those routes; not grepped].
+  - Client components call: `/api/demo/enter` (EnterDemo), `/api/ask` (AskProvider), `/api/admin/limits` (LimitsForm), `/api/admin/tokens` (McpConnect). These are [EXTRACTED] from `fetch` calls. SummaryCard calls the ticket summary and status routes [INFERRED from its name and those routes; not grepped].
 
 ### 7. Visitor copies (sandboxes)
 - **Purpose:** each visitor gets a private, writable copy of the data (and of the hidden second company, for the isolation tests).

@@ -1,17 +1,17 @@
-import { Eye, Lock, ShieldCheck } from "lucide-react";
+import { Eye, Lock } from "lucide-react";
 import { AS_OF } from "@/core/demo";
 
 const date = new Date(`${AS_OF}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-/** The trust signals, always on screen: whose data, read-only, the query shown. */
-export function ScopeStrip({ company }: { company: string }) {
+/** The trust signals, at the top of every page: read-only, the query shown. */
+export function ScopeStrip({ children }: { children?: React.ReactNode }) {
   return (
-    <div className="border-b border-line bg-surface">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 min-h-9 py-2 sm:py-0 flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.8125rem] text-muted whitespace-nowrap">
-        <span className="inline-flex items-center gap-1.5 text-shield font-medium"><ShieldCheck size={15} aria-hidden />{company} only</span>
+    <div className="glass glass-strong glass-bar">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 min-h-10 py-1.5 sm:py-0 flex flex-wrap items-center gap-x-3 sm:gap-x-5 gap-y-0.5 text-[0.8125rem] text-muted whitespace-nowrap">
         <span className="inline-flex items-center gap-1.5"><Lock size={14} aria-hidden />Read-only questions</span>
         <span className="inline-flex items-center gap-1.5"><Eye size={14} aria-hidden />Every query shown</span>
-        <span className="sm:ml-auto text-faint">Demo data as of {date} · your private copy</span>
+        <span className="lg:ml-auto text-faint">Demo data as of {date}<span className="max-sm:hidden"> · your private copy</span></span>
+        {children}
       </div>
     </div>
   );

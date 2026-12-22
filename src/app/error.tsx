@@ -6,7 +6,7 @@ export default function PageError({ reset }: { error: Error & { digest?: string 
   return (
     <main id="main" className="min-h-dvh grid place-items-center px-5">
       <div className="max-w-md text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">This page couldn&rsquo;t load</h1>
+        <h1 className="font-display text-[1.75rem] leading-tight font-bold">This page couldn&rsquo;t load</h1>
         <p className="mt-3 text-muted">
           The demo&rsquo;s database didn&rsquo;t answer. Nothing was changed. Please try again in a minute.
         </p>

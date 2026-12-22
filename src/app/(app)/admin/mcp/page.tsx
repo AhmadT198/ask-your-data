@@ -11,7 +11,7 @@ export default async function McpPage() {
   const tokens = await listTokens(s.tenantId);
   return (
     <>
-      <h1 className="text-2xl font-semibold tracking-tight">Connect via MCP</h1>
+      <h1 className="font-display text-[1.75rem] leading-tight font-bold">Connect via MCP</h1>
       <p className="mt-1 text-sm text-muted max-w-2xl">
         Ask the same questions from Claude Desktop. A token belongs to this company: whatever SQL Claude writes, it can only read this company&apos;s data, read-only.
         Every call is rate-limited and shows up in the audit log.

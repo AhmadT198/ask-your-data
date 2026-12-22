@@ -23,7 +23,7 @@ export function LimitsForm({ perMinute, perDay }: { perMinute: number; perDay: n
       <div>
         <label htmlFor="pm" className="text-sm font-medium">Questions per person per minute</label>
         <input id="pm" type="number" min={1} max={60} required value={m} onChange={(e) => setM(e.target.value)} className="field mt-1.5 tabular" />
-        <p className="mt-1 text-xs text-faint">1 to 60. Try 2, then ask quickly in the Ask panel to see the limit message.</p>
+        <p className="mt-1 text-xs text-faint">1 to 60. Try 2, then ask quickly on the Ask page to see the limit message.</p>
       </div>
       <div>
         <label htmlFor="pd" className="text-sm font-medium">Questions per company per day</label>

@@ -1,8 +1,6 @@
 import { redirect } from "next/navigation";
-import { SUGGESTIONS } from "@/core/ask/suggestions";
 import { config } from "@/core/config";
 import { customLeft } from "@/core/limits/limits";
-import { company } from "@/core/tenant";
 import { AppShell } from "@/components/AppShell";
 import { networkOf } from "@/lib/http";
 import { getSession, type Session } from "@/lib/session";
@@ -16,6 +14,5 @@ async function left(s: Session): Promise<number | null> {
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const s = await getSession();
   if (!s) redirect("/?ended=1");
-  const [me, customQuestions] = await Promise.all([company(s.tenantId), left(s)]);
-  return <AppShell company={me.name} suggestions={SUGGESTIONS} customLeft={customQuestions}>{children}</AppShell>;
+  return <AppShell customLeft={await left(s)}>{children}</AppShell>;
 }

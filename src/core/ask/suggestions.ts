@@ -1,4 +1,4 @@
-// The question chips in the Ask panel. In the public demo these are answered from recordings, so each one
+// The suggested questions on the Ask page. In the public demo these are answered from recordings, so each one
 // must be recorded (evals/run.ts does that).
 export const SUGGESTIONS = [
   "Which technicians closed the most tickets last month?",

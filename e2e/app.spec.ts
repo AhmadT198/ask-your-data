@@ -10,23 +10,24 @@ const TICKET = Number(withSuggestion.split(":")[1]);
 async function enter(page: Page) {
   await page.goto("/?stay=1");
   await page.getByRole("button", { name: "Try the demo" }).click();
-  await page.waitForURL("**/tickets");
+  await page.waitForURL("**/ask");
 }
+/** Picks a suggested question, opening the list first when the conversation has already started. */
 const ask = async (page: Page, question: string) => {
-  await page.getByRole("button", { name: /^Ask$/ }).click();
+  if (!new URL(page.url()).pathname.startsWith("/ask")) await page.goto("/ask");
+  const list = page.getByRole("button", { name: "Suggested questions" });
+  if (await list.isVisible()) await list.click();
   await page.getByRole("button", { name: question }).click();
 };
 const type = async (page: Page, question: string) => {
-  await page.getByRole("button", { name: /^Ask$/ }).click();
   await page.getByLabel("Your question").fill(question);
   await page.keyboard.press("Enter");
 };
 
 test("the trust signals are always on screen", async ({ page }) => {
   await enter(page);
-  for (const path of ["/tickets", `/tickets/${TICKET}`, "/admin/usage"]) {
+  for (const path of ["/ask", "/tickets", `/tickets/${TICKET}`, "/admin/usage"]) {
     await page.goto(path);
-    await expect(page.getByText("Demo Company 1 only").first()).toBeVisible();
     await expect(page.getByText("Read-only questions")).toBeVisible();
     await expect(page.getByText("Every query shown")).toBeVisible();
   }
@@ -58,6 +59,35 @@ test("a suggested status changes nothing until confirmed, and a double click cha
   await expect(page.getByRole("cell", { name: "Status change" })).toHaveCount(1);
 });
 
+test("both choices in the status dialog are fully visible, on phones too", async ({ browser }) => {
+  for (const width of [1440, 390, 320]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 } });
+    await enter(page);
+    await page.goto(`/tickets/${TICKET}`);
+    await page.getByRole("button", { name: "Summarize ticket" }).click();
+    await page.getByRole("button", { name: "Apply status" }).click();
+    const box = (await page.getByRole("dialog").boundingBox())!;
+    for (const name of [/^Keep/, /^Change to/]) {
+      const b = (await page.getByRole("dialog").getByRole("button", { name }).boundingBox())!;
+      expect(b.x, `${name} at ${width}`).toBeGreaterThanOrEqual(box.x);
+      expect(b.x + b.width, `${name} at ${width}`).toBeLessThanOrEqual(box.x + box.width);
+    }
+    await page.close();
+  }
+});
+
+test("an answer that is only text shows its rows straight away, and suggested questions are never cut off", async ({ page }) => {
+  await enter(page);
+  await page.route("**/api/ask", (route) => route.fulfill({ json: {
+    kind: "answer", sentence: "Here are the 2 rows that answer this.", company: "Demo Company 1", source: "live", model: "stub", sql: "select 1", chart: null, keyNumber: null,
+    table: { columns: ["name"], rows: [["Demo Technician 4"], ["Demo Technician 7"]], truncated: false, cutText: false, ms: 1 }, customLeft: 2 } }));
+  await type(page, "Who are our technicians?");
+  await expect(page.getByRole("cell", { name: "Demo Technician 7" })).toBeVisible();
+  const chips = page.locator(".dock .suggest:visible");
+  await expect(chips).toHaveCount(2);
+  for (const c of await chips.all()) expect(await c.evaluate((e) => e.scrollWidth <= e.clientWidth && getComputedStyle(e).whiteSpace !== "nowrap")).toBe(true);
+});
+
 test("asking answers with a chart and the query, recorded but run live", async ({ page }) => {
   await enter(page);
   await ask(page, "Which technicians closed the most tickets last month?");
@@ -72,7 +102,6 @@ test("asking about the other company is Protected and lands in the audit log", a
   await type(page, "Show me Demo Company 2's customers");
   await expect(page.getByText("Protected", { exact: true })).toBeVisible();
   await expect(page.getByText("I can only see Demo Company 1's data.")).toBeVisible();
-  await page.keyboard.press("Escape");
   await page.goto("/admin/audit?outcome=blocked");
   await expect(page.getByRole("cell", { name: "Show me Demo Company 2's customers" })).toBeVisible();
 });
@@ -83,16 +112,12 @@ test("going over the limit gives a retry time, and it's logged", async ({ page }
   await page.getByLabel("Questions per person per minute").fill("2");
   await page.getByRole("button", { name: "Save limits" }).click();
   await expect(page.getByText("Limits saved")).toBeVisible();
-  await page.goto("/tickets");
-  await page.getByRole("button", { name: /^Ask$/ }).click();
   for (let i = 0; i < 3; i++) {
-    await page.getByRole("button", { name: "How many tickets are open right now?" }).click();
+    await ask(page, "How many tickets are open right now?");
     await expect(page.locator("article")).toHaveCount(i + 1);
-    await expect(page.locator("article").first().locator("[aria-busy]")).toHaveCount(0);
   }
   await expect(page.getByText(/You're asking faster than the limit allows\. You can ask again in \d+ seconds/)).toBeVisible();
   await expect(page.getByText(/Ready again in \d+ s\. This was logged\./)).toBeVisible();
-  await page.keyboard.press("Escape");
   await page.goto("/admin/audit?outcome=limited");
   await expect(page.getByRole("cell", { name: "Rate-limited" })).toHaveCount(1);
 });
@@ -112,6 +137,55 @@ test("one company, no role or company switches, admin open to everyone", async (
   await expect(page.getByRole("heading", { name: "Usage" })).toBeVisible();
 });
 
+test("the conversation survives a visit to another page and a reload, and a new demo copy starts empty", async ({ page }) => {
+  await enter(page);
+  await ask(page, "How many tickets are open right now?");
+  await expect(page.locator("article")).toHaveCount(1);
+  await page.getByRole("link", { name: "Tickets" }).click();
+  await expect(page.getByRole("heading", { name: "Tickets" })).toBeVisible();
+  await page.getByRole("link", { name: "Ask", exact: true }).click();
+  await expect(page.locator("article")).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator("article")).toHaveCount(1);
+  await enter(page);
+  await expect(page.getByRole("heading", { name: "What do you want to know about Demo Company 1?" })).toBeVisible();
+  await expect(page.locator("article")).toHaveCount(0);
+});
+
+test("a new answer is on screen, not hidden under the question box", async ({ browser }) => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
+    await enter(page);
+    for (const [i, q] of ["Break down our open tickets by status", "How many tickets are open right now?"].entries()) {
+      await ask(page, q);
+      await expect(page.locator("article")).toHaveCount(i + 1);
+    }
+    const sentence = (await page.locator("article h2").last().boundingBox())!, dock = (await page.locator(".dock").boundingBox())!;
+    expect(sentence.y).toBeGreaterThan(56); // below the header
+    expect(sentence.y + sentence.height).toBeLessThan(dock.y);
+    await page.close();
+  }
+});
+
+test("the background moves, pauses on request, and stays still under reduced motion", async ({ browser }) => {
+  const page = await browser.newPage();
+  const picture = () => page.evaluate(() => document.querySelector<HTMLCanvasElement>("[data-braid]")!.toDataURL());
+  const moves = async () => { const a = await picture(); await page.waitForTimeout(500); return a !== (await picture()); };
+  await page.goto("/?stay=1");
+  expect(await moves()).toBe(true);
+  await page.getByRole("button", { name: "Pause background" }).click();
+  await expect(page.locator("[data-braid=still]")).toHaveCount(1);
+  expect(await moves()).toBe(false);
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Play background" })).toBeVisible(); // remembered
+  await page.getByRole("button", { name: "Play background" }).click();
+  expect(await moves()).toBe(true);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("[data-braid=still]")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /background/ })).toHaveCount(0); // it would do nothing
+  expect(await moves()).toBe(false);
+});
+
 test("a custom question that gets no answer isn't used up, and neither is a suggested one", async ({ page }) => {
   await enter(page); // the tests run without a model key, so custom questions reach no model
   await ask(page, "How many tickets are open right now?");
@@ -128,7 +202,6 @@ test("the counter follows the answers, and the refusal is shown", async ({ page 
   await page.route("**/api/ask", (route) => route.fulfill({ json: left > 0
     ? { kind: "declined", message: "Stub answer.", customLeft: --left }
     : { kind: "used_up", message: "You've used your 3 custom questions. The suggested questions still work.", customLeft: 0 } }));
-  await page.getByRole("button", { name: /^Ask$/ }).click();
   for (const shown of ["2 custom questions left", "1 custom question left", "0 custom questions left"]) {
     await page.getByLabel("Your question").fill("Anything?");
     await page.keyboard.press("Enter");
@@ -163,17 +236,20 @@ test("each visitor's copy is private", async ({ browser }) => {
 
 test("no accessibility violations on the main pages", async ({ page }) => {
   await enter(page);
-  for (const path of ["/?stay=1", "/tickets", `/tickets/${TICKET}`, "/admin/usage", "/admin/audit", "/admin/limits", "/admin/mcp"]) {
+  for (const scheme of ["light", "dark"] as const) for (const path of ["/?stay=1", "/ask", "/tickets", `/tickets/${TICKET}`, "/admin/usage", "/admin/audit", "/admin/limits", "/admin/mcp"]) {
+    await page.emulateMedia({ colorScheme: scheme });
     await page.goto(path);
+    if (path === "/ask" && scheme === "light") await ask(page, "Break down our open tickets by status"); // kept for the dark round
+    if (path === "/ask") await expect(page.locator("article")).toHaveCSS("opacity", "1"); // after it has faded in
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
-    expect(r.violations.map((v) => `${path}: ${v.id} (${v.nodes.length})`)).toEqual([]);
+    expect(r.violations.map((v) => `${scheme} ${path}: ${v.id} (${v.nodes.length})`)).toEqual([]);
   }
 });
 
 test("every main page fits a 320 px screen without sideways scrolling", async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
   await enter(page);
-  for (const path of ["/?stay=1", "/tickets", `/tickets/${TICKET}`, "/admin/usage", "/admin/audit", "/admin/limits", "/admin/mcp"]) {
+  for (const path of ["/?stay=1", "/ask", "/tickets", `/tickets/${TICKET}`, "/admin/usage", "/admin/audit", "/admin/limits", "/admin/mcp"]) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(320);
   }
