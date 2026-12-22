@@ -175,7 +175,7 @@ test("the background moves, pauses on request, and stays still under reduced mot
   expect(await moves()).toBe(true);
   await page.getByRole("button", { name: "Pause background" }).click();
   await expect(page.locator("[data-braid=still]")).toHaveCount(1);
-  expect(await moves()).toBe(false);
+  await expect.poll(moves).toBe(false); // the last frame can land just after the switch
   await page.reload();
   await expect(page.getByRole("button", { name: "Play background" })).toBeVisible(); // remembered
   await page.getByRole("button", { name: "Play background" }).click();
@@ -183,7 +183,7 @@ test("the background moves, pauses on request, and stays still under reduced mot
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("[data-braid=still]")).toHaveCount(1);
   await expect(page.getByRole("button", { name: /background/ })).toHaveCount(0); // it would do nothing
-  expect(await moves()).toBe(false);
+  await expect.poll(moves).toBe(false);
 });
 
 test("a custom question that gets no answer isn't used up, and neither is a suggested one", async ({ page }) => {

@@ -49,11 +49,11 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
 
 const FIT: [string, string][] = [
   ["Customisable", "The tables it can read, the wording, the suggested questions, the limits and the look."],
-  ["Works directly with", "PostgreSQL, including Supabase."],
-  ["With extra work", "MySQL and SQL Server need an adapter. Spreadsheets, MongoDB and other apps can be synced into PostgreSQL."],
+  ["Your data source", "This demo runs on PostgreSQL. It can be fitted to the data source you use."],
+  ["Your scale", "The limits and the setup can be sized to your data and your team."],
 ];
 
-/** What can be changed for a client, and which databases it does and doesn't work with today. */
+/** What can be changed for a client. */
 function Fit() {
   return (
     <section className="relative bg-surface border-t border-line" aria-labelledby="fit">

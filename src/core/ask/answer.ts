@@ -7,7 +7,7 @@ export type ChartSpec =
   | { type: "bar" | "line"; label: string; value: string; points: { label: string; value: number }[] };
 export type KeyNumber = { label: string; value: number };
 
-const isNum = (v: Cell): v is number => typeof v === "number";
+const isNum = (v: Cell | undefined): v is number => typeof v === "number";
 const MONTHISH = /^\d{4}-\d\d(-\d\d)?/;
 
 function columns(r: QueryResult) {
@@ -50,11 +50,13 @@ export function templateSentence(r: QueryResult): string {
     return `${nice(r.columns[value]!).replace(/^./, (x) => x.toUpperCase())}: ${fmt(r.rows[0]![value] as number)}.`;
   }
   if (label >= 0 && value >= 0) {
-    const [a, b] = r.rows;
-    const what = nice(r.columns[value]!);
-    if (b && b[value] === a![value]) return `${a![label]} and ${b[label]} are level at ${fmt(a![value] as number)} ${what}.`;
-    if (r.rows.length === 1) return `${a![label]}: ${fmt(a![value] as number)} ${what}.`;
-    return `${a![label]} comes first with ${fmt(a![value] as number)} ${what}, out of ${r.rows.length} rows.`;
+    // The rows can be in any order (by month, lowest first), so the highest is looked up, never assumed to be first.
+    const top = Math.max(...r.rows.map((row) => row[value]).filter(isNum));
+    const what = nice(r.columns[value]!), best = r.rows.filter((row) => row[value] === top).map((row) => row[label] ?? "(none)");
+    if (r.rows.length === 1) return `${best[0]}: ${fmt(top)} ${what}.`;
+    if (best.length > 2) return `${best.length} rows are level at ${fmt(top)} ${what}.`;
+    if (best.length === 2) return `${best[0]} and ${best[1]} are level at ${fmt(top)} ${what}.`;
+    return `Highest ${what}${r.truncated ? " in the rows shown" : ""}: ${best[0]}, with ${fmt(top)}.`;
   }
   if (r.rows.length > 1) return `Here are the ${r.rows.length} rows that answer this.`;
   // One row of text, such as a count the query wrapped in words: say what it holds.

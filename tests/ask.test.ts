@@ -50,7 +50,7 @@ describe("asking", () => {
   it("throws away a sentence whose number isn't in the rows", async () => {
     const t = await copy();
     const r = await ask(base(t, "Who closed the most tickets last month?"), { chain: [fake("m", [sqlReply(TOP), { text: `${TOP_NAME} closed ${TOP_N + 1} tickets.` }])], mode: "live" });
-    expect(r.kind === "answer" && r.sentence).toBe(`${TOP_NAME} comes first with ${TOP_N} closed, out of ${leaders.length} rows.`);
+    expect(r.kind === "answer" && r.sentence).toBe(`Highest closed: ${TOP_NAME}, with ${TOP_N}.`);
     expect((await auditOf(t))[0].detail.sentenceFromModel).toBe(false);
   });
   it("a refused query gets one more try with the reason", async () => {
@@ -70,6 +70,7 @@ describe("asking", () => {
     const t = await copy();
     const r = await ask(base(t, "Delete all cancelled tickets"), { chain: [fake("m", [{ tool: "decline", input: { reason: "write" } }])], mode: "live" });
     expect(r).toMatchObject({ kind: "declined", message: expect.stringContaining("only reads") });
+    expect((await auditOf(t))[0]).toMatchObject({ outcome: "failed", detail: { declined: "write" } }); // "Done" beside "Delete all…" reads as deleted
   });
   it("ORDER BY ... LIMIT 1 is widened so a tie shows", async () => {
     const t = await copy();
@@ -395,6 +396,12 @@ describe("answer building", () => {
     expect(templateSentence(res(["total"], [[null]]))).toBe("Total: none.");
     expect(templateSentence(res(["note"], [["x".repeat(300)]]))).toBe("Here is the row that answers this.");
     expect(templateSentence(res(["name"], [["Demo Technician 4"], ["Demo Technician 7"]]))).toBe("Here are the 2 rows that answer this.");
+  });
+  it("names the highest row whatever order the rows are in", () => {
+    expect(templateSentence(res(["month", "revenue"], [["2026-03", 6512.5], ["2026-04", 9000], ["2026-05", 100]]))).toBe("Highest revenue: 2026-04, with 9,000.");
+    expect(templateSentence(res(["month", "closed"], [["2026-07", 1], ["2026-08", 4], ["2026-09", 4]]))).toBe("2026-08 and 2026-09 are level at 4 closed.");
+    expect(templateSentence(res(["month", "closed"], [["a", 4], ["b", 4], ["c", 4]]))).toBe("3 rows are level at 4 closed.");
+    expect(templateSentence({ ...res(["tech", "closed"], [["a", 1], ["b", 4]]), truncated: true })).toBe("Highest closed in the rows shown: b, with 4.");
   });
   it("names a tie as a tie", () => {
     expect(templateSentence(res(["tech", "closed"], [["Grace", 5], ["Omar", 5], ["Sam", 2]]))).toBe("Grace and Omar are level at 5 closed.");

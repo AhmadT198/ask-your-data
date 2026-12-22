@@ -114,7 +114,7 @@ async function answerLive(input: AskInput, me: Me, question: string, log: Log, g
       return blocked ? { kind: "protected", message: protectedMsg, company: me.name } : { kind: "failed", message: "I couldn't write a query for that. Try asking it another way." };
     }
     if (p.kind === "declined") {
-      await log({ outcome: "ok", detail: { declined: p.reason.slice(0, 300), model }, inputTokens: usage.input, outputTokens: usage.output });
+      await log({ outcome: "failed", detail: { declined: p.reason.slice(0, 300), model }, inputTokens: usage.input, outputTokens: usage.output });
       const change = /^\s*(delete|remove|drop|update|change|set|close|cancel|assign|create|add|insert|mark|reopen)\b/i.test(question);
       return { kind: "declined", company: me.name, message: change
         ? "Ask only reads data. It can't change, add or delete anything; ticket changes are made on the ticket page."
@@ -174,6 +174,7 @@ async function answerRecorded(input: AskInput, me: Me, question: string, log: Lo
 async function sentence(llm: LanguageModel, question: string, r: QueryResult) {
   const out = await generateText({
     model: llm, temperature: 0, maxRetries: 0, abortSignal: AbortSignal.timeout(10_000),
+    providerOptions: { nvidia: { reasoningEffort: "none" } }, // thinking first used up the 10 seconds, so the sentence never arrived
     instructions: "Answer the question in one plain-English sentence, using only the numbers and names in the rows. Round to at most two decimals. No preamble, no markdown.",
     prompt: `Question: ${question}\nColumns: ${JSON.stringify(r.columns)}\nRows${r.truncated ? " (first part only)" : ""}: ${JSON.stringify(r.rows.slice(0, 15))}`,
   });

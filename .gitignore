@@ -12,3 +12,8 @@ test-results/
 playwright-report/
 evals/results-*.json
 .claude/
+
+# video build: voice clips, takes and renders
+video/work/
+video/out/
+__pycache__/

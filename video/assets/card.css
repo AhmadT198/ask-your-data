@@ -1,0 +1,19 @@
+/* Full-screen cards for the video, in the app's own colours and fonts. braid.png is the app's background, saved from the page. */
+@font-face { font-family: Gabarito; src: url("../../src/app/fonts/gabarito.woff2"); font-weight: 400 900; }
+@font-face { font-family: Figtree; src: url("../../src/app/fonts/figtree.woff2"); font-weight: 300 900; }
+html, body { margin: 0; height: 100%; background: #e2f2fc url("braid.png") center / cover no-repeat; color: #14324a; font-family: Figtree, sans-serif; overflow: hidden; }
+.fade { opacity: 0; animation: in .6s cubic-bezier(.22,1,.36,1) forwards; }
+.d1 { animation-delay: .5s } .d2 { animation-delay: .9s } .d3 { animation-delay: 1.4s }
+@keyframes in { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+.push { animation: push 16s ease-out forwards; }
+@keyframes push { from { transform: scale(1) } to { transform: scale(1.05) } }
+.tag { position: absolute; right: 80px; top: 28px; font-size: 20px; font-weight: 600; background: #fff; border-radius: 12px; padding: 8px 16px; display: flex; gap: 10px; align-items: center; }
+.tag i { width: 10px; height: 10px; border-radius: 5px; background: #ffc845; }
+.stage { position: absolute; inset: 90px 80px 130px; display: flex; align-items: center; justify-content: center; }
+.panel { background: #fff; border-radius: 24px; box-shadow: 0 24px 60px rgb(20 50 74 / .22); padding: 40px 48px; }
+.panel img { display: block; width: 1160px; }
+.panel p { margin: 0; font-size: 26px; line-height: 1.45; max-width: 1080px; }
+.panel .you { background: #14324a; color: #fff; border-radius: 20px 20px 6px 20px; padding: 16px 24px; margin: 0 0 26px auto; width: fit-content; max-width: 860px; font-weight: 600; font-size: 24px; }
+.panel .tool { font-size: 21px; color: #2f4a5e; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.panel .tool i { width: 12px; height: 12px; border-radius: 6px; background: #5accb0; }
+.panel .say { margin-top: 22px; font-size: 28px; }
