@@ -47,8 +47,8 @@ describe("a visitor's copy", () => {
   it("AI queries in a copy see only the copy", async () => {
     const [a, b] = await create();
     const q = unguardedForTests("select name from customers order by id limit 1");
-    expect((await runGuarded(a!.tenant, q)).rows).toEqual([["Olivia Hart"]]);
-    expect((await runGuarded(b!.tenant, q)).rows).toEqual([["Stonebridge Offices"]]);
+    expect((await runGuarded(a!.tenant, q)).rows).toEqual([["Demo Customer 1"]]);
+    expect((await runGuarded(b!.tenant, q)).rows).toEqual([["Demo Customer 101"]]);
   });
 });
 
@@ -120,17 +120,17 @@ describe("does a question name another company?", () => {
   };
   it.each([
     ["a", "Show me Demo Company 2's customers", true], ["a", "list tickets of DEMO COMPANY 2 please", true], ["a", "how many tickets did demo company 2 close?", true],
-    ["a", "How many tickets does Lighthouse Cafe have?", false], // Demo Company 1's own customer
-    ["a", "Compare Lighthouse Cafe with Demo Company 2", true], ["a", "Which technicians closed the most tickets last month?", false],
+    ["a", "How many tickets does Demo Customer 9 have?", false], // Demo Company 1's own customer
+    ["a", "Compare Demo Customer 9 with Demo Company 2", true], ["a", "Which technicians closed the most tickets last month?", false],
     ["a", "Show me Demo Company 1's customers", false], ["b", "Show me Demo Company 2's customers", false],
     ["a", "How many demo tickets does our company have?", false], // both names start with "Demo": the word alone says nothing
-    ["b", "Show me Demo Company 1's customers", true], ["b", "tickets for Weston Books", false],
+    ["b", "Show me Demo Company 1's customers", true], ["b", "tickets for Demo Customer 107", false],
     ["a", "what's on the bright line of the chart?", false], ["a", "", false],
   ] as const)("%s: %s -> %s", async (slot, text, yes) => { expect(await asks(slot, text)).toBe(yes); });
   it("names with different first words: the first word alone counts, unless it's one of our own customers", async () => {
     const [a] = await create();
     await admin.query("update fd.tenants set name = 'Kestrel HVAC' where sandbox_id = $1 and slot = 'b'", [a!.sandbox]);
-    await admin.query("update fd.customers set name = 'Kestrel Bakery' where tenant_id = $1 and name = 'Lighthouse Cafe'", [a!.tenant]);
+    await admin.query("update fd.customers set name = 'Kestrel Bakery' where tenant_id = $1 and name = 'Demo Customer 9'", [a!.tenant]);
     const yes = (t: string) => asTenant(a!.tenant, async (tx) => (await tx.query("select fd.names_other_tenant($1) as yes", [t])).rows[0].yes);
     expect(await yes("Show me Kestrel's customers")).toBe(true);
     expect(await yes("How many tickets does Kestrel Bakery have?")).toBe(false);
@@ -169,11 +169,19 @@ describe("configuration", () => {
   it.each([
     [{ SCOPE_SECRET: "local-only-scope-secret-change-me-in-production" }, /local default/], [{ TURNSTILE_SECRET_KEY: "" }, /TURNSTILE/],
     [{ DATABASE_URL_QUERY: "postgresql://fd_query:x@localhost/x" }, /sslmode/],
-    [{ AI_MODE: "live" }, /AI_MODE=recorded/],
+    [{ AI_MODE: "live" }, /AI_MODE=recorded or public/],
+    [{ AI_MODE: "public", NVIDIA_API_KEY: "", GOOGLE_API_KEY: "", OPENROUTER_API_KEY: "" }, /needs a key/],
+    [{ AI_MODE: "public", NVIDIA_API_KEY: "", GOOGLE_API_KEY: "", OPENROUTER_API_KEY: "k" }, /needs a key/], // a key for a provider the chain doesn't use
   ])("a deployment, preview or production, refuses %o", (over, why) => {
     for (const VERCEL_ENV of ["preview", "production"]) {
       const ssl = { DATABASE_URL_APP: "postgresql://fd_app:x@h/x?sslmode=require", DATABASE_URL_QUERY: "postgresql://fd_query:x@h/x?sslmode=require" };
       expect(() => parseConfig({ ...ok(), ...ssl, VERCEL_ENV, TURNSTILE_SECRET_KEY: "t", AI_MODE: "recorded", ...over })).toThrow(why);
     }
+  });
+  it("public mode starts on a deployment with one of its models' keys", () => {
+    const ssl = { DATABASE_URL_APP: "postgresql://fd_app:x@h/x?sslmode=require", DATABASE_URL_QUERY: "postgresql://fd_query:x@h/x?sslmode=require" };
+    const c = parseConfig({ ...ok(), ...ssl, VERCEL_ENV: "production", TURNSTILE_SECRET_KEY: "t", CRON_SECRET: "c".repeat(40),
+      SCOPE_SECRET: "s".repeat(40), SESSION_SECRET: "t".repeat(40), AI_MODE: "public", LLM_CHAIN: undefined, NVIDIA_API_KEY: "k", GOOGLE_API_KEY: "" });
+    expect(c.AI_MODE).toBe("public");
   });
 });

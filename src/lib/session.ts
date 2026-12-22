@@ -1,22 +1,22 @@
-// The demo session: which private copy (sandbox) the visitor has, which of its two companies they're looking
-// at, and which role they're trying out. Signed, httpOnly, 24 hours like the copy itself.
+// The demo session: which private copy (sandbox) the visitor has, and the company in it. Signed, httpOnly,
+// 24 hours like the copy itself. Each copy also holds a second, hidden company for the isolation tests to
+// attack; no session ever points at it.
 import { jwtVerify, SignJWT } from "jose";
 import { cookies } from "next/headers";
 import { config } from "@/core/config";
 import { asOutage, getPools } from "@/core/db/pools";
 
 export const COOKIE = "fd_session";
-export type Role = "admin" | "member";
-export type Session = { sandbox: string; a: string; b: string; slot: "a" | "b"; role: Role; tenantId: string; userId: number };
+export type Session = { sandbox: string; tenantId: string };
 
 const key = () => new TextEncoder().encode(config().SESSION_SECRET);
 
-export async function sign(s: Omit<Session, "tenantId" | "userId">): Promise<string> {
-  return new SignJWT({ sb: s.sandbox, a: s.a, b: s.b, slot: s.slot, role: s.role })
+export async function sign(s: Session): Promise<string> {
+  return new SignJWT({ sb: s.sandbox, a: s.tenantId })
     .setProtectedHeader({ alg: "HS256" }).setIssuedAt().setExpirationTime("24h").sign(key());
 }
 
-export async function setSessionCookie(s: Omit<Session, "tenantId" | "userId">) {
+export async function setSessionCookie(s: Session) {
   (await cookies()).set(COOKIE, await sign(s), {
     httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 24 * 3600,
   });
@@ -36,19 +36,17 @@ export async function getSession(): Promise<Session | null> {
   } catch {
     return null;
   }
-  const slot = p.slot === "b" ? "b" : "a";
-  const s = { sandbox: String(p.sb), a: String(p.a), b: String(p.b), slot, role: p.role === "admin" ? "admin" : "member" } as const;
-  const tenantId = slot === "a" ? s.a : s.b;
+  // Older cookies also name a second company and a role. Both are ignored.
+  const s: Session = { sandbox: String(p.sb), tenantId: String(p.a) };
   let alive;
   try {
-    alive = await getPools().app.query("select fd.sandbox_alive($1, $2) as ok", [tenantId, s.sandbox]);
+    alive = await getPools().app.query("select fd.sandbox_alive($1, $2) as ok", [s.tenantId, s.sandbox]);
   } catch (e) {
     throw asOutage(e);
   }
-  if (!alive.rows[0]?.ok) return null;
-  // Demo users from the seed: 1 is the company's admin, 2 a dispatcher.
-  return { ...s, tenantId, userId: s.role === "admin" ? 1 : 2 };
+  return alive.rows[0]?.ok ? s : null;
 }
 
-export const actor = (s: Session) => `web:${s.role === "admin" ? "admin" : "dispatcher"}`;
-export const userKey = (s: Session) => `${s.sandbox}:${s.slot}:${s.userId}`;
+/** Who the audit log names for something done in the web app. */
+export const actor = () => "web:visitor";
+export const userKey = (s: Session) => s.sandbox;

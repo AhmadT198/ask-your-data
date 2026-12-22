@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize ticket #1235: fridge warm, freezer ok. Customer Nadia Rahman. Technician not assigned. Thread shows initial contact, dispatcher asked about fan, but no reply yet. Today is 2026-11-16. Statuses definitions. We need to produce a summary with problem, what happened, where it stands now. Next step: a verb for dispatcher to do next. Suggested status: likely \"waiting_customer\" because they are waiting for customer reply. Or maybe \"new\"? According to statuses: new = nobody at company has replied yet. But there has been replies from dispatcher, but customer hasn't answered. Since dispatcher asked question and waiting for answer, it is \"waiting_customer\". The instruction: \"once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned\". So status should be \"waiting_customer\". Next step: something like \"ask customer about fan noise\" but they already asked. Maybe \"follow up on fan question\". But next step should be a verb starting: \"Follow up\" or \"Request\". Could be \"Confirm fan status\". Let's propose next step: \"Ask customer if they can hear the fan running\". But they already asked twice. Maybe next step is \"Schedule technician visit after customer responds\". But we need one thing dispatcher should do next. Since we are at waiting_customer, next step could be \"Follow up with customer regarding fan noise\". So we will produce summary: problem: fridge warm at 12 degrees, freezer ok. What happened: dispatcher contacted customer asking about fan; customer hasn't responded. Where stands: waiting for customer reply. Suggested status: waiting_customer. Next step: \"Follow up with customer about fan noise\". Let's produce function call."
+       "text": "The customer reported a fridge not cooling (12 degrees) on 2026-11-12. The office staff asked if they can hear the fan running, and followed up on 2026-11-14. The customer hasn't responded yet. The ticket is still new because the office has asked a question and is waiting for the customer's answer. According to the status definitions: \"new = nobody at the company has replied to the customer yet (once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned)\". Wait, the definition says: \"new = nobody at the company has replied to the customer yet (once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned)\". That means if the office has asked a question and is waiting for the answer, the status should be \"waiting_customer\". The office asked a question on 2026-11-12 and followed up on 2026-11-14. The customer hasn't replied. So the status should be \"waiting_customer\". The next step is to wait for the customer's response about the fan. However, the office might want to follow up again or schedule a visit if no response. But the immediate next step is to wait for the customer's reply. The summary should capture the problem, what happened, and current state. Let's write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-5f4e2e71-93bc-49c0-9daf-a698c4aaa2dc",
+       "toolCallId": "call-03597f0d-b1d9-4ca4-9972-9ca6d11d7702",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Ticket #1235: Customer Nadia Rahman reports the display fridge is warm (12 °C) while the freezer is functioning normally. Dispatcher Theo Marsh has twice asked whether the fan inside is running, but the customer has not yet replied.\", \"next_step\": \"Follow up with Nadia Rahman about the fan status\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reports display fridge not cooling (reading 12°C) while freezer works. Office staff asked if the internal fan is running on 2026-11-12 and followed up on 2026-11-14, but the customer has not yet responded.\",\"next_step\":\"Wait for customer to confirm whether the fan is running\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 822,
-       "noCache": 822,
+       "total": 840,
+       "noCache": 840,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 488,
-       "text": 108,
-       "reasoning": 380
+       "total": 444,
+       "text": 110,
+       "reasoning": 334
       },
       "raw": {
-       "prompt_tokens": 822,
-       "completion_tokens": 488,
-       "total_tokens": 1310,
+       "prompt_tokens": 840,
+       "completion_tokens": 444,
+       "total_tokens": 1284,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 380
+        "reasoning_tokens": 334
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:50:10.196Z",
- "seconds": 4.852
+ "recordedAt": "2026-12-22T10:21:03.549Z",
+ "seconds": 4.962
 }

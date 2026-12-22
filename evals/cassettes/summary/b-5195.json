@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket shows a customer reported no airflow in back rooms due to a dead extractor fan. The dispatcher scheduled a visit for November 11th, technician Kirsten Vogel arrived, found fan bearings were gone, balanced airflow in all rooms, tested before leaving. Customer confirmed it works fine on November 12th, and invoice was sent. The work appears completed. The current status should be \"completed\" as the work is done and confirmed by customer. The next step would be to close the ticket or mark as completed. However, the suggested status should reflect where it stands right now before next step. Since customer confirmed it works and invoice sent, it's completed. Next step could be \"Close ticket\" or \"Mark as completed\". But the status is already completed. Let's think: The thread shows the work is done, customer confirmed, invoice sent. So the ticket is completed. The next step might be \"Archive ticket\" or \"No further action needed\". But the dispatcher might need to update status to completed if not already. The suggested status is \"completed\". Next step: \"Close ticket\" or \"Mark as completed\". However, the statuses include \"completed\". The ticket likely is already completed. The next step could be \"Confirm completion with customer\" but customer already confirmed. Maybe \"File invoice\" or \"Archive ticket\". I'll write summary and next step."
+       "text": "The ticket thread shows:\n1. Customer reported extractor fan dead, place full of steam (Nov 6)\n2. Office asked if sudden or gradual (Nov 7)\n3. Customer said getting weaker for weeks (Nov 7)\n4. Office scheduled technician for Nov 11 (Nov 9)\n5. Customer confirmed (Nov 9)\n6. Technician arrived, found fan bearings gone (Nov 11)\n7. Technician balanced airflow in all rooms, tested before leaving (Nov 11)\n8. Customer confirmed works fine now (Nov 12)\n9. Invoice sent (Nov 12)\n\nThe work is done and confirmed by customer. The ticket should be completed. The next step would be to close the ticket or mark as completed. Since the customer confirmed it works and invoice sent, the status is completed.\n\nSummary: The extractor fan had failed bearings causing no airflow in back rooms. Technician replaced/repaired the fan, balanced airflow in all rooms, and tested. Customer confirmed it works fine.\n\nNext step: Close the ticket as completed.\n\nSuggested status: completed."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-f2c88289-4829-4a47-b266-351a22b1bf5b",
+       "toolCallId": "call-c1328ae3-5cfa-4066-86a2-949e20f1206c",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported no airflow due to a failing extractor fan. Technician Kirsten Vogel visited on 11 November, found worn fan bearings, balanced airflow in all rooms, and tested the system. Customer confirmed on 12 November that everything works fine, and an invoice has been sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The extractor fan had failed bearings causing no airflow in back rooms. Technician Demo Technician 107 replaced/repaired the fan, balanced airflow in all rooms, and tested. Customer confirmed it works fine on 2026-11-12 and invoice was sent.\",\"next_step\":\"Close the ticket as completed\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1062,
-       "noCache": 1062,
+       "total": 1108,
+       "noCache": 1108,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 376,
-       "text": 96,
-       "reasoning": 280
+       "total": 350,
+       "text": 102,
+       "reasoning": 248
       },
       "raw": {
-       "prompt_tokens": 1062,
-       "completion_tokens": 376,
-       "total_tokens": 1438,
+       "prompt_tokens": 1108,
+       "completion_tokens": 350,
+       "total_tokens": 1458,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 280
+        "reasoning_tokens": 248
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:56:18.568Z",
- "seconds": 5.171
+ "recordedAt": "2026-12-22T10:22:35.570Z",
+ "seconds": 4.371
 }

@@ -17,6 +17,14 @@ const byStatus = (s: string) => A.tickets.find((k) => k.status === s && k.truth.
 const say = (suggested: string) => ({ tool: "write_summary", input: { summary: "The customer reported a leak. A part was ordered and arrives Friday.", next_step: "Confirm the delivery and book the return visit.", suggested_status: suggested } });
 const run = (t: string, id: number, model: ReturnType<typeof fake>) => summarize({ tenantId: t, ticketId: id, actor: "web:test", user: "u1" }, { chain: [model], mode: "live" });
 
+describe("public mode", () => {
+  it("never asks a model for a summary", async () => {
+    const t = await copy(), m = fake("m", [say("scheduled")]);
+    expect((await summarize({ tenantId: t, ticketId: 1001, actor: "x", user: "u" }, { chain: [m], mode: "public" })).kind).not.toBe("limited");
+    expect(m.calls()).toBe(0);
+  });
+});
+
 describe("the summary", () => {
   it("gives the summary, the next step and an allowed status, and logs it", async () => {
     const t = await copy();

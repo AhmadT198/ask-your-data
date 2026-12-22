@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #5198: AC blowing warm air. Customer Crown Cinema. Technician Aisha Conteh. Today is 2026-11-16.\n\nThread shows: initial complaint 2026-11-07. Dispatcher asked about outdoor unit. Customer says hums but fan doesn't turn. Dispatcher scheduled Aisha for Wed 11 November between 11:00-13:00. Customer accepted. Visit booked. Technician arrived on 11 November, checked, capacitor on outdoor unit failed. Cooling properly, 12 degree drop at vents. Tested before leaving. Customer confirmed all working on 12 November. Invoice sent.\n\nNow today is 2026-11-16, so ticket is resolved. Status should be completed. Next step? Probably none, but we need to provide next step for dispatcher. Since work done and confirmed, maybe \"close ticket\" or \"send confirmation\". The next step should be a verb, e.g., \"Close the ticket\" or \"Send completion confirmation\". But we need to fit status before next step. Since it's completed now, suggested_status \"completed\". Next step maybe \"Archive ticket\" but that's after completed. The instruction: \"the one thing the dispatcher should do next, starting with a verb\". Since ticket is completed, maybe \"Archive the ticket\" or \"Update records\". But maybe we consider that the next step is to close the ticket, but status already completed. The next step could be \"Archive the ticket\". However the spec: \"suggested_status: the status that fits where the ticket stands right now, before the next step is done\". So if it's completed, the next step maybe \"Close the ticket\" but that would be after completed? Actually they want next step before the next step is done. If status is completed, next step could be \"Archive the ticket\". But we can also set status as \"completed\" and next step as \"None\" but need a verb. Maybe \"Finalize records\". Let's choose \"Archive the ticket\". Provide summary: problem: AC blowing warm air due to failed capacitor on outdoor unit. Technician Aisha replaced/checked capacitor, cooling restored, customer confirmed working, invoice sent. Now ticket resolved.\n\nThus we will call write_summary with summary 2-3 sentences, next_step \"Archive the ticket\", suggested_status \"completed\"."
+       "text": "The ticket thread shows:\n1. Customer reported AC blowing warm air on 2026-11-07\n2. Office asked if outdoor unit running, customer said it hums but fan doesn't turn\n3. Office scheduled visit for Wednesday 11 November (2026-11-11) between 11:00-13:00\n4. Technician arrived, found failed capacitor on outdoor unit\n5. Technician fixed it, cooling properly with 12 degree drop at vents\n6. Customer confirmed working on 2026-11-12\n7. Invoice sent\n\nThe work is done and confirmed by customer. The ticket should be completed. The next step would be to close the ticket or mark as completed. Since the customer confirmed it's working and invoice sent, the status is completed. The next step could be \"Close ticket\" or \"Mark as completed\" but since it's already completed, maybe \"No further action needed\" or \"Archive ticket\". However, the next_step should be an action the office should do next. Since everything is done, perhaps \"Close ticket\" or \"Confirm completion\". But the suggested_status is \"completed\". The next_step should be something like \"Close ticket\" or \"Archive ticket\". Let's see the status definitions: completed = the work is done and confirmed. That's exactly where it stands. The next step could be \"Close ticket\" or \"No further action required\". I'll write a summary and next step."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-0ed70cb8-a63b-43bd-812e-acfd131c2ac2",
+       "toolCallId": "call-9051ee32-b2ad-442f-adc4-11d27af02702",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Ticket #5198: Crown Cinema reported AC blowing warm air; technician Aisha Conteh diagnosed a failed capacitor on the outdoor unit, replaced it, and verified 12°F temperature drop at vents. The system is now cooling properly, the customer confirmed on 2026-11-12 that all is working, and an invoice has been sent.\", \"next_step\": \"Archive the ticket\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The customer reported their AC was blowing warm air with the outdoor unit humming but the fan not turning. A technician visited on 2026-11-11, diagnosed a failed capacitor on the outdoor unit, replaced it, and confirmed proper cooling with a 12-degree temperature drop at the vents. The customer confirmed the system is working again on 2026-11-12, and an invoice has been sent.\",\"next_step\":\"Close ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,70 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1072,
-       "noCache": 1072,
+       "total": 1118,
+       "noCache": 1118,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 651,
+       "total": 462,
        "text": 126,
-       "reasoning": 525
+       "reasoning": 336
       },
       "raw": {
-       "prompt_tokens": 1072,
-       "completion_tokens": 651,
-       "total_tokens": 1723,
+       "prompt_tokens": 1118,
+       "completion_tokens": 462,
+       "total_tokens": 1580,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 525
+        "reasoning_tokens": 336
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for office staff. Provide summary 2-3 sentences: problem, what happened, where it stands now. Also next_step: the one thing the office should do next, starting with a verb. suggested_status: status that fits where ticket stands now, before next step is done.\n\nWe have ticket #5198: AC blowing warm air. Thread shows initial complaint, office asked about outdoor unit, customer said hums but fan doesn't turn. Technician scheduled Wednesday Nov 11 (but note today is 2026-11-16, so the visit already happened on Nov 11). Technician arrived, found capacitor failed, fixed, testing, customer confirmed all working on Nov 12, invoice sent.\n\nNow ticket status: According to statuses: completed = work done and confirmed. The ticket currently stands: work done, customer confirmed, invoice sent. So suggested_status should be \"completed\". However need to consider \"the suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done.\" Since the work is done and customer confirmed, status is completed. Next step: maybe nothing; but we need to provide a next step for office staff. Perhaps \"archive the ticket\" or \"close the ticket\". But the next_step must be a verb starting phrase. Could be \"Close the ticket\" or \"Send confirmation\". Since the ticket is completed, the next step could be \"Archive the ticket\". But maybe they want \"Update ticket status to completed\" but that's already status. The next step might be \"Contact customer for feedback\". However the instruction: \"the one thing the office should do next, starting with a verb\". Since the ticket is completed, maybe the next step is \"Archive the ticket\". Let's decide.\n\nBetter: next step: \"Archive the completed ticket\". Starting verb \"Archive\". So next_step: \"Archive the ticket\". Or \"Close the ticket\". Choose \"Archive the ticket\". Provide summary: Problem: AC blowing warm air due to failed capacitor on outdoor unit. Technician diagnosed and replaced capacitor, confirmed cooling, customer confirmed all working and invoice sent. Currently ticket stands completed, awaiting archival.\n\nThus we will call write_summary with summary 2-3 sentences, next_step \"Archive the ticket\", suggested_status \"completed\"."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-4d1d142e-af2e-4292-90b2-bfe1d72991db",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ticket #5198: The customer reported AC blowing warm air; the outdoor unit hummed but the fan did not turn. Technician Demo Technician 102 diagnosed a failed capacitor on the outdoor unit, replaced it, verified a 12 °F temperature drop at the vents, and confirmed the system was cooling properly. The customer confirmed on 2026‑11‑12 that the AC is working and the invoice has been sent.\", \"next_step\": \"Archive the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1118,
+       "noCache": 1118,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 639,
+       "text": 145,
+       "reasoning": 494
+      },
+      "raw": {
+       "prompt_tokens": 1118,
+       "completion_tokens": 639,
+       "total_tokens": 1757,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 494
        }
       }
      }
@@ -47,6 +93,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:56:43.214Z",
- "seconds": 4.729
+ "recordedAt": "2026-12-22T10:22:44.507Z",
+ "seconds": 11.102
 }

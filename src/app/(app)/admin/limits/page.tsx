@@ -1,10 +1,9 @@
 import { getLimits } from "@/core/data/admin";
 import { LimitsForm } from "@/components/LimitsForm";
-import { adminPageSession } from "@/lib/page";
+import { pageSession } from "@/lib/page";
 
 export default async function LimitsPage() {
-  const s = await adminPageSession();
-  if (!s) return null;
+  const s = await pageSession();
   const l = await getLimits(s.tenantId);
   return (
     <>

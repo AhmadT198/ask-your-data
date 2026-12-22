@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported an issue on 2026-11-14: washing machine stops before spin cycle, clothes soaking. No technician assigned, no response from company yet. Today is 2026-11-16. The ticket is new (no reply from company). The dispatcher should respond to the customer, likely ask for more details or schedule a visit. Next step: contact customer to gather more info or schedule appointment. Suggested status: new. Let's write summary."
+       "text": "The customer reported a washing machine issue on 2026-11-14. The machine stops before the spin cycle, leaving clothes soaking wet. No technician assigned yet. The ticket is new - nobody at the company has replied to the customer yet. The office should respond to the customer to gather more information or schedule a visit. Next step: contact customer to diagnose or schedule service. Suggested status: new."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-852ddba9-77d6-475c-87d3-3df9f45f40dc",
+       "toolCallId": "call-e2cf207d-338b-4ed0-8521-c1ba6de3a97c",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Kofi Mensah reported on 2026-11-14 that their washing machine stops before the spin cycle, leaving clothes soaking wet. No technician has been assigned and the company has not yet responded.\", \"next_step\": \"Contact the customer to gather more details (model, age, any error codes) and schedule a diagnostic visit.\", \"suggested_status\": \"new\"}"
+       "input": "{\"summary\":\"Customer reports washing machine stops before spin cycle, leaving clothes soaking wet. No technician assigned and no company response yet.\",\"next_step\":\"Contact customer to gather more details and schedule a service visit\",\"suggested_status\":\"new\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 746,
-       "noCache": 746,
+       "total": 752,
+       "noCache": 752,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 207,
-       "text": 101,
-       "reasoning": 106
+       "total": 175,
+       "text": 70,
+       "reasoning": 105
       },
       "raw": {
-       "prompt_tokens": 746,
-       "completion_tokens": 207,
-       "total_tokens": 953,
+       "prompt_tokens": 752,
+       "completion_tokens": 175,
+       "total_tokens": 927,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 106
+        "reasoning_tokens": 105
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:51:33.180Z",
- "seconds": 3.2
+ "recordedAt": "2026-12-22T10:21:16.142Z",
+ "seconds": 2.736
 }

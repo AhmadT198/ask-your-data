@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows the furnace issue has been resolved. The technician Teresa Quinn visited on Oct 30, diagnosed the problem (flame sensor coated, pressure switch weak), ordered the pressure switch, received it on Nov 5, returned on Nov 7 to install it, tested it successfully, and the customer confirmed it works perfectly. An invoice was sent on Nov 7. The current date is 2026-11-16, which is after all these events. The ticket appears to be completed. The next step would be to close the ticket or mark as completed. The suggested status should be \"completed\". The summary should capture the problem, what happened, and current status. Next step: \"Close the ticket\" or \"Mark as completed\". Let's write the summary."
+       "text": "The ticket thread shows a complete service process: customer reported furnace issue, technician diagnosed (flame sensor coated, pressure switch weak), ordered pressure switch, received it, scheduled return visit, installed new pressure switch, tested successfully, customer confirmed it works, invoice sent. The work is done and confirmed. The current status should be \"completed\". The next step for office staff would be to close the ticket or mark as completed, but since it's already completed, maybe no next step needed? However the tool requires a next_step starting with a verb. Could be \"Close ticket\" or \"Mark as completed\". But the suggested_status is \"completed\". The summary should be 2-3 sentences: problem, what happened, where it stands now. Let's craft."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-17f7f8d4-fef6-4924-8f57-79b860c33dd0",
+       "toolCallId": "call-f5a6595b-db22-4a21-92ed-2dfe5ab0c12f",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The furnace had a coated flame sensor and a weak pressure switch. Technician Teresa Quinn diagnosed the issue on 30 Oct, ordered the pressure switch, installed it on 7 Nov, and confirmed the furnace runs correctly. The customer verified it works perfectly and an invoice was sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The furnace had a coated flame sensor and a weak pressure switch, causing it to click but not light. The technician diagnosed the issue on 30 October, ordered a new pressure switch, and installed it on 7 November. The furnace now starts reliably and the customer has confirmed it works perfectly.\",\"next_step\":\"Close the ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1305,
-       "noCache": 1305,
+       "total": 1383,
+       "noCache": 1383,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 258,
-       "text": 95,
-       "reasoning": 163
+       "total": 266,
+       "text": 94,
+       "reasoning": 172
       },
       "raw": {
-       "prompt_tokens": 1305,
-       "completion_tokens": 258,
-       "total_tokens": 1563,
+       "prompt_tokens": 1383,
+       "completion_tokens": 266,
+       "total_tokens": 1649,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 163
+        "reasoning_tokens": 172
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:52:04.415Z",
- "seconds": 3.38
+ "recordedAt": "2026-12-22T10:21:25.149Z",
+ "seconds": 4.66
 }

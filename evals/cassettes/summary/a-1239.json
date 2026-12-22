@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The user wants me to summarize the ticket and provide next steps. Let me analyze the thread:\n\n1. Customer reported oven heating issues on Nov 12\n2. Dispatcher asked clarifying question on Nov 13\n3. Customer responded both ovens affected on Nov 13\n4. Dispatcher scheduled Jess Nakamura for Monday Nov 16 (today) between 16:00-18:00\n5. Customer confirmed the appointment\n6. System shows visit booked\n\nToday is 2026-11-16, which is the scheduled visit day. The visit hasn't happened yet (it's scheduled for 16:00-18:00). The ticket status should be \"scheduled\" since a visit is booked but hasn't occurred yet.\n\nThe next step would be for the technician to perform the visit. Since the visit is today, the dispatcher should ensure the technician goes or check on the visit.\n\nLet me write the summary and next step."
+       "text": "The customer reported an oven heating issue (both top and bottom not heating). The office asked for clarification, customer confirmed both. The office scheduled a visit for Monday 16 November (today) between 16:00-18:00 with Demo Technician 8. The visit is booked but hasn't happened yet. Today is 2026-11-16, so the visit is scheduled for later today. The ticket status should be \"scheduled\" because a visit is booked but not yet completed. The next step would be for the technician to perform the visit. Let's write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-760957a1-da5f-4070-83a5-16fda4b90102",
+       "toolCallId": "call-3506fbfb-ccad-48f0-99a9-8d0ad1cf9344",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Acme Dental reported their oven takes forever to heat and never reaches set temperature, affecting both top and bottom. Dispatcher Theo Marsh scheduled technician Jess Nakamura for a visit today, Monday 16 November, between 16:00-18:00, which the customer confirmed.\", \"next_step\": \"Ensure Jess Nakamura performs the scheduled visit today between 16:00-18:00\", \"suggested_status\": \"scheduled\"}"
+       "input": "{\"summary\":\"Customer reported oven not heating properly (both top and bottom elements). Office scheduled a visit for today, 2026-11-16, between 16:00-18:00 with Demo Technician 8. The visit is booked but has not yet occurred.\",\"next_step\":\"Perform the scheduled service visit\",\"suggested_status\":\"scheduled\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 939,
-       "noCache": 939,
+       "total": 960,
+       "noCache": 960,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 327,
-       "text": 117,
-       "reasoning": 210
+       "total": 254,
+       "text": 106,
+       "reasoning": 148
       },
       "raw": {
-       "prompt_tokens": 939,
-       "completion_tokens": 327,
-       "total_tokens": 1266,
+       "prompt_tokens": 960,
+       "completion_tokens": 254,
+       "total_tokens": 1214,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 210
+        "reasoning_tokens": 148
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:50:46.053Z",
- "seconds": 3.91
+ "recordedAt": "2026-12-22T10:21:07.503Z",
+ "seconds": 3.149
 }

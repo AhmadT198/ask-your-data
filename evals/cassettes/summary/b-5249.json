@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported an issue with an extractor fan being dead and the place full of steam. This is a new ticket with no technician assigned yet. The status should be \"new\" since nobody at the company has replied to the customer yet. The next step would be to assign a technician or schedule a visit. Let me write the summary."
+       "text": "The customer reported an issue with an extractor fan being dead and the place full of steam. This is a new ticket with no technician assigned yet. The office needs to respond to the customer, likely to schedule a visit or ask for more details. The status should be \"new\" since nobody at the company has replied yet. The next step would be to contact the customer to schedule a visit or gather more information. Let me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-2e965c85-b4f3-4a52-a912-72866b999971",
+       "toolCallId": "call-b494f6e3-e6ca-4ef2-b74f-190bcf4b938d",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Ivan Horvat reports the extractor fan is dead and the back rooms are full of steam, indicating no airflow. No technician has been assigned yet and the company has not yet responded.\", \"next_step\": \"Assign a technician and schedule a site visit to diagnose the extractor fan issue.\", \"suggested_status\": \"new\"}"
+       "input": "{\"summary\":\"Customer reports the extractor fan is dead and the area is full of steam. No technician has been assigned yet and the company has not responded.\",\"next_step\":\"Contact the customer to schedule a service visit or gather more details about the issue\",\"suggested_status\":\"new\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 743,
-       "noCache": 743,
+       "total": 753,
+       "noCache": 753,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 155,
-       "text": 86,
-       "reasoning": 69
+       "total": 183,
+       "text": 75,
+       "reasoning": 108
       },
       "raw": {
-       "prompt_tokens": 743,
-       "completion_tokens": 155,
-       "total_tokens": 898,
+       "prompt_tokens": 753,
+       "completion_tokens": 183,
+       "total_tokens": 936,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 69
+        "reasoning_tokens": 108
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-03T00:04:23.687Z",
- "seconds": 4.296
+ "recordedAt": "2026-12-22T10:23:52.991Z",
+ "seconds": 2.336
 }

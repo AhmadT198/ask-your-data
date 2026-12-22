@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status. Use write_summary function.\n\nWe have ticket #5227: No airflow in back rooms. Customer Julie Arnaud. Technician Teresa Quinn. Today is 2026-11-16. The thread shows: initial complaint, dispatcher asked, technician scheduled visit for Friday 13 November (but that date is past relative to today 2026-11-16). Actually the visit was booked for Friday 13 November, which is two days ago (since today is 2026-11-16). On 13 November technician arrived, found damper actuator stuck closed, needs new actuator, ordered now. Dispatcher informed customer that actuator ordered, arrives Saturday 21 November, then will book return visit.\n\nNow status: currently waiting_parts (part ordered, waiting for delivery). Next step: after part arrives, schedule return visit to replace actuator, or inform customer. The next step for dispatcher: \"Notify customer of expected delivery date and schedule return visit\". But need starting with a verb. Perhaps \"Notify Julie\". Or \"Schedule\". The suggested status: waiting_parts.\n\nWe need to produce summary: 2 or 3 sentences: problem, what happened, where it stands now.\n\nThus we will call write_summary with summary, next_step, suggested_status.\n\nLet's craft summary: \"Customer Julie Arnaud reported sudden loss of airflow in two back rooms. Technician Teresa Quinn diagnosed a stuck damper actuator, ordered a replacement that arrives on Saturday 21 November, and a return visit will be booked after delivery.\"\n\nNext step: \"Notify the customer of the part arrival and schedule the return repair visit.\" Starting verb: \"Notify\". Or \"Schedule\". Choose \"Notify\". Suggested status: \"waiting_parts\".\n\nNow call function."
+       "text": "The ticket thread shows:\n1. Customer reported no airflow in back rooms on 2026-11-11\n2. Office asked if sudden or gradual - customer said suddenly on Monday\n3. Office scheduled technician for Friday 13 November (2026-11-13)\n4. Technician arrived, found damper actuator stuck closed\n5. Technician ordered new damper actuator (not on van)\n6. Office informed customer part ordered, supplier says arrives Saturday 21 November, then they'll book return visit\n\nToday is 2026-11-16. The part was ordered on 2026-11-13, expected arrival 2026-11-21 (Saturday). The office said they'll book the return visit once the part arrives.\n\nCurrent status: The part has been ordered and they're waiting for delivery. According to the status definitions: \"waiting_parts = a part has already been ordered and we're waiting for delivery\". This fits perfectly.\n\nNext step: The office should wait for the part to arrive (expected 2026-11-21) and then book the return visit. But the next step should be an action the office should take. Since the part is ordered and arriving 2026-11-21, the next step is to book the return visit once the part arrives. However, the part hasn't arrived yet (today is 2026-11-16, arrival is 2026-11-21). So the immediate next step is to wait for the part delivery, then schedule the return visit. But the instruction says \"the one thing the office should do next, starting with a verb\". The office is currently waiting for the part. The next action will be to schedule the return visit once the part arrives. But maybe the next step is \"Wait for part delivery and then schedule return visit\" or \"Schedule return visit once part arrives\". However, the part is expected 2026-11-21, which is 5 days from now. The office could also follow up with supplier to confirm delivery. But based on the thread, the office already told customer the supplier says it arrives 21 Nov. So the next step is to wait for the part and then book the return visit.\n\nI'll write the summary and next step accordingly."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-7990a57f-b1f6-475f-ba2c-1d1e22d58c3c",
+       "toolCallId": "call-8f2ed732-b301-44a3-9505-5ae38a09711f",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Julie Arnaud reported sudden loss of airflow in two back rooms. Technician Teresa Quinn diagnosed a stuck damper actuator, ordered a replacement that arrives on Saturday 21 November, and a return visit will be booked after delivery.\", \"next_step\": \"Notify Julie of the part arrival and schedule the return repair visit\", \"suggested_status\": \"waiting_parts\"}"
+       "input": "{\"summary\":\"Customer reported no airflow in two back rooms starting suddenly on Monday. Technician diagnosed a stuck damper actuator on 13 Nov and ordered a replacement part, which the supplier expects to deliver on 21 Nov. The office has informed the customer and will book a return visit once the part arrives.\",\"next_step\":\"Wait for the part to arrive on 21 Nov, then schedule the return visit to install the new damper actuator.\",\"suggested_status\":\"waiting_parts\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1050,
-       "noCache": 1050,
+       "total": 1109,
+       "noCache": 1109,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 497,
-       "text": 106,
-       "reasoning": 391
+       "total": 648,
+       "text": 119,
+       "reasoning": 529
       },
       "raw": {
-       "prompt_tokens": 1050,
-       "completion_tokens": 497,
-       "total_tokens": 1547,
+       "prompt_tokens": 1109,
+       "completion_tokens": 648,
+       "total_tokens": 1757,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 391
+        "reasoning_tokens": 529
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-03T00:00:15.048Z",
- "seconds": 4.198
+ "recordedAt": "2026-12-22T10:23:32.258Z",
+ "seconds": 9.749
 }

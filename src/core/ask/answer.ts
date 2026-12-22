@@ -59,13 +59,23 @@ export function templateSentence(r: QueryResult): string {
   return `Here ${r.rows.length === 1 ? "is the 1 row" : `are the ${r.rows.length} rows`} that answer this.`;
 }
 
+/** Finds a name as a whole: "Demo Technician 1" is not in "Demo Technician 10". */
+const whole = (name: string) => new RegExp(`(?<![\\p{L}\\p{N}])${name.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "giu");
+const NUMERIC_TEXT = /^[\d\s.,:$%TZ+-]+$/; // "2026-10", "1,205": text that is itself a number or a date
+
 /** Every number in the sentence must be one the rows (or the question) show, as written or rounded. */
 export function numbersCheck(sentence: string, r: QueryResult, question: string): string | null {
   const known: number[] = []; // not the row count: "closed 7" must not pass because there were 7 rows
   const harvest = (s: string) => { for (const m of s.matchAll(/-?\d[\d,]*(?:\.\d+)?/g)) known.push(Number(m[0].replace(/,/g, ""))); };
-  for (const row of r.rows) for (const v of row) isNum(v) ? known.push(v) : typeof v === "string" && harvest(v);
+  const names = new Set<string>();
+  for (const v of r.rows.flat()) {
+    if (isNum(v)) known.push(v);
+    else if (typeof v === "string" && v.trim()) NUMERIC_TEXT.test(v) ? harvest(v) : names.add(v.trim());
+  }
   harvest(question);
-  for (const m of sentence.matchAll(/-?\$?\d[\d,]*(?:\.\d+)?%?/g)) {
+  // The 4 in "Demo Technician 4" is part of a name. It needs no evidence, and is no evidence for a count of 4.
+  const rest = [...names].sort((x, y) => y.length - x.length).reduce((s, n) => s.replace(whole(n), " "), sentence);
+  for (const m of rest.matchAll(/-?\$?\d[\d,]*(?:\.\d+)?%?/g)) {
     const text = m[0].replace(/[$,%]/g, "");
     const n = Number(text);
     const decimals = text.includes(".") ? text.split(".")[1]!.length : 0;
@@ -81,6 +91,6 @@ export function tieCheck(sentence: string, r: QueryResult): string | null {
   const { label, value } = columns(r);
   const [a, b] = r.rows;
   if (label < 0 || value < 0 || !a || !b || a[value] !== b[value]) return null;
-  const named = (row: Cell[]) => sentence.toLowerCase().includes(String(row[label]).trim().toLowerCase());
+  const named = (row: Cell[]) => whole(String(row[label])).test(sentence);
   return named(a) && named(b) ? null : `the top rows are tied, and the sentence doesn't name both`;
 }

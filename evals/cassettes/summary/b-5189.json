@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #5189: Heat pump icing up. Customer Owen Gallagher, Technician Paolo Ricci. Today is 2026-11-16. The thread shows initial complaint about grinding noise and cold house, then dispatcher asked about ice melting, customer said no ice builds up. Scheduled visit Saturday 7 November between 11:00 and 13:00, customer okay. Visit booked. On 2026-11-07 technician arrived, checked it, reversing valve sticks. Defrosts on schedule, heating normally. Tested before leaving. Customer confirmed good, thanks. Invoice sent on 2026-11-08.\n\nThus the ticket is now completed. The status should be \"completed\". Next step? Probably none, but we need to provide a next step for dispatcher. Since work is done and confirmed, maybe \"close ticket\" or \"send follow-up\". But next step should be a verb starting: e.g., \"Close the ticket\" or \"Archive the ticket\". However guidelines: \"the one thing the dispatcher should do next, starting with a verb\". Since ticket is completed, maybe \"Archive the ticket\" or \"Confirm completion with customer\". Choose \"Archive the ticket\". Suggested status: \"completed\".\n\nNow we need to call write_summary with fields summary (2-3 sentences: problem, what happened, where it stands now), next_step (verb), suggested_status.\n\nLet's craft summary: \"The heat pump was making a grinding noise and the house was cold; ice was building up. Technician Paolo Ricci diagnosed a sticking reversing valve, performed repairs, and confirmed normal defrost and heating. The customer confirmed the issue is resolved and the invoice has been sent.\"\n\nNext step: \"Archive the ticket\". Or \"Close the ticket\". We'll use \"Archive the ticket\". Suggested_status: \"completed\".\n\nNow call function."
+       "text": "The ticket thread shows a heat pump issue reported on Nov 5. The office asked about ice melting, customer said it builds up. A visit was booked for Nov 7 (Saturday) between 11-13. Technician arrived, found reversing valve sticks, defrosts on schedule, heating normally, tested before leaving. Customer confirmed it's good on Nov 7 evening. Invoice sent on Nov 8.\n\nThe work appears completed: technician fixed the issue, customer confirmed it's working, invoice sent. The current status should be \"completed\". The next step would be to close the ticket or mark as completed. But the suggested status is where it stands right now before next step. Since invoice sent and customer confirmed, it's completed. Next step could be \"Close ticket\" or \"Mark as completed\". However, the status \"completed\" is already an option. The next step should be something like \"Close ticket\" or \"Confirm completion\". But the ticket is already completed. The next step might be \"No further action needed\" but the tool requires a next step starting with a verb. Could be \"Close ticket\" or \"Archive ticket\". Let's see the statuses: completed = the work is done and confirmed. That matches. So suggested_status: completed. Next step: \"Close ticket\" or \"Mark as completed\". Since it's already completed, maybe \"Close ticket\". But the office staff might need to update status to completed. The thread shows system sent invoice, but no explicit status update. The next step for office: \"Update status to completed\". However, the tool expects a next step for the office to do. Since the work is done and confirmed, the office should mark the ticket as completed. So next_step: \"Mark ticket as completed\". Or \"Close ticket\". I'll use \"Mark ticket as completed\". Summary: The heat pump had a sticking reversing valve causing icing and grinding noise. Technician visited on 7 Nov, fixed the issue, and confirmed heating works normally. Customer confirmed satisfaction and invoice was sent. Now the ticket should be marked as completed. Let's write summary in 2-3 sentences."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-ad499844-8dd8-4f91-99f9-23d381713c95",
+       "toolCallId": "call-67e08884-2f07-4669-b744-4a2438742688",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The heat pump was making a grinding noise and the house was cold; ice was building up. Technician Paolo Ricci diagnosed a sticking reversing valve, performed repairs, and confirmed normal defrost and heating. The customer confirmed the issue is resolved and the invoice has been sent.\", \"next_step\": \"Archive the ticket\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The heat pump had a sticking reversing valve causing ice buildup and a grinding noise. Technician Demo Technician 105 visited on 7 November, resolved the issue, and confirmed the system defrosts on schedule and heats normally. The customer confirmed satisfaction on 7 November and an invoice was sent on 8 November.\",\"next_step\":\"Mark ticket as completed\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1058,
-       "noCache": 1058,
+       "total": 1112,
+       "noCache": 1112,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 521,
-       "text": 102,
-       "reasoning": 419
+       "total": 567,
+       "text": 110,
+       "reasoning": 457
       },
       "raw": {
-       "prompt_tokens": 1058,
-       "completion_tokens": 521,
-       "total_tokens": 1579,
+       "prompt_tokens": 1112,
+       "completion_tokens": 567,
+       "total_tokens": 1679,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 419
+        "reasoning_tokens": 457
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:55:36.800Z",
- "seconds": 3.718
+ "recordedAt": "2026-12-22T10:22:21.538Z",
+ "seconds": 6.935
 }

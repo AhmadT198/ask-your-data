@@ -1,10 +1,10 @@
-# FieldDesk demo: design system
+# Ask Your Data: design system
 
 Read this before changing any screen. It records what was built in step 7, so later work stays consistent.
 
 ## Who and what
-Dispatchers and managers at a field-service company (and a demo visitor trying them out). Mode: an app to work in,
-not a marketing site. The landing page is a short gateway with two buttons.
+Office staff at a service company (and a demo visitor trying it out). Mode: an app to work in,
+not a marketing site. The landing page is a short gateway with one button, an example answer and what it can be fitted to.
 
 ## Principle
 **The trust signals are the interface.** Every screen says whose data it is, that questions are read-only, and that

@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. We have ticket details: #1248, oven temperature way off, customer Andre Silva, technician not assigned, date 2026-11-16. There's a thread: customer says oven takes forever to heat and never reaches set temperature. Dispatcher Priya Nair responded asking if it's top, bottom, or both not heating. So currently the ticket is waiting for customer reply. According to statuses: new = nobody at company has replied yet; waiting_customer = we are waiting for customer's reply or decision. Since dispatcher asked a question, it's now waiting_customer. So we need to produce a summary with problem, what happened, where it stands now, next step (verb) for dispatcher, and suggested status.\n\nThus we need to call write_summary with summary: something like \"Customer Andre Silva reports oven heats slowly and never reaches set temperature. Dispatcher Priya Nair asked whether top, bottom, or both elements are faulty; awaiting customer reply.\" Next step: \"Ask customer to specify which heating element(s) are affected\" or \"Confirm which oven element(s) are not heating\". Starting with verb: \"Confirm\" or \"Ask\". Maybe \"Ask Andre to specify...\" but next step should be a verb starting the action the dispatcher should do next. Could be \"Ask\" or \"Clarify\". I'll use \"Ask\". Suggested status: \"waiting_customer\".\n\nLet's call function."
+       "text": "The customer reported an oven temperature issue on 2026-11-14. The office staff replied asking for clarification about which part isn't heating (top, bottom, or both). The customer hasn't responded yet. The ticket is currently in a state where the office is waiting for the customer's reply. The status should be \"waiting_customer\" because the office has asked a question and is waiting for the answer. The next step is for the office to follow up with the customer if they don't respond, or to proceed based on the customer's answer. However, the next step should be what the office should do next. Since they're waiting for the customer, the next step could be \"Follow up with customer for clarification on which oven element is not heating\" or similar. But the status is waiting_customer, meaning the office is waiting for the customer's reply. The next step might be to wait for the customer's response, but the instruction says \"the one thing the office should do next, starting with a verb\". If they're waiting, maybe the next step is \"Wait for customer response\" but that's passive. Alternatively, they could \"Follow up with customer if no response by [date]\". But based on the thread, the office just asked the question today (2026-11-14) and today is 2026-11-16. It's been two days. The office might want to follow up. However, the suggested status is where the ticket stands right now, before the next step is done. The ticket is currently waiting_customer. The next step could be \"Follow up with customer for clarification on heating issue\". Let's craft a summary and next step."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-3f8252be-0cfc-47b5-98f5-cc048d7d9cd0",
+       "toolCallId": "call-d5a030c1-ad97-4ea8-abe8-2a5627a7c43a",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Andre Silva reports that the oven takes a long time to heat and never reaches the set temperature. Dispatcher Priya Nair replied asking whether the top, bottom, or both heating elements are faulty, and is now waiting for Andre's response.\", \"next_step\": \"Ask Andre Silva to specify which oven element(s) are not heating properly\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reports oven takes too long to heat and never reaches set temperature. Office staff asked for clarification on whether top, bottom, or both elements are not heating, but customer has not yet responded.\",\"next_step\":\"Follow up with customer for clarification on which oven element is not heating\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 788,
-       "noCache": 788,
+       "total": 802,
+       "noCache": 802,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 419,
-       "text": 111,
-       "reasoning": 308
+       "total": 460,
+       "text": 85,
+       "reasoning": 375
       },
       "raw": {
-       "prompt_tokens": 788,
-       "completion_tokens": 419,
-       "total_tokens": 1207,
+       "prompt_tokens": 802,
+       "completion_tokens": 460,
+       "total_tokens": 1262,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 308
+        "reasoning_tokens": 375
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:51:37.635Z",
- "seconds": 2.943
+ "recordedAt": "2026-12-22T10:21:19.915Z",
+ "seconds": 6.497
 }

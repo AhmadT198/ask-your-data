@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported ice on heat pump on Nov 2\n2. Dispatcher asked about ice melting, customer replied partly\n3. Dispatcher scheduled visit for Nov 5 (Thursday) with Kirsten Vogel\n4. Technician arrived Nov 5, found reversing valve sticks, defrosts on schedule, heating normally, tested before leaving\n5. Customer confirmed works fine on Nov 5 evening\n6. Invoice sent Nov 6\n\nThe work is done and confirmed by customer. The ticket should be completed. The next step would be to close the ticket or mark as completed. Since the work is done and customer confirmed, the status is completed. The next step could be \"Close ticket\" or \"Mark as completed\". But the suggested status should be where it stands right now - which is completed. The next step is what the dispatcher should do next - probably \"Close ticket\" or \"Archive ticket\". However, the invoice was already sent. The ticket appears fully resolved.\n\nLet me write the summary."
+       "text": "The ticket thread shows:\n1. Customer reported thick ice on outdoor heat pump, barely heating (Nov 2)\n2. Office asked if ice melts during day (Nov 2)\n3. Customer said partly, then comes back at night (Nov 2)\n4. Office scheduled technician for Nov 5 (Nov 3)\n5. Customer confirmed (Nov 3)\n6. Technician arrived, found reversing valve sticks (Nov 5)\n7. Technician says defrosts on schedule, heating normally, tested before leaving (Nov 5)\n8. Customer confirms works fine now (Nov 5)\n9. Invoice sent (Nov 6)\n\nThe work appears to be completed. The technician fixed the issue (reversing valve sticking), tested it, and customer confirmed it works. Invoice has been sent. The ticket should be marked as completed.\n\nNext step: Since work is done and confirmed, the office should close the ticket or mark as completed. But the next_step should be what the office should do next. Since invoice is sent and customer confirmed, maybe \"Close ticket\" or \"Mark as completed\". However, the suggested_status should be \"completed\" as the work is done.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-d871c45c-0f72-4663-aab2-a83b8d229045",
+       "toolCallId": "call-b8f01e6d-e73a-4934-8e04-97a997c656d1",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Crown Cinema reported thick ice on their outdoor heat pump with poor heating. Technician Kirsten Vogel visited on 5 November, diagnosed a sticking reversing valve, and confirmed the system defrosts on schedule and heats normally after testing. The customer confirmed the heat pump works fine the same evening, and an invoice has been sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"Customer reported thick ice buildup on the outdoor heat pump with poor heating. Technician diagnosed a sticking reversing valve on 5 November, corrected the issue, and verified normal defrost cycles and heating operation. Customer confirmed the system works fine and an invoice has been sent.\",\"next_step\":\"Close the ticket as completed\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1056,
-       "noCache": 1056,
+       "total": 1110,
+       "noCache": 1110,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 314,
-       "text": 104,
-       "reasoning": 210
+       "total": 360,
+       "text": 91,
+       "reasoning": 269
       },
       "raw": {
-       "prompt_tokens": 1056,
-       "completion_tokens": 314,
-       "total_tokens": 1370,
+       "prompt_tokens": 1110,
+       "completion_tokens": 360,
+       "total_tokens": 1470,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 210
+        "reasoning_tokens": 269
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:54:29.132Z",
- "seconds": 7.083
+ "recordedAt": "2026-12-22T10:21:57.571Z",
+ "seconds": 4.341
 }

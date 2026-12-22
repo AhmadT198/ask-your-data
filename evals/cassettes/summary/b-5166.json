@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows the full lifecycle: customer reported extractor fan dead, dispatcher asked questions, scheduled visit for Oct 31, technician found stuck damper actuator, needed roof access key, ordered new damper actuator, part arrived Nov 5, scheduled return visit for Nov 9, technician fitted new actuator and tested, customer confirmed working Nov 10, invoice sent Nov 11. Today is 2026-11-16. The work is done and confirmed. The ticket should be completed. The next step would be to close the ticket or mark as completed. But the suggested status should reflect where it stands right now: completed. The next step could be \"Close the ticket\" or \"Mark as completed\". However, the ticket appears already completed. The dispatcher might need to ensure payment or finalize. But based on thread, invoice sent, customer happy. So status: completed. Next step: \"Close the ticket\" or \"No further action needed\". Let's write summary."
+       "text": "The ticket thread shows a complete service process: customer reported extractor fan issue, technician diagnosed stuck damper actuator, part was ordered and received, return visit completed the repair, customer confirmed it's working, and invoice was sent. The current status should be \"completed\" since the work is done and confirmed by the customer. The next step would be to close the ticket or mark as completed, but since it's already completed, the next step might be to archive or finalize. However, the instructions say the suggested status is where the ticket stands right now, before the next step is done. The last event is invoice sent on 2026-11-11, and customer confirmed working on 2026-11-10. So the ticket is completed. The next step could be \"Close ticket\" or \"Mark as completed\" but it's already completed. Perhaps the next step is \"Archive ticket\" or \"No further action needed\". But the tool requires a next_step starting with a verb. I'll suggest \"Close ticket\" as the next step, but the status is already completed. Let me think: The ticket appears to be completed, but maybe the office hasn't officially marked it as completed in their system. The suggested status should be \"completed\". The next step could be \"Confirm completion and close ticket\". However, the customer already confirmed it's working. The invoice was sent. So the ticket is essentially done. I'll set suggested_status as \"completed\" and next_step as \"Close ticket\". Let's write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-bac8be6f-e3f3-4765-8c40-8432a84efed4",
+       "toolCallId": "call-89fdd1e9-f713-4955-b0a2-ba37b577bc0f",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The extractor fan at Summit Fitness had a stuck damper actuator. Technician Mateo Cruz diagnosed the issue on 31 October, ordered the replacement part, and installed it on 9 November. The customer confirmed the system is working again on 10 November, and an invoice was sent on 11 November.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The extractor fan had a stuck damper actuator causing poor airflow. The technician diagnosed the issue on 31 October, ordered the replacement part, and installed it on 9 November. The customer confirmed the system is working properly on 10 November, and an invoice was sent on 11 November.\",\"next_step\":\"Close ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,31 +22,125 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1555,
-       "noCache": 1555,
+       "total": 1673,
+       "noCache": 1673,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 310,
-       "text": 103,
-       "reasoning": 207
+       "total": 435,
+       "text": 96,
+       "reasoning": 339
       },
       "raw": {
-       "prompt_tokens": 1555,
-       "completion_tokens": 310,
-       "total_tokens": 1865,
+       "prompt_tokens": 1673,
+       "completion_tokens": 435,
+       "total_tokens": 2108,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 207
+        "reasoning_tokens": 339
        }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for office staff. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing office should do next, starting with a verb. Suggested status: fits where ticket stands now before next step done.\n\nWe have ticket #5166: extractor fan dead. Thread shows initial complaint, scheduling, technician found damper actuator stuck closed, needed new part, ordered, received, visit booked, fitted, test, working, invoice sent. The last entry: 2026-11-11 invoice sent. So ticket likely completed? But status suggested: \"the status that fits where the ticket stands right now, before the next step is done.\" The last step: invoice sent, work done, customer confirmed all working. So ticket is completed. However we need to decide next step: maybe \"invoice sent\" but office staff maybe need to follow up on payment? But the next step might be \"contact customer to confirm satisfaction\" but the ticket may be completed. The instructions: \"suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done.\" So current status before next step: if next step maybe \"close ticket\" but it's already completed. However we need to output summary, next_step, suggested_status.\n\nGiven thread ends with invoice sent and customer says all working. So status likely \"completed\". Next step maybe \"nothing further\" but we need a verb. Could be \"archive ticket\" or \"close ticket\". But maybe the next step is \"send invoice\" but that's already done. Actually last step is invoice sent; maybe the next step is \"follow up payment\". But the office staff handle it; maybe they need to confirm payment. However the question: \"You summarize one service ticket for the office staff who handle it.\" So we produce summary, next step, suggested status.\n\nThus summary: The extractor fan was failing; technician diagnosed a stuck damper actuator, ordered a replacement, which arrived on 5 November, and on 9 November the technician fitted the new actuator, tested airflow, and the system is now working; the invoice has been sent and customer confirmed resolution.\n\nNext step: perhaps \"close the ticket\" or \"archive resolved ticket\". Starting with verb: \"Close\". Suggested status: \"completed\". But if next step is close, status before next step is completed? Actually status before next step done is \"completed\". So suggested_status \"completed\". Next step \"Close ticket\". That fits.\n\nThus output using write_summary function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-8cbe82c3-6e8e-45a2-a657-30794b741427",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The extractor fan was failing; technician diagnosed a stuck damper actuator, ordered a replacement, which arrived on 5 November, and on 9 November the technician fitted the new actuator, tested airflow, and the system is now working; the invoice has been sent and the customer confirmed resolution.\", \"next_step\": \"Close ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1673,
+       "noCache": 1673,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 655,
+       "text": 108,
+       "reasoning": 547
+      },
+      "raw": {
+       "prompt_tokens": 1673,
+       "completion_tokens": 655,
+       "total_tokens": 2328,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 547
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "google:gemini-3.5-flash-lite",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "tool-call",
+       "toolCallId": "call_9750134387703274852",
+       "toolName": "write_summary",
+       "input": "{\"suggested_status\":\"completed\",\"summary\":\"Demo Customer 103 reported a dead extractor fan. Demo Technician 108 diagnosed a stuck damper actuator requiring roof access and ordered a replacement part. The new actuator was fitted on November 9, and an invoice was sent on November 11 after the customer confirmed everything was working.\",\"next_step\":\"Close the ticket since the invoice has been sent and the customer confirmed it is working\"}",
+       "providerMetadata": {
+        "google": {
+         "thoughtSignature": "EqQBCqEBAVjVB3vKyiO1NtLrh85SCxZJHrtZya2CtzoU5XQsv8xydE0TcoA5YcloF238+XLVfnJHKDQx/TSR5H0aY00ocokXVve2AIIuA4B43ziVbZndJAnl5DHfjEx1ka1pqi0jbwfU86gxC77nbGq6vJYPeSijdSUC6aasfdNqsWMCdL2kjg7hMDd/qMQW/GiFJEE28d/vwiULOFlxVJW3cZWsRJo="
+        }
+       }
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "STOP"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1424,
+       "noCache": 1424,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 107,
+       "text": 107,
+       "reasoning": 0
+      },
+      "raw": {
+       "promptTokenCount": 1424,
+       "candidatesTokenCount": 107,
+       "totalTokenCount": 1531,
+       "serviceTier": "standard",
+       "promptTokensDetails": [
+        {
+         "modality": "TEXT",
+         "tokenCount": 1424
+        }
+       ]
       }
      }
     }
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:51:54.664Z",
- "seconds": 5.004
+ "recordedAt": "2026-12-22T10:21:46.651Z",
+ "seconds": 26.163
 }

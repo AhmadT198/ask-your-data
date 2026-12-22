@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported dishwasher leak on 2026-11-11\n2. Dispatcher asked clarifying question, customer responded\n3. Dispatcher scheduled visit for Saturday 14 November (2026-11-14) with technician Grace Lindqvist\n4. Technician arrived and found drain hose split near clamp\n5. Dispatcher sent quote for $700 for replacing seal and hose\n6. Customer said they need to talk it over at home first (2026-11-15)\n\nToday is 2026-11-16. The customer hasn't responded to the quote yet. The dispatcher is waiting for customer's decision. So the status should be \"waiting_customer\". The next step is for the dispatcher to follow up with the customer for their decision on the quote.\n\nLet me write the summary and next step."
+       "text": "We need to summarize one service ticket for office staff. Provide summary, next step, suggested status.\n\nWe have ticket #1226: Water under dishwasher. Customer Demo Customer 14. Technician Demo Technician 4. Today is 2026-11-16.\n\nThread: initial complaint, staff asked about leak timing, customer said mostly when it drains. Technician scheduled Saturday 14 November between 13:00-15:00, customer accepted. Visit booked. On 14 Nov, technician arrived, checked, found drain hose has a split near the clamp. Quote for replacing worn seal and hose: $700 including drain hose. Customer said let me talk it over at home first (as of 15 Nov). Today is 2026-11-16, so ticket is after that.\n\nWe need to produce summary: problem, what happened, where it stands now. Next step: something the office should do next, starting with a verb. Suggested status: fits where ticket stands now before next step done. Options: new, scheduled, in_progress, waiting_parts, waiting_customer, completed, cancelled.\n\nCurrent state: Technician diagnosed issue, provided quote, customer hasn't approved yet; they said \"let me talk it over at home first.\" So ticket is waiting for customer decision. Status should be \"waiting_customer\". Next step: perhaps \"contact customer to confirm approval\" or \"arrange part ordering\". Since quote includes parts, maybe need to wait for customer approval before ordering parts. So next step verb: \"Contact\" or \"Follow up\". Probably \"Contact customer to confirm approval\". Starting with verb: \"Contact\". Or \"Arrange part ordering after approval\". But next step should be one thing office should do next. I'd say \"Contact the customer for approval\". So next_step: \"Contact the customer to confirm approval of the quote.\"\n\nSuggested status: \"waiting_customer\". Because we are waiting for customer decision.\n\nNow call write_summary with those fields."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-aafc97bf-d618-41fc-823d-c05ba8019166",
+       "toolCallId": "call-38a03c37-a188-4617-99b1-38332006d633",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Wendy Zhao reported a dishwasher leak during draining. Technician Grace Lindqvist visited on 2026-11-14 and found a split in the drain hose near the clamp. A quote for $700 to replace the worn seal and hose was sent, and the customer said they need to discuss it at home before deciding.\", \"next_step\": \"Follow up with Wendy Zhao for a decision on the $700 quote for the drain hose and seal replacement.\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\": \"Ticket #1226 involves a dishwasher leaking water under the left front corner, primarily during drainage. Technician Demo Technician 4 visited on Saturday 14 November, diagnosed a split drain hose near the clamp, and provided a $700 quote for replacing the worn seal and hose. The customer has not yet approved the quote, stating they need to discuss it at home.\", \"next_step\": \"Contact the customer to confirm approval of the quote\", \"suggested_status\": \"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1066,
-       "noCache": 1066,
+       "total": 1095,
+       "noCache": 1095,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 325,
-       "text": 130,
-       "reasoning": 195
+       "total": 568,
+       "text": 137,
+       "reasoning": 431
       },
       "raw": {
-       "prompt_tokens": 1066,
-       "completion_tokens": 325,
-       "total_tokens": 1391,
+       "prompt_tokens": 1095,
+       "completion_tokens": 568,
+       "total_tokens": 1663,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 195
+        "reasoning_tokens": 431
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:49:02.373Z",
- "seconds": 5.225
+ "recordedAt": "2026-12-22T10:21:03.852Z",
+ "seconds": 31.013
 }

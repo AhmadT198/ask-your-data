@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported no airflow in back rooms on Nov 6\n2. Dispatcher asked about sudden vs gradual - customer said sudden on Monday\n3. Dispatcher scheduled Nils Berger for Monday Nov 9 (8-10am)\n4. Customer confirmed and asked for a call before arrival\n5. Visit booked for Nov 9\n6. Technician arrived Nov 9, found fan bearings gone\n7. Technician balanced airflow in all rooms, tested before leaving\n8. Customer confirmed everything back to normal on Nov 10\n9. Invoice sent on Nov 10\n\nToday is Nov 16, 2026. The work appears to be completed - technician fixed the issue, customer confirmed it's working, invoice sent. The ticket should be marked as completed.\n\nNext step: Since work is done and confirmed, the dispatcher should close the ticket or mark as completed. But the suggested status should reflect current state before next step. The current state is completed work, customer confirmed, invoice sent. So suggested_status should be \"completed\". Next step could be \"Close ticket\" or \"Archive ticket\" but since it's already completed, maybe \"No further action needed\" or \"Mark as completed\". However, the status \"completed\" means work is done and confirmed. The ticket appears to be in completed state already. The next step for dispatcher might be to formally close the ticket in the system.\n\nLet me write the summary."
+       "text": "The ticket thread shows:\n1. Customer reported no airflow in back rooms on Nov 6\n2. Office asked if sudden or gradual - customer said sudden on Monday\n3. Office scheduled technician for Nov 9 (Monday) 8-10am\n4. Customer confirmed and asked for ring before coming\n5. Visit booked for Nov 9\n6. Technician arrived Nov 9, found fan bearings gone\n7. Technician balanced airflow in all rooms, tested before leaving\n8. Customer confirmed great job, everything back to normal on Nov 10\n9. Invoice sent on Nov 10\n\nThe work is complete, customer confirmed it's fixed, invoice sent. The ticket should be completed. Next step would be to close the ticket or mark as completed. Since it's already completed, the next step might be to archive or finalize.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-cb125b8e-a88f-4a1d-99e8-04aa55eb595a",
+       "toolCallId": "call-917ae351-014d-468f-8218-e3e03cab64e9",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported sudden loss of airflow in two back rooms. Technician Nils Berger visited on 9 November, found failed fan bearings, balanced airflow in all rooms, and tested the system. Customer confirmed on 10 November that everything is back to normal and an invoice was sent.\", \"next_step\": \"Close the ticket in the system\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"Customer reported no airflow in two back rooms starting suddenly on Monday. Technician visited on November 9, found failed fan bearings, balanced airflow in all rooms, and tested the system. Customer confirmed on November 10 that everything is back to normal, and an invoice has been sent.\",\"next_step\":\"Close the ticket as completed\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1044,
-       "noCache": 1044,
+       "total": 1100,
+       "noCache": 1100,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 397,
-       "text": 95,
-       "reasoning": 302
+       "total": 302,
+       "text": 100,
+       "reasoning": 202
       },
       "raw": {
-       "prompt_tokens": 1044,
-       "completion_tokens": 397,
-       "total_tokens": 1441,
+       "prompt_tokens": 1100,
+       "completion_tokens": 302,
+       "total_tokens": 1402,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 302
+        "reasoning_tokens": 202
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:55:44.416Z",
- "seconds": 6.105
+ "recordedAt": "2026-12-22T10:22:22.043Z",
+ "seconds": 4.224
 }

@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing dispatcher should do next, starting with a verb. Suggested status: fits where ticket stands now.\n\nWe have ticket #5203: Heat pump icing up. Customer: Cedar Hill Library. Technician: Dev Patel. Today is 2026-11-16.\n\nThread: initial complaint about grinding noise and cold house. Dispatcher asked about ice melting; customer says partly melts then returns at night. Scheduled visit Friday 13 November between 14:00-16:00, customer accepted. Visit booked. Technician Dev Patel arrived on 13 Nov, checked it, found reversing valve sticks. Dispatcher Ben Adeyemi sent quote for replacing the defrost board: $690 including the reversing valve. Customer says thanks, let me talk it over at home first. Today is 2026-11-16, so customer hasn't yet decided.\n\nThus current status: waiting_customer (we are waiting for customer's reply or decision). The suggested status should reflect that. Next step: dispatcher should follow up with customer to get decision on the quote. So next_step: \"Contact customer to confirm approval of the repair quote\". Starting verb \"Contact\". Or \"Follow up with customer\". Must start with a verb.\n\nThus we will call write_summary with summary 2-3 sentences, next_step, suggested_status \"waiting_customer\"."
+       "text": "The ticket thread shows:\n1. Customer reported heat pump making grinding noise and house cold on Nov 8\n2. Office asked if ice melts during day on Nov 9\n3. Customer said partly, then comes back at night on Nov 9\n4. Office scheduled technician for Nov 13 (Friday) 14:00-16:00 on Nov 10\n5. Customer confirmed on Nov 10\n6. Technician arrived Nov 13 and found reversing valve sticks\n7. Office sent quote for replacing defrost board ($690 including reversing valve) on Nov 14\n8. Customer said they need to talk it over at home first on Nov 15\n\nCurrent status: The technician has diagnosed the issue (reversing valve sticks), a quote has been provided for replacing the defrost board including the reversing valve, and the customer is considering it. The office is waiting for the customer's decision.\n\nThis is \"waiting_customer\" because we're waiting for the customer's reply/decision on the quote.\n\nNext step: The office should follow up with the customer for their decision on the quote.\n\nSummary: The heat pump was diagnosed with a sticking reversing valve causing icing issues. A quote for $690 to replace the defrost board including the reversing valve was provided, and the customer is considering it."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-b00c3178-2c82-456b-bde7-db4eecf876ef",
+       "toolCallId": "call-643b2c1f-4bdd-4958-ac2c-5f3912603b76",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The Cedar Hill Library heat pump was making a grinding noise and the house was cold due to ice buildup. Technician Dev Patel diagnosed a sticking reversing valve on Friday 13 Nov and provided a $690 quote to replace the defrost board. The customer has not yet responded, so the ticket is currently waiting for their decision.\", \"next_step\": \"Contact the customer to confirm approval of the repair quote\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"The heat pump was diagnosed with a sticking reversing valve causing icing issues. A quote for $690 to replace the defrost board including the reversing valve was provided, and the customer is considering it.\",\"next_step\":\"Follow up with the customer for their decision on the quote\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1048,
-       "noCache": 1048,
+       "total": 1096,
+       "noCache": 1096,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 454,
-       "text": 128,
-       "reasoning": 326
+       "total": 392,
+       "text": 90,
+       "reasoning": 302
       },
       "raw": {
-       "prompt_tokens": 1048,
-       "completion_tokens": 454,
-       "total_tokens": 1502,
+       "prompt_tokens": 1096,
+       "completion_tokens": 392,
+       "total_tokens": 1488,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 326
+        "reasoning_tokens": 302
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:57:11.858Z",
- "seconds": 3.398
+ "recordedAt": "2026-12-22T10:22:45.853Z",
+ "seconds": 3.765
 }

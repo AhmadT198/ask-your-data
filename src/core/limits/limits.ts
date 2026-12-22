@@ -20,7 +20,7 @@ const MESSAGES: Record<Scope, (s: number) => string> = {
   ip: (s) => `Too many questions from your network. You can ask again in ${wait(s)}.`,
   token: (s) => `This MCP token has reached its limit. It can be used again in ${wait(s)}.`,
   write: (s) => `Too many changes in a short time. You can make more in ${wait(s)}.`,
-  budget: (s) => `Today's AI budget for the demo is used up. It resets in ${wait(s)}. The video shows the full flow.`,
+  budget: (s) => `Today's AI budget for the demo is used up. It resets in ${wait(s)}. Suggested questions still work.`,
 };
 
 let redis: Redis | undefined;
@@ -99,5 +99,52 @@ export async function spendLlmCalls(n: number) {
     throw new LimitedError("budget", Math.ceil((midnight - now.getTime()) / 1000));
   }
 }
+// ---------- custom questions in the public demo
+export const CUSTOM_PER_VISITOR = 3; // per private copy, which lives 24 hours
+export const CUSTOM_PER_NETWORK = 10; // per day, so starting new copies doesn't give endless questions
+
+/** Redis runs a script as one step, so two questions sent at once can't both take the last one. */
+const RESERVE = `local v = tonumber(redis.call('get', KEYS[1]) or '0')
+local n = tonumber(redis.call('get', KEYS[2]) or '0')
+if v >= tonumber(ARGV[1]) then return {0, v, n} end
+if n >= tonumber(ARGV[2]) then return {0, v, n} end
+redis.call('incr', KEYS[1]) redis.call('expire', KEYS[1], 90000)
+redis.call('incr', KEYS[2]) redis.call('expire', KEYS[2], 172800)
+return {1, v + 1, n + 1}`;
+const RELEASE = `for i = 1, 2 do if tonumber(redis.call('get', KEYS[i]) or '0') > 0 then redis.call('decr', KEYS[i]) end end return 1`;
+
+const customKeys = (visitor: string, ip: string | undefined) => [
+  `${config().REDIS_PREFIX}:custom:visitor:${visitor}`,
+  `${config().REDIS_PREFIX}:custom:net:${new Date().toISOString().slice(0, 10)}:${networkKey(ip)}`,
+];
+const leftOf = (v: number, n: number) => Math.max(0, Math.min(CUSTOM_PER_VISITOR - v, CUSTOM_PER_NETWORK - n));
+
+/** Answers within 2 seconds or counts as down. */
+async function quick<T>(work: Promise<T>): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    return await Promise.race([work, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error("timeout")), 2000); })]);
+  } catch (e) { throw new LimitsDownError({ cause: e }); } finally { clearTimeout(timer); }
+}
+
+export type Reservation = { ok: true; left: number; release: () => Promise<number> } | { ok: false; why: "visitor" | "network" };
+/** Takes one custom question. `release` gives that same one back, even if the day has changed since. */
+export async function reserveCustom(visitor: string, ip: string | undefined): Promise<Reservation> {
+  const keys = customKeys(visitor, ip);
+  const [ok, v, n] = await quick(client().eval<number[], [number, number, number]>(RESERVE, keys, [CUSTOM_PER_VISITOR, CUSTOM_PER_NETWORK]));
+  if (!ok) return { ok: false, why: v >= CUSTOM_PER_VISITOR ? "visitor" : "network" };
+  const left = leftOf(v, n);
+  return { ok: true, left, release: async () => {
+    // Failing to give it back must not replace the answer the visitor is about to get.
+    try { await quick(client().eval(RELEASE, keys, [])); return left + 1; } catch { return left; }
+  } };
+}
+
+/** How many custom questions this visitor can still ask. */
+export async function customLeft(visitor: string, ip?: string): Promise<number> {
+  const [v, n] = await quick(client().mget<(number | null)[]>(...customKeys(visitor, ip)));
+  return leftOf(Number(v ?? 0), Number(n ?? 0));
+}
+
 /** For tests and for the usage page. */
 export const redisClient = client;

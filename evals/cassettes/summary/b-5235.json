@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported a heat pump issue on 2026-11-12. The dispatcher asked a follow-up question on the same day and again on 2026-11-13. The customer hasn't responded yet. The ticket is still new because the dispatcher has asked a question and is waiting for the customer's answer. According to the status definitions: \"once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned\". So the suggested status should be \"waiting_customer\". The next step is to wait for the customer's response, but the dispatcher might need to follow up again or maybe the next step is \"Wait for customer's response about ice melting\". However, the next_step should be an action the dispatcher should do next. Since they've already asked twice, maybe the next step is \"Follow up with customer if no response by end of day\" or \"Wait for customer response\". But the instruction says \"the one thing the dispatcher should do next, starting with a verb\". The dispatcher has already asked the question; they are waiting for the answer. The next step could be \"Wait for customer's reply\" but that's not an action. Perhaps \"Follow up with customer if no response by tomorrow\". However, the thread shows the last message was 2026-11-13 14:12, and today is 2026-11-16. It's been a few days. The dispatcher should probably follow up again. But the status is waiting_customer. The next step could be \"Contact customer again for response\". Let's think: The ticket is waiting_customer. The dispatcher should wait for the customer's reply, but if it's been days, they might need to follow up. The next step could be \"Follow up with customer for response\". I'll write a summary and next step accordingly."
+       "text": "The customer reported a heat pump making grinding noise and house is cold on Nov 12. Office staff asked if ice ever melts off during the day on Nov 12, then followed up on Nov 13. No response from customer yet. The ticket is still new (no technician assigned, no visit booked). The office is waiting for customer's answer to their question. According to status definitions: \"waiting_customer = we are waiting for the customer's reply or decision\". Since office asked a question and is waiting for answer, status should be waiting_customer. The summary should capture the problem (heat pump icing up, grinding noise, cold house), what happened (office asked if ice melts during day, followed up), where it stands now (waiting for customer response). Next step: office should follow up again or maybe schedule a visit if no response? But the next step should be what the office should do next. Since they're waiting for customer reply, maybe \"Follow up with customer for response\" or \"Contact customer again\". However, the status is waiting_customer, meaning we are waiting for customer. The next step could be \"Wait for customer response\" but that's not an action. The instruction says \"the one thing the office should do next, starting with a verb\". Since they already asked and followed up, maybe they should try another contact method or schedule a visit? But the customer hasn't answered the diagnostic question. The office could call the customer. I'll suggest \"Call customer to get answer about ice melting\". That's an action. Let's craft summary and next step."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-dc273be2-02de-47a3-ae00-bc69f1305715",
+       "toolCallId": "call-c2a6e9f2-f6db-4678-8ff4-f4597dda808b",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Luis Ortega reported a heat pump making grinding noise and the house being cold on 2026-11-12. Dispatcher Mia Sorensen asked if the ice ever melts off during the day, and followed up on 2026-11-13. The customer has not yet responded.\", \"next_step\": \"Follow up with customer for response to the ice melting question\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reports heat pump making grinding noise and house is cold, indicating possible icing issue. Office staff asked if ice melts off during the day on Nov 12 and followed up on Nov 13, but customer has not yet responded.\",\"next_step\":\"Call customer to get answer about ice melting during the day\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 825,
-       "noCache": 825,
+       "total": 853,
+       "noCache": 853,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 516,
-       "text": 114,
-       "reasoning": 402
+       "total": 442,
+       "text": 98,
+       "reasoning": 344
       },
       "raw": {
-       "prompt_tokens": 825,
-       "completion_tokens": 516,
-       "total_tokens": 1341,
+       "prompt_tokens": 853,
+       "completion_tokens": 442,
+       "total_tokens": 1295,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 402
+        "reasoning_tokens": 344
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-03T00:02:25.453Z",
- "seconds": 10.763
+ "recordedAt": "2026-12-22T10:23:39.808Z",
+ "seconds": 6.695
 }

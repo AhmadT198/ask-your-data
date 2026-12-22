@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported a heat pump issue with grinding noise and cold house. The dispatcher asked questions about ice melting and parking/access. The customer provided details. Then on 2026-11-13, the customer said they need to cancel because the landlord is sending their own people. The dispatcher confirmed cancellation and said there's nothing to pay.\n\nSo the ticket is cancelled. The summary should reflect the problem, what happened, and current status. The next step is nothing because it's cancelled. The suggested status is \"cancelled\". Let me write the summary."
+       "text": "The customer reported a heat pump issue with grinding noise and cold house. The office asked about ice melting and parking/access details. The customer provided info about parking and that someone would be there until 1pm. Then the customer said they need to cancel because the landlord is sending their own people. The office confirmed cancellation and no charge.\n\nSo the ticket is cancelled. The summary should reflect the problem, what happened, and current status. Next step: nothing, it's cancelled. Suggested status: cancelled.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-c4868a30-f598-435d-8e02-7fab2dd7db36",
+       "toolCallId": "call-828f3f1d-9c3f-4331-8051-ddc7f5b1c140",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported a heat pump making grinding noise and icing up, causing cold house. Dispatcher gathered details about ice pattern and access. Customer then requested cancellation because landlord is sending their own technicians.\", \"next_step\": \"No further action needed; ticket is cancelled.\", \"suggested_status\": \"cancelled\"}"
+       "input": "{\"summary\":\"Customer reported a heat pump making grinding noise with icing issues and cold house. Office gathered details about ice patterns and access/parking. Customer then requested cancellation as landlord is sending their own technicians.\",\"next_step\":\"No further action needed; ticket is cancelled\",\"suggested_status\":\"cancelled\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1056,
-       "noCache": 1056,
+       "total": 1095,
+       "noCache": 1095,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 200,
-       "text": 82,
-       "reasoning": 118
+       "total": 216,
+       "text": 87,
+       "reasoning": 129
       },
       "raw": {
-       "prompt_tokens": 1056,
-       "completion_tokens": 200,
-       "total_tokens": 1256,
+       "prompt_tokens": 1095,
+       "completion_tokens": 216,
+       "total_tokens": 1311,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 118
+        "reasoning_tokens": 129
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:59:06.287Z",
- "seconds": 5.655
+ "recordedAt": "2026-12-22T10:23:11.110Z",
+ "seconds": 3.627
 }

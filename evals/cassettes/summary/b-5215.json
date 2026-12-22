@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status.\n\nWe have ticket #5215: smart thermostat offline. Customer Summit Fitness. Technician Dev Patel. Today is 2026-11-16.\n\nThread: initial complaint about thermostat reading 24 but freezing. Dispatcher asked about batteries; customer says wired. Dispatcher scheduled Dev Patel for Friday 13 Nov between 13:00-15:00. Customer okay, ring before coming. System booked visit. Technician Dev Patel arrived and checked; thermostat's sensor has failed. Then later technician says reads correctly and controls both stages. Tested before leaving. Dispatcher then contacted customer: \"Hi Summit, Dev Patel marked this as fixed. Is everything working on your side?\" We don't see customer reply in thread; thread ends there. Today is 2026-11-16, so ticket likely waiting for customer response.\n\nStatus: According to rules: waiting_customer if we are waiting for customer reply or decision. The last message is dispatcher asking if everything working; no reply yet. So status should be waiting_customer. Suggested status: waiting_customer.\n\nNext step: The dispatcher should follow up with customer to confirm fix. So next step verb: \"Follow up\" or \"Contact\". Starting with verb: \"Follow up with Summit Fitness to confirm ...\". Maybe \"Confirm resolution\".\n\nWrite summary: problem: thermostat showing incorrect temperature, sensor failure. Technician diagnosed and repaired, tested, marked fixed. Dispatcher contacted customer for confirmation but awaiting reply. Where stands: waiting for customer confirmation.\n\nNow call write_summary with those fields."
+       "text": "The ticket thread shows:\n1. Customer reported thermostat issue on Nov 10\n2. Office asked about batteries, customer said it's wired\n3. Office scheduled technician for Nov 13 (Friday) between 13:00-15:00\n4. Customer confirmed and asked for a call before arrival\n5. Visit was booked for Nov 13\n6. Technician arrived on Nov 13 at 16:37 (after the scheduled window) and found sensor failed\n7. Technician on Nov 14 at 10:49 says \"Reads correctly and controls both stages. Tested before leaving.\" - this suggests the technician fixed/replaced the sensor\n8. Office on Nov 14 at 11:21 asked customer if everything is working\n\nThe technician marked it as fixed on Nov 14. The office is now waiting for customer confirmation. The current status should be \"waiting_customer\" because the office has asked the customer a question and is waiting for their reply.\n\nThe next step would be to wait for customer confirmation, or if no response, follow up with customer.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-568dede5-4f13-4a0b-adef-c8be4f00b736",
+       "toolCallId": "call-9db4fe7a-cec3-47c2-9a58-6fe8b6230703",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The customer at Summit Fitness reported a smart thermostat showing an incorrect temperature and feeling cold. Technician Dev Patel diagnosed a failed sensor, replaced/repaired it, verified the thermostat now reads correctly and controls both stages, and marked the ticket as fixed. Dispatcher Mia Sorensen subsequently contacted the customer to confirm the repair is working, but no response has been received yet.\", \"next_step\": \"Follow up with Summit Fitness to confirm the thermostat is functioning properly\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reported a smart thermostat reading 24° but feeling freezing. Technician visited on 13 November, found the sensor had failed, and replaced/repaired it. On 14 November the technician confirmed the thermostat reads correctly and controls both stages. The office has now asked the customer to confirm everything is working on their side.\",\"next_step\":\"Wait for customer confirmation that the thermostat is working properly\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1037,
-       "noCache": 1037,
+       "total": 1104,
+       "noCache": 1104,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 503,
-       "text": 135,
-       "reasoning": 368
+       "total": 379,
+       "text": 114,
+       "reasoning": 265
       },
       "raw": {
-       "prompt_tokens": 1037,
-       "completion_tokens": 503,
-       "total_tokens": 1540,
+       "prompt_tokens": 1104,
+       "completion_tokens": 379,
+       "total_tokens": 1483,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 368
+        "reasoning_tokens": 265
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:58:45.318Z",
- "seconds": 10.669
+ "recordedAt": "2026-12-22T10:23:03.835Z",
+ "seconds": 3.705
 }

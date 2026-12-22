@@ -4,7 +4,7 @@ export const SANDBOX_TTL = "24 hours";
 export const SANDBOX_CAP = 150; // measured: ~1.4 MB each, so about 215 MB of Supabase's 500 MB
 
 export class DemoFullError extends Error {
-  constructor() { super("The demo is full right now: every private copy is in use. Copies are freed after 24 hours. The video shows the whole flow meanwhile."); }
+  constructor() { super("The demo is full right now: every private copy is in use. Copies are freed after 24 hours."); }
 }
 
 export async function createSandbox(): Promise<{ sandbox: string; a: string; b: string }> {

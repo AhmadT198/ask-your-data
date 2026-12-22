@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The thread shows a customer reported a heat pump issue with grinding noise and cold house. The dispatcher asked about ice melting, customer said it just builds up. Then dispatcher scheduled a visit with technician Kirsten Vogel for Monday 16 November (today) between 13:00-15:00. The customer confirmed. The system shows visit booked.\n\nToday is 2026-11-16, which is the scheduled visit day. The visit hasn't happened yet (it's scheduled for 13:00-15:00). So the current status should be \"scheduled\". The next step would be for the technician to perform the visit. The dispatcher should ensure the technician goes or confirm the visit.\n\nI need to write a summary: problem (heat pump grinding noise, not heating, ice buildup), what happened (dispatcher scheduled visit for today 13:00-15:00), where it stands now (visit booked, awaiting technician visit). Next step: \"Dispatch technician Kirsten Vogel for the scheduled visit today 13:00-15:00\" or \"Ensure technician attends scheduled visit\". Suggested status: \"scheduled\".\n\nLet me write the summary."
+       "text": "The customer reported a heat pump issue with grinding noise and cold house. The office asked about ice melting, customer said it just builds up. The office scheduled a visit for Monday 16 November (today) between 13:00-15:00 with Demo Technician 107. The visit is booked but hasn't happened yet. Today is 2026-11-16, so the visit is scheduled for later today. The status should be \"scheduled\" because a visit is booked but not yet completed. The next step would be for the technician to perform the visit. Let me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-130e9aea-c4a4-46a8-bf01-17722aba5aef",
+       "toolCallId": "call-69908310-adc8-44ed-88cc-b3a83f3b772a",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Emily Tran reports heat pump making grinding noise and not heating, with ice buildup that doesn't melt. Dispatcher Ben Adeyemi scheduled a visit with technician Kirsten Vogel for today, 2026-11-16, between 13:00 and 15:00, which the customer confirmed.\", \"next_step\": \"Dispatch technician Kirsten Vogel for the scheduled visit today 13:00-15:00\", \"suggested_status\": \"scheduled\"}"
+       "input": "{\"summary\":\"Customer reported heat pump making grinding noise and not heating properly, with ice buildup that doesn't melt. Office scheduled a visit for today (Monday 16 November) between 13:00-15:00 with Demo Technician 107.\",\"next_step\":\"Perform the scheduled service visit to diagnose and repair the heat pump\",\"suggested_status\":\"scheduled\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 927,
-       "noCache": 927,
+       "total": 969,
+       "noCache": 969,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 386,
-       "text": 126,
-       "reasoning": 260
+       "total": 260,
+       "text": 108,
+       "reasoning": 152
       },
       "raw": {
-       "prompt_tokens": 927,
-       "completion_tokens": 386,
-       "total_tokens": 1313,
+       "prompt_tokens": 969,
+       "completion_tokens": 260,
+       "total_tokens": 1229,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 260
+        "reasoning_tokens": 152
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-03T00:02:35.441Z",
- "seconds": 8.478
+ "recordedAt": "2026-12-22T10:23:38.056Z",
+ "seconds": 3.161
 }

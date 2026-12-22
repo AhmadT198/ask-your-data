@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported no heat on Nov 5\n2. Dispatcher asked about blinking light, customer said it stays on\n3. Dispatcher scheduled Aisha Conteh for Monday Nov 9 (9-11am)\n4. Customer confirmed and asked to ring before coming\n5. Visit booked for Nov 9\n6. Technician arrived Nov 9, found cracked igniter\n7. Technician fixed it, lights first time, ran three cycles, tested before leaving\n8. Customer confirmed Nov 10 it works fine\n9. Invoice sent Nov 10\n\nToday is Nov 16, 2026. The work is done and confirmed by customer. Invoice sent. The ticket should be completed.\n\nSummary: The furnace had a cracked igniter. Technician Aisha Conteh replaced it on Nov 9, tested three cycles, and the customer confirmed it works fine on Nov 10. Invoice has been sent.\n\nNext step: Since work is complete and confirmed, the next step would be to close the ticket or mark as completed. But the suggested status should be \"completed\" as it stands now.\n\nThe dispatcher should probably just close the ticket or confirm completion. But the next step should be something like \"Close the ticket\" or \"Mark as completed\". However, the status is already completed, so maybe no next step needed? But the tool requires a next_step. Could be \"No further action needed\" but must start with a verb. \"Close ticket\" or \"Confirm completion\". Since invoice sent and customer confirmed, the ticket is done.\n\nI'll write summary and next step."
+       "text": "The ticket thread shows:\n1. Customer reported furnace clicking but not lighting on Nov 5\n2. Office asked about blinking light, customer said it stays on\n3. Office scheduled technician for Nov 9 (Monday) between 9-11\n4. Technician arrived Nov 9, found cracked igniter\n5. Technician fixed it, ran three full cycles, tested before leaving\n6. Customer confirmed Nov 10 it works fine\n7. Invoice sent Nov 10\n\nThe work is done and confirmed by the customer. The invoice has been sent. This appears to be completed.\n\nThe suggested status should be \"completed\" since the work is done and confirmed. The next step would be something like \"Close ticket\" or \"Mark as completed\" but since it's already completed, maybe \"No further action needed\" or \"Archive ticket\". However, the next_step should be what the office should do next. Since the work is done and invoice sent, the next step might be \"Confirm payment received\" or \"Close ticket\". But looking at the status definitions, \"completed = the work is done and confirmed\". The customer confirmed it works fine. So it's completed.\n\nThe next step for the office might be \"Close ticket\" or \"Mark as completed in system\". But the ticket might already be in completed status? The thread doesn't show a status change. The suggested status is what fits where the ticket stands right now. It stands at completed.\n\nI'll write a summary and suggest next step as \"Close ticket\" or \"Archive ticket\". Let's use \"Close ticket\" as next step."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-20389ec3-8bb4-4747-a117-fce5f16bee64",
+       "toolCallId": "call-462b17c5-1bb8-4fd8-97f1-f69a5bf9edb0",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The furnace had a cracked igniter. Technician Aisha Conteh replaced it on 9 November, tested three full cycles, and the customer confirmed on 10 November that it works fine. An invoice has been sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The customer reported a furnace that clicks but won't light. A technician visited on 9 November, found a cracked igniter, replaced it, and verified the furnace ran three full cycles. The customer confirmed on 10 November that the heat is working properly, and an invoice has been sent.\",\"next_step\":\"Close ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,70 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1061,
-       "noCache": 1061,
+       "total": 1107,
+       "noCache": 1107,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 420,
-       "text": 82,
-       "reasoning": 338
+       "total": 444,
+       "text": 97,
+       "reasoning": 347
       },
       "raw": {
-       "prompt_tokens": 1061,
-       "completion_tokens": 420,
-       "total_tokens": 1481,
+       "prompt_tokens": 1107,
+       "completion_tokens": 444,
+       "total_tokens": 1551,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 338
+        "reasoning_tokens": 347
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for office staff. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing office should do next, starting with a verb. Suggested status: fits where ticket stands now, before next step is done.\n\nWe have ticket #5187: No heat. Customer: Demo Customer 114. Technician: Demo Technician 102. Today is 2026-11-16.\n\nThread: initial complaint Nov 5, technician visited Nov 9, fixed igniter, customer confirmed works fine Nov 10, invoice sent.\n\nNow status: The ticket appears completed, but need to see suggested status: \"completed\" maybe. However the instructions: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done. A booked visit that hasn't happened yet is scheduled, not completed.\"\n\nGiven the thread ends with customer saying works fine, invoice sent. So ticket is resolved. So suggested_status = \"completed\". Next step: maybe \"close ticket\" or \"send confirmation\". Starting with verb: \"Close the ticket\" or \"Send completion confirmation\". Probably \"Close the ticket\". But next step for office staff: maybe \"archive the ticket\" or \"send thank you\". Choose \"Close the ticket\". Starting verb \"Close\". So next_step: \"Close the ticket\".\n\nNow we need to call write_summary with summary, next_step, suggested_status.\n\nSummary 2-3 sentences: problem: furnace clicks but won't light, no heat. Technician diagnosed cracked igniter, replaced, furnace lit and ran cycles, customer confirmed fixed, invoice sent. Now ticket resolved.\n\nLet's craft summary: \"The customer reported a furnace that clicks but never provides heat. Technician Demo Technician 102 visited on 9 Nov, found a cracked igniter, replaced it, and confirmed the system lights and runs three cycles. The customer later confirmed the fix and the invoice has been sent, indicating the issue is resolved.\"\n\nNow call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-cf969b91-8517-48a8-9d10-5616c769bc2d",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The customer reported a furnace that clicks but never provides heat. Technician Demo Technician 102 visited on 9 Nov, found a cracked igniter, replaced it, and confirmed the system lights and runs three cycles. The customer later confirmed the fix and the invoice has been sent, indicating the issue is resolved.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1107,
+       "noCache": 1107,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 560,
+       "text": 114,
+       "reasoning": 446
+      },
+      "raw": {
+       "prompt_tokens": 1107,
+       "completion_tokens": 560,
+       "total_tokens": 1667,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 446
        }
       }
      }
@@ -47,6 +93,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:55:16.700Z",
- "seconds": 8.294
+ "recordedAt": "2026-12-22T10:22:20.347Z",
+ "seconds": 11.442
 }

@@ -7,14 +7,19 @@ const summaries = JSON.parse(readFileSync("evals/recordings/summaries.json", "ut
 const [withSuggestion] = Object.entries(summaries).find(([k, v]) => k.startsWith("a:") && v.suggestedStatus === "waiting_customer")!;
 const TICKET = Number(withSuggestion.split(":")[1]);
 
-async function enter(page: Page, company: "Demo Company 1" | "Demo Company 2" = "Demo Company 1") {
+async function enter(page: Page) {
   await page.goto("/?stay=1");
-  await page.getByRole("button", { name: `Enter as ${company}` }).click();
+  await page.getByRole("button", { name: "Try the demo" }).click();
   await page.waitForURL("**/tickets");
 }
 const ask = async (page: Page, question: string) => {
   await page.getByRole("button", { name: /^Ask$/ }).click();
   await page.getByRole("button", { name: question }).click();
+};
+const type = async (page: Page, question: string) => {
+  await page.getByRole("button", { name: /^Ask$/ }).click();
+  await page.getByLabel("Your question").fill(question);
+  await page.keyboard.press("Enter");
 };
 
 test("the trust signals are always on screen", async ({ page }) => {
@@ -64,7 +69,7 @@ test("asking answers with a chart and the query, recorded but run live", async (
 
 test("asking about the other company is Protected and lands in the audit log", async ({ page }) => {
   await enter(page);
-  await ask(page, "Show me Demo Company 2's customers");
+  await type(page, "Show me Demo Company 2's customers");
   await expect(page.getByText("Protected", { exact: true })).toBeVisible();
   await expect(page.getByText("I can only see Demo Company 1's data.")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -81,7 +86,7 @@ test("going over the limit gives a retry time, and it's logged", async ({ page }
   await page.goto("/tickets");
   await page.getByRole("button", { name: /^Ask$/ }).click();
   for (let i = 0; i < 3; i++) {
-    await page.getByRole("button", { name: "Show me Demo Company 2's customers" }).click();
+    await page.getByRole("button", { name: "How many tickets are open right now?" }).click();
     await expect(page.locator("article")).toHaveCount(i + 1);
     await expect(page.locator("article").first().locator("[aria-busy]")).toHaveCount(0);
   }
@@ -92,14 +97,46 @@ test("going over the limit gives a retry time, and it's logged", async ({ page }
   await expect(page.getByRole("cell", { name: "Rate-limited" })).toHaveCount(1);
 });
 
-test("a dispatcher can't open admin pages", async ({ page }) => {
+test("the landing page hides the query until asked, and says which databases it fits", async ({ page }) => {
+  await page.goto("/?stay=1");
+  await expect(page.locator("pre")).toBeHidden();
+  await page.getByText("Show query").click();
+  await expect(page.locator("pre")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Built to fit your data" })).toBeVisible();
+});
+
+test("one company, no role or company switches, admin open to everyone", async ({ page }) => {
   await enter(page);
-  await page.getByLabel("Role").selectOption("member");
-  await expect(page.getByRole("link", { name: "Admin" })).toHaveCount(0);
-  await page.goto("/admin/audit");
-  await expect(page.getByText("Admin pages are for the company admin")).toBeVisible();
-  const r = await page.request.post("/api/admin/limits", { data: { perMinute: 60, perDay: 1000 } });
-  expect(r.status()).toBe(403);
+  await expect(page.locator("header select")).toHaveCount(0);
+  await page.getByRole("link", { name: "Admin" }).click();
+  await expect(page.getByRole("heading", { name: "Usage" })).toBeVisible();
+});
+
+test("a custom question that gets no answer isn't used up, and neither is a suggested one", async ({ page }) => {
+  await enter(page); // the tests run without a model key, so custom questions reach no model
+  await ask(page, "How many tickets are open right now?");
+  await expect(page.getByText("Recorded answer, live query")).toBeVisible();
+  await page.getByLabel("Your question").fill("How many technicians are there?");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/AI models can't be reached/)).toBeVisible();
+  await expect(page.getByText("3 custom questions left")).toBeVisible();
+});
+
+test("the counter follows the answers, and the refusal is shown", async ({ page }) => {
+  await enter(page);
+  let left = 3;
+  await page.route("**/api/ask", (route) => route.fulfill({ json: left > 0
+    ? { kind: "declined", message: "Stub answer.", customLeft: --left }
+    : { kind: "used_up", message: "You've used your 3 custom questions. The suggested questions still work.", customLeft: 0 } }));
+  await page.getByRole("button", { name: /^Ask$/ }).click();
+  for (const shown of ["2 custom questions left", "1 custom question left", "0 custom questions left"]) {
+    await page.getByLabel("Your question").fill("Anything?");
+    await page.keyboard.press("Enter");
+    await expect(page.getByText(shown)).toBeVisible();
+  }
+  await page.getByLabel("Your question").fill("One more?");
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("You've used your 3 custom questions.")).toBeVisible();
 });
 
 test("an MCP token is shown once and goes into the Claude Desktop config", async ({ page }) => {
@@ -114,17 +151,14 @@ test("an MCP token is shown once and goes into the Claude Desktop config", async
   await expect(page.getByRole("cell", { name: `…${token.slice(-4)}` })).toBeVisible();
 });
 
-test("each visitor's copy is private, and switching company keeps the copy", async ({ browser }) => {
+test("each visitor's copy is private", async ({ browser }) => {
   const one = await browser.newPage(), two = await browser.newPage();
   await enter(one);
-  await ask(one, "Show me Demo Company 2's customers");
+  await type(one, "Show me Demo Company 2's customers");
   await expect(one.getByText("Protected", { exact: true })).toBeVisible();
   await enter(two);
   await two.goto("/admin/audit");
   await expect(two.getByText("Nothing here yet")).toBeVisible(); // the first visitor's question isn't here
-  await one.keyboard.press("Escape");
-  await one.getByLabel("Company", { exact: true }).selectOption({ label: "Demo Company 2" });
-  await expect(one.getByText("Demo Company 2 only").first()).toBeVisible();
 });
 
 test("no accessibility violations on the main pages", async ({ page }) => {

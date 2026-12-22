@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer approved the quote for replacing the igniter. The technician found the cracked igniter on Saturday 14 November. The dispatcher sent a quote for $740 including the igniter, and the customer approved it on 2026-11-15. Now the next step is to order the part and schedule the repair. The ticket is currently in progress (work is under way, or it's our move). The dispatcher needs to order the igniter and schedule the replacement visit. The suggested status should be \"in_progress\" because the work is under way (the quote approved, now need to order part and schedule). The next step: \"Order the igniter and schedule the replacement visit.\" Let's write the summary."
+       "text": "The customer reported heating cutting out every 20 minutes. The office asked about blinking lights, customer said 3 blinks. Technician was scheduled for Saturday Nov 14, 2-4pm. Technician arrived and found cracked igniter. Office quoted $740 for igniter replacement. Customer approved on Nov 15. Today is Nov 16. The work hasn't been done yet; the technician needs to replace the igniter. The ticket is currently in progress (work is underway or it's our move). The next step is for the technician to replace the igniter. The status should be \"in_progress\" because the technician has diagnosed and the customer approved, but the repair hasn't been completed yet. The next step: \"Replace the igniter\" or \"Schedule the repair\" but the technician was already there and diagnosed; they might need to order the part or do the repair. The thread doesn't mention ordering parts; the quote includes the igniter. The technician might have the part or need to order. Since the customer approved \"as soon as you can\", the next step is for the technician to perform the repair. The status is in_progress. Let's write summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-765fc61f-7024-48fb-8d3a-1a767b47459f",
+       "toolCallId": "call-ad8e01ed-9c19-428f-abdc-ab46d82100ce",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Greta Holm reported heating cutting out every 20 minutes with three blinks on the control board. Technician Kirsten Vogel visited on 14 November and found a cracked igniter. A quote of $740 for igniter replacement was approved by the customer on 15 November.\", \"next_step\": \"Order the igniter and schedule the replacement visit.\", \"suggested_status\": \"in_progress\"}"
+       "input": "{\"summary\":\"Customer reported heating cutting out every 20 minutes with a 3-blink error code. Technician diagnosed a cracked igniter on November 14 and provided a $740 quote for replacement. Customer approved the repair on November 15.\",\"next_step\":\"Replace the igniter\",\"suggested_status\":\"in_progress\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1037,
-       "noCache": 1037,
+       "total": 1093,
+       "noCache": 1093,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 256,
-       "text": 103,
-       "reasoning": 153
+       "total": 355,
+       "text": 91,
+       "reasoning": 264
       },
       "raw": {
-       "prompt_tokens": 1037,
-       "completion_tokens": 256,
-       "total_tokens": 1293,
+       "prompt_tokens": 1093,
+       "completion_tokens": 355,
+       "total_tokens": 1448,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 153
+        "reasoning_tokens": 264
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-03T00:00:00.590Z",
- "seconds": 7.905
+ "recordedAt": "2026-12-22T10:23:24.346Z",
+ "seconds": 5.384
 }

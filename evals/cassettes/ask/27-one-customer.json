@@ -1,0 +1,52 @@
+{
+ "links": [
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to count tickets opened by Demo Customer 1. The customer name likely \"Demo Customer 1\". We need to match lower(trim(c.name)) = lower(trim('Demo Customer 1')). Or ILIKE only for part of name, but we should use exact match ignoring case and spaces.\n\nWe need to count tickets where customer_id = customers.id. So we need to join tickets and customers.\n\nWe need to count number of tickets opened by that customer. \"Opened\" likely means status not completed? The question: \"How many tickets has Demo Customer 1 opened?\" Could mean tickets they created (i.e., tickets they opened). Probably count all tickets where customer_id matches, regardless of status. But maybe \"opened\" means status = 'new'? However typical usage: tickets they have opened (i.e., created). We'll assume count all tickets associated with that customer.\n\nWe need to produce a SELECT that returns a single number? The output format: give every output column a short readable name. Put the label first and the number next. Show names, not ids, unless a ticket number is asked for. So we can output column like \"Tickets opened\" with count.\n\nThus SELECT count(*) as \"Tickets opened\" from tickets t join customers c on t.customer_id = c.id where lower(trim(c.name)) = lower(trim('Demo Customer 1'));\n\nBut we need to ensure no schema names, no *. Use table names tickets, customers. That's fine.\n\nLet's run query."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-02c8e304-511c-460e-9a8f-fbd010e7cce5",
+       "toolName": "run_readonly_query",
+       "input": "{\"sql\": \"SELECT count(*) AS \\\"Tickets opened\\\"\\nFROM tickets\\nJOIN customers ON tickets.customer_id = customers.id\\nWHERE lower(trim(customers.name)) = lower(trim('Demo Customer 1'));\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1163,
+       "noCache": 1163,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 377,
+       "text": 68,
+       "reasoning": 309
+      },
+      "raw": {
+       "prompt_tokens": 1163,
+       "completion_tokens": 377,
+       "total_tokens": 1540,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 309
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "recordedAt": "2026-12-22T10:22:31.093Z",
+ "seconds": 14.053
+}

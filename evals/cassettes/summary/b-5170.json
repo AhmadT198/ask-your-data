@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status. Based on thread: The ticket started with AC warm, technician visited, found capacitor failed, ordered, received, fitted, tested, and now dispatcher asking if everything working. The latest status presumably is \"completed\"? But need to see where it stands now. The last message: dispatcher Mia Sorensen: \"Hi Stonebridge, Kirsten Vogel marked this as fixed. Is everything working on your side?\" The customer hasn't replied yet in thread. So ticket is waiting for customer confirmation. According to status definitions: waiting_customer = we are waiting for the customer's reply or decision. So suggested_status should be \"waiting_customer\". Next step: perhaps ask customer to confirm if cooling is working, or follow up. The next step should be a verb: e.g., \"Follow up with customer\" or \"Confirm repair\". The summary: problem: AC blowing warm capacitor failed, replaced, now working. Provide 2-3 sentences.\n\nThus we need to call write_summary with summary, next_step, suggested_status.\n\nLet's craft summary: \"The AC at Stonebridge Offices was blowing warm air due to a failed capacitor on the outdoor unit. Technician Kirsten Vogel diagnosed and replaced the capacitor on 14 Nov, confirmed 12 °F temperature drop, and marked the job as fixed. The dispatcher now awaits customer confirmation that cooling is restored.\"\n\nNext step: \"Follow up with Stonebridge Offices to confirm the repair is satisfactory.\"\n\nSuggested status: \"waiting_customer\".\n\nNow call function."
+       "text": "The ticket thread shows the following sequence:\n1. Customer reported AC not cooling in server room (2026-10-28)\n2. Office asked diagnostic questions, customer responded\n3. Visit scheduled for Monday 2 November (2026-10-30)\n4. Technician arrived, found failed capacitor on outdoor unit (2026-11-02)\n5. Roof access needed building manager's key\n6. Technician ordered capacitor (2026-11-03)\n7. Capacitor received 2026-11-11\n8. Return visit scheduled for Saturday 14 November (2026-11-11)\n9. Technician fitted new capacitor, tested, cooling properly (2026-11-14)\n10. Office asked customer if everything working (2026-11-14)\n\nToday is 2026-11-16. The last message was office asking customer if everything working on 2026-11-14. No customer response yet. The work appears to be done (technician marked as fixed, tested twice, cooling properly). The office is waiting for customer confirmation.\n\nCurrent status: The repair is complete, but office is waiting for customer confirmation. According to status definitions: \"completed = the work is done and confirmed\". Since not yet confirmed by customer, it's not completed. \"waiting_customer = we are waiting for the customer's reply or decision\". That fits: office asked customer if everything working, waiting for reply.\n\nNext step: The office should follow up with customer for confirmation. Or wait for customer reply. The next step should be something like \"Follow up with customer for confirmation\" or \"Wait for customer confirmation\". Since the office already asked, maybe \"Follow up with customer if no response by end of day\" or \"Confirm completion with customer\". The suggested status should be \"waiting_customer\".\n\nSummary: The AC in the server room was blowing warm air due to a failed capacitor on the outdoor unit. The technician diagnosed the issue on 2 November, ordered the capacitor, and installed it on 14 November, confirming proper cooling. The office is now awaiting the customer's confirmation that everything is working.\n\nNext step: Follow up with the customer for confirmation of the repair.\n\nSuggested status: waiting_customer."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-aef5ea8a-3316-4098-824e-904c970dee02",
+       "toolCallId": "call-2562dd47-3b05-4e60-a677-494d7f4a34c2",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The AC at Stonebridge Offices was blowing warm air due to a failed capacitor on the outdoor unit. Technician Kirsten Vogel diagnosed and replaced the capacitor on 14 Nov, confirmed a 12 °F temperature drop at the vents, and marked the job as fixed. The dispatcher now awaits customer confirmation that cooling is fully restored.\", \"next_step\": \"Follow up with Stonebridge Offices to confirm the repair is satisfactory\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"The AC in the server room was blowing warm air due to a failed capacitor on the outdoor unit. The technician diagnosed the issue on 2 November, ordered the capacitor, and installed it on 14 November, confirming proper cooling with a 12-degree drop at the vents. The office is now awaiting the customer's confirmation that everything is working.\",\"next_step\":\"Follow up with the customer for confirmation of the repair\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1562,
-       "noCache": 1562,
+       "total": 1671,
+       "noCache": 1671,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 458,
-       "text": 131,
-       "reasoning": 327
+       "total": 643,
+       "text": 120,
+       "reasoning": 523
       },
       "raw": {
-       "prompt_tokens": 1562,
-       "completion_tokens": 458,
-       "total_tokens": 2020,
+       "prompt_tokens": 1671,
+       "completion_tokens": 643,
+       "total_tokens": 2314,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 327
+        "reasoning_tokens": 523
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:52:15.626Z",
- "seconds": 3.692
+ "recordedAt": "2026-12-22T10:21:30.831Z",
+ "seconds": 6.159
 }

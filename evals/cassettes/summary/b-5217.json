@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported a heating issue on 2026-11-10. The dispatcher Mia Sorensen replied on the same day asking about a blinking light on the control board. There's no further response from the customer in the thread. The ticket is currently waiting for the customer's reply to the dispatcher's question. The status should be \"waiting_customer\" because the dispatcher has asked a question and is waiting for the answer. The next step would be to follow up with the customer if they haven't responded, or perhaps the dispatcher should wait for the customer's reply. However, the next step should be an action the dispatcher should take. Since it's been 6 days (today is 2026-11-16), the dispatcher should follow up with the customer. The summary should capture the problem, what happened, and current status. Let's write the summary."
+       "text": "The customer reported heating cuts out every 20 minutes. The office staff asked about a blinking light on the control board and how many blinks. The customer hasn't responded yet. The ticket is currently in a state where the office is waiting for the customer's reply. According to the status definitions, \"waiting_customer\" is when we are waiting for the customer's reply or decision. The office has asked a question and is waiting for the answer. So the suggested status should be \"waiting_customer\". The summary should capture the problem (heating cuts out every 20 minutes), what has happened (office asked about blinking light), and where it stands now (waiting for customer response). The next step is for the office to follow up if no response, or wait for customer's answer. But the next step should be the one thing the office should do next. Since they've asked a question and are waiting, the next step could be \"Wait for customer's response about blinking light\" or \"Follow up with customer if no response by X date\". However, the instruction says \"the one thing the office should do next, starting with a verb\". Since they are waiting for customer, the next step is to wait for the customer's reply. But maybe they should follow up if no response soon. However, the ticket is from 2026-11-10, today is 2026-11-16, so it's been 6 days. The office might need to follow up. But the thread shows only two messages, the last from office on 2026-11-10. The customer hasn't replied. The office should follow up. But the status is waiting_customer. The next step could be \"Follow up with customer for blinking light information\". Let's decide.\n\nSummary: Customer reports heating cuts out every 20 minutes. Office asked about blinking light on control board. Awaiting customer response.\n\nNext step: Follow up with customer for blinking light information.\n\nSuggested status: waiting_customer.\n\nI'll write the summary accordingly."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-bd7caf4d-3a89-4c48-8c6d-a198e1f1616f",
+       "toolCallId": "call-b55ac11a-8e6e-46e5-92e8-b5b38a7b1e5f",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Mariam Saleh reported heating cutting out every 20 minutes on 2026-11-10. Dispatcher Mia Sorensen responded same day asking about blinking light on control board. No customer reply yet.\", \"next_step\": \"Follow up with customer for blinking light details\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reports heating cuts out every 20 minutes. Office asked about blinking light on control board and blink count. Awaiting customer response.\",\"next_step\":\"Follow up with customer for blinking light information\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 787,
-       "noCache": 787,
+       "total": 802,
+       "noCache": 802,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 275,
-       "text": 91,
-       "reasoning": 184
+       "total": 522,
+       "text": 74,
+       "reasoning": 448
       },
       "raw": {
-       "prompt_tokens": 787,
-       "completion_tokens": 275,
-       "total_tokens": 1062,
+       "prompt_tokens": 802,
+       "completion_tokens": 522,
+       "total_tokens": 1324,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 184
+        "reasoning_tokens": 448
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:58:59.127Z",
- "seconds": 3.267
+ "recordedAt": "2026-12-22T10:23:09.476Z",
+ "seconds": 5.137
 }

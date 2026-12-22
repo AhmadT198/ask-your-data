@@ -75,7 +75,7 @@ export function McpConnect({ endpoint, tokens }: { endpoint: string; tokens: Tok
         </div>
         <p className="mt-1 text-sm text-muted">In Claude Desktop: Settings → Developer → Edit Config, paste this into <code>claude_desktop_config.json</code>, then restart. It needs Node.js; Claude Desktop starts the small <code>mcp-remote</code> bridge, which adds your token to each request.</p>
         <pre className="mt-3 rounded-panel bg-surface-2 p-4 overflow-x-auto text-muted">{snippet}</pre>
-        <p className="mt-2 text-sm text-muted">Then ask Claude: “Using fielddesk, which technicians closed the most tickets last month?”</p>
+        <p className="mt-2 text-sm text-muted">Then ask Claude: “Using ask-your-data, which technicians closed the most tickets last month?”</p>
         <details className="mt-3 text-sm text-muted">
           <summary className="cursor-pointer text-text">Using a custom connector instead</summary>
           <p className="mt-2">If your Claude account shows a <em>Request headers</em> section under Settings → Connectors → Add custom connector (a beta, not on every account): enter the endpoint, choose No sign-in, and add the header <code>authorization</code> with the value <code>Bearer</code> followed by a space and your token.</p>

@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Use write_summary function. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: a verb starting. Suggested status: based on thread.\n\nLet's analyze thread:\n\n- Customer reported blank thermostat.\n- Dispatcher asked about batteries; customer said changed last week, no difference.\n- Dispatcher scheduled Paolo Ricci visit Saturday 7 Nov 17:00-19:00; customer agreed.\n- Visit booked.\n- Technician Paolo Ricci arrived on 9 Nov (actually 2026-11-09?), checked, sensor failed, but then reads correctly and controls both stages, tested before leaving.\n- Customer confirmed all working again on 10 Nov.\n- Invoice sent.\n\nThus ticket is resolved, work done, confirmed by customer, invoice sent. Status should be \"completed\". However need to consider \"suggested status says where the ticket stands right now, from what the thread shows has happened.\" Since work completed and customer confirmed, status = completed.\n\nNext step: what should dispatcher do next? Since completed, maybe no further action, but next step could be \"close ticket\" or \"send confirmation\". But they want a verb starting. Could be \"Close\" or \"Archive\". But maybe the next step is to follow up for confirmation? However ticket already completed. The instruction: \"the one thing the dispatcher should do next, starting with a verb\". Since it's completed, maybe \"Archive\" or \"Update records\". Choose \"Close\". Starting with verb \"Close\". Or \"Confirm\". But better \"Close\". Let's produce summary: problem: thermostat blank, sensor failed; technician diagnosed and replaced sensor, thermostat now works; customer confirmed all working, invoice sent. Next step: \"Close the ticket\". Suggested status: \"completed\".\n\nWe need to call write_summary with JSON."
+       "text": "The ticket thread shows:\n1. Customer reported thermostat blank on Nov 5\n2. Office asked about batteries, customer said changed last week no difference\n3. Office scheduled visit for Nov 7 (Saturday) with Demo Technician 105\n3. Technician arrived Nov 9 (Saturday 7 Nov? Wait, Nov 9 is Monday? Actually Nov 7 2026 is Saturday, but technician note says Nov 9 13:39 - that's Monday. Maybe the visit was rescheduled or the date is off. But system says visit booked for Saturday 7 November. Technician note says Nov 9. Could be a typo or the visit happened Nov 9.)\n4. Technician found sensor failed, replaced/fixed, tested\n5. Customer confirmed working Nov 10\n6. Invoice sent Nov 10\n\nCurrent status: Work is done, customer confirmed, invoice sent. So ticket should be completed.\n\nNext step: Nothing needed, work is complete. But the tool requires a next_step starting with a verb. Could be \"Close ticket\" or \"Mark as completed\". However, the suggested_status should be \"completed\" based on current state.\n\nSummary: Customer reported blank thermostat screen. Technician diagnosed failed sensor, repaired it, and verified operation. Customer confirmed system working and invoice has been sent.\n\nNext step: \"Close ticket\" or \"No further action needed\". But must start with verb. \"Close ticket\" is good.\n\nSuggested status: completed.\n\nLet's write."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-d8b227d8-32ab-4953-8643-ec5e8c99f4ed",
+       "toolCallId": "call-e30d154a-5c75-4486-b995-474c393c82f8",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The customer reported a blank thermostat screen; technician Paolo Ricci diagnosed a failed sensor on 7 Nov, replaced/repaired it, and confirmed the thermostat now controls both stages. The customer confirmed on 10 Nov that everything is working and an invoice has been sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"Customer reported a blank thermostat screen. Technician diagnosed a failed sensor, repaired it, and verified the system controls both stages correctly. Customer confirmed everything is working again and an invoice has been sent.\",\"next_step\":\"Close ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,70 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1048,
-       "noCache": 1048,
+       "total": 1102,
+       "noCache": 1102,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 503,
-       "text": 105,
-       "reasoning": 398
+       "total": 416,
+       "text": 79,
+       "reasoning": 337
       },
       "raw": {
-       "prompt_tokens": 1048,
-       "completion_tokens": 503,
-       "total_tokens": 1551,
+       "prompt_tokens": 1102,
+       "completion_tokens": 416,
+       "total_tokens": 1518,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 398
+        "reasoning_tokens": 337
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for office staff. Provide summary 2-3 sentences: problem, what happened, where it stands now. Also next_step: the one thing the office should do next, starting with a verb. suggested_status: status that fits where ticket stands now, before next step done.\n\nWe have ticket data: Initially thermostat blank, customer contacted, technician visited on Sat 7 Nov (but date is 2026-11-16 today). Actually thread shows visit on Saturday 7 November (but that is 2026-11-07?). Today is 2026-11-16, so visit already happened. Technician arrived 2026-11-09, checked, sensor failed, then reads correctly and controls both stages, tested before leaving. Customer responded 2026-11-10: All working again, thank you! Invoice sent.\n\nThus ticket is resolved, completed. However need to decide suggested_status. According to rules: suggested status says where ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once next step is done. Since work is done and customer confirmed, status should be \"completed\". But we need to consider next step: maybe no further action needed. But we still need to provide next_step: the one thing the office should do next, starting with a verb. Since ticket is completed, maybe \"Close the ticket\" or \"Send confirmation\". But if status is completed, next step maybe \"Archive ticket\" but must start with verb. Could be \"Archive\" or \"Update records\". However guidelines: next_step is the one thing the office should do next, starting with a verb. Since ticket is resolved, maybe \"Send thank you\" but already done. Could be \"Close the ticket\". I'll choose \"Close the ticket\". Suggested_status \"completed\". Summary: problem: thermostat blank; technician found sensor failure, replaced/repaired, now working; customer confirmed all working, invoice sent. So summary 2-3 sentences.\n\nLet's produce output calling function write_summary."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-3609082c-3d76-4adc-af7d-e3deb8ac5ea6",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The customer reported a blank thermostat screen. Technician Demo Technician 105 visited on Saturday 7 November, diagnosed a failed sensor, replaced/repaired it, and verified the thermostat now reads correctly and controls both stages. The customer confirmed on 10 November that everything is working again and the invoice has been sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1102,
+       "noCache": 1102,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 566,
+       "text": 118,
+       "reasoning": 448
+      },
+      "raw": {
+       "prompt_tokens": 1102,
+       "completion_tokens": 566,
+       "total_tokens": 1668,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 448
        }
       }
      }
@@ -47,6 +93,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:55:06.895Z",
- "seconds": 4.078
+ "recordedAt": "2026-12-22T10:22:14.099Z",
+ "seconds": 10.893
 }

@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The user wants me to summarize the ticket and provide next steps. Let me analyze the thread:\n\n1. Customer (Corner Deli) reported on 2026-11-13 that fridge is warm since last night but freezer works, food going bad.\n2. Dispatcher Priya Nair replied on 2026-11-13 asking if they can hear the fan inside running.\n\nToday is 2026-11-16. The dispatcher asked a question and is waiting for customer's answer. According to the status definitions: \"once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned.\"\n\nSo the current status should be \"waiting_customer\". The next step would be to follow up with the customer for their response about the fan. The summary should capture the problem, what happened, and current state.\n\nLet me write the summary and next step."
+       "text": "The customer reported the fridge is warm but freezer works. The office staff asked if they can hear the fan running. The customer hasn't replied yet. So the ticket is waiting for customer response. The next step is to wait for customer's answer about the fan. The status should be waiting_customer. Let me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-b493daef-2618-46dc-a3c0-adbc9fe26c25",
+       "toolCallId": "call-a6b6e6f7-ea57-433d-bfa6-a9d50aa0e3e8",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Corner Deli reports their fridge has been warm since last night while the freezer still works, causing food spoilage. Dispatcher Priya Nair responded asking if the customer can hear the fan running inside, and is now awaiting their reply.\", \"next_step\": \"Follow up with Corner Deli for their response about whether the fridge fan is running.\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reports fridge is warm while freezer works, food spoiling. Office staff asked if the internal fan is running, awaiting customer response.\",\"next_step\":\"Wait for customer to confirm whether the fan is running\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 791,
-       "noCache": 791,
+       "total": 803,
+       "noCache": 803,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 301,
-       "text": 100,
-       "reasoning": 201
+       "total": 162,
+       "text": 77,
+       "reasoning": 85
       },
       "raw": {
-       "prompt_tokens": 791,
-       "completion_tokens": 301,
-       "total_tokens": 1092,
+       "prompt_tokens": 803,
+       "completion_tokens": 162,
+       "total_tokens": 965,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 201
+        "reasoning_tokens": 85
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:51:17.414Z",
- "seconds": 3.745
+ "recordedAt": "2026-12-22T10:21:12.916Z",
+ "seconds": 2.416
 }

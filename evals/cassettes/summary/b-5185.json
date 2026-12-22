@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status. Based on thread: AC not cooling, capacitor failed, ordered, arriving Saturday 14 November (which is 2026-11-14). Today is 2026-11-16, so Saturday passed? Actually today is 2026-11-16 (Sunday). The supplier said arrives on Saturday 14 November, which is two days ago. So likely the part arrived? Not mentioned. The thread ends on 2026-11-12 with dispatcher confirming earliest. No further info about arrival. Status currently: waiting_parts (part ordered, waiting for delivery). Next step: perhaps schedule return visit once part arrives, or follow up on delivery. The next step for dispatcher: \"Follow up on capacitor delivery and schedule return visit\". Starting with verb: \"Follow up\". Suggested status: waiting_parts (since part ordered and awaiting delivery). But if part arrived maybe in_progress? But we don't know. Based on thread, still waiting. So status waiting_parts.\n\nWe need to call write_summary with fields."
+       "text": "We need to summarize one service ticket for office staff. Provide summary 2-3 sentences: problem, what happened, where it stands now. Also next_step: the one thing the office should do next, starting with a verb. suggested_status: status that fits where ticket stands now, before next step done.\n\nWe have ticket data: AC not cooling. Thread shows initial complaint, technician visited on Nov 10, found capacitor failed, ordered part, expected delivery Saturday 14 Nov. Customer asked if sooner, staff said that's earliest. So currently waiting for part delivery. Status should be \"waiting_parts\". Next step: perhaps \"notify customer when part arrives\" or \"schedule return visit after part arrival\". The next step for office: maybe \"inform customer of delivery date and schedule return visit\". Starting verb: \"Notify\". Or \"Schedule\". The instruction: next_step: the one thing the office should do next, starting with a verb. Likely \"Notify\" the customer. Or \"Order\" but part already ordered. So \"Notify\" the customer about arrival and schedule return visit.\n\nThus we will call write_summary with summary: problem: AC running but blowing warm air; technician diagnosed failed capacitor on outdoor unit, part ordered, expected delivery Saturday 14 Nov; currently waiting for part arrival and will schedule return visit after part arrives. Next step: \"Notify\" the customer of the part arrival and schedule the return visit. Suggested_status: \"waiting_parts\".\n\nLet's produce function call."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-316de61a-267a-4aa2-9d67-5439b344c2a7",
+       "toolCallId": "call-b35ced3a-e7bf-4388-be4a-7c10c44212ed",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Parkview Clinic's AC is running but blowing warm air. Technician Mateo Cruz diagnosed a failed capacitor on the outdoor unit on 2026-11-10. The capacitor has been ordered and is expected to arrive on Saturday 14 November; a return visit will be booked once it arrives.\", \"next_step\": \"Follow up on capacitor delivery and schedule the return service visit\", \"suggested_status\": \"waiting_parts\"}"
+       "input": "{\"summary\": \"The customer reported that the AC runs but delivers warm air. Technician Demo Technician 108 inspected the unit on 10 Nov and found a failed capacitor on the outdoor unit; a replacement has been ordered and is expected to arrive on Saturday 14 Nov. The office is now waiting for the part to arrive before scheduling the repair visit.\", \"next_step\": \"Notify the customer that the capacitor has arrived and schedule the return visit\", \"suggested_status\": \"waiting_parts\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1385,
-       "noCache": 1385,
+       "total": 1479,
+       "noCache": 1479,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 372,
-       "text": 123,
-       "reasoning": 249
+       "total": 446,
+       "text": 135,
+       "reasoning": 311
       },
       "raw": {
-       "prompt_tokens": 1385,
-       "completion_tokens": 372,
-       "total_tokens": 1757,
+       "prompt_tokens": 1479,
+       "completion_tokens": 446,
+       "total_tokens": 1925,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 249
+        "reasoning_tokens": 311
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:55:01.303Z",
- "seconds": 5.563
+ "recordedAt": "2026-12-22T10:22:31.094Z",
+ "seconds": 30.926
 }

@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #5206: extractor fan dead at Hillcrest School. Technician Kirsten Vogel visited on Friday 13 November, found fan bearings are gone. Dispatcher Ben Adeyemi sent quote $290 including fan assembly, asking to go ahead. Today is 2026-11-16. So status? The ticket currently: a visit happened, quote given, waiting for customer decision. According to status definitions: waiting_customer = we are waiting for the customer's reply or decision. So suggested_status = \"waiting_customer\". Next step: probably ask customer if they want to proceed with quote, or arrange replacement. The next step should be a verb: e.g., \"Contact customer to confirm quote approval\". Or \"Arrange parts ordering if approved\". The instruction: \"the one thing the dispatcher should do next, starting with a verb\". So maybe \"Contact Hillcrest School to approve the $290 quote\". That starts with verb \"Contact\". So next_step: \"Contact Hillcrest School to approve the $290 quote\". Summary: 2-3 sentences: problem, what happened, where it stands now. Let's craft: \"The extractor fan at Hillcrest School failed suddenly on 13 November; technician Kirsten Vogel inspected and found the fan bearings are beyond repair. A quote of $290 for replacing the actuator and fan assembly has been provided, and the ticket is now waiting for the customer's approval.\" That's 2 sentences maybe 3. Provide summary.\n\nNow call write_summary with those fields."
+       "text": "The ticket thread shows:\n1. Customer reported extractor fan dead on 2026-11-08\n2. Office asked if it stopped suddenly or faded over time\n3. Customer said suddenly on Monday\n4. Office scheduled Demo Technician 107 for Friday 13 November 14:00-16:00\n5. Customer confirmed\n6. System shows visit booked\n7. Technician arrived on 2026-11-13 and found fan bearings are gone\n8. Office sent quote for replacing the actuator: $290 including fan assembly, asking if they should go ahead\n\nToday is 2026-11-16. The last message was on 2026-11-13 from office asking if they should go ahead with the quote. The customer hasn't replied yet. So the office is waiting for customer's decision.\n\nThe problem: extractor fan dead (bearings gone). What happened: technician visited, diagnosed, office sent quote. Where it stands now: waiting for customer to approve the quote.\n\nNext step: office should follow up with customer for approval on the quote.\n\nSuggested status: waiting_customer (since office is waiting for customer's reply/decision).\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-d7f9e6a8-071a-426f-ac39-0728028655f9",
+       "toolCallId": "call-ca48b617-7774-4086-af35-33e81028ff49",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The extractor fan at Hillcrest School failed suddenly on 13 November; technician Kirsten Vogel inspected and found the fan bearings are beyond repair. A quote of $290 for replacing the actuator and fan assembly has been provided, and the ticket is now waiting for the customer's approval.\", \"next_step\": \"Contact Hillcrest School to approve the $290 quote\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"The extractor fan failed suddenly (bearings gone). Technician visited on 13 Nov, diagnosed the issue, and the office sent a $290 quote for replacing the actuator including fan assembly. The customer has not yet responded to the quote.\",\"next_step\":\"Follow up with the customer for approval on the $290 quote\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1012,
-       "noCache": 1012,
+       "total": 1051,
+       "noCache": 1051,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 469,
-       "text": 120,
-       "reasoning": 349
+       "total": 394,
+       "text": 100,
+       "reasoning": 294
       },
       "raw": {
-       "prompt_tokens": 1012,
-       "completion_tokens": 469,
-       "total_tokens": 1481,
+       "prompt_tokens": 1051,
+       "completion_tokens": 394,
+       "total_tokens": 1445,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 349
+        "reasoning_tokens": 294
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:57:34.220Z",
- "seconds": 5.75
+ "recordedAt": "2026-12-22T10:22:50.145Z",
+ "seconds": 3.786
 }

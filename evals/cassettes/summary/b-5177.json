@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket shows a furnace issue at Willow Daycare. The customer reported the furnace clicks but won't light. Dispatcher Mia Sorensen asked about blinking lights, customer said it stays on. Dev Patel was scheduled for Nov 3 between 16:00-18:00. Dev arrived on Nov 3, found cracked igniter. On Nov 4, Dev reported lights first time, ran three full cycles, tested before leaving. Customer confirmed Nov 5 everything back to normal. Invoice sent Nov 6.\n\nThe work appears completed. The technician fixed the issue (cracked igniter), tested, customer confirmed. Invoice sent. So status should be completed. Next step? Probably nothing, but maybe close ticket or confirm payment? However, the suggested status is where it stands right now before next step. Since invoice sent and work done, status is completed. Next step could be \"Close ticket\" or \"Confirm payment received\". But the dispatcher might need to mark as completed. Actually, the ticket is likely already completed. The next step for dispatcher might be \"Mark ticket as completed\" or \"Archive ticket\". But the system might have already set to completed. The thread shows invoice sent, which is typically after completion. So suggested_status: completed. Next_step: \"Close ticket\" or \"Archive ticket\". Let's think: The dispatcher's role: they might need to update status to completed if not already. But the thread shows system sent invoice, which might be automatic after technician marks completed. The dispatcher might just need to verify and close. I'll set next_step: \"Close ticket\". Summary: Furnace had cracked igniter, technician replaced/fixed, tested, customer confirmed working, invoice sent. Now ready to close.\n\nLet's write summary in 2-3 sentences. Next step starting with verb. Suggested status: completed."
+       "text": "The ticket shows a furnace issue where the customer reported it clicks but won't light. The office asked about blinking lights, customer said it stays on. A visit was booked for Nov 3, technician arrived, found cracked igniter, fixed it, tested three cycles. Customer confirmed everything back to normal on Nov 5. Invoice sent Nov 6. The work is done and confirmed. The status should be completed. Next step? The work is done, invoice sent. Maybe no next step needed, but the tool requires a next_step. Could be \"Close ticket\" or \"No further action needed\". But the next_step should be something the office should do next. Since invoice sent and customer satisfied, maybe \"Mark ticket as completed\" or \"Archive ticket\". However, the suggested_status is \"completed\". The next_step could be \"Confirm payment received\" or \"Close ticket\". But the ticket is already completed. The next_step might be \"No further action required\". But the tool expects a verb starting phrase. Let's think: The office staff might need to ensure payment is received, but that's not in the thread. The thread ends with invoice sent. The next step could be \"Follow up on payment\" or \"Close ticket\". Since the status is completed, the next step could be \"Archive ticket\". I'll write summary: Furnace had cracked igniter, technician replaced it on Nov 3, tested successfully, customer confirmed working on Nov 5, invoice sent Nov 6. Next step: Close ticket. Suggested status: completed."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-9ade6f53-1d50-4036-9e8d-a9250f70b6e3",
+       "toolCallId": "call-a2e98c0f-f58c-49e3-a95d-c1882938b64d",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The furnace at Willow Daycare had a cracked igniter causing it to click but not light. Technician Dev Patel diagnosed and fixed the issue on November 3-4, verified three full heating cycles, and the customer confirmed normal operation on November 5. An invoice was sent on November 6.\", \"next_step\": \"Close ticket\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The furnace had a cracked igniter. Demo Technician 106 replaced it on 3 November, tested three full cycles, and the customer confirmed on 5 November that everything is back to normal. An invoice was sent on 6 November.\",\"next_step\":\"Close the ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,70 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1063,
-       "noCache": 1063,
+       "total": 1114,
+       "noCache": 1114,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 476,
-       "text": 96,
-       "reasoning": 380
+       "total": 421,
+       "text": 89,
+       "reasoning": 332
       },
       "raw": {
-       "prompt_tokens": 1063,
-       "completion_tokens": 476,
-       "total_tokens": 1539,
+       "prompt_tokens": 1114,
+       "completion_tokens": 421,
+       "total_tokens": 1535,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 380
-       }
-      }
-     }
-    }
-   ]
-  },
-  {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-   "calls": [
-    {
-     "content": [
-      {
-       "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #5177: furnace won't start. Customer Willow Daycare, technician Dev Patel. Today is 2026-11-16. The thread shows initial complaint Oct 30, dispatcher asked about blinking light, customer said just stays on. Scheduled visit for Tuesday 3 November (but that date is 2026-11-03? Actually today is 2026-11-16, so the visit happened on Nov 3). Technician arrived, found cracked igniter, fixed, furnace lit, ran cycles. Customer confirmed great job, everything normal. Invoice sent on Nov 6.\n\nThus ticket is completed. The status should be \"completed\". Next step? Probably none, but we need to provide a next step starting with a verb. Since it's completed, maybe \"Close the ticket\" or \"Archive the ticket\". But next step should be something the dispatcher should do next, starting with a verb. Since work is done and confirmed, maybe \"Send confirmation\" but invoice already sent. Could be \"Close the ticket\" or \"Archive the service record\". Choose \"Close the ticket\". Suggested status: \"completed\".\n\nWe need to call write_summary with summary: 2 or 3 sentences: problem, what happened, where it stands now.\n\nSummary: \"Willow Daycare reported a furnace that clicks but won't light; technician Dev Patel diagnosed a cracked igniter, replaced it, and the furnace started and ran successfully. The job is finished and the customer confirmed normal operation.\"\n\nNext step: \"Close the ticket\". Suggested status: \"completed\".\n\nLet's call function."
-      },
-      {
-       "type": "tool-call",
-       "toolCallId": "call-1d7b3ec8-45bf-42d9-83c4-b7331650e007",
-       "toolName": "write_summary",
-       "input": "{\"summary\": \"Willow Daycare reported a furnace that clicks but won't light; technician Dev Patel diagnosed a cracked igniter, replaced it, and the furnace started and ran successfully. The job is finished and the customer confirmed normal operation.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
-      }
-     ],
-     "finishReason": {
-      "unified": "tool-calls",
-      "raw": "tool_calls"
-     },
-     "usage": {
-      "inputTokens": {
-       "total": 1063,
-       "noCache": 1063,
-       "cacheRead": 0
-      },
-      "outputTokens": {
-       "total": 458,
-       "text": 93,
-       "reasoning": 365
-      },
-      "raw": {
-       "prompt_tokens": 1063,
-       "completion_tokens": 458,
-       "total_tokens": 1521,
-       "prompt_tokens_details": {
-        "cached_tokens": 0
-       },
-       "completion_tokens_details": {
-        "reasoning_tokens": 365
+        "reasoning_tokens": 332
        }
       }
      }
@@ -93,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:53:24.657Z",
- "seconds": 20.742
+ "recordedAt": "2026-12-22T10:21:48.191Z",
+ "seconds": 7.983
 }

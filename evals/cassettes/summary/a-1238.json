@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported an urgent fridge cooling issue on 2026-11-12. The dispatcher Theo Marsh asked a diagnostic question about the fan on 2026-11-13, and followed up on 2026-11-14. The customer hasn't responded yet. The ticket is still new because the dispatcher has asked a question and is waiting for the customer's answer. According to the status definitions: \"once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned\". So the status should be waiting_customer. The next step is to wait for the customer's response about the fan. However, the dispatcher already asked twice. The next step could be to follow up again or wait for response. But the instruction says \"the one thing the dispatcher should do next, starting with a verb\". Since the customer hasn't replied, the dispatcher should wait for the customer's reply. But maybe they should send another follow-up? The thread shows two messages from dispatcher, last on 2026-11-14. Today is 2026-11-16. It's been two days. The dispatcher should probably follow up again. But the status is waiting_customer. The next step: \"Wait for customer's response about fan operation\" or \"Follow up with customer for fan status\". I think \"Follow up with customer for fan status\" is appropriate. Let's craft summary: The customer reported a display fridge not cooling (reading 12°C). Dispatcher asked if the fan is running, followed up once, but customer hasn't responded. Ticket is awaiting customer reply. Next step: Follow up with customer for fan status. Suggested status: waiting_customer. Let's write."
+       "text": "The customer reported an urgent fridge cooling issue on 2026-11-12. The office staff asked a diagnostic question about the fan on 2026-11-13 and followed up on 2026-11-14. The customer hasn't responded yet. The ticket is still new because the office hasn't received a reply from the customer. The next step is to wait for the customer's response about the fan. The suggested status should be \"waiting_customer\" because the office has asked a question and is waiting for the customer's answer. However, the definition says: \"new = nobody at the company has replied to the customer yet (once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned)\". The office has replied (asked a question) and is waiting for the answer. So it's waiting_customer. The summary should capture the problem, what happened, and current state. Next step: wait for customer response about fan. Let's write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-d796792b-ebdd-484e-8b06-ab1af4339465",
+       "toolCallId": "call-c878a630-a8b9-428b-ae44-7b9c95ccfbee",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Beth Underwood reported an urgent issue with a display fridge not cooling (reading 12°C). Dispatcher Theo Marsh asked if the fan inside is running and followed up once, but the customer has not yet responded.\", \"next_step\": \"Follow up with customer for fan status\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reported their display fridge stopped cooling, reading 12°C. Office staff asked if the fan inside is running (Nov 13) and followed up (Nov 14), but the customer has not yet responded.\",\"next_step\":\"Wait for customer to reply about whether the fan is running\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 823,
-       "noCache": 823,
+       "total": 843,
+       "noCache": 843,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 464,
-       "text": 87,
-       "reasoning": 377
+       "total": 335,
+       "text": 94,
+       "reasoning": 241
       },
       "raw": {
-       "prompt_tokens": 823,
-       "completion_tokens": 464,
-       "total_tokens": 1287,
+       "prompt_tokens": 843,
+       "completion_tokens": 335,
+       "total_tokens": 1178,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 377
+        "reasoning_tokens": 241
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:50:40.616Z",
- "seconds": 11.206
+ "recordedAt": "2026-12-22T10:21:08.267Z",
+ "seconds": 4.214
 }

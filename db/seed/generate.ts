@@ -88,7 +88,7 @@ class Thread {
   customer(body: string, h: [number, number] = [1, 10]) { this.say("customer", this.who.customer, body, h); }
   desk(body: string, h: [number, number] = [0.2, 4]) { this.say("dispatcher", this.who.dispatcher, body, h); }
   tech(body: string, h: [number, number] = [0.5, 3]) { this.say("technician", this.who.tech, body, h); }
-  system(body: string, h: [number, number] = [0.02, 0.2]) { this.say("system", "FieldDesk", body, h); }
+  system(body: string, h: [number, number] = [0.02, 0.2]) { this.say("system", "System", body, h); }
   skip(hours: number) { this.now = new Date(this.now.getTime() + hours * HOUR); }
   skipTo(t: Date) { if (t > this.now) this.now = new Date(t); }
 }
@@ -101,7 +101,7 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
   // The finding and the part belong together; one draw picks both.
   const fault = Math.floor(r.next() * job.parts.length);
   const part = job.parts[fault]!;
-  const firstName = who.customer.split(" ")[0]!;
+  const name = who.customer; // the whole name: "Demo Customer 4" has no first name to use
   let scheduledFor: Date | null = null;
   const done = (naturalStatus: Status, okStatuses: Status[], nextStep: RegExp | null, mustMention: RegExp, invoiced = false): Story =>
     ({ thread: th, truth: { situation, okStatuses, nextStep, mustMention, injected: false }, scheduledFor, invoiced, naturalStatus });
@@ -112,9 +112,9 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
     return done("new", ["new"], /assign|schedul|book|contact|call|triage|respond|reply|visit|request|ask/i, job.about);
   }
 
-  th.desk(`Hi ${firstName}, thanks for getting in touch. ${job.question}`);
+  th.desk(`Hi ${name}, thanks for getting in touch. ${job.question}`);
   if (situation === "question_open") {
-    if (long || r.chance(0.5)) th.desk(`Hi ${firstName}, just checking you saw our question: ${job.question}`, [26, 60]);
+    if (long || r.chance(0.5)) th.desk(`Hi ${name}, just checking you saw our question: ${job.question}`, [26, 60]);
     return done("waiting_customer", ["waiting_customer"], /follow|chase|contact|call|remind|reach|repl|answer|wait|respon|confirm|ask|request|clarif|inquir|enquir/i, job.about);
   }
   th.customer(r.pick(job.answers));
@@ -126,7 +126,7 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
   }
   if (situation === "cancelled") {
     th.customer(r.pick(trade.cancels), [4, 40]);
-    th.desk(`No problem, ${firstName}. I'll cancel this for you, and there's nothing to pay.`);
+    th.desk(`No problem, ${name}. I'll cancel this for you, and there's nothing to pay.`);
     return done("cancelled", ["cancelled"], null, /cancel/i);
   }
 
@@ -142,7 +142,7 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
   th.skipTo(scheduledFor!);
   if (situation === "no_show") {
     th.tech("On site. No answer at the door, and the phone went to voicemail. Waited 20 minutes, left a card.");
-    th.desk(`Hi ${firstName}, ${who.tech} came today but couldn't reach you. Which day suits you for a new visit?`);
+    th.desk(`Hi ${name}, ${who.tech} came today but couldn't reach you. Which day suits you for a new visit?`);
     return done("waiting_customer", ["waiting_customer"], /re-?book|re-?schedul|new (visit|date|time|appointment)|contact|call|follow/i, /(no[- ]?(one|body|show|answer|access)|missed|couldn.t reach|could not reach|(gain|get|no) (access|entry)|could not access|unable|not (at )?home|unavailable|voicemail|didn.t answer|not reach)/i);
   }
 
@@ -151,7 +151,7 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
   if (long) {
     th.tech(r.pick(trade.siteNotes));
     th.customer(r.pick(trade.worries), [1, 6]);
-    th.desk(`Understood, ${firstName}. ${who.tech} will explain the options before doing anything that costs extra.`);
+    th.desk(`Understood, ${name}. ${who.tech} will explain the options before doing anything that costs extra.`);
   }
   const needsPart = situation === "part_ordered" || situation === "part_arrived" || (long && situation !== "quote_sent" && situation !== "quote_approved") || r.chance(0.25);
 
@@ -169,7 +169,7 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
   if (needsPart) {
     const eta = workHours(new Date(th.now.getTime() + r.int(3, 8) * DAY), r);
     th.tech(`Needs a new ${part}. Not on the van, ordering it now.`);
-    th.desk(`Hi ${firstName}, the ${part} is ordered. The supplier says it arrives on ${day(eta)}, and then we'll book the return visit.`);
+    th.desk(`Hi ${name}, the ${part} is ordered. The supplier says it arrives on ${day(eta)}, and then we'll book the return visit.`);
     if (situation === "part_ordered") {
       if (long) { th.customer("OK. Is there any way to get it sooner?", [2, 20]); th.desk("I asked the supplier. That's the earliest they can do, sorry."); }
       return done("waiting_parts", ["waiting_parts"], /part|deliver|arriv|supplier|return|order|track|wait|receiv/i, new RegExp(`${part.split(" ").pop()}|part`, "i"));
@@ -188,7 +188,7 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
   }
 
   if (situation === "fixed_unconfirmed") {
-    th.desk(`Hi ${firstName}, ${who.tech} marked this as fixed. Is everything working on your side?`);
+    th.desk(`Hi ${name}, ${who.tech} marked this as fixed. Is everything working on your side?`);
     return done("waiting_customer", ["waiting_customer", "completed"], /confirm|follow|contact|check|clos|invoice|wait|respon|call/i, /fix|repair|replac|fitted|install|resolv|clean|reset|seal|adjust|tested|complet|working|holds/i, true);
   }
   th.customer(r.pick(trade.thanks), [2, 30]);
@@ -199,7 +199,7 @@ function tell(situation: Situation, job: Job, trade: Trade, start: Date, r: Rng,
   // problem_back
   th.skip(r.int(30, 140));
   th.customer(`${r.pick(trade.backAgain)} ${job.symptom}`);
-  if (long) th.desk(`Sorry about that, ${firstName}. I'm letting ${who.tech} know.`);
+  if (long) th.desk(`Sorry about that, ${name}. I'm letting ${who.tech} know.`);
   return done("in_progress", ["in_progress"], /return|visit|schedul|book|send|arrang|re-?inspect|technician|call|investigat|diagnos|coordinat|inspect/i, /again|back|return|recur|still|same|re-?occur|persist|reappear|resum|re-?open/i, true);
 }
 
@@ -224,7 +224,7 @@ export function generate(slot: "a" | "b"): Company {
   const dispatcher = trade.users.filter((u) => u.role === "member").map((u) => u.name);
   const customers: Customer[] = trade.customers.map(([name, kind, city], i) => ({
     id: i + 1, name, kind, city,
-    email: `${name.toLowerCase().replace(/[^a-z]+/g, ".").replace(/^\.|\.$/g, "")}@example.com`,
+    email: `${name.toLowerCase().replace(/[^a-z0-9]+/g, ".").replace(/^\.|\.$/g, "")}@example.com`,
     phone: `555-01${String(i % 100).padStart(2, "0")}`,
     createdAt: new Date(today().getTime() - r.int(200, 900) * DAY + r.int(0, 86_399) * 1000),
   }));

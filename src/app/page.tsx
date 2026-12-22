@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { EnterButtons } from "@/components/EnterButtons";
+import { ChevronDown } from "lucide-react";
+import { EnterDemo } from "@/components/EnterDemo";
 import { AS_OF } from "@/core/demo";
 import { getSession } from "@/lib/session";
 import { generate } from "../../db/seed/generate";
@@ -13,18 +14,18 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
     <main id="main" className="min-h-dvh flex flex-col">
       <div className="max-w-5xl w-full mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-16 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center flex-1 [&>*]:min-w-0">
         <div>
-          <p className="font-semibold tracking-tight text-lg">FieldDesk</p>
-          <h1 className="mt-6 text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">AI answers inside a field‑service app, each company sealed to its own data</h1>
+          <p className="font-semibold tracking-tight text-lg">Ask Your Data</p>
+          <h1 className="mt-6 text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.08]">Ask your business data questions in plain English</h1>
           <p className="mt-5 text-lg text-muted max-w-xl">
-            Click AI summary on a ticket, or ask a question in plain English and get the number, a chart and the exact SQL that ran.
-            Two fake companies share one Postgres database; row‑level security keeps them apart.
+            Get the answer, a chart and the source query. Nothing in your data can be changed by a question.
           </p>
           {sp.ended && <p className="mt-6 text-sm rounded-panel bg-surface-2 px-4 py-3">Your demo session ended, so its private copy was deleted. Enter again for a fresh one.</p>}
-          <EnterButtons />
-          <p className="mt-4 text-sm text-faint">No sign-up. You get a private copy of both companies for 24 hours. Demo data as of {asOf}.</p>
+          <EnterDemo />
+          <p className="mt-4 text-sm text-faint max-w-xl">No sign-up. Your changes are private and reset after 24 hours. This demo uses invented data, and its &quot;today&quot; is {asOf}.</p>
         </div>
         <Preview />
       </div>
+      <Fit />
       <footer className="border-t border-line">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 py-6 text-sm text-faint flex flex-wrap gap-x-6 gap-y-2">
           <span>Portfolio demo · all data invented</span>
@@ -32,6 +33,31 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
         </div>
       </footer>
     </main>
+  );
+}
+
+const FIT: [string, string][] = [
+  ["Customisable", "The tables it can read, the wording, the suggested questions, the limits and the look."],
+  ["Works directly with", "PostgreSQL, including Supabase."],
+  ["With extra work", "MySQL and SQL Server need an adapter. Spreadsheets, MongoDB and other apps can be synced into PostgreSQL."],
+];
+
+/** What can be changed for a client, and which databases it does and doesn't work with today. */
+function Fit() {
+  return (
+    <section className="border-t border-line" aria-labelledby="fit">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-14">
+        <h2 id="fit" className="text-2xl font-semibold tracking-tight">Built to fit your data</h2>
+        <dl className="mt-6 grid sm:grid-cols-3 gap-x-10 gap-y-6">
+          {FIT.map(([k, v]) => (
+            <div key={k}>
+              <dt className="font-medium">{k}</dt>
+              <dd className="mt-1.5 text-[0.9375rem] text-muted">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }
 
@@ -60,12 +86,17 @@ function Preview() {
           </li>
         ))}
       </ol>
-      <pre className="mt-4 rounded-panel bg-surface-2 p-3 text-muted overflow-x-auto">{`SELECT t.name, count(*) AS closed
+      <details className="group mt-4">
+        <summary className="inline-flex items-center gap-1.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm text-muted hover:text-text">
+          <ChevronDown size={15} className="transition-transform group-open:rotate-180" aria-hidden />Show query
+        </summary>
+        <pre className="mt-2 rounded-panel bg-surface-2 p-3 text-muted overflow-x-auto">{`SELECT t.name, count(*) AS closed
 FROM tickets k JOIN technicians t
   ON t.id = k.technician_id
 WHERE k.closed_at >= '2026-10-01'
   AND k.closed_at <  '2026-11-01'
 GROUP BY t.name ORDER BY closed DESC`}</pre>
+      </details>
     </figure>
   );
 }

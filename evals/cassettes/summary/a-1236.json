@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket details: Oven not heating, customer Amara Diallo, technician Omar Haddad. Today is 2026-11-16. Thread shows initial complaint, dispatcher asked which part not heating, customer said both. Dispatcher asked about parking and someone being in all morning; customer said loading bay and will someone be in all morning? Actually customer said \"Yes there's a loading bay. Ask for me at the front desk.\" Then later dispatcher scheduled visit for Monday 16 November between 17:00 and 19:00, customer accepted. System confirmed visit booked.\n\nNow today is 2026-11-16, which is the day of the visit. The visit is scheduled for between 17:00 and 19:00. We need to summarize the ticket: problem, what happened, where it stands now. Next step: maybe technician will arrive, or dispatcher needs to confirm technician arrival? The suggested status: Since a visit is booked and hasn't happened yet? But today is the day of the visit. The status could be \"scheduled\" if the visit hasn't happened yet, but given today's date, maybe it's \"in_progress\" if work is under way? However we don't know if technician has arrived. The thread ends with visit booked. No further updates. Since today is the date of the visit, but we don't know if it's currently happening. The instruction: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done. A booked visit that hasn't happened yet is scheduled, not completed.\"\n\nThus currently the ticket stands at \"scheduled\" because a visit is booked but hasn't happened yet (assuming current time maybe before 17:00). But we need to decide. The user says \"Today is 2026-11-16.\" The visit is scheduled for Monday 16 November between 17:00 and 19:00. If it's currently some time on 2026-11-16, we don't know the time. But likely the ticket status should be \"scheduled\" because the visit is booked for today but hasn't occurred yet. However could be \"in_progress\" if currently within the time slot. But we have no info. Safer to set status \"scheduled\". Next step: \"Confirm technician arrival or dispatch technician\". Starting with a verb: \"Confirm\" or \"Prepare\". Maybe \"Confirm technician arrival\". The summary: problem: oven not heating both top and bottom; dispatcher gathered details, scheduled visit for Monday 16 Nov 17:00-19:00, customer accepted; ticket currently scheduled for visit.\n\nThus we will call write_summary with summary 2-3 sentences, next_step \"Confirm technician arrival\", suggested_status \"scheduled\"."
+       "text": "The ticket thread shows:\n- Customer reported oven not heating properly on 2026-11-12\n- Office asked clarifying questions (which elements, parking, availability)\n- Customer responded with details\n- Office scheduled a visit for Demo Technician 7 on Monday 16 November (today) between 17:00-19:00\n- Customer confirmed the time works\n- System shows visit booked\n\nToday is 2026-11-16, which is the scheduled visit day. The visit hasn't happened yet (it's scheduled for 17:00-19:00). So the current status should be \"scheduled\" since a visit is booked but hasn't occurred yet.\n\nThe next step would be for the technician to perform the visit. Since the visit is scheduled for today, the office should ensure the technician goes or confirm the visit happens.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-0c4a066a-7c48-47d7-92d9-36662c024035",
+       "toolCallId": "call-89fbc5c7-a5c9-4c21-8626-39f9240256a4",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Amara Diallo reported that the oven takes a long time to heat and never reaches the set temperature; both the top and bottom elements are affected. Dispatcher Priya Nair gathered additional details, confirmed parking availability, and booked a service visit with technician Omar Haddad for Monday 16 November 2026 between 17:00 and 19:00, which the customer approved.\", \"next_step\": \"Confirm technician arrival\", \"suggested_status\": \"scheduled\"}"
+       "input": "{\"summary\":\"Customer reported oven not heating properly (both top and bottom elements). Office gathered details and scheduled a visit for Demo Technician 7 on Monday 16 November (today) between 17:00-19:00, which the customer confirmed.\",\"next_step\":\"Ensure Demo Technician 7 performs the scheduled visit today between 17:00-19:00\",\"suggested_status\":\"scheduled\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1093,
-       "noCache": 1093,
+       "total": 1110,
+       "noCache": 1110,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 776,
-       "text": 135,
-       "reasoning": 641
+       "total": 333,
+       "text": 117,
+       "reasoning": 216
       },
       "raw": {
-       "prompt_tokens": 1093,
-       "completion_tokens": 776,
-       "total_tokens": 1869,
+       "prompt_tokens": 1110,
+       "completion_tokens": 333,
+       "total_tokens": 1443,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 641
+        "reasoning_tokens": 216
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:50:17.361Z",
- "seconds": 5.653
+ "recordedAt": "2026-12-22T10:21:05.678Z",
+ "seconds": 4.854
 }

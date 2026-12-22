@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize ticket #1241: washer making loud noise, customer O'Malley's Pub. Technician not assigned. Thread shows two customer messages: 2026-11-13 03:52: washer bangs loudly and stops halfway. 2026-11-13 18:48: request someone who has been here before.\n\nWe need to produce a summary: 2-3 sentences problem, what happened, where it stands now. Next step: a verb, dispatcher should do something. Suggested status: based on statuses definitions. Currently no technician assigned, no reply from company. The thread only has customer messages; no staff response yet. According to statuses: \"new = nobody at the company has replied to the customer yet (once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned)\". Since no reply from company yet, status should be \"new\". The suggested status says where the ticket stands right now, from what the thread shows has happened. So status = \"new\". Next step: maybe \"contact customer to gather more details\" or \"assign technician\". The next step should start with a verb. Perhaps \"Contact\" or \"Schedule\". Since technician not assigned, maybe \"Assign technician\". But next step for dispatcher: \"Contact customer to confirm details\". Starting verb: \"Contact\". Or \"Reach out\". Let's choose \"Contact the customer\". So next_step: \"Contact the customer to confirm the issue and request preferred technician\". That seems appropriate.\n\nNow we need to call write_summary with fields summary, next_step, suggested_status.\n\nLet's craft summary: \"The customer at O'Malley's Pub reports a washer that makes a loud banging noise and stops halfway through a cycle. Two messages were logged on 2026‑11‑13, and no staff response or technician assignment has been made yet.\"\n\nNow next_step: \"Contact the customer to verify the issue and assign a technician.\"\n\nSuggested_status: \"new\".\n\nNow call function."
+       "text": "The customer reported a washer making loud noise and stopping halfway through on 2026-11-13. They also requested a technician who has been there before. No staff response yet. The ticket is new, no technician assigned. The office needs to respond to the customer, likely schedule a visit. The next step should be to contact the customer to schedule a visit or ask for more details. Since the customer requested a specific technician, the office should check availability and schedule. The status is \"new\" because nobody at the company has replied yet. The next step: \"Contact customer to schedule a visit with preferred technician.\" Let's write summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-00a671f9-9230-4959-a8bc-797164a535f3",
+       "toolCallId": "call-c6b398e3-d0b3-44cf-b224-d1070e33b432",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The customer at O'Malley's Pub reports a washer that makes a loud banging noise and stops halfway through a cycle. Two messages were logged on 2026‑11‑13, and no staff response or technician assignment has been made yet.\", \"next_step\": \"Contact the customer to verify the issue and assign a technician\", \"suggested_status\": \"new\"}"
+       "input": "{\"summary\":\"Customer reports washer making loud banging noise and stopping mid-cycle. They requested a technician who has visited before. No staff response has been made yet.\",\"next_step\":\"Contact customer to schedule a visit with their preferred technician\",\"suggested_status\":\"new\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 785,
-       "noCache": 785,
+       "total": 786,
+       "noCache": 786,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 558,
-       "text": 112,
-       "reasoning": 446
+       "total": 227,
+       "text": 76,
+       "reasoning": 151
       },
       "raw": {
-       "prompt_tokens": 785,
-       "completion_tokens": 558,
-       "total_tokens": 1343,
+       "prompt_tokens": 786,
+       "completion_tokens": 227,
+       "total_tokens": 1013,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 446
+        "reasoning_tokens": 151
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:50:58.785Z",
- "seconds": 4.597
+ "recordedAt": "2026-12-22T10:21:10.287Z",
+ "seconds": 3.164
 }

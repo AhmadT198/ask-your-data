@@ -10,9 +10,3 @@ export async function pageSession(): Promise<Session> {
   if (!s) redirect("/?ended=1");
   return s;
 }
-
-/** The session if the visitor is in the admin role, else null (the admin layout explains why). */
-export async function adminPageSession(): Promise<Session | null> {
-  const s = await pageSession();
-  return s.role === "admin" ? s : null;
-}

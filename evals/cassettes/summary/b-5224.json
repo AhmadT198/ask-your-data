@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status from enum.\n\nWe have ticket #5224: heat pump noise. Customer Harriet Lowe, tech Kirsten Vogel. Today is 2026-11-16. Thread shows initial complaint Nov 11, dispatcher asked about ice melt, customer responded. Then dispatcher asked about parking and someone home. Customer said street parking, home all day, bell broken. Then later dispatcher noted. Then on Nov 12 dispatcher scheduled Kirsten Vogel on Saturday 14 Nov between 8-10. Customer accepted. System booked visit. On Nov 14 technician arrived on site but no answer at door, phone to voicemail, waited 20 min, left a card. Dispatcher then contacted customer asking which day suits for a new visit. Today is 2026-11-16, so the scheduled visit was Nov 14 (Saturday). It missed. Now dispatcher is waiting for customer to respond for a new visit.\n\nThus current status: waiting_customer (we are waiting for customer's reply). The suggested status should reflect where ticket stands now: waiting_customer. Next step: perhaps \"contact customer to reschedule\" or \"arrange new visit\". Starting with verb: \"Contact\" or \"Arrange\". Probably \"Contact Harriet to reschedule\". So next_step: \"Contact Harriet Lowe to reschedule a visit\". Suggested_status: \"waiting_customer\". Summary: problem: heat pump making grinding noise, house cold. Technician attempted visit on Nov 14 but could not reach customer; left card. Currently waiting for customer to respond to reschedule.\n\nWe need to call write_summary function with those fields.\n\nLet's craft summary: 2-3 sentences. Provide.\n\nNow call function."
+       "text": "The ticket thread shows:\n1. Customer reported heat pump grinding noise and cold house on Nov 11\n2. Office asked about ice melting and parking/availability\n3. Customer responded with details (street parking, home all day, broken bell)\n4. Office scheduled technician for Saturday Nov 14, 8-10am\n5. Customer confirmed with \"ok 👍\"\n6. System shows visit booked for Nov 14\n7. Technician arrived on Nov 14 but no answer at door, waited 20 min, left card\n8. Office followed up on Nov 14 asking for new visit day\n\nCurrent status: The technician visited but couldn't access the property. The office is now asking the customer for a new visit day. The ticket is waiting for the customer to respond with a new available day.\n\nSuggested status: \"waiting_customer\" because the office is waiting for the customer's reply about a new visit day.\n\nNext step: The office should follow up with the customer to schedule a new visit time, or wait for the customer's response to the question about which day suits them.\n\nSummary: Customer reported heat pump grinding noise and cold house. Technician was scheduled for Nov 14 but couldn't access the property (no answer at door). Office is now asking customer for a new visit day.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-b2c00400-aa3f-4c01-bad7-4954eb5e958c",
+       "toolCallId": "call-712aa05d-a15c-43a8-bf63-728f8784ec9c",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Ticket #5224: Customer Harriet Lowe reports a grinding noise from the heat pump and a cold house. Technician Kirsten Vogel attempted a site visit on Saturday 14 Nov but could not reach the customer (left a card). The dispatcher is now waiting for Harriet to propose a new visit time.\", \"next_step\": \"Contact Harriet Lowe to reschedule a visit\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reported a heat pump making a grinding noise with the house cold. A technician visit was scheduled for Saturday 14 November 8:00-10:00, but the technician could not gain access (no answer at door, phone went to voicemail). The office has followed up asking the customer which day suits for a new visit.\",\"next_step\":\"Contact the customer to confirm a new appointment day and time\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1171,
-       "noCache": 1171,
+       "total": 1242,
+       "noCache": 1242,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 513,
-       "text": 118,
-       "reasoning": 395
+       "total": 422,
+       "text": 121,
+       "reasoning": 301
       },
       "raw": {
-       "prompt_tokens": 1171,
-       "completion_tokens": 513,
-       "total_tokens": 1684,
+       "prompt_tokens": 1242,
+       "completion_tokens": 422,
+       "total_tokens": 1664,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 395
+        "reasoning_tokens": 301
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:59:51.177Z",
- "seconds": 9.109
+ "recordedAt": "2026-12-22T10:23:24.402Z",
+ "seconds": 5.453
 }

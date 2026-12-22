@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported washer won't spin (Nov 9)\n2. Dispatcher asked about error code (Nov 10)\n3. Customer said no code, light blinks (Nov 10)\n4. Dispatcher scheduled Omar Haddad for Thursday Nov 12, 15:00-17:00 (Nov 11)\n5. Customer confirmed (Nov 11)\n6. System shows visit booked (Nov 11)\n7. Technician Omar arrived and checked on Nov 12 - found drain pump blocked and motor burnt\n8. Dispatcher sent quote for replacing belt and pump: $740 including drain pump (Nov 13)\n9. Customer approved \"go ahead\" (Nov 14)\n\nToday is Nov 16. The technician diagnosed the issue on Nov 12, quote was sent Nov 13, customer approved Nov 14. The work hasn't been done yet - the customer just approved the quote. The next step would be for the technician to perform the repair (replace belt and pump). Since the customer has approved and we're waiting for the repair to be done, the status should be \"in_progress\" (work is under way, or it's our move). Actually, the technician hasn't started the repair yet - they just diagnosed. The customer approved the quote yesterday (Nov 14). Today is Nov 16. The repair hasn't been scheduled or started yet. The dispatcher needs to schedule the repair visit or have the technician do the repair. Since the technician already visited and diagnosed, and the customer approved the quote, the next step is to schedule/perform the repair. The status should be \"in_progress\" because it's our move to do the repair. Or maybe \"scheduled\" if a repair visit is booked? But there's no mention of a repair visit being booked yet. The technician diagnosed on Nov 12, quote sent Nov 13, approved Nov 14. The repair hasn't been scheduled. So the next step is to schedule the repair visit or have the technician return to do the repair. The status is \"in_progress\" because work is under way (diagnosis done, quote approved, now need to execute repair). Actually, the status definitions: \"in_progress = work is under way, or it's our move\". It's our move to do the repair. So \"in_progress\" seems right. The next step: \"Schedule repair visit with Omar Haddad to replace belt and drain pump\" or \"Have Omar Haddad perform the repair\". Since the technician already visited, maybe they can do it on a return visit. The dispatcher should schedule the repair.\n\nLet me write the summary and next step."
+       "text": "The ticket thread shows:\n1. Customer reported washer won't spin, clothes soaking (Nov 9)\n2. Office asked about error code (Nov 10)\n3. Customer said no code, light blinks (Nov 10)\n4. Office scheduled visit for Nov 12 (Thursday) 15:00-17:00 (Nov 11)\n5. Customer confirmed (Nov 11)\n6. System shows visit booked (Nov 11)\n7. Technician arrived Nov 12, found drain pump blocked and motor burnt (Nov 12)\n8. Office sent quote for replacing belt and pump: $740 including drain pump (Nov 13)\n9. Customer approved quote (Nov 14)\n\nToday is Nov 16. The technician visited on Nov 12, diagnosed the issue, and the customer approved the quote on Nov 14. The work hasn't been done yet - they need to order parts and perform the repair. The status should be \"in_progress\" because the technician has diagnosed and the customer approved, but the repair work hasn't been completed. The next step would be to order the parts and schedule the repair.\n\nWait, the technician said \"drain pump is blocked and the motor is burnt\" but the quote says \"replacing the belt and pump: $740 including the drain pump\". There's a discrepancy - motor burnt vs belt replacement. But that's not my concern.\n\nThe current state: Customer approved quote on Nov 14. The office needs to order parts and schedule the repair. Since parts need to be ordered, the next step is to order parts. But the status \"waiting_parts\" is for when a part has already been ordered and we're waiting for delivery. Since parts haven't been ordered yet, it's still \"in_progress\" (our move). The next step is to order the parts.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-65bbdb5a-6151-492f-bdc1-e5dab8bd47ca",
+       "toolCallId": "call-7b139bfb-4631-4f6b-bcbb-cc835046cfbe",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported washer stops before spin cycle with blinking light. Technician Omar Haddad diagnosed on 2026-11-12: drain pump blocked and motor burnt. Dispatcher quoted $740 for belt and drain pump replacement; customer approved on 2026-11-14. Repair not yet performed.\", \"next_step\": \"Schedule repair visit with Omar Haddad to replace belt and drain pump\", \"suggested_status\": \"in_progress\"}"
+       "input": "{\"summary\":\"The customer reported their washer stops before the spin cycle, leaving clothes soaking. A technician visited on 12 November, diagnosed a blocked drain pump and burnt motor, and the office quoted $740 to replace the belt and pump. The customer approved the quote on 14 November.\",\"next_step\":\"Order the replacement belt and drain pump, then schedule the repair visit.\",\"suggested_status\":\"in_progress\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1055,
-       "noCache": 1055,
+       "total": 1073,
+       "noCache": 1073,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 690,
-       "text": 119,
-       "reasoning": 571
+       "total": 532,
+       "text": 106,
+       "reasoning": 426
       },
       "raw": {
-       "prompt_tokens": 1055,
-       "completion_tokens": 690,
-       "total_tokens": 1745,
+       "prompt_tokens": 1073,
+       "completion_tokens": 532,
+       "total_tokens": 1605,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 571
+        "reasoning_tokens": 426
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:47:56.109Z",
- "seconds": 18.414
+ "recordedAt": "2026-12-22T10:20:24.238Z",
+ "seconds": 7.133
 }

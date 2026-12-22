@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status from enum.\n\nWe have ticket #5193: AC dead in server room? Actually description: \"ac dead in server room\" but thread shows AC running but warm air, outdoor unit running. Customer Mohamed Aziz, Technician Paolo Ricci. Statuses defined.\n\nWe need to produce summary and next step.\n\nFrom thread: Initially customer reported AC running but warm air. Dispatcher Ben asked about outdoor unit; customer said yes running. Dispatcher asked about parking and presence; customer said loading bay, someone at front desk. System installed 2014. Dispatcher noted. Then dispatcher booked Paolo Ricci for Friday 13 November between 13:00-15:00. Customer okay, ask to ring before coming. System recorded visit booked.\n\nTechnician Paolo Ricci on site 13 November but couldn't reach customer; waited 20 minutes, left card. Dispatcher Ben on 14 November contacted customer asking which day suits for new visit.\n\nCurrent date is 2026-11-16 (today). So ticket is after the visit attempt; we need status now. The last message is dispatcher asking for new visit day. So ticket is waiting_customer (we waiting for customer reply). Actually status definitions: waiting_customer = we are waiting for the customer's reply or decision. That fits: dispatcher asked which day suits, waiting for customer response. So suggested_status = waiting_customer.\n\nNext step: something like \"Contact Mohamed Aziz to schedule a new visit time\". Starting with verb: \"Contact\" or \"Arrange\". Maybe \"Contact Mohamed Aziz\". So next_step: \"Contact Mohamed Aziz to propose alternative visit times\".\n\nSummary: problem: AC running but delivering warm air; technician attempted visit on 13 Nov but couldn't reach customer; dispatcher now awaiting customer's preferred new visit date.\n\nWe need to output using write_summary function. Let's craft.\n\nWe must call functions.write_summary with JSON containing summary, next_step, suggested_status.\n\nProceed."
+       "text": "The ticket is about an AC unit in a server room that's only blowing warm air. The customer reported it on Nov 6. The office asked some diagnostic questions (outdoor unit running - yes). They asked about parking and access, customer confirmed loading bay and to ask at front desk. System installed around 2014. Technician was scheduled for Friday Nov 13 between 13:00-15:00. Technician arrived but no answer at door, phone went to voicemail, waited 20 minutes, left a card. Office followed up on Nov 14 asking which day suits for a new visit.\n\nCurrent status: The technician attempted a visit but couldn't access. The office is now asking the customer for a new day. So the ticket is waiting for the customer to respond with a new day. That's \"waiting_customer\" status. The next step is for the office to schedule a new visit once the customer replies. But the next step for the office staff now is to wait for the customer's reply? Actually the office already asked \"Which day suits you for a new visit?\" So they are waiting for the customer's answer. The next step for the office is to schedule a new visit once the customer replies. But the instruction says \"the one thing the office should do next, starting with a verb\". Since the office has already asked the question, the next step is to wait for the customer's reply? But the status is waiting_customer, meaning the office is waiting for the customer. The next step for the office could be \"Schedule a new visit once the customer responds\" or \"Follow up with the customer if no reply\". However, the thread shows the office just asked on Nov 14 (yesterday). Today is Nov 16. The customer hasn't replied yet. The office might need to follow up if no reply. But the suggested status is \"waiting_customer\". The next step could be \"Wait for customer's preferred day\" or \"Follow up with customer for a new appointment\". I think the appropriate next step is \"Schedule a new visit once the customer replies\" but that's not an immediate action. The office should \"Follow up with the customer to confirm a new appointment date\" or \"Wait for customer's response\". Since the office already asked, the next step is to wait for the customer's reply. But the tool expects a next_step that the office should do next. Perhaps \"Contact the customer to confirm a new appointment date\" but they already did. Maybe \"Reschedule the visit once the customer provides a preferred day\". I'll write: \"Reschedule the visit once the customer provides a preferred day\". The summary: The AC in the server room is blowing warm air; technician attempted a visit on Nov 13 but couldn't access the site; office is now waiting for the customer to suggest a new day. Status: waiting_customer. Next step: Reschedule the visit once the customer provides a preferred day. Let's craft."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-c384e67c-9fb3-408a-b4cf-13e596b41121",
+       "toolCallId": "call-119821d2-395e-4a9c-a21f-bb400b2d7cad",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The customer reported that the AC was running but only warm air was coming from the vents. Technician Paolo Ricci visited on 13 Nov but could not reach Mohamed Aziz, waited 20 minutes and left a card. Dispatcher Ben Adeyemi now awaits the customer’s reply to propose a new visit time.\", \"next_step\": \"Contact Mohamed Aziz to arrange an alternative visit time\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"The server room AC is only blowing warm air. A technician visited on 13 November but could not gain access (no answer at door or phone). The office has asked the customer to suggest a new day for the visit.\",\"next_step\":\"Reschedule the visit once the customer provides a preferred day\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1175,
-       "noCache": 1175,
+       "total": 1246,
+       "noCache": 1246,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 568,
-       "text": 123,
-       "reasoning": 445
+       "total": 729,
+       "text": 94,
+       "reasoning": 635
       },
       "raw": {
-       "prompt_tokens": 1175,
-       "completion_tokens": 568,
-       "total_tokens": 1743,
+       "prompt_tokens": 1246,
+       "completion_tokens": 729,
+       "total_tokens": 1975,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 445
+        "reasoning_tokens": 635
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:56:04.467Z",
- "seconds": 5.259
+ "recordedAt": "2026-12-22T10:22:30.695Z",
+ "seconds": 8.149
 }

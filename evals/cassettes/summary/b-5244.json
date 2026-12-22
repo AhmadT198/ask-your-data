@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for dispatcher. Provide summary, next step, suggested status. Based on thread: customer reported furnace clicks but never lights, cold. They have a service contract maybe. Technician not assigned. Status likely \"new\" because nobody at company has replied yet. Next step: assign technician or contact customer? The dispatcher needs to maybe assign a technician and schedule a visit. Next step verb: \"Assign\" or \"Schedule\". Probably \"Schedule a technician visit\". Suggested status: \"new\" or maybe \"scheduled\" if we schedule. But status says suggested status says where ticket stands right now, before next step. Since no technician assigned, and no reply yet, status \"new\". Next step: \"Assign a technician\". So we will call write_summary with those."
+       "text": "The customer reported a furnace issue on 2026-11-14: \"The furnace clicks but never lights. It's getting cold in here.\" They also mentioned they have a service contract. No staff response yet. Today is 2026-11-16. The ticket is new, no technician assigned. The office needs to respond to the customer, likely to schedule a visit or ask for more details. Since the customer mentioned a service contract, the office should verify that and schedule a service call. The next step is to contact the customer to schedule a visit. The status is \"new\" because nobody at the company has replied yet. Let's write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-76280e6d-8dc1-46a6-9b48-9948b2043139",
+       "toolCallId": "call-bf5ce114-6716-42cd-af05-632d7aab53a6",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Laura Jensen reports furnace clicks but never lights, making the home cold. She mentions having a service contract. No technician has been assigned yet, and the company has not yet responded.\", \"next_step\": \"Assign a technician to diagnose and repair the furnace\", \"suggested_status\": \"new\"}"
+       "input": "{\"summary\":\"Customer reports furnace clicks but won't light, leaving the house cold. They believe they have a service contract. No company response has been made yet.\",\"next_step\":\"Contact the customer to verify service contract details and schedule a service visit.\",\"suggested_status\":\"new\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 770,
-       "noCache": 770,
+       "total": 786,
+       "noCache": 786,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 254,
-       "text": 91,
-       "reasoning": 163
+       "total": 242,
+       "text": 80,
+       "reasoning": 162
       },
       "raw": {
-       "prompt_tokens": 770,
-       "completion_tokens": 254,
-       "total_tokens": 1024,
+       "prompt_tokens": 786,
+       "completion_tokens": 242,
+       "total_tokens": 1028,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 163
+        "reasoning_tokens": 162
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-03T00:03:48.235Z",
- "seconds": 2.571
+ "recordedAt": "2026-12-22T10:23:48.645Z",
+ "seconds": 3.004
 }

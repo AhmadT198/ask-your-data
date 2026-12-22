@@ -26,7 +26,7 @@ export async function networkOf(): Promise<string> {
 }
 
 type Guarded = { session: Session } | { response: NextResponse };
-export async function requireSession(role?: "admin"): Promise<Guarded> {
+export async function requireSession(): Promise<Guarded> {
   let session: Session | null;
   try {
     session = await getSession();
@@ -35,7 +35,6 @@ export async function requireSession(role?: "admin"): Promise<Guarded> {
     throw e;
   }
   if (!session) return { response: json({ message: "Your demo session has ended. Open the demo again to get a fresh copy." }, 401) };
-  if (role === "admin" && session.role !== "admin") return { response: json({ message: "Only an admin can do this. Switch to the admin role to try it." }, 403) };
   return { session };
 }
 

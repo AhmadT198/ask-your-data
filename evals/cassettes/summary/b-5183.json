@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows the following sequence:\n1. Customer reports thermostat blank (2026-11-02)\n2. Dispatcher asks about batteries, customer says it's wired\n3. Dispatcher schedules visit for Wednesday 4 November (2026-11-02)\n4. Technician arrives, finds sensor failed, needs new control wire, orders it (2026-11-04)\n5. Dispatcher informs customer wire ordered, arriving 11 November (2026-11-05)\n6. Stock received 11 November\n7. Dispatcher schedules return visit for Friday 13 November (2026-11-12)\n8. Technician fits new control wire, tests, works (2026-11-14)\n9. Customer confirms works fine (2026-11-15)\n10. Invoice sent (2026-11-15)\n\nToday is 2026-11-16. The work is done, customer confirmed it works, invoice sent. The ticket should be completed. The next step would be to close the ticket or mark as completed. The suggested status is \"completed\". The next step could be \"Close the ticket\" or \"Mark as completed\". Since the work is done and confirmed, the dispatcher should close the ticket.\n\nLet me write the summary."
+       "text": "The ticket thread shows a complete resolution. The customer reported a blank thermostat screen on Nov 2. Office asked about batteries, customer said it's wired. Technician visited on Nov 4, found sensor failed, needed new control wire, ordered it. Wire arrived Nov 11. Office scheduled return visit for Nov 13. Technician fitted wire on Nov 13, tested, works. Customer confirmed Nov 15 it works fine. Invoice sent Nov 15. Today is Nov 16. The work is done and confirmed. The status should be completed. Next step: maybe close ticket or confirm completion? But the ticket appears completed. The next step could be \"Close ticket\" or \"No further action needed\". However, the instructions say next_step should be \"the one thing the office should do next, starting with a verb\". Since the work is done and invoice sent, perhaps the office should \"Mark ticket as completed\" or \"Confirm completion with customer\". But the customer already confirmed. The system shows invoice sent. The ticket is likely completed. The suggested_status should be \"completed\". The next_step could be \"Archive ticket\" or \"No further action required\". But we need to provide a next step. Let's think: The office might need to ensure payment or close the ticket in the system. But the thread ends with invoice sent. The next step could be \"Follow up on payment\" or \"Close ticket\". However, the status \"completed\" means work is done and confirmed. The next step might be \"Mark as completed in system\" but the status is already completed. Actually, the suggested_status is where the ticket stands right now, before the next step is done. So if we set suggested_status as \"completed\", that means the ticket is currently completed. The next step would be something after completion, like \"Close ticket\" or \"Archive\". But the statuses don't have \"closed\", only \"completed\". The next step could be \"No further action needed\". But the tool expects a next_step string starting with a verb. Could be \"Close ticket\". However, the ticket might already be closed. Let's read the status definitions: \"completed = the work is done and confirmed\". That's the current state. The next step could be \"Confirm payment received\" or \"File paperwork\". But the office staff might not need to do anything else. The instruction: \"the one thing the office should do next, starting with a verb\". Since the customer confirmed it works and invoice sent, the office might need to \"Record payment\" or \"Close ticket\". I'll choose \"Close ticket\" as next step. But the status \"completed\" is already the final status. The next step might be \"No further action required\". However, the tool requires a next_step. I'll write \"Close ticket\" as next step. Let's craft summary: The thermostat had a failed sensor and needed a new control wire. The wire was ordered, received, and installed on 13 November. The customer confirmed it works on 15 November and an invoice was sent. The ticket is complete. Next step: Close ticket. Suggested status: completed. Let's write."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-aefcee6c-d04e-4d2a-bbd7-bf82e422ea14",
+       "toolCallId": "call-aca36002-c396-4239-ae18-a82e9aa957f1",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The thermostat had a failed sensor requiring a new control wire. The part was ordered, received, and installed on 13 November. The customer confirmed the system works correctly on 15 November, and an invoice was sent.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The thermostat had a failed sensor requiring a new control wire. The wire was ordered, received on 11 November, and installed on 13 November. The customer confirmed the system works correctly on 15 November and an invoice was sent.\",\"next_step\":\"Close ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,70 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1299,
-       "noCache": 1299,
+       "total": 1369,
+       "noCache": 1369,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 388,
-       "text": 85,
-       "reasoning": 303
+       "total": 758,
+       "text": 84,
+       "reasoning": 674
       },
       "raw": {
-       "prompt_tokens": 1299,
-       "completion_tokens": 388,
-       "total_tokens": 1687,
+       "prompt_tokens": 1369,
+       "completion_tokens": 758,
+       "total_tokens": 2127,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 303
+        "reasoning_tokens": 674
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for office staff. Provide summary, next step, suggested status. Based on thread: ticket started with blank thermostat, batteries not applicable, scheduled visit on Wed 4 Nov, technician arrived, found sensor failed, needed control wire, ordered, arrived 11 Nov, received, booked visit Fri 13 Nov, technician fitted new control wire, tested, works fine, customer confirmed, invoice sent. Today is 2026-11-16, so ticket is completed. The status should reflect current state before next step: completed. Next step maybe \"close ticket\" but since completed, next step maybe \"nothing\" but we need a next step starting with a verb. Since work is done and confirmed, maybe \"archive ticket\" or \"confirm completion\". But suggested status should be where ticket stands now, before next step done. It is completed. So suggested_status: completed. Next step: maybe \"Send completion confirmation to customer\" but invoice already sent. Could be \"Close the ticket\". We'll set next_step: \"Close the ticket\". However need verb start. \"Close the ticket\". Provide summary 2-3 sentences: problem, what happened, where it stands now.\n\nLet's craft summary: \"The thermostat had a blank screen due to a failed control wire. After ordering and receiving the part, Technician 104 installed it on 13 November, the system now works correctly, and the customer confirmed satisfaction. The ticket is now ready for closure.\"\n\nBut next step: \"Close the ticket\". Suggested status: \"completed\"."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-bab77aa4-a861-4381-becb-1ac98fa3db92",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The thermostat had a blank screen caused by a failed control wire. After the wire was ordered, received, and installed by Technician 104 on 13 November, the system works correctly and the customer confirmed the fix. The ticket is now ready for closure.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1369,
+       "noCache": 1369,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 436,
+       "text": 105,
+       "reasoning": 331
+      },
+      "raw": {
+       "prompt_tokens": 1369,
+       "completion_tokens": 436,
+       "total_tokens": 1805,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 331
        }
       }
      }
@@ -47,6 +93,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:54:35.385Z",
- "seconds": 4.743
+ "recordedAt": "2026-12-22T10:22:10.499Z",
+ "seconds": 12.666
 }

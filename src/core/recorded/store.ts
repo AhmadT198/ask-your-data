@@ -1,4 +1,4 @@
-// Saved model output, for the public demo (AI_MODE=recorded) and for CI. Made by evals/record.ts from real runs.
+// Saved model output, for the public demo (AI_MODE=recorded or public) and for CI. Made by evals/run.ts from real runs.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 

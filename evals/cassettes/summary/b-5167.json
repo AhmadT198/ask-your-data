@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status.\n\nFrom thread: problem: furnace clicks but never lights, three blinks. Technician Paolo diagnosed flame sensor coated, pressure switch weak. Ordered pressure switch, received 9 Nov. Visit booked for 12 Nov. Technician fitted new pressure switch, tested, lights first time, ran three cycles. Then dispatcher asked Harriet if everything working. Last message from dispatcher: \"Hi Harriet, Paolo Ricci marked this as fixed. Is everything working on your side?\" No response yet from customer? Not shown after 13:54. So current status: likely waiting for customer confirmation. According to statuses: waiting_customer if waiting for reply. The ticket currently after 12 Nov repair, dispatcher asking if everything working. So status maybe \"waiting_customer\". Suggested status: waiting_customer. Next step: perhaps ask customer confirmation or close ticket. The next step for dispatcher: \"Follow up with Harriet to confirm repair\" or \"Contact customer to verify fix\". Starting verb: \"Follow up\". Or \"Confirm\". Let's choose \"Follow up\". Provide summary.\n\nWe need to call write_summary function with summary, next_step, suggested_status.\n\nSummary: The furnace was clicking and not lighting; technician Paolo Ricci diagnosed a coated flame sensor and a weak pressure switch, ordered a replacement, and on 12 November he installed the new pressure switch and the system now lights and runs cycles. The dispatcher has just asked Harriet whether everything is working, awaiting her response.\n\nNext step: \"Follow up with Harriet to confirm the repair is satisfactory\". Suggested status: \"waiting_customer\"."
+       "text": "The ticket thread shows a heating issue where the furnace clicks but doesn't light. The customer reported 3 blinks on the control board. A visit was scheduled for November 2nd, where the technician found a coated flame sensor and weak pressure switch. The pressure switch needed to be ordered, which arrived on November 9th. A return visit was scheduled for November 12th, where the technician fitted the new pressure switch and tested it successfully (lights first time, ran three full cycles). The office then asked the customer if everything is working on their side. The last message is from the office on November 12th at 13:54 asking for confirmation. The customer hasn't replied yet. So the current status is waiting for customer confirmation. The next step would be to wait for the customer's reply confirming the fix. The suggested status should be \"waiting_customer\" because the office is waiting for the customer's reply. The summary should capture the problem, what happened, and current state. Let me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-fead3557-433a-4edf-8a9b-6523dec05cc9",
+       "toolCallId": "call-b60ec7f1-cf5c-4fef-840d-a75a0928f604",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The furnace was clicking and not lighting; technician Paolo Ricci diagnosed a coated flame sensor and a weak pressure switch, ordered a replacement, and on 12 November he installed the new pressure switch and the system now lights and runs cycles. The dispatcher has just asked Harriet whether everything is working, awaiting her response.\", \"next_step\": \"Follow up with Harriet to confirm the repair is satisfactory\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"The furnace was clicking but not lighting (3-blink code). Technician diagnosed a coated flame sensor and weak pressure switch on 2 Nov. The pressure switch was ordered, received 9 Nov, and replaced on 12 Nov. The technician tested the repair successfully (lights first time, three full cycles). The office has asked the customer to confirm everything is working.\",\"next_step\":\"Wait for the customer to confirm the repair is working\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1541,
-       "noCache": 1541,
+       "total": 1670,
+       "noCache": 1670,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 478,
-       "text": 119,
-       "reasoning": 359
+       "total": 347,
+       "text": 118,
+       "reasoning": 229
       },
       "raw": {
-       "prompt_tokens": 1541,
-       "completion_tokens": 478,
-       "total_tokens": 2019,
+       "prompt_tokens": 1670,
+       "completion_tokens": 347,
+       "total_tokens": 2017,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 359
+        "reasoning_tokens": 229
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:51:59.519Z",
- "seconds": 3.343
+ "recordedAt": "2026-12-22T10:21:24.169Z",
+ "seconds": 3.68
 }

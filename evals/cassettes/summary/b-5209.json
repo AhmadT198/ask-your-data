@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n- Customer reported AC not cooling (warm air only) on Nov 9\n- Dispatcher asked about outdoor unit on Nov 10\n- Customer replied outdoor unit hums but fan doesn't turn on Nov 10\n- Dispatcher asked about parking and availability on Nov 10\n- Customer provided parking info (loading bay, ask at front desk) and mobile number preference on Nov 11\n- Dispatcher confirmed details and proposed Monday Nov 16, 8-10am on Nov 11\n- Customer confirmed \"Perfect, thank you!\" on Nov 11\n- System booked visit for Teresa Quinn on Monday 16 November\n\nToday is 2026-11-16, which is the scheduled visit day. The visit is booked but hasn't happened yet (it's scheduled for today between 8-10am). The current time isn't specified, but the visit is scheduled for today.\n\nThe status should be \"scheduled\" because a visit is booked for today but hasn't occurred yet. The next step would be for the technician to perform the visit.\n\nLet me write the summary."
+       "text": "The ticket thread shows:\n- Customer reported AC not cooling (warm air only) on Nov 9\n- Office asked about outdoor unit on Nov 10\n- Customer said outdoor unit hums but fan doesn't turn on Nov 10\n- Office asked about parking and availability on Nov 10\n- Customer confirmed loading bay and to ask at front desk on Nov 11\n- Customer requested mobile call on Nov 11\n- Office noted on job sheet on Nov 11\n- Office scheduled Demo Technician 104 for Monday Nov 16 between 8-10am on Nov 11\n- Customer confirmed \"Perfect, thank you!\" on Nov 11\n- System confirmed visit booked for Nov 16\n\nToday is 2026-11-16, which is the scheduled visit date. The visit is booked but hasn't happened yet (or may be happening today). The status should be \"scheduled\" since a visit is booked but not yet completed.\n\nSummary: Customer reported AC blowing warm air; outdoor unit hums but fan doesn't turn. Technician visit scheduled for today (Nov 16) 8-10am.\n\nNext step: The technician should perform the scheduled visit today.\n\nSuggested status: scheduled (visit booked but not yet completed)"
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-e741751e-77da-40e7-80c0-b6a9e710c11b",
+       "toolCallId": "call-fdd65495-7eda-413c-bf54-d35b7de7f02b",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Julie Arnaud reported AC blowing only warm air; outdoor unit hums but fan doesn't turn. Dispatcher Mia Sorensen gathered access details (loading bay, front desk, mobile number) and booked technician Teresa Quinn for Monday 16 November 8:00–10:00. The visit is scheduled for today.\", \"next_step\": \"Dispatch Teresa Quinn to the scheduled visit at 8:00–10:00 today.\", \"suggested_status\": \"scheduled\"}"
+       "input": "{\"summary\":\"Customer reported AC blowing only warm air; outdoor unit hums but fan doesn't turn. A technician visit with Demo Technician 104 is booked for today, 16 November, between 08:00 and 10:00.\",\"next_step\":\"Perform the scheduled service visit today\",\"suggested_status\":\"scheduled\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1068,
-       "noCache": 1068,
+       "total": 1126,
+       "noCache": 1126,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 366,
-       "text": 122,
-       "reasoning": 244
+       "total": 392,
+       "text": 97,
+       "reasoning": 295
       },
       "raw": {
-       "prompt_tokens": 1068,
-       "completion_tokens": 366,
-       "total_tokens": 1434,
+       "prompt_tokens": 1126,
+       "completion_tokens": 392,
+       "total_tokens": 1518,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 244
+        "reasoning_tokens": 295
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:57:50.189Z",
- "seconds": 4.818
+ "recordedAt": "2026-12-22T10:22:54.252Z",
+ "seconds": 4.101
 }

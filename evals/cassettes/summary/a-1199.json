@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n- Customer reported fridge not cooling (12°C) on Nov 6\n- Dispatcher asked about fan, customer said silent\n- Technician Omar scheduled for Nov 9 (Monday) 14:00-16:00\n- On Nov 9, Omar arrived and found evaporator fan motor seized\n- On Nov 10, Omar ordered new fan motor (not on van)\n- On Nov 11, dispatcher informed customer motor ordered, supplier says arrives Friday Nov 13\n- On Nov 13, system shows fan motor received in stock\n\nToday is Nov 16. The part has been received (Nov 13). The next step would be to schedule the return visit to install the fan motor. The ticket is currently waiting for the return visit to be booked. Since the part is now in stock, the dispatcher should schedule the return visit.\n\nStatus: The part has been ordered and received. We're waiting to schedule the return visit. This is \"in_progress\" because work is under way (part received, need to schedule installation). Or could be \"waiting_parts\"? But the part has been received per system on Nov 13. The definition: \"waiting_parts = a part has already been ordered and we're waiting for delivery\". The part has been delivered (received). So not waiting_parts. \"in_progress = work is under way, or it's our move\". It's our move to schedule the return visit. So in_progress.\n\nNext step: Schedule return visit for installation.\n\nSummary: The fridge's evaporator fan motor seized; technician diagnosed on Nov 9, ordered replacement motor which arrived Nov 13. Now need to schedule return visit to install the new motor.\n\nLet's write summary and next step."
+       "text": "The ticket thread shows:\n- Customer reported fridge not cooling (12°C) on Nov 6\n- Office asked if fan running, customer said silent\n- Technician booked for Nov 9 (Monday) 14:00-16:00\n- Technician arrived Nov 9, found evaporator fan motor seized\n- Technician ordered fan motor Nov 10 (not on van)\n- Office informed customer Nov 11 that motor ordered, supplier says arrives Friday Nov 13\n- System shows stock received Nov 13 (fan motor received)\n\nToday is Nov 16. The part has been received (Nov 13). The next step would be to schedule the return visit to install the fan motor. The ticket is currently waiting for the office to book the return visit now that the part has arrived.\n\nStatus: The part has been ordered and received, so we're past \"waiting_parts\". The work is not yet in progress for the return visit. The office needs to schedule the return visit. The current status should be \"in_progress\" because it's our move to schedule the visit (or perhaps \"scheduled\" if a visit is already booked, but it's not yet booked). Actually, the status definitions: \"in_progress = work is under way, or it's our move\". Since the part is received and we need to book the return visit, it's our move. So \"in_progress\" seems appropriate. However, \"waiting_parts\" is for when a part has already been ordered and we're waiting for delivery. The part has been delivered (Nov 13). So not waiting_parts. The next step is to schedule the return visit. So status could be \"in_progress\" (our move to schedule). Or maybe \"scheduled\" if a visit is booked, but it's not yet. The thread shows no booking after Nov 13. So status is \"in_progress\".\n\nSummary: The fridge's evaporator fan motor seized. Technician diagnosed on Nov 9, ordered replacement motor which arrived Nov 13. Now need to schedule return visit to install.\n\nNext step: Schedule return visit to install fan motor.\n\nLet's write summary and next step."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-810cb586-a3ce-4ac9-b3ca-33271659ab14",
+       "toolCallId": "call-76bd7e69-0318-44ea-8cb2-8dfad8012d18",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The display fridge's evaporator fan motor seized, diagnosed by technician Omar Haddad on 9 November. A replacement motor was ordered and received in stock on 13 November. The repair is pending a return visit to install the new motor.\", \"next_step\": \"Schedule the return visit with the customer to install the fan motor.\", \"suggested_status\": \"in_progress\"}"
+       "input": "{\"summary\":\"The display fridge's evaporator fan motor seized, causing cooling failure. Technician diagnosed the issue on 9 November and ordered a replacement motor, which arrived in stock on 13 November. The part is now available and a return visit needs to be booked to install it.\",\"next_step\":\"Schedule the return visit to install the fan motor\",\"suggested_status\":\"in_progress\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1082,
-       "noCache": 1082,
+       "total": 1106,
+       "noCache": 1106,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 470,
-       "text": 95,
-       "reasoning": 375
+       "total": 578,
+       "text": 101,
+       "reasoning": 477
       },
       "raw": {
-       "prompt_tokens": 1082,
-       "completion_tokens": 470,
-       "total_tokens": 1552,
+       "prompt_tokens": 1106,
+       "completion_tokens": 578,
+       "total_tokens": 1684,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 375
+        "reasoning_tokens": 477
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:44:47.257Z",
- "seconds": 5.822
+ "recordedAt": "2026-12-22T10:19:53.912Z",
+ "seconds": 8.041
 }

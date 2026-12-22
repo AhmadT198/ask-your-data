@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary, next step, suggested status.\n\nWe have ticket #1243: dishwasher leak again? Customer: Lakeside Apartments. Technician: not assigned. Today is 2026-11-16.\n\nThread: customer reported leak on 2026-11-13 08:38, and later 21:28 said can send photo. No technician assigned. Status likely \"new\" because nobody at company has replied yet. According to statuses: new = nobody at the company has replied to the customer yet (once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer). So currently it's new.\n\nWe need to produce summary: problem: dishwasher leaks every run, puddle near left front corner. What happened: customer reported, offered photo. Where it stands: no technician assigned, no reply from company, ticket new.\n\nNext step: something like \"Contact customer to arrange photo and schedule technician visit\" starting with a verb. Maybe \"Obtain photo from customer\" or \"Schedule inspection\". The next step should be the one thing dispatcher should do next.\n\nSuggested status: \"new\" because before next step done.\n\nThus we need to call write_summary with those fields.\n\nLet's craft summary: \"Customer reports dishwasher leaking onto kitchen floor each use, puddle near left front corner. Offered to send photo but no further action taken; technician not assigned.\"\n\nNext step: \"Request photo from customer to aid diagnosis.\" Starting with verb \"Request\".\n\nSuggested status: \"new\".\n\nWe'll call function."
+       "text": "The customer reported a dishwasher leak on 2026-11-13, with a puddle near the left front corner. They offered to send a photo. No staff response yet. The ticket is new (nobody at the company has replied). The next step should be for the office to respond to the customer, likely asking for the photo or scheduling a visit. The suggested status is \"new\". Let me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-ac06a947-e462-40f9-a64b-2d4af8b06bd2",
+       "toolCallId": "call-fd5b913d-4bce-4086-8669-4ce51d0f64c0",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reports dishwasher leaking onto kitchen floor each use, puddle near left front corner. Offered to send photo but no further action taken; technician not assigned.\", \"next_step\": \"Request photo from customer to aid diagnosis\", \"suggested_status\": \"new\"}"
+       "input": "{\"summary\":\"Customer reports dishwasher leaking onto kitchen floor near left front corner during every cycle. They offered to send a photo. No company response yet.\",\"next_step\":\"Reply to customer requesting the photo and/or schedule a service visit\",\"suggested_status\":\"new\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 790,
-       "noCache": 790,
+       "total": 797,
+       "noCache": 797,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 437,
-       "text": 86,
-       "reasoning": 351
+       "total": 189,
+       "text": 78,
+       "reasoning": 111
       },
       "raw": {
-       "prompt_tokens": 790,
-       "completion_tokens": 437,
-       "total_tokens": 1227,
+       "prompt_tokens": 797,
+       "completion_tokens": 189,
+       "total_tokens": 986,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 351
+        "reasoning_tokens": 111
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:51:12.157Z",
- "seconds": 3.31
+ "recordedAt": "2026-12-22T10:21:10.812Z",
+ "seconds": 2.041
 }

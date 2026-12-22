@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows a complete service cycle. Let me trace through:\n\n1. Customer reported slow drain on Nov 2\n2. Dispatcher asked questions, customer responded\n3. Visit booked for Nov 5 (Thursday) - technician Jess Nakamura arrived, found grease blockage 4m in, access tight, unit needs to be pulled out next time\n4. Customer expressed concern about unit age (second time this year)\n5. Technician determined needs new drain trap, ordered it (not on van)\n6. Dispatcher informed customer trap ordered, arriving Nov 12, then will book return visit\n7. Stock received Nov 12\n8. Return visit booked for Nov 14 (Saturday)\n9. Technician fitted new drain trap, tested twice, line cleared\n10. Customer confirmed it's good\n11. Invoice sent Nov 15\n\nToday is Nov 16. The work is done and confirmed. The invoice has been sent. The ticket should be completed.\n\nThe next step for the dispatcher would be to close the ticket or mark as completed, but since the work is done and customer confirmed, the status is completed. The next step might be to confirm payment or close the ticket, but the suggested status is where it stands right now: completed.\n\nLet me write the summary."
+       "text": "The ticket thread shows a complete service cycle. Let me trace through:\n\n1. Customer reported slow drain and smell on Nov 2\n2. Office asked follow-up questions, customer responded\n3. Visit booked for Nov 5 (Thursday) - technician arrived, found grease blockage 4m in, noted access is tight and unit needs to be pulled out next time\n4. Customer expressed concern about unit age (second time this year)\n5. Technician determined needs new drain trap, ordered it (not on van)\n6. Office informed customer trap ordered, arriving Nov 12, then will book return visit\n7. Stock received Nov 12\n8. Return visit booked for Nov 14 (Saturday)\n9. Technician fitted new drain trap on Nov 14, tested twice, line cleared\n10. Customer confirmed it's good now on Nov 14\n11. Invoice sent Nov 15\n\nToday is Nov 16. The work is complete, customer confirmed satisfaction, invoice sent. The ticket should be completed.\n\nNext step: Since work is done and confirmed, and invoice sent, the next step would be to close the ticket or mark as completed. But the suggested status should reflect current state before next step. The current state is completed work, customer confirmed, invoice sent. So suggested_status should be \"completed\". Next step could be \"Close ticket\" or \"Mark as completed\" but since it's already completed, maybe \"Archive ticket\" or \"No further action needed\". However, the next_step should be \"the one thing the office should do next, starting with a verb\". Since everything is done, perhaps \"Close ticket\" or \"Confirm payment received\" but invoice just sent. Let's see: invoice sent Nov 15, today Nov 16. Might need to follow up on payment. But the ticket is about the service, not payment. The service is completed. The next step for office could be \"Monitor payment\" or \"Close ticket\". I'll go with \"Close ticket\" as the service is complete.\n\nSummary: Customer reported slow drains in prep area and bathroom. Technician found grease blockage and determined drain trap needed replacement. Part was ordered, received, and installed on return visit. Customer confirmed fix works, invoice sent.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-581402e7-3190-4370-b555-dba3a42f7031",
+       "toolCallId": "call-3165cb2f-0717-4847-ad48-678c44c73ac2",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Technician Jess Nakamura diagnosed a grease blockage 4 metres in on 5 November, determined a new drain trap was needed, and ordered the part. The trap arrived 12 November, and Jess returned on 14 November to install it, clearing the line. The customer confirmed the fix works and an invoice was sent on 15 November.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"Customer reported slow drains in the prep area and bathroom with a bad smell. The technician found a grease blockage and determined the drain trap needed replacement. The part was ordered, received, and installed on a return visit. The customer confirmed the fix works and an invoice has been sent.\",\"next_step\":\"Close ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,70 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1577,
-       "noCache": 1577,
+       "total": 1621,
+       "noCache": 1621,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 383,
-       "text": 111,
-       "reasoning": 272
+       "total": 591,
+       "text": 92,
+       "reasoning": 499
       },
       "raw": {
-       "prompt_tokens": 1577,
-       "completion_tokens": 383,
-       "total_tokens": 1960,
+       "prompt_tokens": 1621,
+       "completion_tokens": 591,
+       "total_tokens": 2212,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 272
+        "reasoning_tokens": 499
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for office staff. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing office should do next, starting with a verb. Suggested status: fits where ticket stands now before next step done.\n\nLooking at thread: The issue started slow drain, smell. Technician visited on Nov 5, found grease blockage, needed new drain trap, ordered. Received on Nov 12. Visit booked for Nov 14, technician fitted new trap, tested, line cleared. Customer confirmed good. Invoice sent on Nov 15. So ticket is now completed? The last system entry: Invoice sent. Status likely completed. But we need suggested status based on where ticket stands now, before next step done. Since work done and invoice sent, status could be completed. However maybe still waiting for customer confirmation? But customer said \"Yes it's good now. Thanks for the quick help.\" So completed.\n\nNext step: maybe nothing, but we need a next step for office staff. Could be \"archive the ticket\" or \"follow up on invoice payment\". But the next step should be a verb, maybe \"Archive\" or \"Close the ticket\". Since the ticket is completed, next step could be \"Archive the ticket\". But maybe the office needs to ensure payment? The next step could be \"Send payment reminder\". However the instruction: \"the one thing the office should do next, starting with a verb\". Since the ticket is completed and invoice sent, maybe the next step is \"Confirm receipt\". But we can choose \"Archive the ticket\". Let's see typical workflow: after completed, next step might be \"close the ticket\". I'll set next_step: \"Archive the ticket\". Starting verb \"Archive\". Suggested_status: \"completed\".\n\nNow call write_summary with those."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-e07695a4-fb44-4375-a080-d1dbc318da56",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Ticket #1188 involved a slow‑draining, smelly prep‑area drain. After an initial visit on 5 Nov identified a grease blockage, a new drain trap was ordered, received on 12 Nov, and installed during a follow‑up visit on 14 Nov. The technician cleared the line, the customer confirmed the drain now works, and an invoice was sent on 15 Nov.\", \"next_step\": \"Archive the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1621,
+       "noCache": 1621,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 522,
+       "text": 140,
+       "reasoning": 382
+      },
+      "raw": {
+       "prompt_tokens": 1621,
+       "completion_tokens": 522,
+       "total_tokens": 2143,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 382
        }
       }
      }
@@ -47,6 +93,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:43:10.842Z",
- "seconds": 6.477
+ "recordedAt": "2026-12-22T10:19:39.419Z",
+ "seconds": 11.777
 }

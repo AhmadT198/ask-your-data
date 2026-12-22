@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: verb starting. Suggested status: appropriate based on current state.\n\nFrom thread: problem: heat pump not keeping up, grinding noise, house cold. Technician arrived, found defrost board isn't switching, ordered new defrost board, expected Monday 16 November (today is 2026-11-16). So status: waiting_parts (part ordered, awaiting delivery). Next step: perhaps \"Install the new defrost board\" or \"Schedule return visit\". Actually next step for dispatcher: after part arrives, book return visit. But next step for now: maybe \"await delivery\". The next step the dispatcher should do: \"Notify the customer when the part arrives\" or \"Arrange return visit\". The instruction: \"the one thing the dispatcher should do next, starting with a verb\". So maybe \"Order the defrost board\" already done. Now \"Track delivery\" or \"Contact supplier\". But maybe \"Schedule the return visit\". Since part arrives Monday, next step could be \"Schedule the return visit\". Starting verb: \"Schedule\". Status: waiting_parts.\n\nThus we need to call write_summary with summary, next_step, suggested_status.\n\nLet's craft summary: \"Heat pump at Hillcrest School is making grinding noises and failing to keep the house warm. Technician Kirsten Vogel diagnosed a faulty defrost board, which has been ordered and is expected to arrive on Monday 16 November.\"\n\nNext step: \"Schedule the return visit\". Or \"Arrange the return visit\". Starting verb: \"Schedule\". Status: \"waiting_parts\".\n\nWe'll call function."
+       "text": "The customer reported a heat pump making grinding noise and house cold. Office asked about ice melting, customer said partly then comes back at night. Technician scheduled for Friday 13 Nov 16:00-18:00. Technician arrived, found defrost board isn't switching. Needs new defrost board, not on van, ordered it. Office informed customer defrost board ordered, supplier says arrives Monday 16 Nov, then will book return visit.\n\nToday is 2026-11-16. The part was supposed to arrive today (Monday 16 November). The office said they'll book the return visit once it arrives. So currently, the part is expected to arrive today, but we don't know if it has arrived yet. The ticket is waiting for the part to arrive, then they'll schedule a return visit. The status should be \"waiting_parts\" because a part has been ordered and they're waiting for delivery. The next step: the office should confirm the part has arrived and schedule the return visit. Or maybe the office should follow up with the supplier to confirm delivery and then book the return visit. The next step: \"Confirm part delivery and schedule return visit.\" Or \"Contact supplier to confirm delivery and book return visit.\" The suggested status: waiting_parts.\n\nLet's write summary: The heat pump has a faulty defrost board causing ice buildup and insufficient heating. Technician diagnosed the issue on 13 Nov and ordered the replacement board, which is expected to arrive 16 Nov. The office is waiting for the part to arrive before scheduling the return visit.\n\nNext step: Confirm part delivery and schedule return visit.\n\nSuggested status: waiting_parts."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-22bbe84a-467c-479d-a604-f11002b09cf6",
+       "toolCallId": "call-30316918-b6f4-47a1-a97a-1c75e349f329",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Heat pump at Hillcrest School is making grinding noises and failing to keep the house warm. Technician Kirsten Vogel diagnosed a faulty defrost board, which has been ordered and is expected to arrive on Monday 16 November.\", \"next_step\": \"Schedule the return visit\", \"suggested_status\": \"waiting_parts\"}"
+       "input": "{\"summary\":\"The heat pump has a faulty defrost board causing ice buildup and insufficient heating. Technician diagnosed the issue on 13 Nov and ordered the replacement board, which is expected to arrive 16 Nov. The office is waiting for the part to arrive before scheduling the return visit.\",\"next_step\":\"Confirm part delivery and schedule return visit\",\"suggested_status\":\"waiting_parts\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1066,
-       "noCache": 1066,
+       "total": 1116,
+       "noCache": 1116,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 459,
-       "text": 98,
-       "reasoning": 361
+       "total": 477,
+       "text": 104,
+       "reasoning": 373
       },
       "raw": {
-       "prompt_tokens": 1066,
-       "completion_tokens": 459,
-       "total_tokens": 1525,
+       "prompt_tokens": 1116,
+       "completion_tokens": 477,
+       "total_tokens": 1593,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 361
+        "reasoning_tokens": 373
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:57:58.965Z",
- "seconds": 3.353
+ "recordedAt": "2026-12-22T10:22:56.655Z",
+ "seconds": 4.883
 }

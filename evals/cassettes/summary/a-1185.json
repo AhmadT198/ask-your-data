@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported kitchen sink blockage on Oct 31\n2. Dispatcher asked about other drains on Nov 2\n3. Customer confirmed bathroom drain also slow on Nov 2\n4. Dispatcher scheduled Elena Petrova for Nov 5 (Thursday) 8-10am\n5. Customer confirmed appointment\n6. Technician arrived Nov 5, found grease blockage 4m in\n7. Technician cleared line, water runs freely, tested before leaving\n8. Customer confirmed it works fine on Nov 5 evening\n9. Invoice sent on Nov 6\n\nThe work is completed and confirmed by customer. The invoice has been sent. The ticket should be marked as completed. The next step would be to close the ticket or mark as completed. Since the work is done and confirmed, the suggested status is \"completed\". The next step could be \"Close ticket\" or \"Mark as completed\". But the ticket is already completed in reality. The dispatcher might need to update the status to completed. Let's write summary."
+       "text": "The ticket shows a kitchen sink blockage issue. The customer reported it on Oct 31. Office asked about other drains, customer said bathroom also slow. Technician scheduled for Nov 5, arrived, found grease blockage 4 meters in, cleared it, tested, customer confirmed it works fine. Invoice sent on Nov 6. Today is Nov 16. The work is done and confirmed. The status should be completed. Next step? Probably nothing, but the tool requires a next_step. Since it's completed, maybe \"No further action needed\" or \"Close ticket\". But the next_step should be a verb phrase. Could be \"Mark as completed\" but it's already completed. The suggested_status is completed. The summary: problem was kitchen sink blockage, technician cleared grease blockage, customer confirmed fixed, invoice sent. Next step: maybe \"Archive ticket\" or \"No further action required\". I'll write summary and next_step accordingly."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-41c6b67c-4210-49b6-b5c9-aea097a9a4f7",
+       "toolCallId": "call-a8192176-472c-46e6-a90e-2a7cf1a2d66e",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported kitchen sink blockage with slow bathroom drain. Technician Elena Petrova visited on 5 November, found and cleared a grease blockage 4 metres in the line. Water flows freely and customer confirmed the fix works.\", \"next_step\": \"Mark ticket as completed\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The kitchen sink had a grease blockage about four metres down the line. Demo Technician 2 cleared the blockage on 5 November, tested the flow, and the customer confirmed it works fine. An invoice was sent on 6 November.\",\"next_step\":\"Archive the ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1056,
-       "noCache": 1056,
+       "total": 1085,
+       "noCache": 1085,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 306,
-       "text": 84,
-       "reasoning": 222
+       "total": 308,
+       "text": 91,
+       "reasoning": 217
       },
       "raw": {
-       "prompt_tokens": 1056,
-       "completion_tokens": 306,
-       "total_tokens": 1362,
+       "prompt_tokens": 1085,
+       "completion_tokens": 308,
+       "total_tokens": 1393,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 222
+        "reasoning_tokens": 217
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:42:42.329Z",
- "seconds": 4.552
+ "recordedAt": "2026-12-22T10:19:22.335Z",
+ "seconds": 3.338
 }

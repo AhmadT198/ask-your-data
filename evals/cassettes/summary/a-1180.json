@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows a complete service cycle. Let me trace through:\n\n1. Customer reported washer making loud noise and stopping halfway (Oct 31)\n2. Dispatcher asked about error code, customer said no code, light blinks\n3. Dispatcher asked about parking/availability, customer provided details\n4. Dispatcher scheduled visit for Wednesday 4 November (but wait, the technician notes say \"Arrived and checked it\" on Nov 5, which is Thursday - maybe the 4th was a Wednesday? Actually Nov 4, 2026 is a Wednesday. But the technician arrived Nov 5. Hmm, maybe the visit was Nov 4 but technician logged on Nov 5? Or maybe the date in the thread is off. Let me check: \"Jess Nakamura can come on Wednesday 4 November between 17:00 and 19:00.\" Then \"Visit booked: Jess Nakamura, Wednesday 4 November.\" Then next entry is \"2026-11-05 13:37 technician Jess Nakamura: Arrived and checked it.\" So the visit was likely on Nov 4 evening, but technician logged next day Nov 5. That's fine.)\n\n5. Technician found worn drive belt and stiff shut-off valve (Nov 5)\n6. Customer asked about cost (Nov 5)\n7. Dispatcher said technician will explain options before extra cost (Nov 6)\n8. Technician ordered drive belt (Nov 6)\n9. Dispatcher informed customer belt ordered, arriving Nov 12, then will book return visit (Nov 6)\n10. Stock received Nov 12\n11. Dispatcher scheduled return visit for Saturday Nov 14 (Nov 12)\n12. Customer confirmed, asked to ring before coming (Nov 12)\n13. Visit booked for Nov 14 (Nov 12)\n14. Technician fitted new drive belt, tested twice, full spin no noise (Nov 14)\n15. Customer confirmed all working (Nov 15)\n16. Invoice sent (Nov 15)\n\nToday is 2026-11-16. The work is done, customer confirmed, invoice sent. The ticket should be completed.\n\nThe suggested status should be \"completed\" because the work is done and confirmed. The next step would be something like \"Close the ticket\" or \"Mark as completed\" but since it's already completed, maybe \"No further action needed\" or \"Archive ticket\". However, the next_step should be \"the one thing the dispatcher should do next, starting with a verb\". Since the work is done and invoice sent, the dispatcher might need to \"Close the ticket\" or \"Confirm payment\" but the thread doesn't show payment. The status \"completed\" means \"the work is done and confirmed\". The customer confirmed on Nov 15. So the ticket is completed. The next step could be \"Close the ticket\" or \"Archive the ticket\". But the dispatcher might not need to do anything else. However, the tool requires a next_step. I'll put \"Close the ticket\" as the next step.\n\nSummary: The washer had a worn drive belt causing loud noise and mid-cycle stops. Technician diagnosed, ordered the belt, and installed it on 14 November. Customer confirmed the repair works and invoice has been sent.\n\nNext step: Close the ticket.\n\nSuggested status: completed."
+       "text": "The ticket thread shows a complete repair process. Let me trace through:\n\n1. Customer reported washer making loud noise and stopping halfway (Oct 31)\n2. Office asked about error codes, customer said no code, light blinks\n3. Office asked about parking/availability, customer provided details\n4. Office scheduled visit for Nov 4 (Wednesday) 17:00-19:00\n5. Technician arrived Nov 5 (actually Nov 5, not Nov 4 - maybe the visit was Nov 5?), found worn drive belt and stiff shut-off valve\n6. Customer asked about cost\n7. Office said technician will explain options before extra costs\n8. Technician said needs new drive belt, not on van, ordering it\n9. Office confirmed belt ordered, arriving Nov 12, will book return visit\n10. Stock received Nov 12\n11. Office scheduled return visit for Nov 14 (Saturday) 12:00-14:00\n12. Technician fitted new belt Nov 14, tested twice, full spin no noise\n13. Customer confirmed working Nov 15\n14. Invoice sent Nov 15\n\nToday is Nov 16. The work is done, customer confirmed it's working, invoice sent. The ticket should be completed.\n\nNext step: Since work is done and confirmed, the office should close the ticket or mark as completed. But the suggested status should be \"completed\" as that's where it stands now.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-327e4f76-d65c-4706-9209-a0fb9ed8ff54",
+       "toolCallId": "call-f5aae436-f3f8-4e35-8e2d-8ec1f73bfd91",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The washer had a worn drive belt causing loud noise and mid-cycle stops. Technician diagnosed the issue, ordered the replacement belt, and installed it on 14 November. Customer confirmed the repair works and invoice has been sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The washer had a worn drive belt causing loud noise and mid-cycle stops. The technician diagnosed it on the first visit, ordered the belt, and returned to install it on 14 November. The repair was tested successfully and the customer confirmed the machine is working properly. An invoice has been sent.\",\"next_step\":\"Close the ticket as completed\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1558,
-       "noCache": 1558,
+       "total": 1616,
+       "noCache": 1616,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 806,
-       "text": 83,
-       "reasoning": 723
+       "total": 451,
+       "text": 103,
+       "reasoning": 348
       },
       "raw": {
-       "prompt_tokens": 1558,
-       "completion_tokens": 806,
-       "total_tokens": 2364,
+       "prompt_tokens": 1616,
+       "completion_tokens": 451,
+       "total_tokens": 2067,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 723
+        "reasoning_tokens": 348
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:42:05.517Z",
- "seconds": 8.718
+ "recordedAt": "2026-12-22T10:19:16.338Z",
+ "seconds": 4.393
 }

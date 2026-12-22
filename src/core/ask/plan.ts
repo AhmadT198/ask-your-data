@@ -20,9 +20,11 @@ Dates: today is ${today} (UTC). This month is from ${month(0)} to before ${month
 Write dates as literals such as timestamptz '${month(-1)}'. now(), current_date and words like 'today' don't work.
 
 Rules
-- Call run_readonly_query with the SELECT. Only SELECT, only these tables, no *, no schema names, at most 20 columns.
+- Call run_readonly_query with one SELECT that answers the whole question. Its rows are shown as the answer, so never look up an id first: join the tables instead. A number inside a name is not an id.
+-  Only SELECT, only these tables, no *, no schema names, at most 20 columns.
 - No regular expressions, string_agg, array_agg, generate_series or rollup. For durations in hours use extract(epoch from (a - b)) / 3600.
 - Give every output column a short readable name. Put the label first and the number next. Show names, not ids, unless a ticket number is asked for.
+- When the question gives a full name, match the whole name and ignore case and stray spaces: lower(trim(c.name)) = lower('Demo Customer 1'). LIKE '%Demo Customer 1%' would also match Demo Customer 12. Use ILIKE only for part of a name.
 - For "which" or "who" questions about the most or least, return up to 10 rows in order, so ties and runners-up are visible. Break ties by name. Months as to_char(x, 'YYYY-MM').
 - If a query fails, fix it and call the tool again.
 - If these tables can't answer the question, call decline. Never guess.`;
@@ -34,6 +36,18 @@ export type PlanResult =
   | { kind: "refused"; refusal: Refusal; usage: Usage }
   | { kind: "failed"; why: string; usage: Usage };
 export type Usage = { calls: number; input: number; output: number };
+
+/**
+ * Models sometimes look up a customer's id first and mean to count in a second query. The first rows are what
+ * people see, so a lookup would be shown as the answer ("Demo Customer 1: 1 id"). This catches it.
+ */
+function onlyLooksUp(question: string, sql: string, r: QueryResult): boolean {
+  if (/\b(count|sum|avg|min|max|percentile_cont)\s*\(/i.test(sql)) return false;
+  const isId = r.columns.map((c) => /^((customer|technician)_)?id$/i.test(c));
+  const hasValue = r.rows.some((row) => row.some((v, i) => typeof v === "number" && !isId[i]));
+  if (/\b(how many|how much|number of)\b/i.test(question)) return !hasValue;
+  return !hasValue && isId.includes(true) && !/\b(tickets|ticket_messages)\b/i.test(sql);
+}
 
 const MAX_STEPS = 3;
 const tools = {
@@ -64,7 +78,10 @@ export async function plan(o: { llm: LanguageModel; tenantId: string; company: s
       // "Which one has the most" written as ORDER BY ... LIMIT 1 hides a tie. Show the top ten instead, so a
       // tie is visible in the table and in the sentence. (Asked in the prompt too; models don't always listen.)
       if (/\bORDER BY\b/.test(q.sql) && /\nLIMIT 1$/.test(q.sql)) q = await guard(q.sql.replace(/\nLIMIT 1$/, "\nLIMIT 10"));
-      return { kind: "rows", sql: q.sql, result: await runGuarded(o.tenantId, q), usage };
+      const result = await runGuarded(o.tenantId, q);
+      if (!onlyLooksUp(o.question, q.sql, result)) return { kind: "rows", sql: q.sql, result, usage };
+      error = "this query only looks something up; it doesn't answer the question. Write one SELECT that answers it, joining the tables you need.";
+      last = { kind: "failed", why: "the model only ran a lookup", usage };
     } catch (e) {
       if (e instanceof GuardError) {
         // Reaching for another company or for a write is not something to help the model get right.

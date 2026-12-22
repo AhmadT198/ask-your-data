@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported a dishwasher leak on 2026-11-10. The dispatcher asked clarifying questions about when the leak occurs and parking/access details. The customer provided details: leak during wash about 10 minutes in, street parking only, home all day, broken bell (knock instead), unit about 8 years old. Then on 2026-11-13, the customer requested cancellation because they decided to replace the whole unit. The dispatcher confirmed cancellation on 2026-11-14, stating no payment needed.\n\nThe ticket is now cancelled. The status should be \"cancelled\". The summary should reflect the problem, what happened, and current status. Next step: since it's cancelled, there's no further action needed, but the dispatcher might need to close the ticket or confirm cancellation. However, the dispatcher already said \"I'll cancel this for you\". The ticket is likely already cancelled. The next step could be \"Confirm cancellation is processed\" or \"No further action needed\". But the instruction says \"the one thing the dispatcher should do next, starting with a verb\". Since the dispatcher already said they'll cancel, maybe the next step is \"Close the ticket\" or \"Mark as cancelled\". However, the status is already cancelled. The suggested status is \"cancelled\". The next step could be \"No further action required\" but that's not a verb. Maybe \"Archive ticket\" or \"Confirm cancellation completed\". I'll write a summary and next step accordingly."
+       "text": "The customer reported a dishwasher leak on 2026-11-10. The office asked clarifying questions about when the leak occurs and parking/access details. The customer responded with details. Then on 2026-11-13, the customer requested cancellation because they decided to replace the whole unit. The office confirmed cancellation on 2026-11-14. The ticket is now cancelled. The next step would be to close the ticket or confirm cancellation is complete. The suggested status should be \"cancelled\". The summary should reflect the problem, what happened, and current status. Next step: confirm cancellation is processed or close ticket. Let's write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-ebf5c41c-2122-468b-9c96-33b703ec956d",
+       "toolCallId": "call-5af39ac5-259b-498d-87e9-df7ea0c5098b",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported a dishwasher leak during the wash cycle. After gathering details about timing, parking, and access, the customer decided to replace the unit entirely and requested cancellation on 2026-11-13. The dispatcher confirmed cancellation on 2026-11-14 with no charge.\", \"next_step\": \"Confirm cancellation is fully processed in the system\", \"suggested_status\": \"cancelled\"}"
+       "input": "{\"summary\":\"Customer reported a dishwasher leaking during the wash cycle. After gathering details about timing and access, the customer decided to replace the unit entirely and requested cancellation on 2026-11-13. The office confirmed cancellation on 2026-11-14 with no charge.\",\"next_step\":\"Close the ticket as cancelled\",\"suggested_status\":\"cancelled\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1076,
-       "noCache": 1076,
+       "total": 1094,
+       "noCache": 1094,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 427,
-       "text": 109,
-       "reasoning": 318
+       "total": 270,
+       "text": 105,
+       "reasoning": 165
       },
       "raw": {
-       "prompt_tokens": 1076,
-       "completion_tokens": 427,
-       "total_tokens": 1503,
+       "prompt_tokens": 1094,
+       "completion_tokens": 270,
+       "total_tokens": 1364,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 318
+        "reasoning_tokens": 165
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:48:17.458Z",
- "seconds": 7.963
+ "recordedAt": "2026-12-22T10:20:27.285Z",
+ "seconds": 2.975
 }

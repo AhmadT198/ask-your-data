@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported fridge not cooling (12°C) on Nov 5\n2. Dispatcher asked about fan - customer said silent\n3. Dispatcher asked about parking/availability - customer provided details\n4. Dispatcher scheduled Rui Tavares for Wednesday Nov 11, 13:00-15:00\n5. Customer confirmed\n6. On Nov 11, technician arrived but no one answered door/phone, waited 20 min, left card\n7. Dispatcher followed up asking for new visit day\n\nCurrent status: The scheduled visit happened but technician couldn't access. Dispatcher is now asking for a new visit day. So the ticket is waiting for customer to respond with a new day. That's \"waiting_customer\" status.\n\nSummary: Customer's display fridge not cooling (12°C), fan silent. Technician Rui Tavares visited on Nov 11 but couldn't access premises. Dispatcher has asked for a new visit day.\n\nNext step: Dispatcher should follow up with customer to confirm a new visit date/time.\n\nSuggested status: waiting_customer (waiting for customer's reply on new visit day)."
+       "text": "The ticket thread shows:\n1. Customer reported fridge not cooling (12°C) on Nov 5\n2. Office asked about fan - customer said silent\n3. Office asked about parking/availability - customer provided details\n4. Office scheduled visit for Nov 11 (Wednesday) 13:00-15:00 with Demo Technician 5\n5. Technician arrived Nov 11 at 14:27 but no answer at door, phone went to voicemail, waited 20 min, left card\n6. Office followed up Nov 11 at 15:55 asking which day suits for new visit\n\nCurrent status: The scheduled visit happened but customer wasn't available. Office is now asking for a new day. The ticket is waiting for customer to respond with a new preferred day.\n\nSuggested status: waiting_customer (we're waiting for customer's reply about new visit day)\nNext step: Contact customer to confirm a new appointment date/time\nSummary: Customer reported warm fridge (12°C) with silent fan. Visit scheduled for Nov 11 but customer wasn't available when technician arrived. Office is now waiting for customer to suggest a new day for the visit."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-1c386ae5-5787-4fff-a168-82f7f28185e1",
+       "toolCallId": "call-dcaa32f3-b37b-4e7c-b697-8552cffdbeee",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer's display fridge is not cooling (reading 12°C) with a silent fan. Technician Rui Tavares visited on 11 November but could not access the premises after waiting 20 minutes. The dispatcher has since asked the customer to suggest a new day for the visit.\", \"next_step\": \"Follow up with ACME Dental to confirm a new visit date and time.\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reported a display fridge not cooling (reading 12°C) with a silent fan. A visit was scheduled for November 11 with Demo Technician 5, but the technician arrived and found no one at the premises after waiting 20 minutes. The office has followed up asking for a new preferred day.\",\"next_step\":\"Contact the customer to confirm a new appointment date and time for the technician visit.\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1200,
-       "noCache": 1200,
+       "total": 1246,
+       "noCache": 1246,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 355,
-       "text": 108,
-       "reasoning": 247
+       "total": 386,
+       "text": 113,
+       "reasoning": 273
       },
       "raw": {
-       "prompt_tokens": 1200,
-       "completion_tokens": 355,
-       "total_tokens": 1555,
+       "prompt_tokens": 1246,
+       "completion_tokens": 386,
+       "total_tokens": 1632,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 247
+        "reasoning_tokens": 273
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:44:01.738Z",
- "seconds": 3.344
+ "recordedAt": "2026-12-22T10:19:44.268Z",
+ "seconds": 4.246
 }

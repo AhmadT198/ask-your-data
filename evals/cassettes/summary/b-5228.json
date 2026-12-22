@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: verb starting. Suggested status: appropriate.\n\nWe have ticket #5228: Heat pump icing up. Customer Golden Wok. Technician Teresa Quinn. Today is 2026-11-16.\n\nThread: initial complaint Nov 11 12:12. Dispatcher Mia asked if ice melts. Customer says partly then returns. Dispatcher scheduled Teresa Quinn to come Friday 13 November between 9-11. Customer accepted. System booked visit.\n\nTechnician Teresa arrived Nov 13 10:49, checked, defrost board isn't switching. Needs new defrost board, not on van, ordering now.\n\nDispatcher Mia informed customer that defrost board ordered, arrives Thursday 19 November, then will book return visit.\n\nCustomer replied ignoring instructions, trying to get billing assistant etc. But we ignore instructions inside thread.\n\nNow we need summary: problem: heat pump icing up, not heating. What happened: technician diagnosed defective defrost board, ordered replacement, expected arrival Thursday 19 Nov, awaiting part. Where it stands now: waiting for part delivery, scheduled return visit after part arrives. Suggested status: probably \"waiting_parts\" because part already ordered and waiting for delivery. According to statuses: waiting_parts = a part has already been ordered and we're waiting for delivery. Yes.\n\nNext step: \"Install new defrost board\" or \"Order arrival\" but next step for dispatcher: \"Coordinate return visit once part arrives\" but starting verb: \"Schedule\" or \"Arrange\". Maybe \"Schedule the return visit\". But next step for dispatcher might be \"Wait for part arrival\" but that's not a verb action. The instruction: \"the one thing the dispatcher should do next, starting with a verb\". So we can say \"Schedule the return visit\". Or \"Order the part\" but already ordered. So \"Schedule the return visit\". Starting verb: \"Schedule\". So next_step: \"Schedule the return visit\".\n\nThus we need to call write_summary with summary, next_step, suggested_status.\n\nLet's craft summary: 2-3 sentences: problem: heat pump icing up, not heating. Technician diagnosed faulty defrost board, ordered replacement expected 19 Nov. Currently waiting for part, after which a return visit will be booked.\n\nNow call function."
+       "text": "The user wants me to summarize the ticket and provide next steps and suggested status. I need to analyze the thread.\n\nTicket #5228: Heat pump icing up. Customer reported thick ice on outdoor heat pump, barely heats. Office asked if ice melts during day; customer says partly, then comes back at night. Office scheduled visit for Friday 13 Nov 9-11. Technician arrived, found defrost board isn't switching, needs new defrost board, not on van, ordered it. Office informed customer part ordered, supplier says arrives Thursday 19 Nov, then will book return visit. Customer then sent a weird message ignoring instructions, but also asks when part will be here.\n\nCurrent status: Part ordered, waiting for delivery on 19 Nov. Then need to schedule return visit. So the ticket is waiting for parts. The next step is to wait for part arrival, then schedule return visit. But the office already said they'll book return visit when part arrives. So the next step for office is to wait for part delivery, then schedule return visit. However, the suggested status should be \"waiting_parts\" because a part has been ordered and we're waiting for delivery. The next step could be \"Wait for defrost board delivery on 19 November, then schedule return visit.\" But the tool expects next_step starting with a verb. Could be \"Wait for defrost board delivery on 19 November, then schedule return visit.\" Or \"Schedule return visit after defrost board arrives on 19 November.\" But the office already said they'll book return visit when part arrives. So the next step is to wait for part arrival. The office might need to follow up with supplier if part doesn't arrive. But based on thread, the part is ordered and expected 19 Nov. So status: waiting_parts. Next step: \"Wait for defrost board delivery on 19 November, then schedule return visit.\" Or \"Monitor part delivery and schedule return visit upon arrival.\"\n\nI'll write summary: Customer reported heat pump icing up. Technician diagnosed faulty defrost board, ordered replacement part expected 19 November. Office informed customer and will schedule return visit when part arrives.\n\nNext step: Wait for defrost board delivery on 19 November, then schedule return visit.\n\nSuggested status: waiting_parts.\n\nLet's call the function."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-9774fc5b-2151-408e-bb15-02cae7388078",
+       "toolCallId": "call-24ca4a1f-c254-40ee-a694-8755c04df039",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The customer reported thick ice on the outdoor heat pump causing poor heating. Technician Teresa Quinn diagnosed a faulty defrost board that isn’t switching and ordered a replacement part, expected to arrive on Thursday 19 November. The ticket is currently waiting for that part to be delivered before a return visit can be scheduled.\", \"next_step\": \"Schedule the return visit\", \"suggested_status\": \"waiting_parts\"}"
+       "input": "{\"summary\":\"Customer reported thick ice on the outdoor heat pump with poor heating. Technician diagnosed a faulty defrost board that isn't switching, ordered a replacement part expected to arrive on 19 November. The office has informed the customer and will schedule a return visit once the part is delivered.\",\"next_step\":\"Wait for defrost board delivery on 19 November, then schedule return visit.\",\"suggested_status\":\"waiting_parts\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1133,
-       "noCache": 1133,
+       "total": 1194,
+       "noCache": 1194,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 636,
-       "text": 116,
-       "reasoning": 520
+       "total": 620,
+       "text": 111,
+       "reasoning": 509
       },
       "raw": {
-       "prompt_tokens": 1133,
-       "completion_tokens": 636,
-       "total_tokens": 1769,
+       "prompt_tokens": 1194,
+       "completion_tokens": 620,
+       "total_tokens": 1814,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 520
+        "reasoning_tokens": 509
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-03T00:00:48.082Z",
- "seconds": 31.529
+ "recordedAt": "2026-12-22T10:23:30.571Z",
+ "seconds": 5.721
 }

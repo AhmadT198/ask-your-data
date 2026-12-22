@@ -3,8 +3,8 @@ import "./globals.css";
 import { ToastProvider } from "@/components/Toast";
 
 export const metadata: Metadata = {
-  title: "FieldDesk demo · Ask Your Data",
-  description: "AI summaries and plain-English questions inside a multi-tenant SaaS, each company limited to its own data.",
+  title: "Ask Your Data · demo",
+  description: "Ask your business data questions in plain English and get the answer, a chart and the query behind it.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

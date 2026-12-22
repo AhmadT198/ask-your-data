@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket is about a dishwasher leaking. The customer reported it on Nov 9. Dispatcher asked questions, got details about parking and timing. Technician Omar Haddad was scheduled for Nov 12 (Thursday) between 14:00-16:00. The visit happened on Nov 12: technician arrived, found drain hose split near clamp, serial plate worn, took photos. Customer expressed concern about age of unit (second time this year). Dispatcher said Omar will explain options before extra costs. Dispatcher sent quote for replacing worn seal and hose: $920 including drain hose. Customer said \"let me talk it over at home first\" on Nov 14. Today is Nov 16. So the ticket is waiting for customer's decision on the quote. The status should be \"waiting_customer\" because we are waiting for the customer's reply or decision. The next step: dispatcher should follow up with customer for decision on quote. Let's write summary and next step."
+       "text": "The customer reported a dishwasher leak on Nov 9. The office asked clarifying questions, got parking/access info, and scheduled a visit for Nov 12 (Thursday) between 14:00-16:00. The technician arrived on Nov 12, found a split in the drain hose near the clamp, and noted the serial plate is worn. The customer mentioned this is the second leak this year and is concerned about the unit's age (8 years). The office sent a quote for replacing the worn seal and hose: $920 including the drain hose, and asked if they should proceed. The customer replied on Nov 14 saying they need to talk it over at home first. Today is Nov 16. The ticket is currently waiting for the customer's decision on the quote. The next step is for the office to follow up with the customer for their decision. The status should be \"waiting_customer\" because we're waiting for the customer's reply/decision. The summary should capture the problem, what happened, and current state. Let's write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-e14f041d-7c12-4b88-8f9e-241fbc3c4597",
+       "toolCallId": "call-83ed52fe-0b12-4ec0-bdc1-3bcd852e10cd",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported a dishwasher leak, mostly during drain. Technician Omar Haddad visited on 12 Nov, found a split drain hose near the clamp and a worn serial plate. A quote for replacing the seal and hose ($920) was sent on 13 Nov; the customer said they need to discuss it at home and has not yet replied.\", \"next_step\": \"Follow up with Beth Underwood for a decision on the $920 quote.\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reported a dishwasher leak, mostly during draining. Technician visited on 12 Nov and found a split in the drain hose near the clamp; the unit is about 8 years old and this is the second leak this year. A quote for replacing the worn seal and hose ($920) was sent on 13 Nov, and the customer said they need to discuss it at home before deciding.\",\"next_step\":\"Follow up with the customer for their decision on the quote\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1333,
-       "noCache": 1333,
+       "total": 1383,
+       "noCache": 1383,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 337,
-       "text": 126,
-       "reasoning": 211
+       "total": 375,
+       "text": 129,
+       "reasoning": 246
       },
       "raw": {
-       "prompt_tokens": 1333,
-       "completion_tokens": 337,
-       "total_tokens": 1670,
+       "prompt_tokens": 1383,
+       "completion_tokens": 375,
+       "total_tokens": 1758,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 211
+        "reasoning_tokens": 246
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:47:16.304Z",
- "seconds": 8.173
+ "recordedAt": "2026-12-22T10:20:15.534Z",
+ "seconds": 5.026
 }

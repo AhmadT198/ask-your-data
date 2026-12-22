@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. The ticket #5221: Heat pump noise. Customer Cedar Hill Library. Technician Kirsten Vogel. Today is 2026-11-16.\n\nWe have a thread of messages. The last message on 2026-11-13 14:03: dispatcher Mia Sorensen says: \"No problem, Cedar. I'll cancel this for you, and there's nothing to pay.\" So the ticket was cancelled.\n\nBut we need to produce a summary: 2 or 3 sentences: the problem, what has happened, where it stands now. Next step: the one thing the dispatcher should do next, starting with a verb. Suggested status: fits where the ticket stands right now, before next step is done.\n\nGiven the thread ends with cancellation, the status should be \"cancelled\". However the instructions: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done. A booked visit that hasn't happened yet is scheduled, not completed.\"\n\nSince the ticket was cancelled, the status is \"cancelled\". Next step? If it's cancelled, maybe no next step, but we need to provide a next step starting with a verb. Perhaps \"Close the ticket\" or \"Inform customer of cancellation\". But since it's already cancelled, maybe \"Confirm cancellation with customer\". However the next step should be something the dispatcher should do next. Since the cancellation was already done by dispatcher Mia Sorensen on 2026-11-13, but today is 2026-11-16, maybe we need to ensure it's closed. So next step: \"Notify the customer that the ticket has been cancelled\". Starting verb: \"Notify\". Or \"Confirm\". Let's choose \"Confirm cancellation with the customer\".\n\nBut we need to output a call to write_summary with fields summary, next_step, suggested_status.\n\nThus:\n\nsummary: \"Customer reported a grinding noise from the heat pump and a cold house at Cedar Hill Library. After back‑and‑forth about ice melt and parking, the landlord decided to send his own people, so the dispatcher cancelled the ticket on 13 Nov with no charge.\"\n\nnext_step: \"Confirm cancellation with the customer\"\n\nsuggested_status: \"cancelled\"\n\nLet's produce the function call."
+       "text": "The customer reported a heat pump making grinding noise and house being cold. The office asked about ice melting, parking, and access. The customer provided details about parking and gate code, and mentioned noise is louder at night. Then the customer said they need to cancel because the landlord is sending their own people. The office confirmed cancellation and no charge.\n\nSo the ticket is cancelled. The summary should reflect the problem, what happened, and current status. Next step: since it's cancelled, maybe no next step needed, but the tool requires a next_step starting with a verb. Could be \"No further action needed\" or \"Close ticket\". But the suggested_status should be \"cancelled\". The next_step could be \"Confirm cancellation with customer\" but the office already said they'll cancel. The thread shows office said \"I'll cancel this for you\". So the ticket is cancelled. The next step might be \"Update ticket status to cancelled\" or \"No further action required\". However, the tool expects a next_step that the office should do next. Since the office already said they'll cancel, maybe the next step is \"Process cancellation in system\". But the ticket is already cancelled per the thread. The suggested_status is \"cancelled\". The next_step could be \"No further action needed\". But must start with a verb. \"Close ticket\" or \"Finalize cancellation\". I'll use \"Finalize cancellation in system\". But the office already said they'll cancel. The ticket is likely already cancelled. The summary: Customer reported heat pump grinding noise and cold house. Office gathered details about ice buildup and access. Customer then requested cancellation as landlord is sending own technicians. Office confirmed cancellation with no charge.\n\nNow write summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-896d31f1-1176-49c4-b01e-2a242acbd4eb",
+       "toolCallId": "call-b9a579e7-116d-404b-9cfc-c3c698fd3f29",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported a grinding noise from the heat pump and a cold house at Cedar Hill Library. After back‑and‑forth about ice melt and parking, the landlord decided to send his own people, so the dispatcher cancelled the ticket on 13 Nov with no charge.\", \"next_step\": \"Confirm cancellation with the customer\", \"suggested_status\": \"cancelled\"}"
+       "input": "{\"summary\":\"Customer reported a heat pump making a grinding noise and the house being cold. The office gathered details about ice buildup and access logistics, but the customer then requested cancellation because their landlord is sending their own technicians. The office confirmed the cancellation with no charge.\",\"next_step\":\"Finalize cancellation in system\",\"suggested_status\":\"cancelled\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1044,
-       "noCache": 1044,
+       "total": 1093,
+       "noCache": 1093,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 616,
-       "text": 107,
-       "reasoning": 509
+       "total": 461,
+       "text": 94,
+       "reasoning": 367
       },
       "raw": {
-       "prompt_tokens": 1044,
-       "completion_tokens": 616,
-       "total_tokens": 1660,
+       "prompt_tokens": 1093,
+       "completion_tokens": 461,
+       "total_tokens": 1554,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 509
+        "reasoning_tokens": 367
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:59:25.725Z",
- "seconds": 3.586
+ "recordedAt": "2026-12-22T10:23:15.579Z",
+ "seconds": 3.966
 }

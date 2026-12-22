@@ -9,10 +9,11 @@ import { AnswerCard } from "./AnswerCard";
 type Item = { id: number; question: string; outcome: AskOutcome | null };
 
 /** The Ask side panel: suggested questions, a box to type in, and the answers, newest first. */
-export function AskPanel({ open, onClose, company, suggestions }: { open: boolean; onClose: () => void; company: string; suggestions: string[] }) {
+export function AskPanel({ open, onClose, company, suggestions, customLeft }: { open: boolean; onClose: () => void; company: string; suggestions: string[]; customLeft: number | null }) {
   const [items, setItems] = useState<Item[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [left, setLeft] = useState(customLeft); // null: this deployment has no custom-question allowance to show
   const input = useRef<HTMLTextAreaElement>(null);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -38,6 +39,7 @@ export function AskPanel({ open, onClose, company, suggestions }: { open: boolea
       const outcome: AskOutcome = body && typeof body.kind === "string" ? body
         : { kind: "failed", message: body?.message ?? "Something went wrong on our side. Please try again." };
       setItems((xs) => xs.map((x) => (x.id === id ? { ...x, outcome } : x)));
+      if ("customLeft" in outcome && typeof outcome.customLeft === "number") setLeft(outcome.customLeft);
     } catch {
       setItems((xs) => xs.map((x) => (x.id === id ? { ...x, outcome: { kind: "failed", message: "The connection dropped before the answer arrived. Please try again." } } : x)));
     } finally {
@@ -66,7 +68,7 @@ export function AskPanel({ open, onClose, company, suggestions }: { open: boolea
                 <textarea
                   id="ask-input" ref={input} rows={2} maxLength={500} value={text} onChange={(e) => setText(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(text); } }}
-                  placeholder={`e.g. Which customers opened the most tickets?`}
+                  placeholder={`e.g. How many urgent tickets are still open?`}
                   className="field resize-none pr-12"
                 />
                 <button type="submit" className="btn btn-primary absolute right-2 bottom-2 px-2.5 py-2" disabled={busy || !text.trim()} aria-label="Ask this question">
@@ -74,6 +76,7 @@ export function AskPanel({ open, onClose, company, suggestions }: { open: boolea
                 </button>
               </div>
               <p className="mt-2 text-xs text-faint">Answers use {company} data only. Questions can read, never change anything.</p>
+              {left !== null && <p className="mt-1 text-xs text-muted" aria-live="polite">{left} custom question{left === 1 ? "" : "s"} left</p>}
             </form>
 
             <div className="px-5 pb-3 flex flex-wrap gap-2 shrink-0">
@@ -108,7 +111,7 @@ function Pending({ question }: { question: string }) {
         <div className="h-3.5 w-3/4 rounded bg-surface-2 animate-pulse" />
         <div className="h-3.5 w-1/2 rounded bg-surface-2 animate-pulse" />
       </div>
-      <p className="mt-3 text-xs text-faint">{slow ? "Still working. The free models can take up to half a minute." : "Writing the query and checking it…"}</p>
+      <p className="mt-3 text-xs text-faint">{slow ? "Still working. This can take up to half a minute." : "Writing the query and checking it…"}</p>
     </div>
   );
 }

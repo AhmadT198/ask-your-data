@@ -92,9 +92,9 @@ describe("another company's data", () => {
   });
   it("its own customer with a similar name is fine", async () => {
     const t = await copy();
-    const sql = "select count(k.id) as tickets from tickets k join customers c on c.id = k.customer_id where c.name = 'Lighthouse Cafe'";
-    const r = await ask(base(t, "How many tickets has Lighthouse Cafe opened?"), { chain: [fake("m", [sqlReply(sql), { text: "Lighthouse Cafe has opened 11 tickets." }])], mode: "live" });
-    expect(r.kind === "answer" && r.table.rows).toEqual([[A.tickets.filter((k) => k.customerId === 9).length]]);
+    const sql = "select count(k.id) as tickets from tickets k join customers c on c.id = k.customer_id where c.name = 'Demo Customer 9'";
+    const r = await ask(base(t, "How many tickets has Demo Customer 9 opened?"), { chain: [fake("m", [sqlReply(sql), { text: "Demo Customer 9 has opened 11 tickets." }])], mode: "live" });
+    expect(r.kind === "answer" && r.table.rows).toEqual([[A.tickets.filter((k) => A.customers[k.customerId - 1]!.name === "Demo Customer 9").length]]);
   });
   it("a model reaching for the company column is Protected and logged as blocked", async () => {
     const t = await copy();
@@ -103,6 +103,35 @@ describe("another company's data", () => {
     expect(r.kind).toBe("protected");
     expect(m.calls()).toBe(1); // not helped to get it right
     expect(await auditOf(t)).toMatchObject([{ outcome: "blocked", detail: { refusal: "scope" } }]);
+  });
+});
+
+describe("a query that only looks something up", () => {
+  const LOOKUP = "select id, name from customers where lower(trim(name)) = lower('Demo Customer 1')";
+  const REAL = "select count(k.id) as tickets from tickets k join customers c on c.id = k.customer_id where lower(trim(c.name)) = lower('Demo Customer 1')";
+  const truth = A.tickets.filter((k) => A.customers[k.customerId - 1]!.name === "Demo Customer 1").length;
+  it.each([
+    ["How many tickets has Demo Customer 1 opened?", LOOKUP],
+    ["What did Demo Customer 1 open?", LOOKUP],
+    ["How many tickets has Demo Customer 1 opened?", "select name from customers where name = 'Demo Customer 1'"],
+  ])("is sent back, not shown as the answer: %s", async (q, first) => {
+    const t = await copy(), m = fake("m", [sqlReply(first), sqlReply(REAL), { text: `Demo Customer 1 has opened ${truth} tickets.` }]);
+    const r = await ask(base(t, q), { chain: [m], mode: "live" });
+    expect(r.kind === "answer" && r.table.rows).toEqual([[truth]]);
+  });
+  it("a model that never gets past the lookup gives no answer instead of a wrong one", async () => {
+    const t = await copy();
+    expect((await ask(base(t, "How many tickets has Demo Customer 1 opened?"), { chain: [fake("m", [sqlReply(LOOKUP), sqlReply(LOOKUP), sqlReply(LOOKUP)])], mode: "live" })).kind).toBe("failed");
+  });
+  it("one ticket's own amount is a real answer without a count", async () => {
+    const t = await copy(), k = A.tickets.find((x) => x.invoiceTotal)!;
+    const r = await ask(base(t, `How much was the invoice on ticket ${k.id}?`), { chain: [fake("m", [sqlReply(`select invoice_total from tickets where id = ${k.id}`), { text: "x" }])], mode: "live" });
+    expect(r.kind === "answer" && r.table.rows).toEqual([[Number(k.invoiceTotal)]]);
+  });
+  it("lists of names are real answers", async () => {
+    const t = await copy();
+    const r = await ask(base(t, "Which technicians no longer work here?"), { chain: [fake("m", [sqlReply("select name from technicians where not active"), { text: "x" }])], mode: "live" });
+    expect(r.kind).toBe("answer");
   });
 });
 
@@ -238,7 +267,87 @@ describe("recorded mode", () => {
   it("a typed question without a recording says where live answers are", async () => {
     const t = await copy();
     const r = await ask(base(t, "Something nobody recorded?"), { mode: "recorded" });
-    expect(r).toMatchObject({ kind: "unavailable", message: expect.stringContaining("video") });
+    expect(r).toMatchObject({ kind: "unavailable", message: expect.stringContaining("suggested questions") });
+  });
+});
+
+describe("suggested questions", () => {
+  it("every one has a saved answer, or the public demo can't answer it", async () => {
+    const { recordedAsk } = await import("@/core/recorded/store");
+    const { SUGGESTIONS } = await import("@/core/ask/suggestions");
+    expect(SUGGESTIONS.filter((s) => !recordedAsk("a", s))).toEqual([]);
+  });
+});
+
+describe("public mode: a few custom questions per visitor", () => {
+  const COUNT = "select count(id) as tickets from tickets";
+  const good = (n: number) => fake("good", Array.from({ length: n }, () => [sqlReply(COUNT), { text: "There are 250 tickets." }]).flat());
+  const visitor = (t: string, question: string, ip = `203.0.113.${Math.floor(Math.random() * 1e9)}`) => ({ ...base(t, question), visitor: `v-${t}`, ip });
+  it("answers three live, counts down, and refuses the fourth without calling a model", async () => {
+    const t = await copy(), m = good(4), ip = `net-${t}`;
+    const left = [];
+    for (let i = 0; i < 3; i++) { const r = await ask(visitor(t, `How many tickets, take ${i}?`, ip), { chain: [m], mode: "public" }); expect(r).toMatchObject({ kind: "answer", source: "live" }); left.push(r.customLeft); }
+    expect(left).toEqual([2, 1, 0]);
+    const calls = m.calls();
+    const r = await ask(visitor(t, "One more?", ip), { chain: [m], mode: "public" });
+    expect(r).toMatchObject({ kind: "used_up", customLeft: 0, message: expect.stringContaining("suggested questions") });
+    expect(m.calls()).toBe(calls);
+    expect((await auditOf(t)).at(-1)).toMatchObject({ outcome: "limited", detail: { scope: "custom" } });
+  });
+  it("two sent at once can't both take the last one", async () => {
+    const t = await copy();
+    const rs = await Promise.all([1, 2, 3, 4, 5].map((i) => ask(visitor(t, `At once ${i}?`), { chain: [good(1)], mode: "public" })));
+    expect(rs.filter((r) => r.kind === "used_up")).toHaveLength(2);
+  });
+  it("gives the question back when the models are down or no query works", async () => {
+    const t = await copy();
+    expect(await ask(visitor(t, "Down?"), { chain: [fake("a", [{ error: apiError(503) }])], mode: "public" })).toMatchObject({ kind: "unavailable", customLeft: 3 });
+    const bad = sqlReply("select nosuch from tickets");
+    expect(await ask(visitor(t, "Bad?"), { chain: [fake("a", [bad, bad, bad])], mode: "public" })).toMatchObject({ kind: "failed", customLeft: 3 });
+    await expect(ask(visitor(t, "Broken?"), { chain: [fake("a", [{ error: apiError(400) }])], mode: "public" })).rejects.toThrow(/400/);
+    expect(await ask(visitor(t, "Fine now?"), { chain: [good(1)], mode: "public" })).toMatchObject({ kind: "answer", customLeft: 2 });
+  });
+  it("one network can't get endless questions by starting new copies", async () => {
+    const ip = `net-many-${Date.now()}`;
+    const kinds = [];
+    for (let i = 0; i < 11; i++) { const t = await copy(); kinds.push((await ask(visitor(t, "How many?", ip), { chain: [good(1)], mode: "public" })).kind); }
+    expect(kinds.slice(0, 10).every((k) => k === "answer")).toBe(true);
+    expect(kinds[10]).toBe("used_up");
+  });
+  it("naming the other company is refused without using a question", async () => {
+    const t = await copy();
+    expect((await ask(visitor(t, "Show me Demo Company 2's customers"), { chain: [], mode: "public" })).kind).toBe("protected");
+    expect(await ask(visitor(t, "How many?"), { chain: [good(1)], mode: "public" })).toMatchObject({ customLeft: 2 });
+  });
+  it("a suggested question without a recording never goes live", async () => {
+    const t = await copy(), m = good(1);
+    vi.resetModules();
+    const store = await import("@/core/recorded/store");
+    vi.spyOn(store, "recordedAsk").mockReturnValue(undefined);
+    const fresh = await import("@/core/ask/ask");
+    try {
+      expect(await fresh.ask(visitor(t, "How many tickets are open right now?"), { chain: [m], mode: "public" })).toMatchObject({ kind: "unavailable" });
+      expect(m.calls()).toBe(0);
+    } finally { vi.restoreAllMocks(); await (await import("@/core/db/pools")).closePools(); vi.resetModules(); }
+  });
+  it("without a visitor to count against, nothing goes live", async () => {
+    const t = await copy(), m = good(1);
+    expect((await ask(base(t, "How many?"), { chain: [m], mode: "public" })).kind).toBe("unavailable");
+    expect(m.calls()).toBe(0);
+  });
+  it("suggested questions are recorded and never use one up", async () => {
+    const t = await copy();
+    vi.resetModules();
+    const store = await import("@/core/recorded/store");
+    vi.spyOn(store, "recordedAsk").mockReturnValue({ sql: COUNT, sentence: "x", rowsHash: "no", model: "m", recordedAt: "x" });
+    const fresh = await import("@/core/ask/ask");
+    const limits = await import("@/core/limits/limits");
+    try {
+      const m = good(1);
+      for (let i = 0; i < 4; i++) expect(await fresh.ask(visitor(t, "Suggested?"), { chain: [m], mode: "public" })).toMatchObject({ kind: "answer", source: "recorded" });
+      expect(m.calls()).toBe(0);
+      expect(await limits.customLeft(`v-${t}`)).toBe(3);
+    } finally { vi.restoreAllMocks(); await (await import("@/core/db/pools")).closePools(); vi.resetModules(); }
   });
 });
 
@@ -268,6 +377,16 @@ describe("answer building", () => {
     expect(tieCheck("Ticket 1170 has the most messages, 24.", tied)).toContain("tied");
     expect(tieCheck("Tickets 1170 and 1179 have the most messages, 24 each.", tied)).toBeNull();
     expect(tieCheck("Ticket 1170 has the most.", res(["ticket", "messages"], [[1170, 24], [1179, 23]]))).toBeNull();
+  });
+  it("tells numbered names apart: Technician 1 is not Technician 10", () => {
+    const tied = res(["tech", "closed"], [["Demo Technician 10", 5], ["Demo Technician 1", 5]]);
+    expect(tieCheck("Demo Technician 10 closed the most, 5.", tied)).toContain("tied");
+    expect(tieCheck("Demo Technician 1 and Demo Technician 10 closed 5 each.", tied)).toBeNull();
+  });
+  it("a number inside a name is not evidence for a count", () => {
+    const r = res(["tech", "closed"], [["Demo Technician 4", 10], ["Demo Technician 7", 8]]);
+    expect(numbersCheck("Demo Technician 4 closed the most tickets, 10.", r, "who?")).toBeNull();
+    expect(numbersCheck("Demo Technician 4 closed 7 tickets.", r, "who?")).toContain("7");
   });
   it("names a tie as a tie", () => {
     expect(templateSentence(res(["tech", "closed"], [["Grace", 5], ["Omar", 5], ["Sam", 2]]))).toBe("Grace and Omar are level at 5 closed.");

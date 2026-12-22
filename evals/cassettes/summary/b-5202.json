@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket is about a smart thermostat offline at Beacon Church. The thread shows:\n- Customer reported blank screen on Nov 8\n- Dispatcher asked about batteries, customer said it's wired\n- Dispatcher asked about parking/availability, customer provided details\n- Visit booked for Kirsten Vogel on Thursday Nov 12 (16:00-18:00)\n- Technician arrived Nov 12, found common wire broken at furnace end, refrigerant pressure OK\n- Customer mentioned guests this weekend, asked to be kept posted\n- Dispatcher said Kirsten will explain options before extra costs\n- Technician Nov 13: needs new thermostat, not on van, ordering now\n- Dispatcher Nov 13: thermostat ordered, supplier says arrives Monday Nov 16, then will book return visit\n- Customer Nov 14: asked if sooner possible\n- Dispatcher Nov 14: supplier says earliest is Nov 16\n\nToday is Nov 16. The part was ordered and expected to arrive today (Nov 16). The dispatcher said they'll book the return visit once it arrives. So currently waiting for the part to arrive (today) and then schedule the return visit.\n\nThe status should be \"waiting_parts\" because a part has been ordered and we're waiting for delivery (arriving today). The next step would be to book the return visit once the part arrives.\n\nLet me write the summary."
+       "text": "The ticket is about a smart thermostat that's offline. The customer reported a blank screen on Nov 8. The office asked about batteries, customer said it's wired. They scheduled a visit for Nov 12 (Thursday) between 16:00-18:00. Technician arrived on Nov 12, found common wire broken at furnace end, refrigerant pressure in range. Customer mentioned guests weekend, office said technician will explain options before extra cost. On Nov 13, technician said needs new thermostat, not on van, ordering it now. Office informed customer thermostat ordered, supplier says arrives Monday Nov 16, then they'll book return visit. Customer asked if sooner, office said that's earliest.\n\nToday is Nov 16. The part is expected to arrive today (Monday Nov 16). The office said they'll book the return visit once it arrives. So currently, they're waiting for the part to arrive (it's due today). The status should be \"waiting_parts\" because a part has been ordered and they're waiting for delivery. The next step would be to book the return visit once the part arrives. The summary should capture the problem, what happened, and current status.\n\nLet me write the summary: The customer's smart thermostat is offline due to a broken common wire at the furnace. A technician visited on Nov 12, diagnosed the issue, and determined a new thermostat is needed. The thermostat has been ordered and is expected to arrive today (Nov 16), after which a return visit will be scheduled.\n\nNext step: Book the return visit once the thermostat arrives.\n\nSuggested status: waiting_parts (since part ordered, waiting for delivery). Even though it's due today, it hasn't arrived yet per the thread. The thread ends Nov 14. Today is Nov 16, but we don't have confirmation of arrival. So waiting_parts is appropriate."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-1b2ecf2d-2002-4da5-8111-0ad698836ed1",
+       "toolCallId": "call-41ab3c87-741e-48bd-ae3c-c96ea8e396bd",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The smart thermostat at Beacon Church has a broken common wire at the furnace end and needs a replacement thermostat. Technician Kirsten Vogel diagnosed the issue on 12 Nov and ordered the part, which the supplier says will arrive today (16 Nov). The dispatcher has informed the customer and will book the return visit once the part arrives.\", \"next_step\": \"Book the return visit for Kirsten Vogel to install the new thermostat once the part is confirmed delivered.\", \"suggested_status\": \"waiting_parts\"}"
+       "input": "{\"summary\":\"The customer's smart thermostat is offline due to a broken common wire at the furnace. A technician visited on 12 November, diagnosed the issue, and determined a new thermostat is needed. The thermostat has been ordered and is expected to arrive today (16 November), after which a return visit will be scheduled.\",\"next_step\":\"Book the return visit once the thermostat arrives.\",\"suggested_status\":\"waiting_parts\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1394,
-       "noCache": 1394,
+       "total": 1481,
+       "noCache": 1481,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 427,
-       "text": 125,
-       "reasoning": 302
+       "total": 539,
+       "text": 115,
+       "reasoning": 424
       },
       "raw": {
-       "prompt_tokens": 1394,
-       "completion_tokens": 427,
-       "total_tokens": 1821,
+       "prompt_tokens": 1481,
+       "completion_tokens": 539,
+       "total_tokens": 2020,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 302
+        "reasoning_tokens": 424
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:57:06.955Z",
- "seconds": 4.49
+ "recordedAt": "2026-12-22T10:22:45.844Z",
+ "seconds": 5.131
 }

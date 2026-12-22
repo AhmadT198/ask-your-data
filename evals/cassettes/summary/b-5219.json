@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status from enum.\n\nWe have ticket #5219: heat pump icing up. Customer Weston Books. Technician Kirsten Vogel. Today is 2026-11-16.\n\nThread: initial complaint about grinding noise and cold house. Dispatcher asked about ice melt; customer says no, builds up. Dispatcher asked about parking and someone all morning; customer says loading bay, ask at front desk. Customer says call mobile. Dispatcher noted. Then dispatcher scheduled Kirsten Vogel on Tuesday 17 November between 16:00 and 18:00. Customer said fine, please ring before you come. System booked visit.\n\nNow today is 2026-11-16, which is Sunday? Actually 2026-11-16 is a Monday? Let's check: 2026-11-10 is Monday? Actually 2026-11-10 is Tuesday? Not important. The visit is scheduled for Tuesday 17 November (tomorrow if today is 16). So status likely \"scheduled\". The ticket stands now with visit booked.\n\nThus we need to write summary: problem: heat pump icing up, grinding noise, house cold. What happened: dispatcher gathered info, scheduled technician Kirsten Vogel for Tuesday 17 Nov 16:00-18:00, customer confirmed. Where it stands: visit booked, waiting for technician visit.\n\nNext step: \"Contact customer before visit\" or \"Arrive for scheduled service\". Starting with verb: \"Contact\" or \"Confirm\". Probably \"Contact the customer prior to the visit\". But next step might be \"Ring the customer before arriving\". Starting verb: \"Ring\". Or \"Arrive\". The instruction: \"the one thing the dispatcher should do next, starting with a verb\". Since visit is booked for Tuesday, and today is 16 (Sunday?), Actually today is 2026-11-16, which is a Saturday? Let's quickly compute: 2026-11-01 is Sunday? Not sure. But regardless, the next step likely is to remind customer to ring before coming, but that was already done. Actually the customer said \"Please ring before you come.\" So dispatcher should ring before arriving. So next step: \"Ring the customer before the visit\". Starting verb \"Ring\".\n\nSuggested status: currently \"scheduled\" because visit booked but not yet done. So suggested_status: \"scheduled\".\n\nNow we need to call write_summary function with those fields.\n\nLet's craft summary: 2-3 sentences. Something like: \"The heat pump at Weston Books is icing up and making a grinding noise, leaving the house cold. Dispatcher Mia Sorensen gathered details and scheduled technician Kirsten Vogel for a visit on Tuesday 17 November between 16:00 and 18:00, which the customer confirmed. The ticket currently stands with a booked visit awaiting the technician's arrival.\"\n\nNow next_step: \"Ring the customer before the visit\". suggested_status: \"scheduled\".\n\nWe'll call function."
+       "text": "The customer reported a heat pump issue with grinding noise and cold house. The office asked about ice melting, customer said it just builds up. Office asked about parking and availability, customer confirmed loading bay and to ask at front desk, also requested mobile call. Office noted this and scheduled a visit for Tuesday 17 November (which is tomorrow from today's date 2026-11-16) between 16:00-18:00. Customer confirmed and asked to ring before coming. System shows visit booked.\n\nSo the ticket has a scheduled visit for tomorrow. The status should be \"scheduled\" because a visit is booked but hasn't happened yet. The next step would be for the technician to attend the visit. The summary should capture the problem, what happened (diagnosis questions, scheduling), and current status (visit booked for tomorrow). Let me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-22a22868-c50a-4277-8855-d0f790fe9551",
+       "toolCallId": "call-9f9a3063-e6d9-4812-bc79-50eeea04f0b1",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The heat pump at Weston Books is icing up and making a grinding noise, leaving the house cold. Dispatcher Mia Sorensen gathered details and scheduled technician Kirsten Vogel for a visit on Tuesday 17 November between 16:00 and 18:00, which the customer confirmed. The ticket currently stands with a booked visit awaiting the technician's arrival.\", \"next_step\": \"Ring the customer before the visit\", \"suggested_status\": \"scheduled\"}"
+       "input": "{\"summary\":\"Customer reports heat pump making grinding noise and icing up continuously, leaving house cold. Office diagnosed likely defrost issue, confirmed parking/access details, and scheduled a visit for Tuesday 17 November 16:00-18:00 with Demo Technician 107. Customer requested a call on mobile before arrival.\",\"next_step\":\"Attend scheduled service visit tomorrow 17 November 16:00-18:00\",\"suggested_status\":\"scheduled\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1079,
-       "noCache": 1079,
+       "total": 1130,
+       "noCache": 1130,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 822,
-       "text": 129,
-       "reasoning": 693
+       "total": 333,
+       "text": 130,
+       "reasoning": 203
       },
       "raw": {
-       "prompt_tokens": 1079,
-       "completion_tokens": 822,
-       "total_tokens": 1901,
+       "prompt_tokens": 1130,
+       "completion_tokens": 333,
+       "total_tokens": 1463,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 693
+        "reasoning_tokens": 203
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:59:13.548Z",
- "seconds": 5.756
+ "recordedAt": "2026-12-22T10:23:18.446Z",
+ "seconds": 8.535
 }

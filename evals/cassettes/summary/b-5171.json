@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status from enum.\n\nWe have ticket #5171: No heat. The thread shows initial problem heating cuts out, then later no heat returned after fix. Currently after 2026-11-14 customer says problem returned. Dispatcher notified Mateo. Likely status waiting_parts? Actually they need to diagnose again. Part may need ordering? The previous pressure switch was replaced and worked few days, now no heat. Need to determine cause. Possibly new part needed or further diagnosis. Status maybe \"in_progress\" or \"waiting_parts\"? Since technician not yet assigned? Actually dispatcher says letting Mateo know. So likely status \"in_progress\" or \"waiting_customer\"? The customer hasn't replied after dispatcher notified. Probably status \"in_progress\" as technician will investigate. Next step: \"schedule a diagnostic visit\" or \"dispatch technician to inspect\". Starting verb: \"Schedule\" or \"Arrange\". Let's pick \"Schedule\". Suggested status maybe \"in_progress\". Provide summary.\n\nWe need to call write_summary function with those fields.\n\nLet's craft summary: \"The furnace at Hillcrest School initially had intermittent heating due to a coated flame sensor and weak pressure switch; a new pressure switch was installed on 9 Nov and the system worked for several days, but the same no‑heat problem has returned. Dispatcher Mia Sorensen has informed technician Mateo Cruz, who is now investigating the recurring fault.\"\n\nNext step: \"Schedule a diagnostic visit\". Suggested status: \"in_progress\"."
+       "text": "The ticket thread shows a heating issue that was initially diagnosed and a pressure switch was replaced on November 9th. The customer confirmed it was working on November 9th, but on November 14th (5 days later) the same problem returned - the furnace won't light. The office staff has acknowledged the issue and is informing the technician.\n\nCurrent status: The work was completed on November 9th, but the problem has recurred. The office is now informing the technician. This is a new issue/recurrence that needs to be addressed. The ticket should be considered \"in_progress\" because it's the company's move to respond to the recurrence. The technician needs to be dispatched again.\n\nNext step: The office should schedule a return visit for the technician to diagnose the recurring issue.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-0f9ce7c6-f932-45f6-864f-f8ae201c4107",
+       "toolCallId": "call-3d26883a-ff51-4061-9db9-9b142182d166",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The furnace at Hillcrest School initially had intermittent heating due to a coated flame sensor and weak pressure switch; a new pressure switch was installed on 9 Nov and the system worked for several days, but the same no‑heat problem has returned. Dispatcher Mia Sorensen has informed technician Mateo Cruz, who is now investigating the recurring fault.\", \"next_step\": \"Schedule a diagnostic visit\", \"suggested_status\": \"in_progress\"}"
+       "input": "{\"summary\":\"The furnace initially had a flame sensor coating and weak pressure switch. A new pressure switch was installed on 9 November and tested successfully, but the same no-heat problem returned on 14 November. The office has notified the technician of the recurrence.\",\"next_step\":\"Schedule a return visit for Demo Technician 108 to diagnose the recurring fault.\",\"suggested_status\":\"in_progress\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1628,
-       "noCache": 1628,
+       "total": 1737,
+       "noCache": 1737,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 469,
-       "text": 120,
-       "reasoning": 349
+       "total": 286,
+       "text": 100,
+       "reasoning": 186
       },
       "raw": {
-       "prompt_tokens": 1628,
-       "completion_tokens": 469,
-       "total_tokens": 2097,
+       "prompt_tokens": 1737,
+       "completion_tokens": 286,
+       "total_tokens": 2023,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 349
+        "reasoning_tokens": 186
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:52:26.541Z",
- "seconds": 9.407
+ "recordedAt": "2026-12-22T10:21:29.247Z",
+ "seconds": 3.999
 }

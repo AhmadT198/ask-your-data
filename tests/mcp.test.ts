@@ -178,13 +178,13 @@ describe("the Claude Desktop snippet", async () => {
   const { desktopConfig } = await import("@/core/mcp/snippet");
   it("is valid JSON that starts mcp-remote with the token in an environment variable", () => {
     const c = JSON.parse(desktopConfig("https://demo.example.com/api/mcp", "fdk_x"));
-    expect(c.mcpServers.fielddesk).toEqual({
+    expect(c.mcpServers["ask-your-data"]).toEqual({
       command: "npx", args: ["-y", "mcp-remote@0.17.2", "https://demo.example.com/api/mcp", "--header", "Authorization:${AUTH_HEADER}"],
       env: { AUTH_HEADER: "Bearer fdk_x" },
     });
   });
   it("allows plain http only for a local address", () => {
-    expect(JSON.parse(desktopConfig("http://localhost:3000/api/mcp", "t")).mcpServers.fielddesk.args).toContain("--allow-http");
-    expect(JSON.parse(desktopConfig("https://x/api/mcp", "t")).mcpServers.fielddesk.args).not.toContain("--allow-http");
+    expect(JSON.parse(desktopConfig("http://localhost:3000/api/mcp", "t")).mcpServers["ask-your-data"].args).toContain("--allow-http");
+    expect(JSON.parse(desktopConfig("https://x/api/mcp", "t")).mcpServers["ask-your-data"].args).not.toContain("--allow-http");
   });
 });

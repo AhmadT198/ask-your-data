@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Given ticket #1249: Water under dishwasher. Customer ACME Dental. Technician not assigned. Today is 2026-11-16. Thread shows customer reported leak on 2026-11-14 12:29. No further info. We need to produce summary, next step, suggested status.\n\nWe need to use write_summary function. Provide summary: problem: water leaking under dishwasher, customer reports quite a lot of water, towels everywhere. What happened: technician not assigned, no visit scheduled. Status currently likely \"new\" because nobody at company has replied yet. Next step: assign technician and schedule inspection. So next step verb: \"Assign\". Suggested status: \"new\" or maybe \"waiting_customer\"? Since no reply from company yet, it's new. The status says where ticket stands now: new.\n\nThus call write_summary with summary 2-3 sentences, next_step \"Assign a technician to inspect the dishwasher leak\", suggested_status \"new\"."
+       "text": "The customer reported a dishwasher leak with significant water on 2026-11-14. Today is 2026-11-16. No technician assigned, no response from company yet. The ticket is new - nobody at the company has replied to the customer yet. The next step should be to contact the customer to schedule a visit or gather more info. Suggested status: new. Next step: contact customer to schedule service visit. Let me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-78cb783f-742d-4ebf-a518-bd623eda822d",
+       "toolCallId": "call-44a772bc-7178-46c9-b79b-fedd6b113a50",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Ticket #1249 reports water leaking under the dishwasher at ACME Dental. The customer described a significant leak with towels everywhere as of 2026-11-14. No technician has been assigned and the company has not yet responded to the customer.\", \"next_step\": \"Assign a technician to inspect the dishwasher leak\", \"suggested_status\": \"new\"}"
+       "input": "{\"summary\":\"Customer reported a significant dishwasher leak with water pooling on the floor on 2026-11-14. No technician has been assigned and the company has not yet responded to the customer.\",\"next_step\":\"Contact customer to schedule a service visit\",\"suggested_status\":\"new\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 747,
-       "noCache": 747,
+       "total": 759,
+       "noCache": 759,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 344,
-       "text": 114,
-       "reasoning": 230
+       "total": 210,
+       "text": 87,
+       "reasoning": 123
       },
       "raw": {
-       "prompt_tokens": 747,
-       "completion_tokens": 344,
-       "total_tokens": 1091,
+       "prompt_tokens": 759,
+       "completion_tokens": 210,
+       "total_tokens": 969,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 230
+        "reasoning_tokens": 123
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:51:41.972Z",
- "seconds": 2.824
+ "recordedAt": "2026-12-22T10:21:17.072Z",
+ "seconds": 3.007
 }

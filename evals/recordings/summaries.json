@@ -1,1306 +1,1306 @@
 {
  "a:1170": {
-  "summary": "The gas water heater's thermocouple was replaced on 6 November, restoring hot water, but the same failure (no hot water) recurred on 12 November. The dispatcher has alerted technician Grace Lindqvist to investigate the repeat issue.",
-  "nextStep": "Have Grace Lindqvist diagnose why the new thermocouple failed or what other fault is causing the pilot to go out.",
+  "summary": "The customer's gas water heater had a worn thermocouple causing the pilot to go out. A new thermocouple was ordered, installed on 6 November, and hot water was restored. However, on 12 November the customer reported the same problem has returned and they have no hot water again. The office has notified the technician.",
+  "nextStep": "Have Demo Technician 4 revisit to diagnose why the new thermocouple failed and repair the unit",
   "suggestedStatus": null,
-  "threadHash": "87e04e54a2d32d0a",
+  "threadHash": "c9429c06bea5c3f7",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:40:56.602Z"
+  "recordedAt": "2026-12-22T10:19:08.234Z"
  },
  "a:1173": {
-  "summary": "The oven had a faulty temperature sensor causing it to not reach the set temperature. Technician Omar Haddad diagnosed the issue, ordered a replacement sensor, and installed it on 13 November; testing showed the oven now holds temperature within 3 degrees. The dispatcher has asked the customer to confirm the fix, but no reply has been received yet.",
-  "nextStep": "Follow up with Helen Fischer to confirm the oven is working properly.",
+  "summary": "The oven had a faulty temperature sensor causing heating issues. Technician diagnosed and replaced the sensor on 13 November, testing confirmed it holds temperature within 3 degrees. Office is now awaiting customer confirmation that the repair is satisfactory.",
+  "nextStep": "Follow up with customer for confirmation that the oven is working properly",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "3327176fb9baace0",
+  "threadHash": "6d91043bd3df513a",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:41:08.888Z"
+  "recordedAt": "2026-12-22T10:19:08.563Z"
+ },
+ "a:1175": {
+  "summary": "The customer's display fridge was not cooling; the evaporator fan motor had seized. Technician Demo Technician 6 visited on 31 October, repaired the fan, restored cooling to 4 °C, and the customer confirmed the fix. An invoice was subsequently sent.",
+  "nextStep": "Archive the ticket",
+  "suggestedStatus": null,
+  "threadHash": "d03225ef17fd1d17",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-22T10:19:16.027Z"
  },
  "a:1176": {
-  "summary": "Hotel Meridian reported slow drains in the prep area and bathroom. Technician Omar Haddad found a cracked trap and ordered a new inlet valve, which was installed on 13 November. The line was tested and water runs freely. The dispatcher has asked the customer to confirm everything is working, but no reply has been received yet.",
-  "nextStep": "Contact Hotel Meridian to confirm the repair is working properly.",
+  "summary": "The prep-area drain was slow and smelly; the bathroom drain was also slow. Technician found a cracked, partly collapsed trap and a missing inlet valve. The valve was ordered, received 11 Nov, and fitted on 13 Nov. The technician reports the line is clear and water runs freely; the office has asked the customer to confirm everything is working.",
+  "nextStep": "Wait for the customer to confirm the repair is successful",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "38fb680311aac1b8",
+  "threadHash": "9ea061830b56f908",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:41:32.311Z"
+  "recordedAt": "2026-12-22T10:19:06.837Z"
  },
  "a:1177": {
-  "summary": "Customer reported dishwasher leaking during wash cycle. Technician Omar Haddad visited on 31 Oct, found a split in the drain hose near the clamp, repaired it, and verified the fix with a full test cycle. Customer confirmed the dishwasher is working properly on 1 Nov, and an invoice was sent.",
-  "nextStep": "Close the ticket as completed",
+  "summary": "Customer reported a dishwasher leak during the wash cycle. Technician diagnosed a split drain hose near the clamp, repaired it, and verified the fix with a full test cycle. Customer confirmed the dishwasher is working properly, and an invoice has been sent.",
+  "nextStep": "Confirm payment received and close ticket",
   "suggestedStatus": null,
-  "threadHash": "3443ecafdb984ef5",
+  "threadHash": "723a84984340c691",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:41:42.886Z"
+  "recordedAt": "2026-12-22T10:19:11.444Z"
  },
  "a:1178": {
-  "summary": "The washing machine stopped mid-cycle due to a worn drive belt. Technician Grace Lindqvist diagnosed the issue on 6 November, ordered the replacement belt, and installed it on 13 November, testing it successfully with full spin and no noise. The dispatcher has asked the customer to confirm the repair is working on their end.",
-  "nextStep": "Follow up with Wendy Zhao to confirm the repair is satisfactory.",
+  "summary": "Technician diagnosed a worn drive belt on 6 November, ordered the part, and fitted a new belt on 13 November with successful test runs. The office has asked the customer to confirm the machine is working properly.",
+  "nextStep": "Follow up with the customer for confirmation that the washing machine is working correctly",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "b3bccfb50fc947c9",
+  "threadHash": "7555d4eda191c2a4",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:41:48.988Z"
+  "recordedAt": "2026-12-22T10:19:15.469Z"
  },
  "a:1179": {
-  "summary": "The hot water heater at Sunrise Nursery School was repaired on 11 November with a new heating element, but the customer reported on 13 November that the hot water is out again. The dispatcher acknowledged the issue on 14 November and is informing the technician.",
-  "nextStep": "Schedule a return visit with Grace Lindqvist to diagnose and fix the recurring issue.",
+  "summary": "The customer's gas water heater had a burnt lower heating element, which was replaced on 11 November. Hot water was restored, but the customer reported on 13 November that the problem has returned with no hot water again. The office acknowledged the issue on 14 November and notified the technician.",
+  "nextStep": "Schedule a follow-up visit for the technician to diagnose the recurring issue",
   "suggestedStatus": null,
-  "threadHash": "fefb7cf1c0f980c5",
+  "threadHash": "c7b2a395b69556ad",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:41:55.297Z"
+  "recordedAt": "2026-12-22T10:19:11.661Z"
  },
  "a:1180": {
-  "summary": "The washer had a worn drive belt causing loud noise and mid-cycle stops. Technician diagnosed the issue, ordered the replacement belt, and installed it on 14 November. Customer confirmed the repair works and invoice has been sent.",
-  "nextStep": "Close the ticket",
+  "summary": "The washer had a worn drive belt causing loud noise and mid-cycle stops. The technician diagnosed it on the first visit, ordered the belt, and returned to install it on 14 November. The repair was tested successfully and the customer confirmed the machine is working properly. An invoice has been sent.",
+  "nextStep": "Close the ticket as completed",
   "suggestedStatus": null,
-  "threadHash": "00233582af049054",
+  "threadHash": "e9452d327c873cde",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:42:05.522Z"
+  "recordedAt": "2026-12-22T10:19:16.341Z"
  },
  "a:1181": {
-  "summary": "The dishwasher at Acme Dental was leaking during drain cycles. Technician Omar Haddad diagnosed a cracked door seal on 4 Nov, ordered the part, and returned on 13 Nov to install it. The repair was tested and the leak stopped. The dispatcher followed up on 14 Nov asking the customer to confirm everything is working, but the customer has not yet replied.",
-  "nextStep": "Follow up with Acme Dental to confirm the repair is holding and close the ticket.",
+  "summary": "Customer reported dishwasher leaking during drain cycle. Technician diagnosed a cracked door seal on 4 Nov, ordered the replacement part, and fitted it on 13 Nov. The repair was tested twice with no leaks. The office has asked the customer to confirm everything is working.",
+  "nextStep": "Follow up with the customer to confirm the repair is holding",
   "suggestedStatus": null,
-  "threadHash": "ad622d30f6185df8",
+  "threadHash": "11e2cbf6c8de26cd",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:42:13.426Z"
+  "recordedAt": "2026-12-22T10:19:18.496Z"
  },
  "a:1182": {
-  "summary": "The oven's bake element was found broken during the first visit on 4 November. The replacement part arrived on 11 November and was installed on 13 November. Testing confirmed the oven now holds temperature within 3 degrees, and the customer confirmed it's working well on 15 November. Invoice has been sent.",
-  "nextStep": "Close the ticket as completed",
+  "summary": "The oven had a broken bake element causing it to heat slowly and never reach the set temperature. Demo Technician 8 diagnosed the issue on 4 November, ordered the replacement part, and returned on 13 November to install it. The repair was tested successfully and the customer confirmed the oven is working properly on 15 November. An invoice has been sent.",
+  "nextStep": "Follow up on invoice payment",
   "suggestedStatus": null,
-  "threadHash": "a8129d0bf9afadac",
+  "threadHash": "4b0586439da3d00c",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:42:22.106Z"
+  "recordedAt": "2026-12-22T10:19:27.142Z"
  },
  "a:1183": {
-  "summary": "Customer reported oven temperature was 40 degrees off with bottom element not heating. Technician Omar Haddad visited on 2026-11-02, found a broken bake element, replaced it, and verified the oven holds temperature within 3 degrees. Customer confirmed the fix works on 2026-11-03 and invoice was sent.",
-  "nextStep": "Close the ticket as completed",
-  "suggestedStatus": null,
-  "threadHash": "94fc2514789a248c",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:42:27.158Z"
- },
- "a:1184": {
-  "summary": "The washing machine stopped mid-cycle with error E21 due to a worn drive belt. Technician Jess Nakamura diagnosed the issue on 4 November, ordered the replacement belt (received 9 November), and fitted it on 12 November. The customer confirmed the machine works fine on 13 November and an invoice has been sent.",
-  "nextStep": "Close the ticket as completed",
-  "suggestedStatus": "completed",
-  "threadHash": "e2bfd34d669da58a",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:42:36.272Z"
- },
- "a:1185": {
-  "summary": "Customer reported kitchen sink blockage with slow bathroom drain. Technician Elena Petrova visited on 5 November, found and cleared a grease blockage 4 metres in the line. Water flows freely and customer confirmed the fix works.",
-  "nextStep": "Mark ticket as completed",
-  "suggestedStatus": null,
-  "threadHash": "076f800ecd5c47f1",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:42:42.332Z"
- },
- "a:1186": {
-  "summary": "Elm Grove Vets reported a kitchen sink backup and slow bathroom drain caused by a grease blockage. Technician Omar Haddad cleared the line on November 5, the customer confirmed everything was working on November 7, and the invoice was sent.",
-  "nextStep": "Archive ticket #1186 as fully completed and invoiced",
-  "suggestedStatus": null,
-  "threadHash": "45d601e9139f5ff8",
-  "model": "google:gemini-3.5-flash-lite",
-  "recordedAt": "2026-12-02T23:42:54.101Z"
- },
- "a:1187": {
-  "summary": "The prep area drain has a cracked trap and needs a new inlet valve. Technician Omar Haddad visited on 6 November, identified the issues, and ordered the valve, which arrived in stock on 13 November. The customer is now asking for an update.",
-  "nextStep": "Schedule the return visit to install the inlet valve and complete the repair.",
-  "suggestedStatus": null,
-  "threadHash": "8b2dee811c2fb0f5",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:43:02.863Z"
- },
- "a:1188": {
-  "summary": "Technician Jess Nakamura diagnosed a grease blockage 4 metres in on 5 November, determined a new drain trap was needed, and ordered the part. The trap arrived 12 November, and Jess returned on 14 November to install it, clearing the line. The customer confirmed the fix works and an invoice was sent on 15 November.",
-  "nextStep": "Close the ticket as completed",
-  "suggestedStatus": null,
-  "threadHash": "5162d860911226f0",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:43:10.846Z"
- },
- "a:1189": {
-  "summary": "The oven at Sunrise Nursery School had a faulty temperature sensor causing it to heat slowly and not reach set temperatures. Technician Hannah Cole diagnosed the issue on 7 November, ordered a replacement sensor, and installed it on 14 November. Testing shows the oven now holds temperature within 3 degrees of the set point.",
-  "nextStep": "Follow up with the customer to confirm the oven is working properly on their end.",
-  "suggestedStatus": "waiting_customer",
-  "threadHash": "0363ecb93c3010c0",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:43:24.928Z"
- },
- "a:1190": {
-  "summary": "The electric water heater's lower heating element was burnt out. Technician Elena Petrova diagnosed the issue on 5 November, ordered the replacement part, and installed it on 12 November. Hot water is now restored at 55°C, and the dispatcher is awaiting the customer's confirmation that the repair is fully working.",
-  "nextStep": "Follow up with Daniel Krause to confirm the hot water is working properly.",
-  "suggestedStatus": "waiting_customer",
-  "threadHash": "08856de13822f465",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:43:33.413Z"
- },
- "a:1191": {
-  "summary": "Customer Wendy Zhao reported a washer making loud banging noises and stopping mid-cycle. Technician Sam Okafor diagnosed a worn drive belt and worn serial plate on November 9. A quote for replacing the belt and pump ($720) was approved by the customer on November 11.",
-  "nextStep": "Order the drive belt and pump parts for the repair.",
-  "suggestedStatus": "in_progress",
-  "threadHash": "9efaf4f979e8d05f",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:43:42.676Z"
- },
- "a:1192": {
-  "summary": "The oven's bake element has a visible break, causing heating issues. Technician Grace Lindqvist diagnosed the problem on 11 Nov but noted tight access requiring the unit to be pulled out for repair. A quote of $590 for element replacement and calibration was sent on 12 Nov; the customer is considering it and hasn't responded yet.",
-  "nextStep": "Follow up with the customer for a decision on the quote.",
-  "suggestedStatus": "waiting_customer",
-  "threadHash": "d350400f2e5226cb",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:43:50.218Z"
- },
- "a:1193": {
-  "summary": "The washing machine at Hotel Meridian stops mid-cycle with error E21 due to a worn drive belt. Technician Grace Lindqvist diagnosed the issue on 9 November and ordered the replacement belt, which the supplier expects to deliver on 17 November. The dispatcher has informed the customer and will schedule the return visit once the part arrives.",
-  "nextStep": "Book the return visit for after 17 November when the drive belt arrives.",
-  "suggestedStatus": null,
-  "threadHash": "e21436a5ffeeea85",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:43:56.891Z"
- },
- "a:1194": {
-  "summary": "Customer's display fridge is not cooling (reading 12°C) with a silent fan. Technician Rui Tavares visited on 11 November but could not access the premises after waiting 20 minutes. The dispatcher has since asked the customer to suggest a new day for the visit.",
-  "nextStep": "Follow up with ACME Dental to confirm a new visit date and time.",
-  "suggestedStatus": "waiting_customer",
-  "threadHash": "6ea2b407d58d4a85",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:44:01.743Z"
- },
- "a:1195": {
-  "summary": "Customer Helen Fischer reported her gas water heater only provides hot water for about two minutes. Technician Elena Petrova visited on 10 November, found the lower heating element burnt through, and ordered a replacement. The supplier indicated the part would arrive on Monday 16 November (today), after which a return visit will be scheduled.",
-  "nextStep": "Confirm part delivery with the supplier and book the return visit for Elena Petrova to install the heating element.",
-  "suggestedStatus": null,
-  "threadHash": "8dc7ade922e02a3e",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:44:13.397Z"
- },
- "a:1196": {
-  "summary": "The customer reported no hot water; technician Jess Nakamura diagnosed a burnt lower heating element and ordered a replacement part, which the supplier says will arrive on 20 November. The dispatcher has informed the customer and is now waiting for the part to arrive before scheduling the return visit.",
-  "nextStep": "Book the return visit once the heating element arrives.",
-  "suggestedStatus": null,
-  "threadHash": "e023c17eac22be9d",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:44:25.845Z"
- },
- "a:1197": {
-  "summary": "Customer Nadia Rahman reported hot water running out after two minutes. Technician Leah Brandt visited on 9 Nov, found a worn thermocouple and noted tight access requiring the unit to be pulled out next visit. A quote of $730 for replacing the faulty element (including thermocouple) was provided on 10 Nov. The customer said they would discuss it at home and has not yet responded.",
-  "nextStep": "Follow up with Nadia Rahman for a decision on the $730 quote.",
-  "suggestedStatus": null,
-  "threadHash": "d95d634f703219d3",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:44:33.534Z"
- },
- "a:1198": {
-  "summary": "Technician Omar Haddad diagnosed a split drain hose near the clamp on 10 Nov; access is tight so the unit must be pulled out for the repair. A quote of $880 for replacing the worn seal and hose was sent on 11 Nov, and the customer said she would discuss it at home. No further response has been received.",
-  "nextStep": "Follow up with Marta Kowalska for a decision on the $880 quote.",
-  "suggestedStatus": "waiting_customer",
-  "threadHash": "6946f5bbc6807c14",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:44:39.932Z"
- },
- "a:1199": {
-  "summary": "The display fridge's evaporator fan motor seized, diagnosed by technician Omar Haddad on 9 November. A replacement motor was ordered and received in stock on 13 November. The repair is pending a return visit to install the new motor.",
-  "nextStep": "Schedule the return visit with the customer to install the fan motor.",
-  "suggestedStatus": null,
-  "threadHash": "a0617a22b32c9803",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:44:47.261Z"
- },
- "a:1200": {
-  "summary": "Customer reported a kitchen sink backup on November 6. Technician Omar Haddad visited on November 9, found a cracked and partly collapsed trap, cleared the line, and confirmed water runs freely. Customer confirmed on November 10 that everything is working again, and an invoice was sent.",
-  "nextStep": "Close the ticket as completed",
-  "suggestedStatus": null,
-  "threadHash": "28b1694181d348d8",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:44:56.213Z"
- },
- "a:1201": {
-  "summary": "The washing machine stops before the spin cycle, leaving clothes soaking. Technician Sam Okafor diagnosed a blocked drain pump and a burnt motor on 10 November. A replacement drain pump was ordered and has now been received (14 November).",
-  "nextStep": "Schedule the return visit to install the new drain pump.",
-  "suggestedStatus": null,
-  "threadHash": "56f06d7a4c760c74",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:45:06.730Z"
- },
- "a:1202": {
-  "summary": "The display fridge was not cooling; technician Omar Haddad replaced the seized evaporator fan motor, restored cooling to 4 °C, and the customer confirmed the unit works perfectly. An invoice has already been sent.",
+  "summary": "The customer reported that the oven’s bottom element wasn’t heating and the temperature was off by about 40 °F. Technician Demo Technician 7 visited on 2 Nov, found a broken bake element, repaired it, and verified that the oven now holds temperature within 3 °F. The customer confirmed the fix and an invoice was sent, so the work is complete.",
   "nextStep": "Close the ticket",
   "suggestedStatus": null,
-  "threadHash": "6586b7fd15a4f7f7",
+  "threadHash": "69680f60697e2192",
   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:45:24.783Z"
+  "recordedAt": "2026-12-22T10:19:32.212Z"
+ },
+ "a:1184": {
+  "summary": "The washing machine was stopping mid-cycle with error E21 due to a worn drive belt. Demo Technician 8 diagnosed the issue on 4 November, ordered the replacement belt, and fitted it on 12 November. The customer confirmed the machine works fine on 13 November, and an invoice has been sent.",
+  "nextStep": "Close the ticket as completed",
+  "suggestedStatus": "completed",
+  "threadHash": "c79e32c2705d4cde",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:21.148Z"
+ },
+ "a:1185": {
+  "summary": "The kitchen sink had a grease blockage about four metres down the line. Demo Technician 2 cleared the blockage on 5 November, tested the flow, and the customer confirmed it works fine. An invoice was sent on 6 November.",
+  "nextStep": "Archive the ticket",
+  "suggestedStatus": null,
+  "threadHash": "da37d86e63dc52ce",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:22.338Z"
+ },
+ "a:1186": {
+  "summary": "The kitchen sink and bathroom drain were backing up due to a grease blockage about four metres down. Technician Demo Technician 7 cleared the blockage on 5 November, confirmed water flows freely, and the customer confirmed the issue is resolved; an invoice has been sent.",
+  "nextStep": "Archive the ticket",
+  "suggestedStatus": null,
+  "threadHash": "bcbbc9335513e99f",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-22T10:19:34.429Z"
+ },
+ "a:1187": {
+  "summary": "The technician diagnosed a cracked trap and a faulty inlet valve during the November 6 visit. The inlet valve has been ordered and was received in stock on November 13. The office now needs to schedule the return visit to install the part and complete the repair.",
+  "nextStep": "Schedule the return visit for the inlet valve replacement",
+  "suggestedStatus": null,
+  "threadHash": "c1dc5a19d3db7df7",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:29.263Z"
+ },
+ "a:1188": {
+  "summary": "Ticket #1188 involved a slow‑draining, smelly prep‑area drain. After an initial visit on 5 Nov identified a grease blockage, a new drain trap was ordered, received on 12 Nov, and installed during a follow‑up visit on 14 Nov. The technician cleared the line, the customer confirmed the drain now works, and an invoice was sent on 15 Nov.",
+  "nextStep": "Archive the ticket",
+  "suggestedStatus": null,
+  "threadHash": "477b217993de67a7",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-22T10:19:39.422Z"
+ },
+ "a:1189": {
+  "summary": "Customer reported oven not reaching set temperature. Technician diagnosed a faulty temperature sensor, ordered the part, and installed it on 14 November. The technician tested the oven twice and confirmed it holds temperature within 3 degrees. The office has asked the customer to confirm everything is working.",
+  "nextStep": "Wait for customer confirmation that the oven is working properly",
+  "suggestedStatus": "waiting_customer",
+  "threadHash": "bfa9032501ec2152",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:34.442Z"
+ },
+ "a:1190": {
+  "summary": "The customer's electric water heater had no hot water due to a burnt-out lower heating element. Demo Technician 2 diagnosed the issue on 5 November, ordered the replacement part, and returned on 12 November to install the new element and test the system (hot water restored to 55 °C). The office is now awaiting the customer's confirmation that everything is working properly.",
+  "nextStep": "Follow up with the customer to confirm the hot water is working and close the ticket.",
+  "suggestedStatus": "waiting_customer",
+  "threadHash": "9f884e1d8bc885ea",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:39.520Z"
+ },
+ "a:1191": {
+  "summary": "The washer was diagnosed with a worn drive belt; the technician also noted the serial plate is worn. A quote for replacing the belt and pump ($720) was sent and the customer approved it on 2026-11-11.",
+  "nextStep": "Order the drive belt and pump, then schedule the repair visit.",
+  "suggestedStatus": "in_progress",
+  "threadHash": "65af29512177790c",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:40.072Z"
+ },
+ "a:1192": {
+  "summary": "Customer reported oven not heating properly. Technician diagnosed a broken bake element on Nov 11, but access is tight requiring unit to be pulled out for replacement. A quote of $590 for element replacement and calibration was provided on Nov 12. Customer is considering the quote.",
+  "nextStep": "Follow up with customer for decision on the $590 quote",
+  "suggestedStatus": "waiting_customer",
+  "threadHash": "0b29cfe8f4f163a2",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:39.619Z"
+ },
+ "a:1193": {
+  "summary": "The washing machine stops mid-cycle with error E21. A technician visited on 9 November and found the drive belt worn smooth; the part was ordered on 11 November with an expected delivery date of 17 November. The office has informed the customer and will schedule the return visit once the belt arrives.",
+  "nextStep": "Book the return visit once the drive belt is delivered on 17 November",
+  "suggestedStatus": null,
+  "threadHash": "52928071369c96fe",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:45.369Z"
+ },
+ "a:1194": {
+  "summary": "Customer reported a display fridge not cooling (reading 12°C) with a silent fan. A visit was scheduled for November 11 with Demo Technician 5, but the technician arrived and found no one at the premises after waiting 20 minutes. The office has followed up asking for a new preferred day.",
+  "nextStep": "Contact the customer to confirm a new appointment date and time for the technician visit.",
+  "suggestedStatus": "waiting_customer",
+  "threadHash": "949c2b1200afcbc4",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:44.271Z"
+ },
+ "a:1195": {
+  "summary": "Customer's 10-year-old gas water heater only provides hot water for about two minutes. Technician diagnosed a burnt lower heating element and a stiff shut-off valve. The heating element has been ordered and is expected to arrive today (16 November). The office now needs to schedule a return visit to install the part.",
+  "nextStep": "Contact the customer to book the return visit for heating element installation.",
+  "suggestedStatus": null,
+  "threadHash": "377f4e0c0bcedc64",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:50.853Z"
+ },
+ "a:1196": {
+  "summary": "Technician diagnosed a burnt lower heating element on 11 November and ordered the replacement part. The supplier estimates delivery on 20 November, after which the office will schedule a return visit to install it.",
+  "nextStep": "Confirm part delivery with the supplier and book the return visit once the heating element arrives.",
+  "suggestedStatus": null,
+  "threadHash": "3d8c19c887b11fc0",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:44.785Z"
+ },
+ "a:1197": {
+  "summary": "Customer reported hot water runs out after about two minutes. Technician diagnosed a worn thermocouple and noted tight access requiring the unit to be pulled out for repair. Office provided a quote of $730 for replacing the faulty element including the thermocouple and is awaiting the customer's decision.",
+  "nextStep": "Follow up with the customer for their decision on the quote",
+  "suggestedStatus": null,
+  "threadHash": "3f31ca1d9fda79cf",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:48.537Z"
+ },
+ "a:1198": {
+  "summary": "Customer reported a dishwasher leak during draining. Technician visited on 10 Nov, found a split drain hose near the clamp, but access is tight requiring the unit to be pulled out for repair. Office provided a quote of $880 for replacing the worn seal and hose; customer is considering it.",
+  "nextStep": "Follow up with the customer for their decision on the quote.",
+  "suggestedStatus": "waiting_customer",
+  "threadHash": "f5bfc31f4f0653f2",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:48.855Z"
+ },
+ "a:1199": {
+  "summary": "The display fridge's evaporator fan motor seized, causing cooling failure. Technician diagnosed the issue on 9 November and ordered a replacement motor, which arrived in stock on 13 November. The part is now available and a return visit needs to be booked to install it.",
+  "nextStep": "Schedule the return visit to install the fan motor",
+  "suggestedStatus": null,
+  "threadHash": "d6ec5d2ee4a00431",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:53.915Z"
+ },
+ "a:1200": {
+  "summary": "Customer reported a kitchen sink backup; technician found a cracked and partly collapsed trap, cleared the line, and confirmed water runs freely. Customer verified the fix on 2026-11-10 and an invoice was sent.",
+  "nextStep": "Mark the ticket as completed",
+  "suggestedStatus": null,
+  "threadHash": "515865b5e84465ff",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:52.957Z"
+ },
+ "a:1201": {
+  "summary": "The washing machine stops mid-cycle with a blinking light but no error code. Technician diagnosed a blocked drain pump and burnt motor, and ordered a replacement drain pump which has now been received in stock.",
+  "nextStep": "Book return visit to install the drain pump",
+  "suggestedStatus": null,
+  "threadHash": "2d9d39f0feba4cb8",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:19:55.862Z"
+ },
+ "a:1202": {
+  "summary": "The display fridge had a seized evaporator fan motor causing cooling failure (reading 12°C). Technician diagnosed and repaired it during the scheduled visit, restoring proper temperature to 4°C. Customer confirmed the fridge works perfectly the next morning, and an invoice has been sent.",
+  "nextStep": "Close the ticket as completed",
+  "suggestedStatus": null,
+  "threadHash": "c56805f9bfa3e9b7",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:00.058Z"
  },
  "a:1203": {
-  "summary": "The dishwasher leaks during the wash cycle due to a cracked door seal. Technician Omar Haddad diagnosed the issue on November 11 and ordered the replacement seal, which the supplier expects to deliver on November 18. The customer is now waiting for the part to arrive so a return visit can be scheduled.",
-  "nextStep": "Book the return visit for after November 18 once the part arrives.",
+  "summary": "The dishwasher leaks during the wash cycle due to a cracked door seal. The technician diagnosed the issue on 11 November and ordered the replacement seal, which the supplier expects to deliver on 18 November. The office has informed the customer of the timeline.",
+  "nextStep": "Wait for the door seal to arrive on 18 November, then schedule the return visit to install it.",
   "suggestedStatus": null,
-  "threadHash": "a6c79baea15718b7",
+  "threadHash": "f5307a5818ad3e3a",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:45:34.959Z"
+  "recordedAt": "2026-12-22T10:19:57.035Z"
  },
  "a:1204": {
-  "summary": "Customer reported electric water heater under stairs providing only 2 minutes of hot water. Technician Jess Nakamura visited on Nov 13 but no one answered; dispatcher is now awaiting customer's preferred day for a return visit.",
-  "nextStep": "Follow up with customer to reschedule",
+  "summary": "Customer reports electric water heater under stairs provides hot water for only about two minutes before turning cold, worsening in evenings. A visit was booked for Friday 13 November 16:00-18:00, but the technician arrived and no one answered the door or phone; a card was left. The office has asked the customer to suggest a new day for a return visit.",
+  "nextStep": "Contact the customer to confirm a new appointment date and time",
   "suggestedStatus": null,
-  "threadHash": "5248b6ec50bd680c",
+  "threadHash": "261ae2a2fdc9bbd9",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:45:44.882Z"
+  "recordedAt": "2026-12-22T10:20:00.712Z"
  },
  "a:1205": {
   "summary": "The water heater was repaired on 11 November (worn thermocouple replaced) and hot water was restored, but the customer reported on 15 November that the same problem has returned and they again have no hot water.",
-  "nextStep": "Contact the customer to schedule a follow-up visit with Omar Haddad.",
+  "nextStep": "Contact the customer to acknowledge the recurrence and schedule a follow-up visit.",
   "suggestedStatus": null,
-  "threadHash": "854dffa8cc8c58f7",
+  "threadHash": "0e985505aa065c8b",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:45:53.533Z"
+  "recordedAt": "2026-12-22T10:20:03.415Z"
  },
  "a:1206": {
-  "summary": "The display fridge was diagnosed with a failing start relay (compressor is fine). A quote for replacing the fan motor including the start relay ($260) was sent to the customer, who asked for time to discuss it at home.",
-  "nextStep": "Follow up with the customer for a decision on the quote.",
+  "summary": "The customer's display fridge was not cooling (reading 12°C). A technician visited on 13 November, diagnosed a failing start relay (compressor OK), and noted the serial plate is worn. The office provided a quote of $260 to replace the fan motor including the start relay. The customer said they need to discuss it at home before deciding.",
+  "nextStep": "Follow up with the customer for their decision on the quote",
   "suggestedStatus": null,
-  "threadHash": "b2d04205997d5153",
+  "threadHash": "13e72035527aa21b",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:46:01.741Z"
+  "recordedAt": "2026-12-22T10:20:01.240Z"
  },
  "a:1207": {
-  "summary": "The fridge's evaporator fan motor has seized, causing the fridge compartment to warm while the freezer still works. Technician Omar Haddad visited on 12 November, diagnosed the issue, and a quote of $680 for the fan motor replacement was sent on 14 November. The customer is currently reviewing the quote and has not yet responded.",
-  "nextStep": "Follow up with the customer for a decision on the $680 quote.",
+  "summary": "The customer's fridge stopped cooling (freezer still works) on Nov 8. A technician visited on Nov 12 and diagnosed a seized evaporator fan motor. The office provided a $680 quote for the fan motor replacement on Nov 14, and the customer is now considering the offer.",
+  "nextStep": "Follow up with the customer for their decision on the $680 fan motor replacement quote",
   "suggestedStatus": null,
-  "threadHash": "805da6d511fc1e15",
+  "threadHash": "a0104c33ad87d634",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:46:15.281Z"
+  "recordedAt": "2026-12-22T10:20:06.113Z"
  },
  "a:1208": {
-  "summary": "Hotel Meridian reported hot water running out after two minutes. Dispatcher gathered details (electric unit, parking, availability) and scheduled a visit for Saturday 14 November with technician Omar Haddad. Omar arrived on site but no one answered the door; he waited 20 minutes and left a card. The dispatcher has since asked the customer for a new day that works for a return visit.",
-  "nextStep": "Follow up with customer to reschedule visit",
+  "summary": "Customer reports hot water runs out after two minutes on an electric unit under the stairs. A visit was booked for Saturday 14 November with Demo Technician 7, but the technician could not gain access (no answer at door, phone went to voicemail). The office has asked the customer to suggest a new day for a return visit.",
+  "nextStep": "Schedule a new visit once the customer replies with a suitable day",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "0bbc9d1dac2161f4",
+  "threadHash": "cb454861f828e679",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:46:25.026Z"
+  "recordedAt": "2026-12-22T10:20:10.007Z"
  },
  "a:1209": {
-  "summary": "Customer Jin Park's fridge stopped cooling (freezer still works). Technician Omar Haddad diagnosed a failing start relay and noted a stiff shut-off valve during a visit on 2026-11-12. The dispatcher quoted $250 to replace the fan motor including the start relay, and the customer approved the repair on 2026-11-15.",
-  "nextStep": "Order the fan motor and start relay, then schedule a follow-up visit with Omar Haddad to complete the replacement.",
+  "summary": "The fridge's start relay is failing while the compressor is fine; the technician also noted a stiff shut-off valve. The office quoted $250 to replace the fan motor including the start relay, and the customer approved the repair.",
+  "nextStep": "Order the fan motor and start relay parts",
   "suggestedStatus": null,
-  "threadHash": "27bb9f6ada51bf67",
+  "threadHash": "fc2d25abf88badb0",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:46:32.391Z"
+  "recordedAt": "2026-12-22T10:20:06.145Z"
  },
  "a:1210": {
-  "summary": "Customer reported a dishwasher leak on Nov 8. Technician Elena Petrova diagnosed a split drain hose near the clamp on Nov 12. Dispatcher provided a quote of $830 for replacing the worn seal and hose, which the customer approved on Nov 14. The repair has not yet been performed.",
-  "nextStep": "Schedule a repair visit for Elena Petrova to replace the drain hose and seal.",
+  "summary": "Customer reported a dishwasher leak on Nov 8. Technician diagnosed a split in the drain hose near the clamp on Nov 12. Office quoted $830 for replacing the worn seal and hose, and the customer approved the quote on Nov 14. No repair visit has been scheduled yet.",
+  "nextStep": "Schedule the repair visit with Demo Technician 2 to replace the drain hose and seal.",
   "suggestedStatus": null,
-  "threadHash": "d8581e78564225d5",
+  "threadHash": "cdec7ea858313598",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:46:40.942Z"
+  "recordedAt": "2026-12-22T10:20:11.224Z"
  },
  "a:1211": {
-  "summary": "The kitchen sink and bathroom drain at Lighthouse Cafe are slow; technician Jess Nakamura found a cracked and partly collapsed trap that requires pulling out the unit for replacement. A quote of $770 for clearing the line and replacing the trap (including inlet valve) was provided, and the customer is considering it.",
-  "nextStep": "Follow up with the customer for approval of the quote.",
+  "summary": "The technician diagnosed a cracked and collapsed trap under the kitchen sink with tight access requiring the unit to be pulled out. A quote of $770 for clearing the line and replacing the trap (including inlet valve) was provided. The customer is considering the quote and needs to decide whether to proceed.",
+  "nextStep": "Follow up with the customer for their decision on the $770 quote",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "11947695ac2433a6",
+  "threadHash": "7afbd20bef52ec4a",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:46:51.481Z"
+  "recordedAt": "2026-12-22T10:20:11.248Z"
  },
  "a:1212": {
-  "summary": "The oven's bake element has a visible break, causing a 40-degree temperature offset. Technician Leah Brandt diagnosed the issue on 2026-11-11 and provided a $530 quote for element replacement and calibration, which the customer approved on 2026-11-14. The part now needs to be ordered and the repair scheduled.",
-  "nextStep": "Order the bake element and schedule the repair visit.",
+  "summary": "Customer reported oven temperature 40 degrees off. Technician diagnosed a broken bake element on 11 Nov. Quote of $530 for element replacement and calibration was approved by customer on 14 Nov. Repair work is now authorized and ready to proceed.",
+  "nextStep": "Schedule repair visit to replace bake element and calibrate oven",
   "suggestedStatus": "in_progress",
-  "threadHash": "7795e135a53577e6",
+  "threadHash": "fdc1cc8996b8b9ac",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:47:06.629Z"
+  "recordedAt": "2026-12-22T10:20:21.235Z"
  },
  "a:1213": {
-  "summary": "Customer reported a dishwasher leak, mostly during drain. Technician Omar Haddad visited on 12 Nov, found a split drain hose near the clamp and a worn serial plate. A quote for replacing the seal and hose ($920) was sent on 13 Nov; the customer said they need to discuss it at home and has not yet replied.",
-  "nextStep": "Follow up with Beth Underwood for a decision on the $920 quote.",
+  "summary": "Customer reported a dishwasher leak, mostly during draining. Technician visited on 12 Nov and found a split in the drain hose near the clamp; the unit is about 8 years old and this is the second leak this year. A quote for replacing the worn seal and hose ($920) was sent on 13 Nov, and the customer said they need to discuss it at home before deciding.",
+  "nextStep": "Follow up with the customer for their decision on the quote",
   "suggestedStatus": null,
-  "threadHash": "fcf8d62c116634fb",
+  "threadHash": "167c725a6718bc03",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:47:16.316Z"
+  "recordedAt": "2026-12-22T10:20:15.536Z"
  },
  "a:1214": {
-  "summary": "The customer reported an oven that was 40 ° off, with only the bottom not heating. Technician Omar Haddad arrived on 13 Nov, found a broken bake element, replaced it, and verified temperature is now within 3 ° of the set point. The customer confirmed the oven works and the invoice has been sent.",
-  "nextStep": "Close the ticket",
+  "summary": "Customer reported oven temperature 40 degrees off with only bottom heating. Technician visited on 2026-11-13, found a broken bake element, replaced it, and verified the oven now holds temperature within 3 degrees. Customer confirmed the fix works on 2026-11-13 and invoice was sent.",
+  "nextStep": "Close ticket as completed",
   "suggestedStatus": "completed",
-  "threadHash": "0f6e6b3ed90649fe",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:47:22.159Z"
+  "threadHash": "2dffd31b3dc1c1b6",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:16.604Z"
  },
  "a:1215": {
-  "summary": "The ACME Dental prep area drain is slow and odorous; a follow‑up bathroom drain issue was also reported. Technician Sam Okafor arrived on 14 Nov but could not access the site, left a card, and the dispatcher is now waiting for the customer to propose a new visit time.",
-  "nextStep": "Contact ACME Dental to arrange a new service appointment",
+  "summary": "Customer reported slow drains in the prep area and bathroom. Demo Technician 3 visited on the scheduled date (Saturday 14 November) but no one was available; the technician waited 20 minutes and left a card. The office has followed up asking for a new day that works.",
+  "nextStep": "Wait for the customer to reply with a preferred day for a rescheduled visit.",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "17b5975e62a8bd69",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:47:30.308Z"
+  "threadHash": "9879671e86674d60",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:23.809Z"
  },
  "a:1216": {
-  "summary": "The Copper Kettle reported that hot water lasted only about two minutes before going cold. Technician Rui Tavares visited on 13 November, found the lower heating element burnt through, repaired it, and confirmed hot water at 55 °C. The dispatcher has asked the customer if everything is working, but is still waiting for a reply.",
-  "nextStep": "Follow up with the customer to confirm the repair",
+  "summary": "Customer reported hot water running out after about two minutes. Technician diagnosed a burnt lower heating element on the 10-year-old gas unit, replaced it, and restored hot water to 55°C, testing before leaving. The office has followed up asking the customer to confirm everything is working.",
+  "nextStep": "Follow up with the customer for confirmation, then mark the ticket completed",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "dffdbf63963c5263",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:47:36.189Z"
+  "threadHash": "cb8d33d341a2aa1f",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:23.049Z"
  },
  "a:1217": {
-  "summary": "Customer reported washer stops before spin cycle with blinking light. Technician Omar Haddad diagnosed on 2026-11-12: drain pump blocked and motor burnt. Dispatcher quoted $740 for belt and drain pump replacement; customer approved on 2026-11-14. Repair not yet performed.",
-  "nextStep": "Schedule repair visit with Omar Haddad to replace belt and drain pump",
+  "summary": "The customer reported their washer stops before the spin cycle, leaving clothes soaking. A technician visited on 12 November, diagnosed a blocked drain pump and burnt motor, and the office quoted $740 to replace the belt and pump. The customer approved the quote on 14 November.",
+  "nextStep": "Order the replacement belt and drain pump, then schedule the repair visit.",
   "suggestedStatus": null,
-  "threadHash": "747cb97f2eb75671",
+  "threadHash": "04811b2d0c31a3b7",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:47:56.131Z"
+  "recordedAt": "2026-12-22T10:20:24.240Z"
  },
  "a:1218": {
-  "summary": "Customer Andre Silva reported that the oven's bottom element was not heating properly. Technician Elena Petrova visited on 12 November, diagnosed a faulty temperature sensor that reads incorrectly when hot but confirmed the oven holds the set temperature within 3 degrees, and marked the ticket as fixed. On 13 November dispatcher Priya Nair followed up with the customer to verify that everything is working, but has not yet received a reply.",
-  "nextStep": "Contact Andre Silva to verify if the oven is now heating correctly",
+  "summary": "The customer reported the oven's bottom element not heating properly. A technician visited on 12 November, diagnosed a faulty temperature sensor that read incorrectly when hot, and repaired it. The oven now holds the set temperature within 3 degrees. The office followed up on 13 November asking for confirmation that everything is working.",
+  "nextStep": "Follow up with the customer to confirm the repair is satisfactory",
   "suggestedStatus": null,
-  "threadHash": "5e10e4ae73541cbe",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:48:02.907Z"
+  "threadHash": "43cf2d8531357128",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:28.559Z"
  },
  "a:1219": {
-  "summary": "Customer Rachel Stone reports washing machine bangs loudly and stops mid-cycle. Dispatcher Theo Marsh asked about error codes on 2026-11-10 and followed up on 2026-11-12, but customer has not yet responded.",
-  "nextStep": "Wait for customer to reply with error code information",
+  "summary": "Customer reports washing machine bangs loudly and stops mid-cycle. Office staff asked if an error code appears when it stops, but the customer has not yet responded.",
+  "nextStep": "Follow up with customer for error code",
   "suggestedStatus": null,
-  "threadHash": "5c6b8a42b461dc05",
+  "threadHash": "9e02d19fc5ea24f1",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:48:07.991Z"
+  "recordedAt": "2026-12-22T10:20:29.268Z"
  },
  "a:1220": {
-  "summary": "Customer reported a dishwasher leak during the wash cycle. After gathering details about timing, parking, and access, the customer decided to replace the unit entirely and requested cancellation on 2026-11-13. The dispatcher confirmed cancellation on 2026-11-14 with no charge.",
-  "nextStep": "Confirm cancellation is fully processed in the system",
+  "summary": "Customer reported a dishwasher leaking during the wash cycle. After gathering details about timing and access, the customer decided to replace the unit entirely and requested cancellation on 2026-11-13. The office confirmed cancellation on 2026-11-14 with no charge.",
+  "nextStep": "Close the ticket as cancelled",
   "suggestedStatus": null,
-  "threadHash": "618b128fb495414e",
+  "threadHash": "4d757df427050daf",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:48:17.467Z"
+  "recordedAt": "2026-12-22T10:20:27.288Z"
  },
  "a:1221": {
-  "summary": "Customer Olivia Hart reported her gas water heater (approx. 10 years old) only provides hot water for about two minutes. Technician Jess Nakamura visited on November 13 and diagnosed a worn thermocouple. Dispatcher Theo Marsh has provided a $570 quote for the replacement and is awaiting the customer's decision.",
-  "nextStep": "Follow up with Olivia Hart for approval on the $570 thermocouple replacement quote.",
+  "summary": "Customer reported hot water only lasting two minutes. Technician diagnosed a worn-out thermocouple on the 10-year-old gas unit during the scheduled visit on 13 November. Office has quoted $570 for the thermocouple replacement and is awaiting customer approval.",
+  "nextStep": "Wait for customer's decision on the $570 quote",
   "suggestedStatus": null,
-  "threadHash": "d503a537ef53a68e",
+  "threadHash": "3a752bb81882e15c",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:48:23.956Z"
+  "recordedAt": "2026-12-22T10:20:29.177Z"
  },
  "a:1222": {
-  "summary": "The Copper Kettle reported slow drains in the kitchen and bathroom; technician Omar Haddad found a cracked, partly collapsed trap on 12 Nov and provided a $940 quote covering line clearing and trap replacement, including an inlet valve. The customer approved the quote on 13 Nov.",
-  "nextStep": "Order the replacement trap and inlet valve",
+  "summary": "Customer reported slow drains in kitchen and bathroom. Technician diagnosed a cracked and partly collapsed trap on Nov 12. Office quoted $940 for clearing the line and replacing the trap, which the customer approved on Nov 13. The repair work has not yet been scheduled.",
+  "nextStep": "Schedule the repair visit with Demo Technician 7",
   "suggestedStatus": "in_progress",
-  "threadHash": "e30ddbc99db31fa6",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:48:36.883Z"
+  "threadHash": "33ef812918f8849b",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:32.337Z"
  },
  "a:1223": {
-  "summary": "Customer Nadia Rahman reported oven not heating (both top and bottom) on 2026-11-10. After she requested cancellation because the landlord is sending his own technician, dispatcher Priya Nair cancelled the ticket on 2026-11-13, assuring no charge.",
-  "nextStep": "Close the ticket",
+  "summary": "Customer reported oven temperature was 40 degrees off with both top and bottom elements not heating. After initial troubleshooting question, customer requested cancellation because their landlord is sending their own repair people. Office confirmed cancellation with no charge.",
+  "nextStep": "Close the ticket as cancelled",
   "suggestedStatus": "cancelled",
-  "threadHash": "6d7a6c6046e4db5e",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:48:42.853Z"
+  "threadHash": "5c1366d7db70e02d",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:33.420Z"
  },
  "a:1224": {
-  "summary": "Electric water heater under stairs loses heat after about two minutes. Technician Grace Lindqvist visited on 13 November but could not reach George Whitfield, left a card. Dispatcher is now waiting for George to propose a new visit date.",
-  "nextStep": "Contact George Whitfield to schedule a new visit",
+  "summary": "Customer reported electric water heater providing only 2 minutes of hot water. A visit was scheduled for 13 November, but the technician could not reach the customer (no answer at door, phone to voicemail). The office followed up on 14 November asking for a new visit day, but the customer has not yet responded.",
+  "nextStep": "Follow up with customer to reschedule visit",
   "suggestedStatus": null,
-  "threadHash": "e80c6210014b2968",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:48:48.816Z"
+  "threadHash": "57c0122fe0b8bbda",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:48.205Z"
  },
  "a:1225": {
-  "summary": "The customer reported that the display fridge was warm (12 °C) while the freezer was functioning. Technician Grace Lindqvist gathered details (fan runs then clicks off, parking availability). The customer later requested cancellation because her brother‑in‑law had already fixed the issue over the weekend.",
-  "nextStep": "Close the ticket",
+  "summary": "Customer reported a display fridge not cooling (reading 12°C) with the fan running briefly then clicking off. Office staff diagnosed the issue and arranged a visit, confirming parking and access details. On 2026-11-14, the customer requested cancellation as their brother-in-law had resolved the problem over the weekend. The office confirmed cancellation with no charge.",
+  "nextStep": "No further action required; ticket is cancelled.",
   "suggestedStatus": null,
-  "threadHash": "829a354e3683bc38",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:48:55.647Z"
+  "threadHash": "d81c0f1466ca9196",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:37.846Z"
  },
  "a:1226": {
-  "summary": "Customer Wendy Zhao reported a dishwasher leak during draining. Technician Grace Lindqvist visited on 2026-11-14 and found a split in the drain hose near the clamp. A quote for $700 to replace the worn seal and hose was sent, and the customer said they need to discuss it at home before deciding.",
-  "nextStep": "Follow up with Wendy Zhao for a decision on the $700 quote for the drain hose and seal replacement.",
+  "summary": "Ticket #1226 involves a dishwasher leaking water under the left front corner, primarily during drainage. Technician Demo Technician 4 visited on Saturday 14 November, diagnosed a split drain hose near the clamp, and provided a $700 quote for replacing the worn seal and hose. The customer has not yet approved the quote, stating they need to discuss it at home.",
+  "nextStep": "Contact the customer to confirm approval of the quote",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "86eef29d90f8dca6",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:49:02.383Z"
+  "threadHash": "f5f409dce6823d3d",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-22T10:21:03.854Z"
  },
  "a:1227": {
-  "summary": "Ticket #1227: Peter Novak’s gas water heater (≈10 years old) loses hot water after about two minutes. Technician Grace Lindqvist inspected on 13 Nov and found the lower heating element burnt through. A quote of $650 for a replacement element was sent and approved by the customer on 15 Nov. The ticket now awaits ordering the part before the repair can be completed.",
-  "nextStep": "Order the replacement heating element and schedule the repair visit.",
-  "suggestedStatus": "waiting_parts",
-  "threadHash": "fdf9eb64c644ebf5",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:49:08.335Z"
+  "summary": "The customer's gas water heater (about 10 years old) was only providing hot water for about two minutes. Technician Demo Technician 4 visited on 13 November and found the lower heating element burnt through. A quote of $650 for replacing the element was sent on 14 November, and the customer approved it on 15 November.",
+  "nextStep": "Order the heating element and schedule the repair visit",
+  "suggestedStatus": null,
+  "threadHash": "c455d870d52c52f3",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:37.729Z"
  },
  "a:1228": {
-  "summary": "Hotel Meridian reported a dishwasher leak during wash cycles; technician Rui Tavares visited on 14 Nov, identified a cracked door seal, fixed the leak, and confirmed the floor stayed dry. After the repair, dispatcher Theo Marsh asked the customer for confirmation, but no reply has been received yet.",
-  "nextStep": "Confirm with Hotel Meridian that the repair is satisfactory",
+  "summary": "Customer reported dishwasher leaking during wash cycle. Technician visited on 2026-11-14, found a cracked door seal, repaired it, and confirmed the leak stopped through a full test cycle. Office has asked the customer to confirm the fix is working on their end.",
+  "nextStep": "Follow up with customer for confirmation that the dishwasher is working properly",
   "suggestedStatus": null,
-  "threadHash": "88c3656d9ef9929b",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:49:14.754Z"
+  "threadHash": "a954ba8765f9a501",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:45.356Z"
  },
  "a:1229": {
-  "summary": "Customer Ines Castellano reports her washing machine stops before the spin cycle, leaving clothes soaking wet. Dispatcher Theo Marsh has asked twice (on 2026-11-11 and 2026-11-13) whether an error code appears when it stops, but the customer has not yet replied.",
-  "nextStep": "Follow up with the customer again to obtain the error code information.",
+  "summary": "Customer reports washing machine stops before the spin cycle, leaving clothes soaking wet. Office staff asked twice (Nov 11 and Nov 13) whether an error code appears, but the customer has not replied.",
+  "nextStep": "Follow up with the customer for the error code or to schedule a diagnostic visit",
   "suggestedStatus": null,
-  "threadHash": "0c560a5b14341034",
+  "threadHash": "50013b3a75722f24",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:49:22.151Z"
+  "recordedAt": "2026-12-22T10:20:48.192Z"
  },
  "a:1230": {
-  "summary": "The washer was making loud noise and stopping mid‑cycle; technician Elena Petrova diagnosed a worn drive belt and ordered a replacement, which is expected on 21 November. The ticket is currently waiting for that part to arrive before a return visit can be scheduled.",
-  "nextStep": "Follow up on delivery",
+  "summary": "The washer has a worn drive belt causing loud banging and mid-cycle stops. The technician diagnosed the issue on 13 November and ordered the replacement belt, which the supplier expects to deliver on 21 November. The office is now waiting for the part to arrive before scheduling the return visit.",
+  "nextStep": "Track the drive belt delivery expected 21 November and book the return visit.",
   "suggestedStatus": null,
-  "threadHash": "2d6d5ec5e4689038",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:49:28.635Z"
+  "threadHash": "4c4badaee493dffe",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:20:56.315Z"
  },
  "a:1231": {
-  "summary": "The Copper Kettle reports their washing machine stops before the spin cycle, leaving clothes soaking wet. Dispatcher Priya Nair asked on 2026-11-12 and followed up on 2026-11-14 whether an error code appears when it stops, but the customer has not yet replied.",
-  "nextStep": "Wait for the customer to respond with any error code information.",
+  "summary": "Customer reports washing machine stops before the spin cycle, leaving clothes soaking. Office staff asked for an error code on 2026-11-12 and followed up on 2026-11-14, but the customer has not yet replied.",
+  "nextStep": "Call customer to ask about error code",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "3697c28f26061f61",
+  "threadHash": "cfebf9063353623f",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:49:41.912Z"
+  "recordedAt": "2026-12-22T10:20:55.795Z"
  },
  "a:1232": {
-  "summary": "Elm Grove Vets reported a fridge that is warm while the freezer still works, with food beginning to go bad. After dispatcher Priya Nair asked about the fan, the customer indicated the fridge is silent and later requested cancellation because the landlord is sending his own people. Dispatcher Priya Nair cancelled the ticket on 2026-11-14 and assured the customer there is no charge.",
-  "nextStep": "Confirm cancellation with Elm Grove Vets",
+  "summary": "Fridge warm while freezer works; customer reported issue, technician asked about fan, customer declined further diagnosis and requested cancellation because the landlord is sending his own people. Office confirmed cancellation and assured no charge.",
+  "nextStep": "Archive the cancellation",
   "suggestedStatus": null,
-  "threadHash": "d5a384ac9e8be0a4",
+  "threadHash": "9460dfe5e83d2956",
   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:49:48.438Z"
+  "recordedAt": "2026-12-22T10:20:58.086Z"
  },
  "a:1233": {
-  "summary": "Customer Vik Sharma reported a dishwasher leak during the wash cycle. Dispatcher Priya Nair scheduled technician Jess Nakamura for a visit today, Monday 16 November, between 12:00 and 14:00, which the customer confirmed.",
-  "nextStep": "Dispatch technician Jess Nakamura to perform the scheduled visit today.",
+  "summary": "Customer reported dishwasher leaking during the wash cycle. Office scheduled a visit for today (2026-11-16) between 12:00 and 14:00 with Demo Technician 8, and the customer confirmed the appointment. The visit is booked but has not yet taken place.",
+  "nextStep": "Ensure technician attends the scheduled visit today",
   "suggestedStatus": null,
-  "threadHash": "e0ae533846c45d15",
+  "threadHash": "5a4acb002c9230a4",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:49:55.021Z"
+  "recordedAt": "2026-12-22T10:21:00.324Z"
  },
  "a:1234": {
-  "summary": "The washer at Pine Street Laundry was making loud banging noises and stopping mid-cycle with error code E21. Technician Grace Lindqvist diagnosed a worn drive belt on November 14 and dispatcher Theo Marsh provided a $540 quote for replacing both the belt and pump. The customer has not yet responded to the quote.",
-  "nextStep": "Follow up with Pine Street Laundry for their decision on the $540 quote for belt and pump replacement.",
+  "summary": "Customer reported washer making loud noise and stopping with error E21. Technician diagnosed a worn drive belt on November 14. Office provided a quote for belt and pump replacement ($540 including drive belt) and is awaiting customer approval.",
+  "nextStep": "Follow up with customer for approval on the $540 quote",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "d7c60225fee2c88a",
+  "threadHash": "ed392546328fa93c",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:50:03.842Z"
+  "recordedAt": "2026-12-22T10:21:02.179Z"
  },
  "a:1235": {
-  "summary": "Ticket #1235: Customer Nadia Rahman reports the display fridge is warm (12 °C) while the freezer is functioning normally. Dispatcher Theo Marsh has twice asked whether the fan inside is running, but the customer has not yet replied.",
-  "nextStep": "Follow up with Nadia Rahman about the fan status",
+  "summary": "Customer reports display fridge not cooling (reading 12°C) while freezer works. Office staff asked if the internal fan is running on 2026-11-12 and followed up on 2026-11-14, but the customer has not yet responded.",
+  "nextStep": "Wait for customer to confirm whether the fan is running",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "14cda43a60d7bcc5",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:50:10.203Z"
+  "threadHash": "273dd20d2255e5f2",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:03.551Z"
  },
  "a:1236": {
-  "summary": "Customer Amara Diallo reported that the oven takes a long time to heat and never reaches the set temperature; both the top and bottom elements are affected. Dispatcher Priya Nair gathered additional details, confirmed parking availability, and booked a service visit with technician Omar Haddad for Monday 16 November 2026 between 17:00 and 19:00, which the customer approved.",
-  "nextStep": "Confirm technician arrival",
+  "summary": "Customer reported oven not heating properly (both top and bottom elements). Office gathered details and scheduled a visit for Demo Technician 7 on Monday 16 November (today) between 17:00-19:00, which the customer confirmed.",
+  "nextStep": "Ensure Demo Technician 7 performs the scheduled visit today between 17:00-19:00",
   "suggestedStatus": null,
-  "threadHash": "76c43eeb3a229d6c",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:50:17.365Z"
+  "threadHash": "187b6d0a8593f192",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:05.680Z"
  },
  "a:1237": {
-  "summary": "Ticket #1237 involves a dishwasher leaking at Maple Court Residences, primarily during drainage and worsening in the evening. Technician Grace Lindqvist has been scheduled for a visit on Wednesday 18 November between 12:00 and 14:00, which the customer confirmed.",
-  "nextStep": "Confirm parking and access arrangements with the customer before the appointment",
+  "summary": "Customer reported a dishwasher leak on 2026-11-12, mostly during drain cycles and worsening in the evening. After clarifying details about parking and access, the office scheduled a visit for Wednesday 18 November 2026 (12:00-14:00) with Demo Technician 4, which the customer confirmed.",
+  "nextStep": "Attend the scheduled visit on 2026-11-18 to diagnose and repair the dishwasher leak",
   "suggestedStatus": null,
-  "threadHash": "f67452e43ae47006",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:50:27.907Z"
+  "threadHash": "e85412faf6d55897",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:06.621Z"
  },
  "a:1238": {
-  "summary": "Customer Beth Underwood reported an urgent issue with a display fridge not cooling (reading 12°C). Dispatcher Theo Marsh asked if the fan inside is running and followed up once, but the customer has not yet responded.",
-  "nextStep": "Follow up with customer for fan status",
+  "summary": "Customer reported their display fridge stopped cooling, reading 12°C. Office staff asked if the fan inside is running (Nov 13) and followed up (Nov 14), but the customer has not yet responded.",
+  "nextStep": "Wait for customer to reply about whether the fan is running",
   "suggestedStatus": null,
-  "threadHash": "313bc730498481d0",
+  "threadHash": "39249ac4bef42dde",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:50:40.639Z"
+  "recordedAt": "2026-12-22T10:21:08.269Z"
  },
  "a:1239": {
-  "summary": "Customer Acme Dental reported their oven takes forever to heat and never reaches set temperature, affecting both top and bottom. Dispatcher Theo Marsh scheduled technician Jess Nakamura for a visit today, Monday 16 November, between 16:00-18:00, which the customer confirmed.",
-  "nextStep": "Ensure Jess Nakamura performs the scheduled visit today between 16:00-18:00",
+  "summary": "Customer reported oven not heating properly (both top and bottom elements). Office scheduled a visit for today, 2026-11-16, between 16:00-18:00 with Demo Technician 8. The visit is booked but has not yet occurred.",
+  "nextStep": "Perform the scheduled service visit",
   "suggestedStatus": null,
-  "threadHash": "53e76a02a6de2a49",
+  "threadHash": "dfc8ccce1cfb4049",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:50:46.063Z"
+  "recordedAt": "2026-12-22T10:21:07.506Z"
  },
  "a:1240": {
-  "summary": "Ticket #1240 involves a leak of water under the dishwasher at Pine Street Laundry, occurring during the wash cycle about ten minutes in. Dispatcher Priya Nair scheduled a visit with technician Grace Lindqvist for Tuesday 17 November between 8:00 and 10:00, and the customer confirmed the appointment.",
-  "nextStep": "Conduct the on-site inspection",
+  "summary": "Customer reports dishwasher leaking onto kitchen floor during wash cycle, puddle near left front corner. Office scheduled a visit for Tuesday 17 November 8:00-10:00 with Demo Technician 4, which the customer confirmed.",
+  "nextStep": "Send Demo Technician 4 to the scheduled visit on Tuesday 17 November",
   "suggestedStatus": null,
-  "threadHash": "2f97b89f6fd21571",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:50:52.684Z"
+  "threadHash": "44f1df8860de168a",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:09.999Z"
  },
  "a:1241": {
-  "summary": "The customer at O'Malley's Pub reports a washer that makes a loud banging noise and stops halfway through a cycle. Two messages were logged on 2026‑11‑13, and no staff response or technician assignment has been made yet.",
-  "nextStep": "Contact the customer to verify the issue and assign a technician",
+  "summary": "Customer reports washer making loud banging noise and stopping mid-cycle. They requested a technician who has visited before. No staff response has been made yet.",
+  "nextStep": "Contact customer to schedule a visit with their preferred technician",
   "suggestedStatus": null,
-  "threadHash": "f46ca0e271e94131",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:50:58.795Z"
+  "threadHash": "4cd7273cad633dd3",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:10.290Z"
  },
  "a:1242": {
-  "summary": "Customer Bakery Saint-Luc reported their oven not heating properly (both top and bottom elements). Dispatcher Theo Marsh gathered details about parking and availability, then scheduled technician Elena Petrova for Tuesday 17 November 15:00-17:00. Customer confirmed the appointment.",
-  "nextStep": "Confirm visit details with technician Elena Petrova for tomorrow's appointment",
+  "summary": "Customer reports oven takes forever to heat and never reaches set temperature (both top and bottom elements). Office gathered details on parking/access and unit age (8 years). A visit is booked for Demo Technician 2 on Tuesday 17 November 2026 between 15:00-17:00, confirmed by customer.",
+  "nextStep": "Perform scheduled visit tomorrow",
   "suggestedStatus": null,
-  "threadHash": "c83ddfd1af9352b5",
+  "threadHash": "f7f3c29a91763f20",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:51:07.345Z"
+  "recordedAt": "2026-12-22T10:21:12.905Z"
  },
  "a:1243": {
-  "summary": "Customer reports dishwasher leaking onto kitchen floor each use, puddle near left front corner. Offered to send photo but no further action taken; technician not assigned.",
-  "nextStep": "Request photo from customer to aid diagnosis",
+  "summary": "Customer reports dishwasher leaking onto kitchen floor near left front corner during every cycle. They offered to send a photo. No company response yet.",
+  "nextStep": "Reply to customer requesting the photo and/or schedule a service visit",
   "suggestedStatus": null,
-  "threadHash": "b63312131898c077",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:51:12.167Z"
+  "threadHash": "feba21799fccd74d",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:10.815Z"
  },
  "a:1244": {
-  "summary": "Corner Deli reports their fridge has been warm since last night while the freezer still works, causing food spoilage. Dispatcher Priya Nair responded asking if the customer can hear the fan running inside, and is now awaiting their reply.",
-  "nextStep": "Follow up with Corner Deli for their response about whether the fridge fan is running.",
+  "summary": "Customer reports fridge is warm while freezer works, food spoiling. Office staff asked if the internal fan is running, awaiting customer response.",
+  "nextStep": "Wait for customer to confirm whether the fan is running",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "eb7024468a6ce351",
+  "threadHash": "748b1030989188d8",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:51:17.423Z"
+  "recordedAt": "2026-12-22T10:21:12.918Z"
  },
  "a:1245": {
-  "summary": "Bakery Saint-Luc reports a significant dishwasher leak with water on the floor, requesting a technician who has previously serviced their location. No company response has been made yet.",
-  "nextStep": "Assign a technician familiar with the site and schedule a service visit.",
+  "summary": "Customer reported a significant dishwasher leak on 2026-11-13 and requested a technician who has previously visited. No company response has been made yet.",
+  "nextStep": "Contact the customer to schedule a service visit and confirm technician preference",
   "suggestedStatus": null,
-  "threadHash": "221ef611dde07b8c",
+  "threadHash": "27eb0249b218ff5f",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:51:21.608Z"
+  "recordedAt": "2026-12-22T10:21:13.563Z"
  },
  "a:1246": {
-  "summary": "Customer Bakery Saint-Luc reports their oven takes forever to heat and never reaches the set temperature. They offered to send a photo for reference. No technician has been assigned and the company has not yet responded.",
-  "nextStep": "Reply to the customer to acknowledge the issue and request the photo or schedule an on-site visit.",
+  "summary": "Customer reports oven not heating properly and offered to send a photo. No company response has been made yet.",
+  "nextStep": "Respond to customer and request photo or schedule diagnostic visit",
   "suggestedStatus": null,
-  "threadHash": "45cc6ebe863c5adb",
+  "threadHash": "b4cc201934247187",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:51:28.479Z"
+  "recordedAt": "2026-12-22T10:21:13.593Z"
  },
  "a:1247": {
-  "summary": "Customer Kofi Mensah reported on 2026-11-14 that their washing machine stops before the spin cycle, leaving clothes soaking wet. No technician has been assigned and the company has not yet responded.",
-  "nextStep": "Contact the customer to gather more details (model, age, any error codes) and schedule a diagnostic visit.",
+  "summary": "Customer reports washing machine stops before spin cycle, leaving clothes soaking wet. No technician assigned and no company response yet.",
+  "nextStep": "Contact customer to gather more details and schedule a service visit",
   "suggestedStatus": null,
-  "threadHash": "8cb4e8645680d283",
+  "threadHash": "4e90dd4f0a12584e",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:51:33.190Z"
+  "recordedAt": "2026-12-22T10:21:16.144Z"
  },
  "a:1248": {
-  "summary": "Customer Andre Silva reports that the oven takes a long time to heat and never reaches the set temperature. Dispatcher Priya Nair replied asking whether the top, bottom, or both heating elements are faulty, and is now waiting for Andre's response.",
-  "nextStep": "Ask Andre Silva to specify which oven element(s) are not heating properly",
+  "summary": "Customer reports oven takes too long to heat and never reaches set temperature. Office staff asked for clarification on whether top, bottom, or both elements are not heating, but customer has not yet responded.",
+  "nextStep": "Follow up with customer for clarification on which oven element is not heating",
   "suggestedStatus": null,
-  "threadHash": "272644b518188a3d",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:51:37.644Z"
+  "threadHash": "d827e19b1e43f024",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:19.917Z"
  },
  "a:1249": {
-  "summary": "Ticket #1249 reports water leaking under the dishwasher at ACME Dental. The customer described a significant leak with towels everywhere as of 2026-11-14. No technician has been assigned and the company has not yet responded to the customer.",
-  "nextStep": "Assign a technician to inspect the dishwasher leak",
+  "summary": "Customer reported a significant dishwasher leak with water pooling on the floor on 2026-11-14. No technician has been assigned and the company has not yet responded to the customer.",
+  "nextStep": "Contact customer to schedule a service visit",
   "suggestedStatus": null,
-  "threadHash": "9649c6276a13d6eb",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:51:41.982Z"
+  "threadHash": "c440305d09bbd3c0",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:17.074Z"
  },
  "a:1250": {
-  "summary": "Customer George Whitfield reported that the oven takes a long time to heat and never reaches the set temperature (ticket #1250, originally noted as oven door won't close). No technician has been assigned, and the company has not yet replied to the customer.",
-  "nextStep": "Contact the customer to verify the exact issue and assign a technician",
+  "summary": "Customer reports oven heating issues: takes too long to heat and never reaches set temperature. Customer requested a technician who has visited before if possible. No staff response has been made yet.",
+  "nextStep": "Contact customer to schedule a diagnostic visit and confirm technician preference",
   "suggestedStatus": null,
-  "threadHash": "280e767ecb7f0868",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:51:47.935Z"
+  "threadHash": "e44eb8979a23a9c5",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:18.289Z"
  },
  "b:5166": {
-  "summary": "The extractor fan at Summit Fitness had a stuck damper actuator. Technician Mateo Cruz diagnosed the issue on 31 October, ordered the replacement part, and installed it on 9 November. The customer confirmed the system is working again on 10 November, and an invoice was sent on 11 November.",
-  "nextStep": "Close the ticket as completed",
+  "summary": "Demo Customer 103 reported a dead extractor fan. Demo Technician 108 diagnosed a stuck damper actuator requiring roof access and ordered a replacement part. The new actuator was fitted on November 9, and an invoice was sent on November 11 after the customer confirmed everything was working.",
+  "nextStep": "Close the ticket since the invoice has been sent and the customer confirmed it is working",
   "suggestedStatus": null,
-  "threadHash": "6d673853499711a1",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:51:54.674Z"
+  "threadHash": "efaf3cdf59d45237",
+  "model": "google:gemini-3.5-flash-lite",
+  "recordedAt": "2026-12-22T10:21:46.654Z"
  },
  "b:5167": {
-  "summary": "The furnace was clicking and not lighting; technician Paolo Ricci diagnosed a coated flame sensor and a weak pressure switch, ordered a replacement, and on 12 November he installed the new pressure switch and the system now lights and runs cycles. The dispatcher has just asked Harriet whether everything is working, awaiting her response.",
-  "nextStep": "Follow up with Harriet to confirm the repair is satisfactory",
+  "summary": "The furnace was clicking but not lighting (3-blink code). Technician diagnosed a coated flame sensor and weak pressure switch on 2 Nov. The pressure switch was ordered, received 9 Nov, and replaced on 12 Nov. The technician tested the repair successfully (lights first time, three full cycles). The office has asked the customer to confirm everything is working.",
+  "nextStep": "Wait for the customer to confirm the repair is working",
   "suggestedStatus": null,
-  "threadHash": "859a13c0cc2d7972",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:51:59.530Z"
+  "threadHash": "a221bddb75c78856",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:24.172Z"
  },
  "b:5168": {
-  "summary": "The furnace had a coated flame sensor and a weak pressure switch. Technician Teresa Quinn diagnosed the issue on 30 Oct, ordered the pressure switch, installed it on 7 Nov, and confirmed the furnace runs correctly. The customer verified it works perfectly and an invoice was sent.",
-  "nextStep": "Close the ticket as completed",
+  "summary": "The furnace had a coated flame sensor and a weak pressure switch, causing it to click but not light. The technician diagnosed the issue on 30 October, ordered a new pressure switch, and installed it on 7 November. The furnace now starts reliably and the customer has confirmed it works perfectly.",
+  "nextStep": "Close the ticket",
   "suggestedStatus": null,
-  "threadHash": "b9a39b5233c3bb3a",
+  "threadHash": "f27961af62c0c173",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:52:04.425Z"
+  "recordedAt": "2026-12-22T10:21:25.152Z"
  },
  "b:5169": {
-  "summary": "The furnace clicks but won’t light; technician Frank Delgado replaced a weak pressure switch on 2 Nov, which restored heat temporarily, but on 15 Nov the customer reported the same problem recurring that morning. The ticket now reflects a recurrence of the no‑heat issue after a previous repair.",
-  "nextStep": "Schedule a follow‑up visit to diagnose why the furnace is failing again",
-  "suggestedStatus": null,
-  "threadHash": "fdc3d58168ccd9f1",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:52:10.432Z"
+  "summary": "The furnace was repaired on 12 November with a new pressure switch and tested successfully, but the customer reported on 15 November that the same failure has recurred – the furnace clicks but will not light.",
+  "nextStep": "Contact the customer to gather details (e.g., blink code) and schedule a return visit.",
+  "suggestedStatus": "waiting_customer",
+  "threadHash": "1a99b97b4862d92b",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:24.747Z"
  },
  "b:5170": {
-  "summary": "The AC at Stonebridge Offices was blowing warm air due to a failed capacitor on the outdoor unit. Technician Kirsten Vogel diagnosed and replaced the capacitor on 14 Nov, confirmed a 12 °F temperature drop at the vents, and marked the job as fixed. The dispatcher now awaits customer confirmation that cooling is fully restored.",
-  "nextStep": "Follow up with Stonebridge Offices to confirm the repair is satisfactory",
+  "summary": "The AC in the server room was blowing warm air due to a failed capacitor on the outdoor unit. The technician diagnosed the issue on 2 November, ordered the capacitor, and installed it on 14 November, confirming proper cooling with a 12-degree drop at the vents. The office is now awaiting the customer's confirmation that everything is working.",
+  "nextStep": "Follow up with the customer for confirmation of the repair",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "b5a6303b8091513c",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:52:15.628Z"
+  "threadHash": "492165d24f94c568",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:30.833Z"
  },
  "b:5171": {
-  "summary": "The furnace at Hillcrest School initially had intermittent heating due to a coated flame sensor and weak pressure switch; a new pressure switch was installed on 9 Nov and the system worked for several days, but the same no‑heat problem has returned. Dispatcher Mia Sorensen has informed technician Mateo Cruz, who is now investigating the recurring fault.",
-  "nextStep": "Schedule a diagnostic visit",
+  "summary": "The furnace initially had a flame sensor coating and weak pressure switch. A new pressure switch was installed on 9 November and tested successfully, but the same no-heat problem returned on 14 November. The office has notified the technician of the recurrence.",
+  "nextStep": "Schedule a return visit for Demo Technician 108 to diagnose the recurring fault.",
   "suggestedStatus": null,
-  "threadHash": "12ae07ac8c4113d1",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:52:26.553Z"
+  "threadHash": "ce6a19a04d3a6379",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:29.250Z"
  },
  "b:5172": {
-  "summary": "Ticket #5172 began when Beacon Church reported a thermostat reading 24 °F while the building was freezing. Technician Dev Patel diagnosed a broken common wire and, after ordering a new thermostat, installed it on 14 Nov; the unit now reads correctly and controls both stages, and the customer confirmed the fix. The ticket is now resolved with invoice sent.",
+  "summary": "The thermostat was reading incorrectly due to a broken common wire at the furnace. A new thermostat was ordered, received on 10 November, and installed on 14 November. The customer confirmed it is working correctly on 15 November, and an invoice has been sent.",
   "nextStep": "Close the ticket",
   "suggestedStatus": "completed",
-  "threadHash": "8b99d03aafbba1d6",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:52:32.322Z"
+  "threadHash": "5c34f1fc69f690a5",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:33.448Z"
  },
  "b:5173": {
-  "summary": "Customer reported thermostat reading 24°F but room was freezing. Technician Dev Patel visited on 2026-10-31, found a broken common wire at the furnace end, repaired it, and verified the thermostat reads correctly and controls both stages. Customer confirmed the fix works perfectly the next morning, and an invoice has been sent.",
-  "nextStep": "Close the ticket as completed.",
+  "summary": "The thermostat was displaying an incorrect temperature (showing 24°F while the home was freezing). Technician Demo Technician 106 visited on 31 Oct, found a broken common wire at the furnace end, repaired it, and confirmed the thermostat now reads correctly and controls both stages. The customer verified on 1 Nov that the system works perfectly and an invoice has been sent.",
+  "nextStep": "Close the ticket",
   "suggestedStatus": null,
-  "threadHash": "b3b892a8206958f9",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:52:37.629Z"
+  "threadHash": "8f973636ba0ae38d",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-22T10:21:44.304Z"
  },
  "b:5174": {
-  "summary": "The extractor fan failed due to worn bearings; technician Dev Patel replaced the fan assembly on 14 November after ordering the part, and the system is now fully operational. Customer Mohamed Aziz confirmed the repair and the invoice has been sent.",
-  "nextStep": "Close the ticket",
+  "summary": "The extractor fan failed due to worn bearings. A technician diagnosed the issue on 2 Nov, ordered a replacement fan assembly (received 10 Nov), and installed it on 14 Nov. The customer confirmed the system is working again on 15 Nov, and an invoice has been sent.",
+  "nextStep": "Confirm payment received and close the ticket",
   "suggestedStatus": null,
-  "threadHash": "ff9a80d77d5d121c",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:52:42.745Z"
+  "threadHash": "eeb494e8d6f690f0",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:39.708Z"
  },
  "b:5175": {
-  "summary": "Thermostat sensor failed and control wire needed replacement. Technician Teresa Quinn diagnosed the issue on 3 Nov, ordered the control wire, and completed the repair on 13 Nov. Customer confirmed everything is back to normal on 14 Nov and invoice has been sent.",
+  "summary": "The customer reported a thermostat reading 24° but feeling freezing. The technician diagnosed a failed sensor and clogged filter on the first visit (Nov 3), replaced the filter, and found a faulty control wire that needed ordering. The part arrived Nov 9, and the technician returned Nov 13 to install the new control wire, which tested correctly. The customer confirmed everything is back to normal on Nov 14, and an invoice was sent.",
   "nextStep": "Close the ticket as completed",
   "suggestedStatus": "completed",
-  "threadHash": "b8480b805bb97115",
+  "threadHash": "0e50bbc65718f447",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:52:55.722Z"
+  "recordedAt": "2026-12-22T10:21:38.478Z"
  },
  "b:5176": {
-  "summary": "Crown Cinema reported their furnace clicking but not lighting. Technician Kirsten Vogel visited on 2 November, found a coated flame sensor and weak pressure switch, cleaned/repaired them, and verified the furnace ran three full cycles. The customer confirmed it was working again that evening and an invoice was sent the next day.",
-  "nextStep": "Close the ticket as completed",
+  "summary": "The customer reported a furnace that clicks but won’t light, making the home cold. Technician Demo Technician 107 visited on 2 Nov, cleaned the coated flame sensor and addressed a weak pressure switch, and the furnace lit and ran successfully; the customer confirmed everything is working and an invoice was sent on 3 Nov.",
+  "nextStep": "Archive the service ticket",
   "suggestedStatus": null,
-  "threadHash": "9d2d43ef6865f59c",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:53:02.413Z"
+  "threadHash": "9469c441519e93bc",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-22T10:21:59.667Z"
  },
  "b:5177": {
-  "summary": "Willow Daycare reported a furnace that clicks but won't light; technician Dev Patel diagnosed a cracked igniter, replaced it, and the furnace started and ran successfully. The job is finished and the customer confirmed normal operation.",
+  "summary": "The furnace had a cracked igniter. Demo Technician 106 replaced it on 3 November, tested three full cycles, and the customer confirmed on 5 November that everything is back to normal. An invoice was sent on 6 November.",
   "nextStep": "Close the ticket",
   "suggestedStatus": null,
-  "threadHash": "6ebaab98913aa67e",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:53:24.678Z"
+  "threadHash": "a2dc54441a48a6c8",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:48.194Z"
  },
  "b:5178": {
-  "summary": "Ticket #5178 involves a reported lack of airflow in the back rooms at Data Harbor LLC. The extractor fan had been weakening for weeks; technician Dev Patel diagnosed a stuck damper actuator, replaced a clogged filter, and on 11 November installed a new actuator and balanced airflow in all rooms. The dispatcher is now waiting for the customer to confirm that the issue is resolved.",
-  "nextStep": "Follow up with Data Harbor LLC to confirm airflow is satisfactory",
+  "summary": "The extractor fan had a stuck damper actuator and a clogged filter. The technician replaced the filter on the first visit, ordered a new damper actuator, and installed it on a return visit, balancing airflow in all rooms. The office is now awaiting the customer's confirmation that the repair is working.",
+  "nextStep": "Follow up with the customer to confirm the repair is working",
   "suggestedStatus": null,
-  "threadHash": "9471dc41f03642c5",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:53:54.872Z"
+  "threadHash": "e701cfef59349ef5",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:21:52.728Z"
  },
  "b:5179": {
-  "summary": "The Ferris Auto Shop heating system was cycling due to a cracked igniter and a clogged filter; technician Dev Patel replaced the filter, ordered a new igniter, which arrived, and on 11 November he installed it and confirmed the system runs correctly; the customer confirmed all working and an invoice was sent.",
-  "nextStep": "Close the ticket",
+  "summary": "The customer reported heating cutting out every 20 minutes; diagnostics revealed a cracked igniter and a completely clogged filter. Technician 106 replaced the igniter (ordered on 6 Nov, received 9 Nov) and the filter on 5 Nov, then confirmed the system runs three full cycles. The customer confirmed all working on 12 Nov and an invoice was sent on 13 Nov.",
+  "nextStep": "Close the ticket and archive the service record",
   "suggestedStatus": null,
-  "threadHash": "6c1b525bdc7d13c0",
+  "threadHash": "c3883ce869811526",
   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:54:00.075Z"
+  "recordedAt": "2026-12-22T10:22:02.706Z"
  },
  "b:5180": {
-  "summary": "The customer reported no airflow in two back rooms. Technician Teresa Quinn diagnosed a stuck damper actuator, ordered the replacement part, and returned on 13 November to install it. The repair was tested and confirmed working by the customer, and an invoice has been sent.",
-  "nextStep": "Close the ticket",
+  "summary": "Customer reported no airflow in two back rooms. Technician diagnosed a stuck damper actuator on 6 Nov, ordered the part, and returned on 13 Nov to install it. Airflow is now balanced and the customer confirmed it works perfectly. Invoice has been sent.",
+  "nextStep": "Close the ticket as completed",
   "suggestedStatus": null,
-  "threadHash": "75b7a97894e70826",
+  "threadHash": "03b2bdd9c208eeb3",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:54:12.601Z"
+  "recordedAt": "2026-12-22T10:21:52.435Z"
  },
  "b:5181": {
-  "summary": "The AC in the server room was diagnosed with a failed capacitor on the outdoor unit during the first visit on 7 November. The capacitor was ordered, received on 13 November, and replaced during a return visit on 14 November. The system is now cooling properly (12°C drop at vents), and the customer confirmed on 15 November that everything is back to normal. An invoice has been sent.",
-  "nextStep": "Close the ticket as completed.",
+  "summary": "The server room AC had a failed capacitor on the outdoor unit. The technician diagnosed the issue on 7 November, ordered the part, and returned on 14 November to install the new capacitor. Testing confirmed a 12-degree temperature drop at the vents, and the customer reported everything back to normal on 15 November. An invoice has been sent.",
+  "nextStep": "Close the ticket after confirming payment receipt",
   "suggestedStatus": null,
-  "threadHash": "9e7fcaca3ae03c93",
+  "threadHash": "a4eb4c2e8b1ec014",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:54:20.545Z"
+  "recordedAt": "2026-12-22T10:21:57.332Z"
  },
  "b:5182": {
-  "summary": "Customer Crown Cinema reported thick ice on their outdoor heat pump with poor heating. Technician Kirsten Vogel visited on 5 November, diagnosed a sticking reversing valve, and confirmed the system defrosts on schedule and heats normally after testing. The customer confirmed the heat pump works fine the same evening, and an invoice has been sent.",
+  "summary": "Customer reported thick ice buildup on the outdoor heat pump with poor heating. Technician diagnosed a sticking reversing valve on 5 November, corrected the issue, and verified normal defrost cycles and heating operation. Customer confirmed the system works fine and an invoice has been sent.",
   "nextStep": "Close the ticket as completed",
   "suggestedStatus": null,
-  "threadHash": "8c384b188bf20aec",
+  "threadHash": "a02e465641cc4943",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:54:29.136Z"
+  "recordedAt": "2026-12-22T10:21:57.574Z"
  },
  "b:5183": {
-  "summary": "The thermostat had a failed sensor requiring a new control wire. The part was ordered, received, and installed on 13 November. The customer confirmed the system works correctly on 15 November, and an invoice was sent.",
-  "nextStep": "Close the ticket as completed",
+  "summary": "The thermostat had a blank screen caused by a failed control wire. After the wire was ordered, received, and installed by Technician 104 on 13 November, the system works correctly and the customer confirmed the fix. The ticket is now ready for closure.",
+  "nextStep": "Close the ticket",
   "suggestedStatus": null,
-  "threadHash": "0ce7cd358940c842",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:54:35.388Z"
+  "threadHash": "db7d6706ff23e66b",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-22T10:22:10.502Z"
  },
  "b:5184": {
-  "summary": "The customer reported no airflow in two back rooms. Technician Mateo Cruz diagnosed failed fan bearings and ordered a new fan assembly, which was received on 13 November. The dispatcher now needs to schedule the return visit to install the part.",
-  "nextStep": "Contact Emily Tran to schedule the return visit for fan assembly installation.",
+  "summary": "Customer reported no airflow in two back rooms. Technician diagnosed failed fan bearings and ordered a replacement fan assembly. The part arrived on 13 November, and the office now needs to schedule the return visit to install it.",
+  "nextStep": "Contact the customer to book the return visit for fan assembly installation.",
   "suggestedStatus": "in_progress",
-  "threadHash": "7444166561eb514f",
+  "threadHash": "009c300bccd74b86",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:54:54.236Z"
+  "recordedAt": "2026-12-22T10:22:08.403Z"
  },
  "b:5185": {
-  "summary": "Parkview Clinic's AC is running but blowing warm air. Technician Mateo Cruz diagnosed a failed capacitor on the outdoor unit on 2026-11-10. The capacitor has been ordered and is expected to arrive on Saturday 14 November; a return visit will be booked once it arrives.",
-  "nextStep": "Follow up on capacitor delivery and schedule the return service visit",
+  "summary": "The customer reported that the AC runs but delivers warm air. Technician Demo Technician 108 inspected the unit on 10 Nov and found a failed capacitor on the outdoor unit; a replacement has been ordered and is expected to arrive on Saturday 14 Nov. The office is now waiting for the part to arrive before scheduling the repair visit.",
+  "nextStep": "Notify the customer that the capacitor has arrived and schedule the return visit",
   "suggestedStatus": null,
-  "threadHash": "d2271775b2b0597f",
+  "threadHash": "94ea29ca42d70f38",
   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:55:01.313Z"
+  "recordedAt": "2026-12-22T10:22:31.096Z"
  },
  "b:5186": {
-  "summary": "The customer reported a blank thermostat screen; technician Paolo Ricci diagnosed a failed sensor on 7 Nov, replaced/repaired it, and confirmed the thermostat now controls both stages. The customer confirmed on 10 Nov that everything is working and an invoice has been sent.",
+  "summary": "The customer reported a blank thermostat screen. Technician Demo Technician 105 visited on Saturday 7 November, diagnosed a failed sensor, replaced/repaired it, and verified the thermostat now reads correctly and controls both stages. The customer confirmed on 10 November that everything is working again and the invoice has been sent.",
   "nextStep": "Close the ticket",
   "suggestedStatus": null,
-  "threadHash": "e61d2c705fa9623f",
+  "threadHash": "c47ecb6357cfce11",
   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:55:06.904Z"
+  "recordedAt": "2026-12-22T10:22:14.101Z"
  },
  "b:5187": {
-  "summary": "The furnace had a cracked igniter. Technician Aisha Conteh replaced it on 9 November, tested three full cycles, and the customer confirmed on 10 November that it works fine. An invoice has been sent.",
+  "summary": "The customer reported a furnace that clicks but never provides heat. Technician Demo Technician 102 visited on 9 Nov, found a cracked igniter, replaced it, and confirmed the system lights and runs three cycles. The customer later confirmed the fix and the invoice has been sent, indicating the issue is resolved.",
   "nextStep": "Close the ticket",
   "suggestedStatus": null,
-  "threadHash": "615e2bd5cb18f7ab",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:55:16.704Z"
+  "threadHash": "4f07a34a8b30e6b0",
+  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "recordedAt": "2026-12-22T10:22:20.349Z"
  },
  "b:5188": {
-  "summary": "Summit Fitness reported AC blowing warm air. Technician Aisha Conteh diagnosed a seized condenser fan motor on Nov 9; refrigerant pressure was normal. A quote for $660 (including fan motor replacement) was sent on Nov 11 and the customer approved it on Nov 13. The repair has not yet been performed.",
-  "nextStep": "Order the condenser fan motor and schedule a return visit for Aisha Conteh to complete the repair.",
+  "summary": "The customer reported the AC blowing warm air. A technician visited on 9 November, diagnosed a seized condenser fan motor (refrigerant pressure normal), and provided a quote of $660 for capacitor and fan motor replacement. The customer approved the quote on 13 November, but the repair has not yet been scheduled or performed.",
+  "nextStep": "Schedule the repair visit for the fan motor replacement.",
   "suggestedStatus": null,
-  "threadHash": "e43f3772ce3190e8",
+  "threadHash": "6b07e0dd5bd4c143",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:55:31.578Z"
+  "recordedAt": "2026-12-22T10:22:17.317Z"
  },
  "b:5189": {
-  "summary": "The heat pump was making a grinding noise and the house was cold; ice was building up. Technician Paolo Ricci diagnosed a sticking reversing valve, performed repairs, and confirmed normal defrost and heating. The customer confirmed the issue is resolved and the invoice has been sent.",
-  "nextStep": "Archive the ticket",
+  "summary": "The heat pump had a sticking reversing valve causing ice buildup and a grinding noise. Technician Demo Technician 105 visited on 7 November, resolved the issue, and confirmed the system defrosts on schedule and heats normally. The customer confirmed satisfaction on 7 November and an invoice was sent on 8 November.",
+  "nextStep": "Mark ticket as completed",
   "suggestedStatus": null,
-  "threadHash": "c2c94ef672e5ad0f",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:55:36.809Z"
+  "threadHash": "d0a65e5d16369645",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:21.541Z"
  },
  "b:5190": {
-  "summary": "Customer reported sudden loss of airflow in two back rooms. Technician Nils Berger visited on 9 November, found failed fan bearings, balanced airflow in all rooms, and tested the system. Customer confirmed on 10 November that everything is back to normal and an invoice was sent.",
-  "nextStep": "Close the ticket in the system",
-  "suggestedStatus": null,
-  "threadHash": "1b293bb0ded5d4fa",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:55:44.425Z"
- },
- "b:5191": {
-  "summary": "The smart thermostat is offline due to a broken common wire at the furnace. Technician Teresa Quinn diagnosed the issue on 11 Nov, replaced a clogged filter, and ordered a replacement thermostat. The part is expected to arrive on 18 Nov, after which a return visit will be scheduled.",
-  "nextStep": "Book the return visit once the thermostat arrives on 18 November.",
-  "suggestedStatus": null,
-  "threadHash": "e51d472992805143",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:55:51.686Z"
- },
- "b:5192": {
-  "summary": "Ticket #5192: Customer Mohamed Aziz reported thick ice on the outdoor heat pump causing inadequate heating. Technician Dev Patel visited on Monday 9 November, identified a sticking reversing valve, defrosted and tested the system, and confirmed normal operation. The customer verified the fix this morning and the invoice has been sent.",
-  "nextStep": "Send completion confirmation to Mohamed Aziz",
-  "suggestedStatus": null,
-  "threadHash": "bcf4c3a50df2d551",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:55:57.706Z"
- },
- "b:5193": {
-  "summary": "The customer reported that the AC was running but only warm air was coming from the vents. Technician Paolo Ricci visited on 13 Nov but could not reach Mohamed Aziz, waited 20 minutes and left a card. Dispatcher Ben Adeyemi now awaits the customer’s reply to propose a new visit time.",
-  "nextStep": "Contact Mohamed Aziz to arrange an alternative visit time",
-  "suggestedStatus": "waiting_customer",
-  "threadHash": "b10db2eee28ad46d",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:56:04.471Z"
- },
- "b:5194": {
-  "summary": "The AC at Summit Fitness was blowing warm air due to a failed capacitor on the outdoor unit and a clogged filter. Technician Teresa Quinn visited on 12 Nov, replaced the filter, and ordered a new capacitor (not on van). The supplier indicated delivery on Monday 16 Nov, and the dispatcher will book a return visit once the part arrives.",
-  "nextStep": "Confirm capacitor delivery and schedule return visit for installation.",
-  "suggestedStatus": null,
-  "threadHash": "8f97a4aec8a596ed",
-  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:56:11.896Z"
- },
- "b:5195": {
-  "summary": "Customer reported no airflow due to a failing extractor fan. Technician Kirsten Vogel visited on 11 November, found worn fan bearings, balanced airflow in all rooms, and tested the system. Customer confirmed on 12 November that everything works fine, and an invoice has been sent.",
+  "summary": "Customer reported no airflow in two back rooms starting suddenly on Monday. Technician visited on November 9, found failed fan bearings, balanced airflow in all rooms, and tested the system. Customer confirmed on November 10 that everything is back to normal, and an invoice has been sent.",
   "nextStep": "Close the ticket as completed",
   "suggestedStatus": null,
-  "threadHash": "fea3c4b5a42a9110",
+  "threadHash": "bfc77b92809871fa",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:56:18.570Z"
+  "recordedAt": "2026-12-22T10:22:22.045Z"
+ },
+ "b:5191": {
+  "summary": "The technician diagnosed a broken common wire at the furnace and a clogged filter (replaced). The thermostat needs replacement; the part has been ordered and is expected to arrive on 18 November. The office is now waiting for the thermostat to be delivered before scheduling the return visit.",
+  "nextStep": "schedule return visit once thermostat arrives on 18 November",
+  "suggestedStatus": null,
+  "threadHash": "9734b98108c28007",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:32.903Z"
+ },
+ "b:5192": {
+  "summary": "Customer reported thick ice buildup on the outdoor heat pump with poor heating. Technician diagnosed a sticking reversing valve on the scheduled visit (Nov 9), corrected the issue, and verified normal defrost cycling and heating operation. Customer confirmed the system works perfectly the next morning, and an invoice has been sent.",
+  "nextStep": "Close the ticket as completed",
+  "suggestedStatus": null,
+  "threadHash": "8635d560d52cf3bb",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:27.823Z"
+ },
+ "b:5193": {
+  "summary": "The server room AC is only blowing warm air. A technician visited on 13 November but could not gain access (no answer at door or phone). The office has asked the customer to suggest a new day for the visit.",
+  "nextStep": "Reschedule the visit once the customer provides a preferred day",
+  "suggestedStatus": "waiting_customer",
+  "threadHash": "0f6aba3241d7b0f4",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:30.697Z"
+ },
+ "b:5194": {
+  "summary": "The AC's outdoor unit capacitor failed; the technician replaced a clogged filter but the capacitor was not on the van and has been ordered with expected delivery today (16 November). The customer has been informed and is waiting for the return visit to install the new capacitor.",
+  "nextStep": "Book the return visit for capacitor installation once the part arrives today.",
+  "suggestedStatus": null,
+  "threadHash": "4dd70f1851c4a7e7",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:32.622Z"
+ },
+ "b:5195": {
+  "summary": "The extractor fan had failed bearings causing no airflow in back rooms. Technician Demo Technician 107 replaced/repaired the fan, balanced airflow in all rooms, and tested. Customer confirmed it works fine on 2026-11-12 and invoice was sent.",
+  "nextStep": "Close the ticket as completed",
+  "suggestedStatus": null,
+  "threadHash": "3a90393ff57a0077",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:35.572Z"
  },
  "b:5196": {
-  "summary": "The AC in the server room was blowing warm air. Technician Paolo Ricci diagnosed a seized condenser fan motor and ordered a replacement part. The fan motor has now been received in stock as of 13 November.",
-  "nextStep": "Schedule a return visit for Paolo Ricci to install the fan motor.",
+  "summary": "The server room AC was only blowing warm air. On 10 Nov the technician found the condenser fan motor seized and ordered a replacement, which arrived in stock on 13 Nov. The part is now available and a return visit needs to be booked to install it.",
+  "nextStep": "Schedule return visit to install the fan motor",
   "suggestedStatus": "in_progress",
-  "threadHash": "c130f24c882d348e",
+  "threadHash": "9d7bb509858f8076",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:56:28.930Z"
+  "recordedAt": "2026-12-22T10:22:38.677Z"
  },
  "b:5197": {
-  "summary": "The server room AC at Golden Wok has a failed capacitor on the outdoor unit. Technician Teresa Quinn diagnosed the issue on 12 Nov but needs roof access (building manager's key) to replace it. The capacitor was ordered on 13 Nov with expected delivery on 17 Nov (tomorrow).",
-  "nextStep": "Book the return visit once the capacitor arrives tomorrow.",
+  "summary": "The server room AC is not cooling due to a failed capacitor on the outdoor unit. A technician visited on 12 November, diagnosed the issue, and ordered the replacement capacitor. The supplier expects delivery on 17 November, after which a return visit will be scheduled.",
+  "nextStep": "Wait for capacitor delivery on 17 November, then book the return visit to install it.",
   "suggestedStatus": null,
-  "threadHash": "26839c222651487a",
+  "threadHash": "cced45158e2d613a",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:56:36.983Z"
+  "recordedAt": "2026-12-22T10:22:36.186Z"
  },
  "b:5198": {
-  "summary": "Ticket #5198: Crown Cinema reported AC blowing warm air; technician Aisha Conteh diagnosed a failed capacitor on the outdoor unit, replaced it, and verified 12°F temperature drop at vents. The system is now cooling properly, the customer confirmed on 2026-11-12 that all is working, and an invoice has been sent.",
+  "summary": "Ticket #5198: The customer reported AC blowing warm air; the outdoor unit hummed but the fan did not turn. Technician Demo Technician 102 diagnosed a failed capacitor on the outdoor unit, replaced it, verified a 12 °F temperature drop at the vents, and confirmed the system was cooling properly. The customer confirmed on 2026‑11‑12 that the AC is working and the invoice has been sent.",
   "nextStep": "Archive the ticket",
   "suggestedStatus": null,
-  "threadHash": "feb4d7ae8370db2d",
+  "threadHash": "29f93b509c3ac95a",
   "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:56:43.223Z"
+  "recordedAt": "2026-12-22T10:22:44.510Z"
  },
  "b:5199": {
-  "summary": "The heat pump was icing up and not heating; technician Kirsten Vogel diagnosed a sticking reversing valve and checked refrigerant pressure. A quote was offered to replace the defrost board for $660, including the valve, and the customer is currently reviewing the quote at home.",
-  "nextStep": "Contact Mohamed Aziz to discuss the quote and obtain a decision",
+  "summary": "The heat pump has a sticking reversing valve causing ice buildup. The technician diagnosed the issue on 13 November and the office sent a $660 quote for replacing the defrost board including the reversing valve. The customer needs time to discuss the repair at home and has not yet responded.",
+  "nextStep": "Follow up with the customer for their decision on the quote",
   "suggestedStatus": null,
-  "threadHash": "e1b6828318a5997e",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:56:48.622Z"
+  "threadHash": "f5152bee7ea5cb3e",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:40.212Z"
  },
  "b:5200": {
-  "summary": "The heat pump at Willow Daycare is not keeping up due to ice buildup on the outdoor unit. Technician Aisha Conteh diagnosed a stuck reversing valve and replaced a clogged filter, then ordered a new reversing valve, which the supplier expects to arrive on Thursday 19 November. The ticket is currently waiting for that part delivery before a return visit can be scheduled.",
-  "nextStep": "Follow up on the reversing valve delivery status",
+  "summary": "The heat pump has a sticking reversing valve causing persistent ice buildup. The technician visited on 12 November, replaced a clogged filter, and ordered a new reversing valve. The part is due to arrive on 19 November, after which a return visit will be scheduled.",
+  "nextStep": "Book the return visit once the reversing valve arrives on or after 19 November",
   "suggestedStatus": null,
-  "threadHash": "fed4e92b0ff2867c",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:56:54.612Z"
+  "threadHash": "44c80d79be0a6f98",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:41.586Z"
  },
  "b:5201": {
-  "summary": "Customer reported heat pump icing up on Nov 8. Technician Teresa Quinn visited Nov 11, found a sticking reversing valve, and reported the system was defrosting on schedule and heating normally. Customer confirmed it was working on Nov 12, but reported on Nov 15 that the icing problem has returned.",
-  "nextStep": "Schedule a follow-up visit with Teresa Quinn to re-diagnose the recurring icing issue.",
+  "summary": "Customer reported heat pump icing up on Nov 8. Technician visited Nov 11, found a sticking reversing valve, and believed the issue was resolved after testing. Customer confirmed it was working on Nov 12 but reported the same icing problem again on Nov 15.",
+  "nextStep": "Contact customer to schedule a follow-up visit",
   "suggestedStatus": null,
-  "threadHash": "b6f7e19b5f502ef8",
+  "threadHash": "9ec21ed18692e2e3",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:57:00.963Z"
+  "recordedAt": "2026-12-22T10:22:46.603Z"
  },
  "b:5202": {
-  "summary": "The smart thermostat at Beacon Church has a broken common wire at the furnace end and needs a replacement thermostat. Technician Kirsten Vogel diagnosed the issue on 12 Nov and ordered the part, which the supplier says will arrive today (16 Nov). The dispatcher has informed the customer and will book the return visit once the part arrives.",
-  "nextStep": "Book the return visit for Kirsten Vogel to install the new thermostat once the part is confirmed delivered.",
+  "summary": "The customer's smart thermostat is offline due to a broken common wire at the furnace. A technician visited on 12 November, diagnosed the issue, and determined a new thermostat is needed. The thermostat has been ordered and is expected to arrive today (16 November), after which a return visit will be scheduled.",
+  "nextStep": "Book the return visit once the thermostat arrives.",
   "suggestedStatus": null,
-  "threadHash": "1966eb7b878ada31",
+  "threadHash": "333aea1c2bdbaef6",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:57:06.958Z"
+  "recordedAt": "2026-12-22T10:22:45.847Z"
  },
  "b:5203": {
-  "summary": "The Cedar Hill Library heat pump was making a grinding noise and the house was cold due to ice buildup. Technician Dev Patel diagnosed a sticking reversing valve on Friday 13 Nov and provided a $690 quote to replace the defrost board. The customer has not yet responded, so the ticket is currently waiting for their decision.",
-  "nextStep": "Contact the customer to confirm approval of the repair quote",
+  "summary": "The heat pump was diagnosed with a sticking reversing valve causing icing issues. A quote for $690 to replace the defrost board including the reversing valve was provided, and the customer is considering it.",
+  "nextStep": "Follow up with the customer for their decision on the quote",
   "suggestedStatus": null,
-  "threadHash": "01b05df3a0df2272",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:57:11.864Z"
+  "threadHash": "2093a4ff539a782c",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:45.858Z"
  },
  "b:5204": {
-  "summary": "The AC in Stonebridge Offices server room failed; technician Dev Patel found a seized condenser fan motor and ordered a replacement, expected on Tuesday 17 November. The system is currently waiting for the part delivery before a return visit can be scheduled.",
-  "nextStep": "Confirm delivery ETA with supplier",
+  "summary": "The server room AC is not cooling due to a seized condenser fan motor. The technician visited on 12 November, diagnosed the issue, and ordered a replacement fan motor. The part is expected to arrive on 17 November.",
+  "nextStep": "Wait for the fan motor to arrive and then schedule a return visit to install it.",
   "suggestedStatus": null,
-  "threadHash": "b2182fc15508599c",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:57:17.656Z"
+  "threadHash": "a48a2ada9c4c986d",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:49.305Z"
  },
  "b:5205": {
-  "summary": "The smart thermostat at Stonebridge Offices is offline due to a broken common wire at the furnace end, diagnosed by technician Mateo Cruz on November 13. A quote for thermostat replacement ($700 including the unit) was sent on November 14, and the dispatcher is awaiting the customer's approval to proceed.",
-  "nextStep": "Follow up with Stonebridge Offices for their decision on the $700 replacement quote.",
+  "summary": "Technician visited on 13 November and found the common wire broken at the furnace end. The office has quoted $700 to replace the thermostat (including the unit) and is awaiting the customer's approval to proceed.",
+  "nextStep": "Follow up with the customer for a decision on the $700 thermostat replacement quote",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "aa451b6a0223e528",
+  "threadHash": "a8e9e255c219bc9b",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:57:26.968Z"
+  "recordedAt": "2026-12-22T10:22:49.650Z"
  },
  "b:5206": {
-  "summary": "The extractor fan at Hillcrest School failed suddenly on 13 November; technician Kirsten Vogel inspected and found the fan bearings are beyond repair. A quote of $290 for replacing the actuator and fan assembly has been provided, and the ticket is now waiting for the customer's approval.",
-  "nextStep": "Contact Hillcrest School to approve the $290 quote",
+  "summary": "The extractor fan failed suddenly (bearings gone). Technician visited on 13 Nov, diagnosed the issue, and the office sent a $290 quote for replacing the actuator including fan assembly. The customer has not yet responded to the quote.",
+  "nextStep": "Follow up with the customer for approval on the $290 quote",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "717a23bf4a6ced75",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:57:34.222Z"
+  "threadHash": "a8cd9ff47188c69d",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:50.147Z"
  },
  "b:5207": {
-  "summary": "The AC was diagnosed with a failed capacitor on the outdoor unit during the scheduled visit on November 12. A quote of $460 for capacitor replacement was provided on November 13, and the customer is currently considering the offer.",
-  "nextStep": "Follow up with the customer for their decision on the capacitor replacement quote.",
+  "summary": "The technician diagnosed a failed capacitor on the outdoor unit on 12 November and confirmed refrigerant pressure is normal. The office quoted $460 for the capacitor replacement on 13 November, and the customer said they need to discuss it at home first on 14 November. No further response has been received.",
+  "nextStep": "Follow up with the customer for their decision on the $460 capacitor replacement quote",
   "suggestedStatus": null,
-  "threadHash": "0f8a168aa2471660",
+  "threadHash": "d9773e36a4a365eb",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:57:38.997Z"
+  "recordedAt": "2026-12-22T10:22:51.272Z"
  },
  "b:5208": {
-  "summary": "Furnace clicks but won't start; technician Kirsten Vogel found a cracked ignitor and provided a $600 quote for replacement. Customer Ivan Horvat needs to decide whether to approve the repair.",
-  "nextStep": "Contact customer to confirm acceptance of the igniter replacement quote",
+  "summary": "The furnace has a cracked igniter (diagnosed during the Nov 12 visit). The office quoted $600 for replacement on Nov 13, and the customer said they need to discuss it at home first on Nov 14. No response has been received since.",
+  "nextStep": "Follow up with the customer for their decision on the $600 igniter replacement quote",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "72e8831f5e4db219",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:57:43.867Z"
+  "threadHash": "e0be8d9055c76f10",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:12.687Z"
  },
  "b:5209": {
-  "summary": "Customer Julie Arnaud reported AC blowing only warm air; outdoor unit hums but fan doesn't turn. Dispatcher Mia Sorensen gathered access details (loading bay, front desk, mobile number) and booked technician Teresa Quinn for Monday 16 November 8:00–10:00. The visit is scheduled for today.",
-  "nextStep": "Dispatch Teresa Quinn to the scheduled visit at 8:00–10:00 today.",
+  "summary": "Customer reported AC blowing only warm air; outdoor unit hums but fan doesn't turn. A technician visit with Demo Technician 104 is booked for today, 16 November, between 08:00 and 10:00.",
+  "nextStep": "Perform the scheduled service visit today",
   "suggestedStatus": null,
-  "threadHash": "7f1997e4849d3778",
+  "threadHash": "ba82445cd73bd600",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:57:50.194Z"
+  "recordedAt": "2026-12-22T10:22:54.255Z"
  },
  "b:5210": {
-  "summary": "The Hillcrest School smart thermostat has a failed sensor; technician Teresa Quinn diagnosed the issue and ordered a replacement control wire, which is expected to arrive on Thursday 19 November. The ticket currently waits for that part before a return visit can be scheduled.",
-  "nextStep": "Await control wire delivery",
+  "summary": "The smart thermostat's sensor has failed and requires a new control wire. The wire has been ordered and is expected to arrive on November 19. The office will schedule a return visit once the part is delivered.",
+  "nextStep": "Monitor control wire delivery and schedule return visit upon arrival",
   "suggestedStatus": null,
-  "threadHash": "f6711c5b1844a961",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:57:54.111Z"
+  "threadHash": "4d6b97183b6eba9a",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:59.629Z"
  },
  "b:5211": {
-  "summary": "Heat pump at Hillcrest School is making grinding noises and failing to keep the house warm. Technician Kirsten Vogel diagnosed a faulty defrost board, which has been ordered and is expected to arrive on Monday 16 November.",
-  "nextStep": "Schedule the return visit",
+  "summary": "The heat pump has a faulty defrost board causing ice buildup and insufficient heating. Technician diagnosed the issue on 13 Nov and ordered the replacement board, which is expected to arrive 16 Nov. The office is waiting for the part to arrive before scheduling the return visit.",
+  "nextStep": "Confirm part delivery and schedule return visit",
   "suggestedStatus": null,
-  "threadHash": "de16cdcb86e59ee5",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:57:58.968Z"
+  "threadHash": "82b64ff51030f7a2",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:22:56.657Z"
  },
  "b:5212": {
-  "summary": "The heat pump's reversing valve is sticking, causing ice buildup. Technician Kirsten Vogel diagnosed the issue on November 13 and the dispatcher provided a $200 quote to replace the defrost board including the reversing valve. The customer has not yet responded to approve the repair.",
-  "nextStep": "Follow up with the customer for their decision on the quote.",
+  "summary": "Customer reported heat pump icing up. Technician diagnosed a sticking reversing valve on 13 Nov. Office quoted $200 to replace the defrost board including the reversing valve and is awaiting customer approval.",
+  "nextStep": "Follow up with the customer for their decision on the quote",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "67bb5c3171060681",
+  "threadHash": "d2bfe7a3fd3be3bf",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:58:07.126Z"
+  "recordedAt": "2026-12-22T10:22:58.565Z"
  },
  "b:5213": {
-  "summary": "Technician Kirsten Vogel diagnosed a seized condenser fan motor on November 13, repaired it, and verified a 12-degree temperature drop at the vents. The dispatcher has asked the customer to confirm the fix is working on their end.",
-  "nextStep": "Follow up with the customer for confirmation that the repair is complete",
+  "summary": "The AC in the server room wasn't cooling. Technician diagnosed a seized condenser fan motor, repaired it, and confirmed proper cooling with a 12-degree temperature drop at vents. Office has asked customer to confirm everything is working.",
+  "nextStep": "Wait for customer confirmation that the repair is working properly",
   "suggestedStatus": null,
-  "threadHash": "5fa5876d4dbcffdc",
+  "threadHash": "e730814599396e38",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:58:17.169Z"
+  "recordedAt": "2026-12-22T10:23:00.898Z"
  },
  "b:5214": {
-  "summary": "Beacon Church reports heating cuts out every 20 minutes; control board light stays on. Technician Nils Berger visited on 2026-11-13 but could not gain access (no answer, phone to voicemail). Dispatcher has asked customer to suggest a new visit day; awaiting customer response.",
-  "nextStep": "Contact customer to confirm a new appointment date.",
+  "summary": "Customer reported heating cutting out every 20 minutes. Technician attempted a visit on 13 November but no one was home; the office has since asked the customer to suggest a new day for a return visit and is awaiting a reply.",
+  "nextStep": "Follow up with the customer to confirm a new appointment date",
   "suggestedStatus": null,
-  "threadHash": "2de1bd1c809ac138",
+  "threadHash": "77d37d9010a92a2b",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:58:33.148Z"
+  "recordedAt": "2026-12-22T10:23:09.410Z"
  },
  "b:5215": {
-  "summary": "The customer at Summit Fitness reported a smart thermostat showing an incorrect temperature and feeling cold. Technician Dev Patel diagnosed a failed sensor, replaced/repaired it, verified the thermostat now reads correctly and controls both stages, and marked the ticket as fixed. Dispatcher Mia Sorensen subsequently contacted the customer to confirm the repair is working, but no response has been received yet.",
-  "nextStep": "Follow up with Summit Fitness to confirm the thermostat is functioning properly",
+  "summary": "Customer reported a smart thermostat reading 24° but feeling freezing. Technician visited on 13 November, found the sensor had failed, and replaced/repaired it. On 14 November the technician confirmed the thermostat reads correctly and controls both stages. The office has now asked the customer to confirm everything is working on their side.",
+  "nextStep": "Wait for customer confirmation that the thermostat is working properly",
   "suggestedStatus": null,
-  "threadHash": "f96fa6a50a2a674f",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:58:45.325Z"
+  "threadHash": "2c0e5ff710dcc510",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:03.838Z"
  },
  "b:5216": {
-  "summary": "Customer Crown Cinema reported a blank thermostat screen on 2026-11-10. Dispatcher Mia Sorensen asked if batteries have been changed recently and followed up on 2026-11-12, but the customer has not yet responded.",
-  "nextStep": "Follow up with customer for battery status",
+  "summary": "Customer reports thermostat screen is blank, preventing system operation. Office staff asked if batteries have been changed recently on 2026-11-10 and followed up on 2026-11-12, but the customer has not yet responded.",
+  "nextStep": "Follow up with customer to confirm whether batteries have been changed",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "f4baff7e02ef0c81",
+  "threadHash": "427f52e482dc6035",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:58:54.359Z"
+  "recordedAt": "2026-12-22T10:23:06.983Z"
  },
  "b:5217": {
-  "summary": "Customer Mariam Saleh reported heating cutting out every 20 minutes on 2026-11-10. Dispatcher Mia Sorensen responded same day asking about blinking light on control board. No customer reply yet.",
-  "nextStep": "Follow up with customer for blinking light details",
+  "summary": "Customer reports heating cuts out every 20 minutes. Office asked about blinking light on control board and blink count. Awaiting customer response.",
+  "nextStep": "Follow up with customer for blinking light information",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "c316b84c0dc876de",
+  "threadHash": "c3a7cef2b83e249e",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:58:59.129Z"
+  "recordedAt": "2026-12-22T10:23:09.477Z"
  },
  "b:5218": {
-  "summary": "Customer reported a heat pump making grinding noise and icing up, causing cold house. Dispatcher gathered details about ice pattern and access. Customer then requested cancellation because landlord is sending their own technicians.",
-  "nextStep": "No further action needed; ticket is cancelled.",
+  "summary": "Customer reported a heat pump making grinding noise with icing issues and cold house. Office gathered details about ice patterns and access/parking. Customer then requested cancellation as landlord is sending their own technicians.",
+  "nextStep": "No further action needed; ticket is cancelled",
   "suggestedStatus": null,
-  "threadHash": "5290f1f27c6294b7",
+  "threadHash": "49c1584c470976d8",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:59:06.291Z"
+  "recordedAt": "2026-12-22T10:23:11.112Z"
  },
  "b:5219": {
-  "summary": "The heat pump at Weston Books is icing up and making a grinding noise, leaving the house cold. Dispatcher Mia Sorensen gathered details and scheduled technician Kirsten Vogel for a visit on Tuesday 17 November between 16:00 and 18:00, which the customer confirmed. The ticket currently stands with a booked visit awaiting the technician's arrival.",
-  "nextStep": "Ring the customer before the visit",
+  "summary": "Customer reports heat pump making grinding noise and icing up continuously, leaving house cold. Office diagnosed likely defrost issue, confirmed parking/access details, and scheduled a visit for Tuesday 17 November 16:00-18:00 with Demo Technician 107. Customer requested a call on mobile before arrival.",
+  "nextStep": "Attend scheduled service visit tomorrow 17 November 16:00-18:00",
   "suggestedStatus": null,
-  "threadHash": "1e85ccc99587c1ca",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:59:13.551Z"
+  "threadHash": "b21c306da30543cd",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:18.449Z"
  },
  "b:5220": {
-  "summary": "Golden Wok reports thick ice buildup on their outdoor heat pump that isn't melting and barely heats. Dispatcher Ben Adeyemi gathered details about parking and availability, then scheduled technician Kirsten Vogel for a visit on Monday 16 November between 11:00-13:00. The visit is booked for today but has not yet occurred.",
-  "nextStep": "Ensure technician Kirsten Vogel attends the scheduled visit today.",
+  "summary": "Customer reports thick ice buildup on outdoor heat pump with poor heating performance; ice does not melt during the day and unit is louder at night. Office gathered access details (loading bay, front desk contact) and scheduled a service visit for today, 2026-11-16, between 11:00-13:00 with Demo Technician 107.",
+  "nextStep": "Perform the scheduled service visit to diagnose and repair the heat pump icing issue",
   "suggestedStatus": null,
-  "threadHash": "7396fd592feeb46b",
+  "threadHash": "26138079ba610e6e",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-02T23:59:20.638Z"
+  "recordedAt": "2026-12-22T10:23:18.462Z"
  },
  "b:5221": {
-  "summary": "Customer reported a grinding noise from the heat pump and a cold house at Cedar Hill Library. After back‑and‑forth about ice melt and parking, the landlord decided to send his own people, so the dispatcher cancelled the ticket on 13 Nov with no charge.",
-  "nextStep": "Confirm cancellation with the customer",
+  "summary": "Customer reported a heat pump making a grinding noise and the house being cold. The office gathered details about ice buildup and access logistics, but the customer then requested cancellation because their landlord is sending their own technicians. The office confirmed the cancellation with no charge.",
+  "nextStep": "Finalize cancellation in system",
   "suggestedStatus": "cancelled",
-  "threadHash": "940b1e8d1115a51e",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:59:25.730Z"
+  "threadHash": "d0d5a4760b6869db",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:15.581Z"
  },
  "b:5222": {
-  "summary": "Raj Malhotra's heat pump has thick ice due to a sticking reversing valve diagnosed by Teresa Quinn on November 13. The part has been ordered and is expected to arrive on Wednesday, November 18, after which a return visit will be booked.",
-  "nextStep": "Monitor part delivery for Wednesday 18 November and contact customer to schedule return visit once received",
+  "summary": "The heat pump's reversing valve is sticking, causing ice buildup. The technician diagnosed the issue on 13 November and ordered a replacement valve, which the supplier expects to deliver on 18 November. The office will book the return visit once the part arrives.",
+  "nextStep": "Wait for the reversing valve to arrive on 18 November, then schedule the return visit.",
   "suggestedStatus": null,
-  "threadHash": "dd5f0ec1ead6be59",
-  "model": "google:gemini-3.5-flash-lite",
-  "recordedAt": "2026-12-02T23:59:32.760Z"
+  "threadHash": "3d00a80c89fca8a4",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:18.941Z"
  },
  "b:5223": {
-  "summary": "Ticket #5223: Customer Greta Holm reported a blank thermostat with no batteries (wired system). Technician Paolo Ricci visited on Saturday 14 Nov, found a broken common wire at the furnace end, and provided a replacement quote of $930 including the thermostat. Customer approved the quote on 2026‑11‑15, but the part has not yet been ordered.",
-  "nextStep": "Order the replacement thermostat",
+  "summary": "The customer's thermostat screen was blank due to a broken common wire at the furnace. The technician diagnosed the issue on 14 November, and the office quoted $930 for a thermostat replacement, which the customer approved on 15 November. The replacement has not yet been performed.",
+  "nextStep": "Order the thermostat and schedule the replacement visit.",
   "suggestedStatus": null,
-  "threadHash": "25db32f7af3577ef",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:59:40.567Z"
+  "threadHash": "05fe35123df9e27d",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:22.007Z"
  },
  "b:5224": {
-  "summary": "Ticket #5224: Customer Harriet Lowe reports a grinding noise from the heat pump and a cold house. Technician Kirsten Vogel attempted a site visit on Saturday 14 Nov but could not reach the customer (left a card). The dispatcher is now waiting for Harriet to propose a new visit time.",
-  "nextStep": "Contact Harriet Lowe to reschedule a visit",
+  "summary": "Customer reported a heat pump making a grinding noise with the house cold. A technician visit was scheduled for Saturday 14 November 8:00-10:00, but the technician could not gain access (no answer at door, phone went to voicemail). The office has followed up asking the customer which day suits for a new visit.",
+  "nextStep": "Contact the customer to confirm a new appointment day and time",
   "suggestedStatus": null,
-  "threadHash": "0053300e74fd9b50",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-02T23:59:51.184Z"
+  "threadHash": "9a41b57e21b6161a",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:24.404Z"
  },
  "b:5225": {
-  "summary": "Customer Greta Holm reported heating cutting out every 20 minutes with three blinks on the control board. Technician Kirsten Vogel visited on 14 November and found a cracked igniter. A quote of $740 for igniter replacement was approved by the customer on 15 November.",
-  "nextStep": "Order the igniter and schedule the replacement visit.",
+  "summary": "Customer reported heating cutting out every 20 minutes with a 3-blink error code. Technician diagnosed a cracked igniter on November 14 and provided a $740 quote for replacement. Customer approved the repair on November 15.",
+  "nextStep": "Replace the igniter",
   "suggestedStatus": "in_progress",
-  "threadHash": "12ae05890bc11a7d",
+  "threadHash": "969f1300b1e772fb",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:00:00.593Z"
+  "recordedAt": "2026-12-22T10:23:24.348Z"
  },
  "b:5226": {
-  "summary": "Customer Mariam Saleh reported a blank smart thermostat screen; technician Paolo Ricci diagnosed a failed sensor and ordered a control wire, expected delivery on Saturday 21 November. The ticket currently waits for the part arrival before a return visit can be booked.",
-  "nextStep": "Schedule the return visit",
+  "summary": "The thermostat's sensor failed and requires a new control wire. The part has been ordered and is expected to arrive on 21 November. The office will schedule a return visit once the part arrives.",
+  "nextStep": "Wait for the control wire to arrive on 21 November, then schedule the return visit.",
   "suggestedStatus": null,
-  "threadHash": "9713634b933efeee",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:00:09.348Z"
+  "threadHash": "808e3144c7a78922",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:25.364Z"
  },
  "b:5227": {
-  "summary": "Customer Julie Arnaud reported sudden loss of airflow in two back rooms. Technician Teresa Quinn diagnosed a stuck damper actuator, ordered a replacement that arrives on Saturday 21 November, and a return visit will be booked after delivery.",
-  "nextStep": "Notify Julie of the part arrival and schedule the return repair visit",
+  "summary": "Customer reported no airflow in two back rooms starting suddenly on Monday. Technician diagnosed a stuck damper actuator on 13 Nov and ordered a replacement part, which the supplier expects to deliver on 21 Nov. The office has informed the customer and will book a return visit once the part arrives.",
+  "nextStep": "Wait for the part to arrive on 21 Nov, then schedule the return visit to install the new damper actuator.",
   "suggestedStatus": null,
-  "threadHash": "b16b399bf62504db",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:00:15.051Z"
+  "threadHash": "f6b4737d31498e09",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:32.260Z"
  },
  "b:5228": {
-  "summary": "The customer reported thick ice on the outdoor heat pump causing poor heating. Technician Teresa Quinn diagnosed a faulty defrost board that isn’t switching and ordered a replacement part, expected to arrive on Thursday 19 November. The ticket is currently waiting for that part to be delivered before a return visit can be scheduled.",
-  "nextStep": "Schedule the return visit",
+  "summary": "Customer reported thick ice on the outdoor heat pump with poor heating. Technician diagnosed a faulty defrost board that isn't switching, ordered a replacement part expected to arrive on 19 November. The office has informed the customer and will schedule a return visit once the part is delivered.",
+  "nextStep": "Wait for defrost board delivery on 19 November, then schedule return visit.",
   "suggestedStatus": null,
-  "threadHash": "019d52b921624aea",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:00:48.091Z"
+  "threadHash": "b680857d72c93f62",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:30.573Z"
  },
  "b:5229": {
-  "summary": "Customer Mariam Saleh reports heating cuts out every 20 minutes. Dispatcher asked for blinking light code on control board on Nov 12 and followed up Nov 14, but customer has not yet responded.",
-  "nextStep": "Follow up with customer to obtain blinking light code for diagnosis",
+  "summary": "Customer reports heating cuts out every 20 minutes. Office staff asked about blinking light on control board on Nov 12 and followed up on Nov 14, but customer has not responded yet.",
+  "nextStep": "Follow up with customer for blinking light information",
   "suggestedStatus": null,
-  "threadHash": "41964b5207451d41",
+  "threadHash": "ef5817a5e38f02ca",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:00:56.206Z"
+  "recordedAt": "2026-12-22T10:23:27.828Z"
  },
  "b:5230": {
-  "summary": "Hillcrest School reports no airflow in back rooms with a dead extractor fan causing steam buildup. Dispatcher Ben Adeyemi gathered details (sudden failure, parking behind building, gate code at reception, system installed ~2014) and scheduled technician Teresa Quinn for Monday 16 November 15:00–17:00. The customer confirmed and requested a call before arrival.",
-  "nextStep": "Dispatch Teresa Quinn to Hillcrest School for the scheduled visit",
+  "summary": "Customer reported sudden extractor fan failure causing steam buildup. Office gathered details (parking, access, system age) and scheduled a visit for today (Monday 16 November) between 15:00-17:00 with Demo Technician 104. Customer confirmed and requested a call before arrival.",
+  "nextStep": "Call customer before technician arrives for the scheduled visit today",
   "suggestedStatus": null,
-  "threadHash": "cd24fe015cc3d0fb",
+  "threadHash": "461fba337eaf70e3",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:01:10.857Z"
+  "recordedAt": "2026-12-22T10:23:32.327Z"
  },
  "b:5231": {
-  "summary": "Ticket #5231 involves a no‑heat complaint from Mariam Saleh; the furnace clicks but won’t light (three blinks on the control board). Dispatcher Ben Adeyemi scheduled a service visit with technician Kirsten Vogel for Monday 16 November 2026 between 14:00 and 16:00, which the customer confirmed. Parking is street‑side and the customer will be home all day.",
-  "nextStep": "Notify technician of parking and access details",
+  "summary": "Customer reports furnace clicks but won't light; diagnostic code shows three blinks. Office gathered access details (street parking, knock on door, call mobile) and scheduled a visit for today, 2026-11-16, between 14:00-16:00 with Demo Technician 107.",
+  "nextStep": "Perform the scheduled service visit today between 14:00-16:00",
   "suggestedStatus": null,
-  "threadHash": "8aed8255d360335d",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:01:42.868Z"
+  "threadHash": "664ef9872af36b37",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:32.612Z"
  },
  "b:5232": {
-  "summary": "Customer reported a wired thermostat with a blank screen. Dispatcher gathered access details (loading bay, front desk) and noted a service contract. Customer then requested cancellation because the landlord is sending their own technicians. Dispatcher confirmed cancellation with no charge.",
-  "nextStep": "Cancel the ticket in the system",
+  "summary": "Customer reported a wired thermostat with a blank screen. Office gathered access details and noted a service contract. Customer then requested cancellation because their landlord is sending their own technicians, and the office confirmed cancellation with no charge.",
+  "nextStep": "No further action needed; ticket is cancelled.",
   "suggestedStatus": null,
-  "threadHash": "75bd347336394fd7",
+  "threadHash": "f5049a4d5232864a",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:02:01.014Z"
+  "recordedAt": "2026-12-22T10:23:34.395Z"
  },
  "b:5233": {
-  "summary": "The AC in the server room was blowing warm air. Technician Kirsten Vogel diagnosed a seized condenser fan motor on November 14. A quote for $530 (including fan motor replacement) has been sent to the customer, and we're awaiting their approval to proceed.",
-  "nextStep": "Follow up with the customer for approval on the $530 quote to replace the condenser fan motor.",
+  "summary": "The customer reported their server room AC blowing warm air (29°C). Technician diagnosed a seized condenser fan motor on the scheduled visit. Office has quoted $530 to replace the failed capacitor and fan motor, and is awaiting customer approval to proceed.",
+  "nextStep": "Follow up with the customer for approval on the $530 repair quote",
   "suggestedStatus": null,
-  "threadHash": "c25ee334831082f4",
+  "threadHash": "0b15157db04c1e00",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:02:08.493Z"
+  "recordedAt": "2026-12-22T10:23:36.219Z"
  },
  "b:5234": {
-  "summary": "Ferris Auto Shop reports thick ice on outdoor heat pump causing poor heating. Dispatcher Mia Sorensen has asked twice (on 11-12 and 11-14) whether the ice melts during the day, but no response received yet.",
-  "nextStep": "Follow up with the customer to determine if the ice melts during the day",
+  "summary": "Customer reported thick ice on the outdoor heat pump on 2026-11-12. Office staff asked if the ice ever melts off during the day and followed up on 2026-11-14, but the customer has not yet responded.",
+  "nextStep": "Wait for customer response to diagnostic question",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "d18904edb87730c0",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:02:13.186Z"
+  "threadHash": "8de2d6b17e924a41",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:40.929Z"
  },
  "b:5235": {
-  "summary": "Customer Luis Ortega reported a heat pump making grinding noise and the house being cold on 2026-11-12. Dispatcher Mia Sorensen asked if the ice ever melts off during the day, and followed up on 2026-11-13. The customer has not yet responded.",
-  "nextStep": "Follow up with customer for response to the ice melting question",
+  "summary": "Customer reports heat pump making grinding noise and house is cold, indicating possible icing issue. Office staff asked if ice melts off during the day on Nov 12 and followed up on Nov 13, but customer has not yet responded.",
+  "nextStep": "Call customer to get answer about ice melting during the day",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "53ec3d50f36fbad0",
+  "threadHash": "f1eae5e7a09220b7",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:02:25.459Z"
+  "recordedAt": "2026-12-22T10:23:39.810Z"
  },
  "b:5236": {
-  "summary": "Customer Emily Tran reports heat pump making grinding noise and not heating, with ice buildup that doesn't melt. Dispatcher Ben Adeyemi scheduled a visit with technician Kirsten Vogel for today, 2026-11-16, between 13:00 and 15:00, which the customer confirmed.",
-  "nextStep": "Dispatch technician Kirsten Vogel for the scheduled visit today 13:00-15:00",
+  "summary": "Customer reported heat pump making grinding noise and not heating properly, with ice buildup that doesn't melt. Office scheduled a visit for today (Monday 16 November) between 13:00-15:00 with Demo Technician 107.",
+  "nextStep": "Perform the scheduled service visit to diagnose and repair the heat pump",
   "suggestedStatus": null,
-  "threadHash": "48320ddbff7630ff",
+  "threadHash": "f04edac0748e46d7",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:02:35.452Z"
+  "recordedAt": "2026-12-22T10:23:38.058Z"
  },
  "b:5237": {
-  "summary": "Customer Julie Arnaud reported a furnace that clicks but won't light, showing a 3-blink error code. Dispatcher Mia Sorensen diagnosed the issue, confirmed a service contract, and booked technician Teresa Quinn for Monday 16 November (today) between 15:00 and 17:00. The customer confirmed the appointment.",
-  "nextStep": "Confirm Teresa Quinn is dispatched for today's 15:00-17:00 appointment",
+  "summary": "The furnace clicks but won't light, showing three blinks on the control board. A service visit has been booked for today (Monday 16 November) between 15:00 and 17:00 with Demo Technician 104. The customer confirmed the appointment and provided parking details.",
+  "nextStep": "Ensure Demo Technician 104 attends the scheduled visit today between 15:00 and 17:00.",
   "suggestedStatus": null,
-  "threadHash": "600f91174b4bdcd5",
+  "threadHash": "36a2f93932a829e6",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:02:51.923Z"
+  "recordedAt": "2026-12-22T10:23:40.322Z"
  },
  "b:5238": {
-  "summary": "Customer Owen Gallagher reports AC running but delivering warm air in the server room. Dispatcher Mia Sorensen has twice asked whether the outdoor unit is running, but no response has been received. Technician not yet assigned.",
-  "nextStep": "Follow up with the customer to confirm outdoor unit operation",
+  "summary": "Customer reported AC blowing warm air in server room on 2026-11-12. Office staff asked if outdoor unit is running when AC is on, and followed up on 2026-11-14. No customer response received yet.",
+  "nextStep": "Follow up with customer for response about outdoor unit operation",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "9a956a70e434fb31",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:02:57.041Z"
+  "threadHash": "82e0f1307c0039ff",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:41.806Z"
  },
  "b:5239": {
-  "summary": "Customer Summit Fitness reports thick ice on the outdoor heat pump that barely heats; ice partially melts during the day but returns at night. Technician Paolo Ricci has been scheduled for today (2026-11-16) between 13:00 and 15:00, and the customer confirmed the appointment; the visit is now booked.",
-  "nextStep": "Inspect the heat pump",
+  "summary": "Customer reported thick ice buildup on the outdoor heat pump with poor heating performance; ice partially melts during the day but returns at night. A service visit has been booked for today (Monday 16 November) between 13:00-15:00 with Demo Technician 105.",
+  "nextStep": "Perform the scheduled service visit to diagnose and resolve the ice buildup issue",
   "suggestedStatus": null,
-  "threadHash": "4d76a607f5dddadf",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:03:07.141Z"
+  "threadHash": "c9028c6dfed29b17",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:44.214Z"
  },
  "b:5240": {
-  "summary": "Customer Emily Tran reports furnace clicking but not lighting. Dispatcher Ben Adeyemi asked for diagnostic info (blinking light pattern) on 2026-11-12 and followed up on 2026-11-14. No response from customer yet.",
-  "nextStep": "Follow up with Emily Tran for the blinking light pattern on the furnace control board",
+  "summary": "Customer reports furnace clicks but won't light. Office staff asked for diagnostic blink code on control board on 2026-11-12 and followed up on 2026-11-14, but customer has not yet responded.",
+  "nextStep": "Follow up with customer for diagnostic blink code information",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "b3a9a712f86cd9f8",
+  "threadHash": "129b5ba971a8132d",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:03:15.021Z"
+  "recordedAt": "2026-12-22T10:23:46.627Z"
  },
  "b:5241": {
-  "summary": "Customer Mohamed Aziz reports no airflow in back rooms due to a dead extractor fan causing steam buildup. Dispatcher Mia Sorensen asked whether the fan stopped suddenly or faded over time, and followed up on 2026-11-14, but the customer has not yet responded.",
-  "nextStep": "Wait for customer's response",
+  "summary": "Customer reports extractor fan failure causing steam buildup. Office staff asked whether it stopped suddenly or faded over time on 2026-11-12 and followed up on 2026-11-14, but the customer has not yet responded.",
+  "nextStep": "Wait for customer's reply to the diagnostic question",
   "suggestedStatus": null,
-  "threadHash": "61d36683641f784e",
+  "threadHash": "68ab41622f9c5293",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:03:25.122Z"
+  "recordedAt": "2026-12-22T10:23:45.140Z"
  },
  "b:5242": {
-  "summary": "Customer Tessa Monroe reported the server room AC is not cooling, with temperature at 29°C and rising. Dispatcher Ben Adeyemi asked if the outdoor unit runs when the AC is on, and followed up two days later, but the customer has not yet replied.",
-  "nextStep": "Follow up with the customer again for a response",
+  "summary": "Customer reports the server room AC is not cooling, with temperature at 29°C and rising. Office staff asked if the outdoor unit runs when the AC is on and followed up two days later, but the customer has not yet replied.",
+  "nextStep": "Follow up with the customer for a response",
   "suggestedStatus": "waiting_customer",
-  "threadHash": "67809e561a2d413d",
+  "threadHash": "28e97490d9bcb5d1",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:03:35.176Z"
+  "recordedAt": "2026-12-22T10:23:45.938Z"
  },
  "b:5243": {
-  "summary": "Furnace at Cedar Hill Library will not start; customer previously reported heating cuts out every twenty minutes and mentions having a service contract. No technician has been assigned and the company has not yet responded.",
-  "nextStep": "Schedule a service visit",
+  "summary": "Customer reports heating cuts out every 20 minutes and believes they have a service contract. No staff response has been made yet.",
+  "nextStep": "Contact customer to gather more details and schedule a service visit",
   "suggestedStatus": null,
-  "threadHash": "620f725546da8f0c",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:03:44.161Z"
+  "threadHash": "4ea6e0cdd465eb3c",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:46.766Z"
  },
  "b:5244": {
-  "summary": "Customer Laura Jensen reports furnace clicks but never lights, making the home cold. She mentions having a service contract. No technician has been assigned yet, and the company has not yet responded.",
-  "nextStep": "Assign a technician to diagnose and repair the furnace",
+  "summary": "Customer reports furnace clicks but won't light, leaving the house cold. They believe they have a service contract. No company response has been made yet.",
+  "nextStep": "Contact the customer to verify service contract details and schedule a service visit.",
   "suggestedStatus": null,
-  "threadHash": "9a7d4096ef89217c",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:03:48.238Z"
+  "threadHash": "22ae7f138bda1153",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:48.647Z"
  },
  "b:5245": {
-  "summary": "The thermostat at Riverside Motel is blank because it is wired with no batteries. A visit has been booked for technician Nils Berger on Monday 16 November between 16:00 and 18:00, and the customer agreed to be contacted before the technician arrives. The ticket currently stands at scheduled status.",
-  "nextStep": "Contact Riverside Motel to confirm the arrival time",
+  "summary": "Customer reported a blank thermostat screen on 2026-11-14. The thermostat is wired (no batteries). A visit has been booked for Demo Technician 103 today, 2026-11-16, between 16:00 and 18:00, with the customer requesting a call before arrival.",
+  "nextStep": "Perform the scheduled visit and diagnose the thermostat issue",
   "suggestedStatus": null,
-  "threadHash": "0ec66a397966ab43",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:03:55.538Z"
+  "threadHash": "cb43e42fa6121192",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:50.251Z"
  },
  "b:5246": {
-  "summary": "The customer reports thick ice on the outdoor heat pump and insufficient heating. Dispatcher Mia Sorensen asked whether the ice melts off during the day. The ticket is now waiting for the customer’s reply before a technician can be assigned.",
-  "nextStep": "Await customer response",
+  "summary": "Customer reports thick ice on the outdoor heat pump and insufficient heating. Office staff asked if the ice ever melts off during the day and is awaiting the customer's response.",
+  "nextStep": "Wait for customer's reply about whether the ice melts during the day",
   "suggestedStatus": null,
-  "threadHash": "dc041746055760e9",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:04:03.678Z"
+  "threadHash": "89cf004020f6ee04",
+  "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "recordedAt": "2026-12-22T10:23:50.194Z"
  },
  "b:5247": {
-  "summary": "Customer Data Harbor LLC reports their AC is blowing warm air and making louder noise at night. No technician has been assigned and the company has not yet responded to the customer.",
-  "nextStep": "Contact the customer to gather more details and schedule a diagnostic visit.",
+  "summary": "Customer reports AC blowing warm air since 2026-11-14 and notes the unit is louder at night. No staff response has been made yet.",
+  "nextStep": "Contact customer to schedule a diagnostic visit",
   "suggestedStatus": null,
-  "threadHash": "accea47aefa73d0d",
+  "threadHash": "2c9bd67ba37f4877",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:04:09.961Z"
+  "recordedAt": "2026-12-22T10:23:50.154Z"
  },
  "b:5248": {
-  "summary": "Customer Harriet Lowe reports furnace clicks but won't light, system installed around 2014. No company response yet, technician not assigned.",
-  "nextStep": "Respond to customer to gather more details or schedule a diagnostic visit",
+  "summary": "Customer reports furnace clicks but won't light, installed around 2014. No technician assigned yet and the office has not responded.",
+  "nextStep": "Contact the customer to schedule a service visit",
   "suggestedStatus": null,
-  "threadHash": "35cd358981745d07",
+  "threadHash": "17235e95095597d6",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:04:17.888Z"
+  "recordedAt": "2026-12-22T10:23:51.486Z"
  },
  "b:5249": {
-  "summary": "Customer Ivan Horvat reports the extractor fan is dead and the back rooms are full of steam, indicating no airflow. No technician has been assigned yet and the company has not yet responded.",
-  "nextStep": "Assign a technician and schedule a site visit to diagnose the extractor fan issue.",
+  "summary": "Customer reports the extractor fan is dead and the area is full of steam. No technician has been assigned yet and the company has not responded.",
+  "nextStep": "Contact the customer to schedule a service visit or gather more details about the issue",
   "suggestedStatus": null,
-  "threadHash": "406fa3fce5a047c3",
+  "threadHash": "bc8b36b6d8aab9c7",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:04:23.695Z"
+  "recordedAt": "2026-12-22T10:23:52.993Z"
  },
  "b:5250": {
-  "summary": "Customer Ferris Auto Shop reports AC running but only warm air coming out. They requested to be contacted on their mobile number rather than the office line. No technician has been assigned and the company has not yet responded.",
-  "nextStep": "Call the customer's mobile number to discuss the issue and schedule a service visit.",
+  "summary": "Customer reports AC running but only blowing warm air. They requested to be contacted on their mobile number rather than the office number. No staff response has been made yet.",
+  "nextStep": "Call the customer on their mobile number to diagnose the issue and schedule a service visit",
   "suggestedStatus": null,
-  "threadHash": "9fe515ed42793794",
+  "threadHash": "40f5223d7d0c9149",
   "model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
-  "recordedAt": "2026-12-03T00:04:32.184Z"
- },
- "a:1175": {
-  "summary": "The customer reported a display fridge not cooling, showing 12 °C. Technician Hannah Cole diagnosed a seized evaporator fan motor, replaced it, and the fridge now holds 4 °C. The customer confirmed the fix and the invoice has been sent.",
-  "nextStep": "Close the ticket",
-  "suggestedStatus": null,
-  "threadHash": "0396e94d16030000",
-  "model": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
-  "recordedAt": "2026-12-03T00:05:46.299Z"
+  "recordedAt": "2026-12-22T10:23:52.816Z"
  }
 }

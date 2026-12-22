@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing dispatcher should do next, starting with a verb. Suggested status: fit where ticket stands now.\n\nWe have ticket details: customer The Copper Kettle, slow drain kitchen and bathroom. Technician Omar Haddad visited on Thu 12 Nov, found trap cracked and partly collapsed. Quote $940 including inlet valve. Customer approved on 13 Nov. So work likely hasn't been done yet; need to schedule the clearing and trap replacement. Status likely \"scheduled\" or \"in_progress\"? The quote accepted; next step is to perform the work. Since visit hasn't happened yet? Actually visit already happened on 12 Nov, technician arrived and checked. Now need to do the work. So status maybe \"in_progress\" if work is about to start, but maybe \"waiting_parts\" if part needs ordering. But part may be included in quote; maybe they need to order the trap and inlet valve. The quote includes those, but not yet ordered. So could be \"waiting_parts\". However the status definitions: waiting_parts = a part has already been ordered and we're waiting for delivery (a part that still has to be ordered is our move: in_progress). Since part not yet ordered, status should be \"in_progress\"? Actually \"in_progress = work is under way, or it's our move\". Since we have quote accepted, next step is to order parts and schedule the work. The dispatcher needs to arrange the work. So maybe next step: \"Order the replacement trap and inlet valve\". Or \"Schedule the repair work\". The prompt: \"You summarize one service ticket for a dispatcher.\" So we need to output summary and next step and suggested status.\n\nWe need to call function write_summary with appropriate fields.\n\nLet's craft summary: Problem: kitchen and bathroom sinks slow due to cracked/collapsed trap. Technician found issue, provided quote $940, customer approved. Currently waiting for parts/ work to be scheduled.\n\nNext step: \"Order the replacement trap and inlet valve\" or \"Schedule the repair work\". Starting with verb: \"Order\". Suggested status: maybe \"waiting_parts\" if we order parts, but part not yet ordered, so maybe \"in_progress\". According to definitions: \"in_progress = work is under way, or it's our move\". Since we haven't started work, but we need to move forward; it's our move. So status \"in_progress\" fits. However the ticket currently after customer approval maybe \"scheduled\"? But a booked visit already happened earlier; now we need to do the work. I'd set status \"in_progress\". Next step: \"Order the replacement trap and inlet valve\". Let's do that.\n\nWe'll call function."
+       "text": "The customer reported slow drains in kitchen and bathroom. Office scheduled a visit for Nov 12. Technician arrived, found cracked/collapsed trap. Office sent quote for clearing line and replacing trap ($940). Customer approved on Nov 13. Today is Nov 16. The work hasn't been done yet - the technician was there on Nov 12 for diagnosis, but the actual repair hasn't been scheduled or completed. The customer approved the quote, so the next step is to schedule the repair work. The status should be \"waiting_customer\"? No, the customer has already replied \"go ahead\". The office needs to schedule the repair visit. The technician was there on Nov 12, but that was for diagnosis. The repair hasn't been scheduled yet. The status is likely \"in_progress\" because it's our move to schedule the repair. Or maybe \"scheduled\" if a visit is booked? But no visit is booked for the repair yet. The thread shows \"Visit booked: Demo Technician 7, Thursday 12 November.\" That was for the diagnostic visit. The repair hasn't been scheduled. So the current status is \"in_progress\" (work is under way, or it's our move). The next step is to schedule the repair visit. Let's write summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-56571e86-9c60-4531-94c6-747fe67b1d3e",
+       "toolCallId": "call-81038872-df16-44d8-8fcd-f6b77aa9012b",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The Copper Kettle reported slow drains in the kitchen and bathroom; technician Omar Haddad found a cracked, partly collapsed trap on 12 Nov and provided a $940 quote covering line clearing and trap replacement, including an inlet valve. The customer approved the quote on 13 Nov.\", \"next_step\": \"Order the replacement trap and inlet valve\", \"suggested_status\": \"in_progress\"}"
+       "input": "{\"summary\":\"Customer reported slow drains in kitchen and bathroom. Technician diagnosed a cracked and partly collapsed trap on Nov 12. Office quoted $940 for clearing the line and replacing the trap, which the customer approved on Nov 13. The repair work has not yet been scheduled.\",\"next_step\":\"Schedule the repair visit with Demo Technician 7\",\"suggested_status\":\"in_progress\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1057,
-       "noCache": 1057,
+       "total": 1077,
+       "noCache": 1077,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 715,
-       "text": 117,
-       "reasoning": 598
+       "total": 392,
+       "text": 105,
+       "reasoning": 287
       },
       "raw": {
-       "prompt_tokens": 1057,
-       "completion_tokens": 715,
-       "total_tokens": 1772,
+       "prompt_tokens": 1077,
+       "completion_tokens": 392,
+       "total_tokens": 1469,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 598
+        "reasoning_tokens": 287
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:48:36.861Z",
- "seconds": 11.398
+ "recordedAt": "2026-12-22T10:20:32.335Z",
+ "seconds": 4.547
 }

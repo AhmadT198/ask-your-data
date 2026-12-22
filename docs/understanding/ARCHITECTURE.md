@@ -1,9 +1,9 @@
 # Ask Your Data: architecture map
 
-**What it is.** FieldDesk is a fake field-service SaaS with two companies (Demo Company 1 and Demo Company 2) in one Postgres database. It has three AI features: a one-click summary of a ticket, an **Ask** panel that turns a plain-English question into one SQL query and shows the number, a chart and the SQL, and the same tools served over **MCP** to Claude Desktop. The point of the project is that a company only ever sees its own rows, and the **database** enforces this, not a prompt. That holds even when the SQL was written by a model or by a hostile MCP client.
+**What it is.** A portfolio demo set in an invented service company, Demo Company 1, whose people and customers only have numbered names. It has three AI features: a one-click summary of a ticket, an **Ask** panel that turns a plain-English question into one SQL query and shows the number, a chart and the SQL, and the same tools served over **MCP** to Claude Desktop. A question can only read, and only the asker's own rows, and the **database** enforces this, not a prompt. That holds even when the SQL was written by a model or by a hostile MCP client. A second company, Demo Company 2, sits hidden in the same database: no session can open it, and the isolation tests attack it (its people are numbered from 101, so a leak is easy to see).
 
 **How a request flows, end to end.**
-1. A visitor passes Turnstile once and gets a private copy of both companies for 24 hours.
+1. A visitor passes Turnstile once and gets a private copy of the data for 24 hours.
 2. Each click is a Next.js route. The route checks origin and session, then calls the **core** (`src/core`).
 3. The core checks rate limits in Upstash, asks a model (or replays a recording), and passes any SQL through a **guard** that parses it with Postgres's own parser.
 4. The SQL then runs as a read-only login. There, **row-level security** checks a signed, expiring tenant scope.
@@ -56,7 +56,9 @@ Claude Desktop ─MCP───┘   src/app/api/*   src/core├─ SQL guard ─
 ### 3. Ask: question → SQL → answer
 - **Purpose:** answer one question about the visitor's company with a sentence, key number, chart, table and the SQL.
 - **Key files:** `src/core/ask/ask.ts` (orchestration), `plan.ts` (model tool loop), `answer.ts` (chart, number and sentence checks), `suggestions.ts` (the chips).
-- **Owns:** the `AskOutcome` union (`ask.ts:19-21`).
+- **Lookup check:** the first rows are shown as the answer, so a query that only finds an id or a name (`onlyLooksUp`, `plan.ts`) is sent back to the model instead of being shown.
+- **Name checks:** `answer.ts` matches names whole, so "Demo Technician 1" isn't found in "Demo Technician 10", and a number inside a name is no evidence for a count.
+- **Owns:** the `AskOutcome` union (`ask.ts:22`).
 - **Depends on:** limits, the model chain, recordings, guard and runner, audit, `fd.names_other_tenant`.
 
 ### 4. Ticket summaries and status changes
@@ -78,29 +80,30 @@ Claude Desktop ─MCP───┘   src/app/api/*   src/core├─ SQL guard ─
 - **Purpose:** turn HTTP into core calls safely.
 - **Key files:**
   - `src/lib/http.ts`: `api()` wrapper, `sameOrigin`, `readJson`, `ticketId`;
-  - `src/lib/session.ts`: signed JWT cookie, then `fd.sandbox_alive`;
+  - `src/lib/session.ts`: signed JWT cookie holding the copy and its company, then `fd.sandbox_alive`. There are no roles: every visitor sees the admin pages;
   - `src/lib/page.ts`, `src/app/**`, `src/components/**`.
 - **What it does:**
   - `api()` refuses cross-site writes. It maps `LimitedError` to 429 with Retry-After, and `BusyError` or `LimitsDownError` to 503 (`http.ts:63-74`).
-  - `getSession` returns null only for a missing, forged or expired cookie or a deleted copy. A database outage throws instead (`session.ts:30-51`).
-  - Client components call: `/api/demo/enter` (EnterButtons), `/api/demo/switch` (AppShell), `/api/ask` (AskPanel), `/api/admin/limits` (LimitsForm), `/api/admin/tokens` (McpConnect). These are [EXTRACTED] from `fetch` calls. SummaryCard calls the ticket summary and status routes [INFERRED from its name and those routes; not grepped].
+  - `getSession` returns null only for a missing, forged or expired cookie or a deleted copy. A database outage throws instead (`getSession`).
+  - Client components call: `/api/demo/enter` (EnterDemo), `/api/ask` (AskPanel), `/api/admin/limits` (LimitsForm), `/api/admin/tokens` (McpConnect). These are [EXTRACTED] from `fetch` calls. SummaryCard calls the ticket summary and status routes [INFERRED from its name and those routes; not grepped].
 
 ### 7. Visitor copies (sandboxes)
-- **Purpose:** each visitor gets a private, writable copy of both companies.
+- **Purpose:** each visitor gets a private, writable copy of the data (and of the hidden second company, for the isolation tests).
 - **Key files:** `src/core/sandbox.ts`, `db/migrations/003_functions.sql` (`create_sandbox`, `delete_expired_sandboxes`, `sandbox_alive`), `src/app/api/cron/cleanup/route.ts`.
 - **How it works:**
   - The copy runs under `fd_cloner`, with a cap of 150 copies kept under a row lock (`003:14-45`).
   - Expired copies are deleted 40 at a time: on each entry (`sandbox.ts:12`) and by the daily cron (`vercel.json`, 03:17 UTC).
 
 ### 8. Limits and budget
-- **Purpose:** stop abuse and protect the free model quotas.
+- **Purpose:** stop abuse and cap what the models can cost.
 - **Key file:** `src/core/limits/limits.ts`.
 - **What it limits:**
   - per token, user, company per day, and network per hour (`checkAsk`, `:65-70`);
   - writes per copy (`:73`);
   - MCP requests per network (`:78`);
   - new copies per network (`:83`);
-  - a daily model-call budget for the whole app (`:88-101`).
+  - a daily model-call budget for the whole app (`:88-101`);
+  - custom questions in the public demo: 3 per copy and 10 a day per network (`reserveCustom`). Taking one is a single Redis script, so two at once can't both take the last; it is given back if the models are down or no query works.
 - **Fails closed:** a Redis error or a check slower than 2 s becomes `LimitsDownError`, never "allowed" (`:36-47`).
 
 ### 9. Models and recordings
@@ -108,12 +111,15 @@ Claude Desktop ─MCP───┘   src/app/api/*   src/core├─ SQL guard ─
   - `src/core/llm/chain.ts`: tries models in order; only service errors move on (`:15-27`, `:37-48`);
   - `src/core/llm/models.ts`;
   - `src/core/recorded/store.ts`: recordings keyed by `slot:normalized question` or `slot:ticket` (`:15-17`).
-- **Modes:** `AI_MODE=recorded` (forced on any Vercel deployment, `config.ts:51`) replays a saved plan, but **runs its SQL live** through the guard on the visitor's copy (`ask.ts:111-123`).
+- **Modes (`AI_MODE`):**
+  - `live`: models answer everything. Local work only; a Vercel deployment refuses to start with it.
+  - `recorded`: saved plans only, but **their SQL runs live** through the guard on the visitor's copy (`answerRecorded`). This is the off switch for spending.
+  - `public`: suggested questions and summaries stay recorded; any other question goes live, up to the allowance above (`askCustom`). It uses the free NVIDIA and Gemini tiers (the owner's decision, 2026-12-22). On Vercel it starts only with a key for at least one model in `LLM_CHAIN`.
 
 ### 10. Evals, tests and ops scripts
 - **Evals:**
   - `evals/questions.ts`: 30 questions, with answers computed in TypeScript from the seed;
-  - `evals/run.ts`: `--mode replay` (recorded model replies) or `--mode live` (which rewrites `evals/recordings/ask.json`, `run.ts:87`);
+  - `evals/run.ts`: `--mode replay` (recorded model replies) or `--mode live` (which rewrites `evals/recordings/`; `EVAL_AT_ONCE` runs several side by side);
   - `evals/cassettes/**`.
 - **Tests:**
   - `tests/*.test.ts` (Vitest; isolation tests run with the guard switched off via `unguardedForTests`, `guard.ts:301`);
@@ -134,8 +140,8 @@ Claude Desktop ─MCP───┘   src/app/api/*   src/core├─ SQL guard ─
 | `asTenant` / `inTransaction` (`pools.ts:52-95`) | Every app read and write, audit entry and limit read runs inside it. It sets the scope and refuses any login but `fd_app` (`:92`) | Scope not set → zero rows everywhere. A connection returned dirty → the next company's request runs on it (it discards uncertain connections, `:54`, `:80`) |
 | `fd.scope_tenant()` (`002:23-44`) | Every RLS policy calls it | Any bug is a cross-tenant leak or a total outage. Covered by isolation tests and `prod-isolation.ts` |
 | `guard()` + `runGuarded()` | The only door for SQL written outside the codebase: Ask, recordings, MCP | Loosening the allowlist lets new SQL shapes through. Layers 2–4 still hold, by design and by test |
-| `ask()` (`ask.ts:25`) | The web Ask route and the evals call it. MCP has its own tool layer around the same guard and runner | Outcome kinds are what the UI and tests switch on |
-| `config()` (`config.ts`) | Read at server start (`src/instrumentation.ts:3`) and by every module | Missing or weak secrets stop the server on purpose. On Vercel it forces recorded mode, Turnstile, sslmode and a cron secret (`:44-54`) |
+| `ask()` (`ask.ts:28`) | The web Ask route and the evals call it. MCP has its own tool layer around the same guard and runner | Outcome kinds are what the UI and tests switch on |
+| `config()` (`config.ts`) | Read at server start (`src/instrumentation.ts:3`) and by every module | Missing or weak secrets stop the server on purpose. On Vercel it refuses `live` mode, and requires a model key in public mode, Turnstile, sslmode and a cron secret (`:52` on) |
 
 ---
 
@@ -145,20 +151,20 @@ Claude Desktop ─MCP───┘   src/app/api/*   src/core├─ SQL guard ─
 1. `POST /api/ask` → `api()` checks origin → `requireSession` → `ask()` (`src/app/api/ask/route.ts:7-13`)
 2. Normalize, length check (`ask.ts:26-32`) → `checkAsk` limits (`:35`)
 3. `fd.names_other_tenant(question)` as `fd_app`. If true, return **Protected** and log `blocked` (`:49-53`; function in `005_shared_first_word.sql`)
-4. Mode switch: recorded goes to step 8 (`:55-56`)
+4. Mode switch (`:58-66`): recorded goes to step 8. Public does too for a suggested question; for any other it first takes one custom question from the allowance
 5. `withChain` tries each model. Each attempt is charged 2 budget calls first (`:62-65`) → `plan()` gives the model up to 3 tool steps (`plan.ts:38-81`)
-6. Model SQL → `guard()` → `ORDER BY … LIMIT 1` widened to 10 so ties show (`plan.ts:63-66`) → `runGuarded` as `fd_query` (`:67`)
+6. Model SQL → `guard()` → `ORDER BY … LIMIT 1` widened to 10 so ties show → `runGuarded` as `fd_query` → a lookup-only result goes back to the model (`plan.ts`)
 7. A second model call writes one sentence. Code keeps it only if every number appears in the rows and ties are named; otherwise it uses a template (`ask.ts:85-88`, `answer.ts:63-86`). Audit `ok`, return the chart and key number built by code (`:89-90`)
 8. *Recorded or no model:* look up the saved plan → guard → run live → reuse the saved sentence only if the rows hash matches (`ask.ts:111-123`). If every model is down or the budget is spent, chips still get this path (`:94-98`)
 
 ### B. Entering the demo
-`POST /api/demo/enter` → if a valid session exists, reuse it and switch company → otherwise Turnstile (`enter/route.ts:25-27`) → `checkNewSandbox(ip)` → `createSandbox` (tidy expired copies, then `fd.create_sandbox`) → signed cookie with role `admin` (`:28-31`). "Demo full" (`FD001`) → 503 with a message (`sandbox.ts:16`).
+`POST /api/demo/enter` → if a valid session exists, reuse it → otherwise Turnstile (`enter/route.ts:25-27`) → `checkNewSandbox(ip)` → `createSandbox` (tidy expired copies, then `fd.create_sandbox`) → signed cookie. "Demo full" (`FD001`) → 503 with a message (`sandbox.ts:16`).
 
 ### C. Summarize, then apply status
 `summarize()`:
 1. `getTicket` as `fd_app`.
 2. Limits.
-3. In recorded mode, the saved summary is used only if the thread hash still matches (`summary.ts:95-102`). Live: chain with `write_summary` as a forced tool, 1 budget call per attempt (`:106-110`).
+3. In recorded and public mode, the saved summary is used only if the thread hash still matches (`summary.ts:95-102`). Live: chain with `write_summary` as a forced tool, 1 budget call per attempt (`:106-110`).
 4. A suggested status is dropped if the move isn't legal (`:76`).
 
 `applyStatus()`: `select … for update` → `already` / `stale` (version differs) / `not_allowed` → update and audit in one transaction (`:133-146`).
@@ -192,7 +198,7 @@ These behaviours were checked in the step-8 outage drills on 2026-12-03; the dri
 |---|---|---|
 | Supabase Postgres (eu-west-1, transaction pooler :6543 for the app logins) | Everything | APIs return 503 "can't be reached". Pages show `src/app/error.tsx`. The landing page still loads (`page.tsx` catches the session error) |
 | Upstash Redis | Limits and budget | Browsing works. AI features are paused with a clear message. New entries get 503 (fails closed) |
-| NVIDIA NIM / Google Gemini / OpenRouter | Live AI | The chain moves to the next model. With all down, chips use saved plans and typed questions get "can't be reached". The public demo runs in recorded mode anyway |
+| NVIDIA NIM / Google Gemini / OpenRouter | Live AI | The chain moves to the next model. With all down, chips use saved plans and typed questions get "can't be reached". A custom question that gets no answer isn't used up |
 | Cloudflare Turnstile | Entry only | 503 "bot check couldn't be reached" (`enter/route.ts:27`) |
 | Vercel cron | Daily cleanup | Copies are still tidied on each new entry (`sandbox.ts:12`) |
 
@@ -202,13 +208,12 @@ These behaviours were checked in the step-8 outage drills on 2026-12-03; the dri
 
 1. **The per-company query cap lives in process memory.** `inFlight` is a `Map` (`run.ts:35`), so "two queries at once per company" holds per server instance. On Vercel, several instances can each allow two. [INFERRED from Vercel's serverless model] The real safety net is the `fd_query` connection limit of 10 (`001:10`) and the pool size of 4 (`pools.ts:17`).
 2. **Fixed 2026-12-09: the production env file was loaded by Next.js.** It was called `.env.production`, which Next.js loads on every local `pnpm build` or `pnpm start`, so a local build connected to the production database (2026-12-04, nothing written). It is now `.env.prod`, which Next.js never loads; `scripts/prod-env.py` and `scripts/prod-isolation.ts` use the new name.
-3. **A comment disagrees with the code.** `src/core/recorded/store.ts:1` says recordings are "made by evals/record.ts". That file doesn't exist; `evals/run.ts --mode live` writes them (`run.ts:87`).
-4. **`evals/run.ts:41` opens the admin connection without `pgConfig`**, so it would fail TLS against Supabase. This is harmless today because evals run only locally and in CI. [INFERRED]
-5. **Migration 004's hardening does nothing on Supabase.** The migration login isn't a superuser, so revoking `pg_stat_activity` and similar raises `NOT_HARDENED` (`004:9-12`). There, the guard is the only barrier for those catalog reads. `prod-isolation.ts` checks that the guard refuses them.
-6. **The cross-company name check is a courtesy layer, not a security one.** Since migration 005 (uncommitted), a shared first word ("Demo") no longer counts, so "company 2's customers" isn't marked **Protected**. It still returns only the asker's rows, because RLS decides that.
-7. **An answer can fail because of auditing.** `auditNow` failing fails the whole request (`audit.ts:18`): "nothing is answered unlogged". This is deliberate, but it makes the audit insert part of the critical path.
-8. **An applied migration still contains the old company name** in a comment (`003:78`). It can't be edited: `db/migrate.ts` refuses to run if an applied file's hash changes.
-9. **The isolation checks against production are manual.** CI runs isolation tests on a local Postgres twice: with a superuser, and with a login like Supabase's. The real-pooler check (`scripts/prod-isolation.ts`) runs only when someone runs it.
+3. **`evals/run.ts` opens the admin connection without `pgConfig`**, so it would fail TLS against Supabase. This is harmless today because evals run only locally and in CI. [INFERRED]
+4. **Migration 004's hardening does nothing on Supabase.** The migration login isn't a superuser, so revoking `pg_stat_activity` and similar raises `NOT_HARDENED` (`004:9-12`). There, the guard is the only barrier for those catalog reads. `prod-isolation.ts` checks that the guard refuses them.
+5. **The cross-company name check is a courtesy layer, not a security one.** Since migration 005 (uncommitted), a shared first word ("Demo") no longer counts, so "company 2's customers" isn't marked **Protected**. It still returns only the asker's rows, because RLS decides that.
+6. **An answer can fail because of auditing.** `auditNow` failing fails the whole request (`audit.ts:18`): "nothing is answered unlogged". This is deliberate, but it makes the audit insert part of the critical path.
+7. **An applied migration still contains the old company name** in a comment (`003:78`). It can't be edited: `db/migrate.ts` refuses to run if an applied file's hash changes.
+8. **The isolation checks against production are manual.** CI runs isolation tests on a local Postgres twice: with a superuser, and with a login like Supabase's. The real-pooler check (`scripts/prod-isolation.ts`) runs only when someone runs it.
 
 ---
 
@@ -224,8 +229,8 @@ These behaviours were checked in the step-8 outage drills on 2026-12-03; the dri
 2. "Explain `fd.scope_tenant` and why the HMAC is compared by hash."
 3. "What exactly does the guard allow? Walk through `checkTree` with a real question."
 4. "How do recordings stay honest when a visitor changes tickets?" (`rowsHash`, `threadHash`)
-5. "What would it take to switch the public demo from recorded to live mode safely?"
+5. "What stops a visitor from spending the whole AI budget?"
 
 ---
 
-*Mapped 2026-12-04 from commit `0d80fe1`, plus the uncommitted rename to Demo Company 1/2 and migration `005_shared_first_word.sql`. Scope: `src/`, `db/`, `evals/` (not the cassette JSON), `scripts/`, `tests/` and `e2e/` structure, CI, `infra/`. I didn't read every line of `guard.ts` (322 lines; I read its entry points and constants), the UI components beyond their `fetch` calls, or `tokens.ts` line by line. Refresh the parts touched by `git diff 0d80fe1` when the structure changes.*
+*Mapped 2026-12-04 from commit `0d80fe1`, plus the uncommitted rename to Demo Company 1/2 and migration `005_shared_first_word.sql`. Scope: `src/`, `db/`, `evals/` (not the cassette JSON), `scripts/`, `tests/` and `e2e/` structure, CI, `infra/`. I didn't read every line of `guard.ts` (322 lines; I read its entry points and constants), the UI components beyond their `fetch` calls, or `tokens.ts` line by line. Partly refreshed 2026-12-22 for the one-company demo, `public` mode and generic names; line numbers in the parts not touched then may have moved. Refresh the parts touched by `git diff 0d80fe1` when the structure changes.*

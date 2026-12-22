@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing dispatcher should do next, starting with a verb. Suggested status: fit.\n\nLooking at thread: Initially thermostat reading wrong, customer complained. Technician Dev Patel visited Monday 2 Nov, found common wire broken at furnace end, also checked refrigerant. Then on 4 Nov technician says needs new thermostat, not on van, ordering now. Dispatcher informs customer, order placed, arrives Tuesday 10 Nov. Then on 10 Nov stock received. Then scheduler books visit Saturday 14 Nov between 12-14. Technician Dev Patel fits new thermostat, tests, reads correctly, controls both stages. Customer confirms good. Invoice sent. So ticket is now completed? Actually last status: invoice sent, customer says yes it's good now. So work done, confirmed. Status should be \"completed\". But need to consider suggested status: \"the status that fits where the ticket stands right now, before the next step is done\". Since next step maybe none; but the ticket is completed. However the instructions: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done.\" So currently ticket is completed because work done and confirmed. So suggested_status = \"completed\". Next step: maybe \"contact customer for confirmation\"? But already confirmed. However we need a next step for dispatcher. Could be \"close ticket\" or \"archive\". Starting with verb: \"Close the ticket\" or \"Send completion confirmation\". Since the dispatcher may need to mark as completed. So next_step: \"Close the ticket\". Or \"Archive the ticket\". Choose \"Close the ticket\". Provide summary: problem: thermostat reading wrong temperature, causing building to be freezing. Technician diagnosed broken common wire, then replaced thermostat after ordering new unit; on 14 Nov visit completed, thermostat now works correctly, customer satisfied, invoice sent. Where stands now: ticket resolved and completed. So summary 2-3 sentences.\n\nLet's produce output with function write_summary."
+       "text": "The ticket thread shows a complete resolution. Let me trace through:\n\n1. Customer reported thermostat reading wrong (24 but freezing)\n2. Office asked about batteries - customer changed them last week, no difference\n3. Office scheduled visit for Monday 2 November (2026-11-02)\n4. Technician arrived on 2026-11-03, found common wire broken at furnace end\n5. Technician noted refrigerant pressure in range\n6. Customer expressed concern about unit age (second time this year)\n7. Office said technician will explain options before extra costs\n8. Technician determined needs new thermostat, not on van, ordered it\n9. Office informed customer thermostat ordered, arriving Tuesday 10 November, then will book return visit\n10. Stock received 2026-11-10\n11. Office scheduled return visit for Saturday 14 November\n12. Technician fitted new thermostat on 2026-11-14, tested twice, reads correctly and controls both stages\n13. Customer confirmed it's good now on 2026-11-15\n14. Invoice sent on 2026-11-15\n\nToday is 2026-11-16. The work is complete, customer confirmed it's working, invoice sent. The ticket should be completed.\n\nNext step: Since everything is done, the next step would be to close the ticket or mark as completed. But the tool asks for \"the one thing the office should do next, starting with a verb\". Since the work is done and customer confirmed, the office should probably just close the ticket or confirm completion. However, the invoice was already sent. Maybe \"Close ticket\" or \"Mark as completed\". But the suggested_status should be \"completed\" since that's where it stands now.\n\nLet me write the summary and next step."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-a7458098-e2cf-460a-abcd-ab360a8f0c4a",
+       "toolCallId": "call-ad590625-788b-4e48-bd73-d04d654247c8",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Ticket #5172 began when Beacon Church reported a thermostat reading 24 °F while the building was freezing. Technician Dev Patel diagnosed a broken common wire and, after ordering a new thermostat, installed it on 14 Nov; the unit now reads correctly and controls both stages, and the customer confirmed the fix. The ticket is now resolved with invoice sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The thermostat was reading incorrectly due to a broken common wire at the furnace. A new thermostat was ordered, received on 10 November, and installed on 14 November. The customer confirmed it is working correctly on 15 November, and an invoice has been sent.\",\"next_step\":\"Close the ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1565,
-       "noCache": 1565,
+       "total": 1664,
+       "noCache": 1664,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 587,
-       "text": 129,
-       "reasoning": 458
+       "total": 521,
+       "text": 92,
+       "reasoning": 429
       },
       "raw": {
-       "prompt_tokens": 1565,
-       "completion_tokens": 587,
-       "total_tokens": 2152,
+       "prompt_tokens": 1664,
+       "completion_tokens": 521,
+       "total_tokens": 2185,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 458
+        "reasoning_tokens": 429
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:52:32.312Z",
- "seconds": 4.257
+ "recordedAt": "2026-12-22T10:21:33.446Z",
+ "seconds": 7.793
 }

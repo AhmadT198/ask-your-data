@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported a dishwasher leak. The dispatcher asked questions, scheduled a visit for Nov 10. Technician Omar Haddad arrived on Nov 10, found a split drain hose near the clamp, noted access is tight and unit needs to be pulled out next time. Customer asked if safe to use until then. Dispatcher said Omar will explain options before extra costs. Then dispatcher sent a quote for replacing worn seal and hose: $880 including drain hose, asking if they should go ahead. Customer replied \"Thanks, let me talk it over at home first.\" That was on Nov 12. Today is Nov 16. No further response from customer. The ticket is waiting for customer's decision on the quote. So status should be \"waiting_customer\". Next step: follow up with customer for decision on quote. Summary: Dishwasher leak diagnosed as split drain hose; quote provided for $880 to replace seal and hose; awaiting customer approval. Next step: Contact customer for decision on quote. Suggested status: waiting_customer. Let's write summary."
+       "text": "The customer reported a dishwasher leak, technician visited on Nov 10, found a split drain hose near the clamp, but access is tight so unit needs to be pulled out next time. Office sent a quote for replacing worn seal and hose: $880 including drain hose. Customer said they'll talk it over at home first. So currently waiting for customer's decision on the quote. The ticket status should be \"waiting_customer\" because we're waiting for the customer's reply/decision. The next step is to follow up with the customer for their decision on the quote. Let's write summary and next step."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-0c861c28-f670-420c-b098-7936f7a822c2",
+       "toolCallId": "call-8a6ce8f9-5474-4286-8190-78ca96765a98",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Technician Omar Haddad diagnosed a split drain hose near the clamp on 10 Nov; access is tight so the unit must be pulled out for the repair. A quote of $880 for replacing the worn seal and hose was sent on 11 Nov, and the customer said she would discuss it at home. No further response has been received.\", \"next_step\": \"Follow up with Marta Kowalska for a decision on the $880 quote.\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reported a dishwasher leak during draining. Technician visited on 10 Nov, found a split drain hose near the clamp, but access is tight requiring the unit to be pulled out for repair. Office provided a quote of $880 for replacing the worn seal and hose; customer is considering it.\",\"next_step\":\"Follow up with the customer for their decision on the quote.\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1335,
-       "noCache": 1335,
+       "total": 1377,
+       "noCache": 1377,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 351,
-       "text": 125,
-       "reasoning": 226
+       "total": 255,
+       "text": 108,
+       "reasoning": 147
       },
       "raw": {
-       "prompt_tokens": 1335,
-       "completion_tokens": 351,
-       "total_tokens": 1686,
+       "prompt_tokens": 1377,
+       "completion_tokens": 255,
+       "total_tokens": 1632,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 226
+        "reasoning_tokens": 147
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:44:39.929Z",
- "seconds": 4.894
+ "recordedAt": "2026-12-22T10:19:48.852Z",
+ "seconds": 3.566
 }

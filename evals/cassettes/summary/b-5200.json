@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing dispatcher should do next, starting with a verb. Suggested status: from options.\n\nWe have ticket #5200: heat pump not keeping up. Customer Willow Daycare. Technician Aisha Conteh. Today is 2026-11-16. The thread shows status updates.\n\nWe need to produce a summary using the write_summary function.\n\nFirst, determine current state: As of today 2026-11-16, the last update was 2026-11-13 dispatcher said supplier says arrives Thursday 19 November (which would be 2026-11-19). So currently waiting for part (reversing valve) to arrive, then will book return visit. Status should be \"waiting_parts\" because a part has been ordered and we're waiting for delivery. The suggested status is \"waiting_parts\". Next step: perhaps \"contact supplier for updated delivery ETA\" or \"schedule return visit once part arrives\". The next step for dispatcher: \"Follow up on reversing valve delivery status\". Starting with verb: \"Follow up\". Or \"Order\" no. \"Contact\". So next_step: \"Contact supplier for delivery update\". But need starting with a verb. \"Follow up on the reversing valve delivery\". That's okay.\n\nNow call write_summary with summary: 2-3 sentences: problem: heat pump not keeping up, ice buildup; technician found stuck reversing valve and clogged filter, replaced filter, ordered new reversing valve; currently waiting for part arrival ETA Thursday 19 Nov. Where it stands now: waiting for part.\n\nLet's craft summary: \"The heat pump at Willow Daycare is not keeping up due to ice buildup on the outdoor unit. Technician Aisha Conteh diagnosed a stuck reversing valve and replaced a clogged filter, then ordered a new reversing valve, which the supplier expects to arrive on Thursday 19 November. The ticket is currently waiting for that part delivery before a return visit can be scheduled.\"\n\nNow next_step: \"Follow up on the reversing valve delivery status\". suggested_status: \"waiting_parts\".\n\nNow call function."
+       "text": "The ticket thread shows:\n1. Customer reported ice buildup on heat pump on Nov 8\n2. Office asked questions, customer responded\n3. Visit scheduled for Nov 12 (Thursday) - technician arrived and found reversing valve sticks, replaced clogged filter\n4. Technician determined needs new reversing valve, ordered it on Nov 13\n5. Supplier says part arrives Nov 19 (Thursday), then they'll book return visit\n6. Customer asked if sooner possible, office confirmed that's earliest\n\nCurrent status: Part has been ordered and they're waiting for delivery (arriving Nov 19). The office said they'll book the return visit once part arrives.\n\nSo the ticket is in \"waiting_parts\" status - a part has been ordered and they're waiting for delivery.\n\nNext step: The office should book the return visit once the part arrives (on or after Nov 19).\n\nSummary: The heat pump has a sticking reversing valve causing ice buildup. Technician replaced a clogged filter on Nov 12 and ordered a new reversing valve, which is due to arrive Nov 19. The office will schedule the return visit once the part arrives."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-1f978f0d-84b4-496c-bbc5-2b7d2aeff70a",
+       "toolCallId": "call-d5ffcda0-9354-4fea-9f93-cdfe96cbc20f",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The heat pump at Willow Daycare is not keeping up due to ice buildup on the outdoor unit. Technician Aisha Conteh diagnosed a stuck reversing valve and replaced a clogged filter, then ordered a new reversing valve, which the supplier expects to arrive on Thursday 19 November. The ticket is currently waiting for that part delivery before a return visit can be scheduled.\", \"next_step\": \"Follow up on the reversing valve delivery status\", \"suggested_status\": \"waiting_parts\"}"
+       "input": "{\"summary\":\"The heat pump has a sticking reversing valve causing persistent ice buildup. The technician visited on 12 November, replaced a clogged filter, and ordered a new reversing valve. The part is due to arrive on 19 November, after which a return visit will be scheduled.\",\"next_step\":\"Book the return visit once the reversing valve arrives on or after 19 November\",\"suggested_status\":\"waiting_parts\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1408,
-       "noCache": 1408,
+       "total": 1484,
+       "noCache": 1484,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 622,
-       "text": 134,
-       "reasoning": 488
+       "total": 378,
+       "text": 113,
+       "reasoning": 265
       },
       "raw": {
-       "prompt_tokens": 1408,
-       "completion_tokens": 622,
-       "total_tokens": 2030,
+       "prompt_tokens": 1484,
+       "completion_tokens": 378,
+       "total_tokens": 1862,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 488
+        "reasoning_tokens": 265
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:56:54.609Z",
- "seconds": 4.483
+ "recordedAt": "2026-12-22T10:22:41.584Z",
+ "seconds": 4.899
 }

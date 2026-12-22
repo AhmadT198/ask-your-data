@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. The ticket #1232: Fridge warm, freezer ok. Customer Elm Grove Vets, Technician Sam Okafor. Today is 2026-11-16.\n\nWe have thread: 2026-11-11 customer reports fridge warm since last night, freezer works, food going bad. 2026-11-12 dispatcher Priya Nair asks if fan running. 2026-11-13 customer says need to cancel, landlord sending his own people. 2026-11-14 dispatcher Priya Nair says will cancel, nothing to pay.\n\nThus the ticket appears to have been cancelled on 2026-11-14 per dispatcher. However today is 2026-11-16, so ticket likely closed/cancelled. But we need to produce a summary: problem, what happened, where it stands now. Next step for dispatcher. Suggested status.\n\nGiven the thread, the dispatcher already cancelled it. So status should be \"cancelled\". But we need to see guidelines: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done.\" So currently stands as cancelled. Next step? Maybe no next step, but we need to provide a next step starting with a verb. Since it's cancelled, maybe \"Close the ticket\" or \"Confirm cancellation with customer\". But the next step could be \"Confirm cancellation with Elm Grove Vets\". However if already cancelled, maybe next step is \"Archive ticket\". But we need to produce a summary and next step.\n\nBetter: summary: \"Elm Grove Vets reported fridge warm while freezer worked; technician Sam Okafor was assigned. After initial contact, the customer requested cancellation because the landlord would handle repairs; dispatcher Priya Nair cancelled the ticket on 2026-11-14 with no charge.\"\n\nNext step: \"Confirm cancellation with the customer and close the ticket.\" But next step starting with verb: \"Confirm cancellation with Elm Grove Vets.\" Suggested status: \"cancelled\".\n\nThus we need to call write_summary function with those fields."
+       "text": "The customer reported a fridge issue (warm fridge, freezer ok). The office asked about the fan, customer said it's silent. Then the customer said they need to cancel because the landlord is sending their own people. The office confirmed cancellation and said there's nothing to pay. So the ticket is cancelled. The summary should reflect the problem, what happened, and current status. Next step: since it's cancelled, maybe no next step? But the tool requires a next_step starting with a verb. Could be \"No further action needed\" or \"Close ticket\". However, the status is cancelled, so next step might be \"Confirm cancellation with customer\" but the office already did that. The thread shows office said \"I'll cancel this for you, and there's nothing to pay.\" That seems like the cancellation is done. So the ticket is cancelled. The next step could be \"No further action required\" but must start with a verb. Maybe \"Archive ticket\" or \"Close ticket\". The suggested_status should be \"cancelled\". Let's write summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-522898f2-ec22-4c85-95e1-c02d45d1d33e",
+       "toolCallId": "call-5620598c-e19e-400d-a7c7-862a88fdc0a2",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Elm Grove Vets reported a fridge that is warm while the freezer still works, with food beginning to go bad. After dispatcher Priya Nair asked about the fan, the customer indicated the fridge is silent and later requested cancellation because the landlord is sending his own people. Dispatcher Priya Nair cancelled the ticket on 2026-11-14 and assured the customer there is no charge.\", \"next_step\": \"Confirm cancellation with Elm Grove Vets\", \"suggested_status\": \"cancelled\"}"
+       "input": "{\"summary\":\"Customer reported a warm fridge with a working freezer; the fan was not running. The customer then requested cancellation because their landlord is sending their own repair people. The office confirmed the cancellation and stated there is no charge.\",\"next_step\":\"Archive ticket\",\"suggested_status\":\"cancelled\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,70 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 908,
-       "noCache": 908,
+       "total": 925,
+       "noCache": 925,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 630,
-       "text": 140,
-       "reasoning": 490
+       "total": 314,
+       "text": 79,
+       "reasoning": 235
       },
       "raw": {
-       "prompt_tokens": 908,
-       "completion_tokens": 630,
-       "total_tokens": 1538,
+       "prompt_tokens": 925,
+       "completion_tokens": 314,
+       "total_tokens": 1239,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 490
+        "reasoning_tokens": 235
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for office staff. The ticket #1232: Fridge warm, freezer ok. Customer: Demo Customer 26. Technician: Demo Technician 3. Today is 2026-11-16.\n\nWe have thread: initial complaint on 11-11, office asked about fan on 11-12, customer says no fan. Then on 11-13 customer wants to cancel, landlord sending his own people. Office says cancel, no pay. So ticket likely cancelled.\n\nBut we need to produce summary: problem, what happened, where it stands now. Next step: maybe something like \"close ticket\" or \"confirm cancellation\". Suggested status: \"cancelled\". However the instructions: \"The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done.\" So currently the ticket appears cancelled because office responded they will cancel and there's nothing to pay. But we need to see if any further steps. The thread ends after office's cancellation. So status likely \"cancelled\". Next step maybe \"close ticket\" but starting with verb: \"Close the ticket\" or \"Confirm cancellation\". Since it's already cancelled, maybe next step is \"Archive ticket\". But we need to output using write_summary function.\n\nThus we call write_summary with summary: \"Fridge warm while freezer works; customer reported issue, technician asked about fan, customer declined further diagnosis and requested cancellation due to landlord handling it. Office confirmed cancellation with no charge.\" Next step: \"Close the ticket\" or \"Archive the cancellation\". Starting with verb: \"Archive\". Suggested status: \"cancelled\".\n\nLet's do that."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-94e2fa51-564d-4480-9140-8acf03e64224",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"Fridge warm while freezer works; customer reported issue, technician asked about fan, customer declined further diagnosis and requested cancellation because the landlord is sending his own people. Office confirmed cancellation and assured no charge.\", \"next_step\": \"Archive the cancellation\", \"suggested_status\": \"cancelled\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 925,
+       "noCache": 925,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 465,
+       "text": 91,
+       "reasoning": 374
+      },
+      "raw": {
+       "prompt_tokens": 925,
+       "completion_tokens": 465,
+       "total_tokens": 1390,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 374
        }
       }
      }
@@ -47,6 +93,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:49:48.427Z",
- "seconds": 5.013
+ "recordedAt": "2026-12-22T10:20:58.084Z",
+ "seconds": 9.378
 }

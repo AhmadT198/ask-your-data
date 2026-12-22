@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. The user gave ticket #5169 with details. We need to produce a summary using the write_summary function. The summary should be 2-3 sentences: problem, what happened, where it stands now. Next step: a verb starting. Suggested status: appropriate based on current state.\n\nLet's analyze thread: Initially no heat, furnace clicks but won't light, three blinks. Technician Frank Delgado visited on Mon 2 Nov, found flame sensor coated and pressure switch weak, ordered new pressure switch. Supplier arrived Monday 9 Nov (stock received). Scheduled return visit Thu 12 Nov. Technician fitted new pressure switch, tested, lights first time, ran cycles. Customer said great job, everything normal on 13 Nov. However, customer later on 15 Nov says not fixed, same issue again this morning.\n\nCurrent date is 2026-11-16 (today). The last entry is 15 Nov customer complaining not fixed. So ticket status? The work was completed but now issue reoccurred. Likely status should be \"in_progress\" or \"waiting_customer\"? The problem reoccurred, need further diagnosis. Since technician already fixed but problem persists, maybe need new visit. The suggested status says where ticket stands now, before next step. Since customer says not fixed, we might set status \"in_progress\" or \"waiting_parts\"? No parts left. Probably \"in_progress\" as work under way? Or \"waiting_customer\" as waiting for customer reply? But the customer already replied that it's not fixed. Next step maybe schedule a follow-up visit. So next step verb: \"Schedule\" or \"Arrange\". Starting with verb: \"Schedule\" a follow-up visit. Or \"Investigate\". Probably \"Schedule\" a return visit.\n\nThus summary: problem: furnace won't light, clicking, flame sensor coated, pressure switch weak. Technician replaced pressure switch, appeared fixed, but customer reports issue recurring same morning. Currently awaiting follow-up diagnosis. Next step: Schedule a follow-up visit to diagnose possible flame sensor or other issue. Suggested status: \"in_progress\" (since work not completed) or \"waiting_customer\"? The status before next step: maybe \"in_progress\" because technician may need to revisit. I'll choose \"in_progress\".\n\nNow call write_summary with those fields."
+       "text": "The customer reported the furnace clicking but not lighting on Oct 28. The office asked about blink codes, got \"three blinks\". A visit was booked for Nov 2. Technician arrived Nov 3, found coated flame sensor and weak pressure switch. Ordered pressure switch (not on van). Supplier said arrives Nov 9. Part received Nov 9. Return visit booked for Nov 12. Technician fitted new pressure switch, tested twice, worked. Customer confirmed Nov 13 \"Great job, everything is back to normal.\" But then Nov 15 customer says \"Not fixed after all!! Same thing again this morning. The furnace won't light.\"\n\nSo the problem recurred after the repair. The ticket is currently in a state where the customer has reported the issue again. The office needs to respond and likely schedule another visit. The status should be \"waiting_customer\" because the office hasn't yet replied to the customer's latest message (Nov 15). The office should ask for more details or schedule a return visit. The next step: \"Contact customer to diagnose recurring issue and schedule return visit.\" Or \"Ask customer for blink code again and schedule return visit.\" The summary: The furnace was repaired with a new pressure switch on Nov 12, but the customer reports the same failure on Nov 15. The office needs to respond and arrange another visit.\n\nLet's write the summary and next step."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-a39a5a2e-68fd-4999-9e1c-cf37266bcb81",
+       "toolCallId": "call-f7153946-f174-41cc-bcf5-fdc14baeae5e",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The furnace clicks but won’t light; technician Frank Delgado replaced a weak pressure switch on 2 Nov, which restored heat temporarily, but on 15 Nov the customer reported the same problem recurring that morning. The ticket now reflects a recurrence of the no‑heat issue after a previous repair.\", \"next_step\": \"Schedule a follow‑up visit to diagnose why the furnace is failing again\", \"suggested_status\": \"in_progress\"}"
+       "input": "{\"summary\":\"The furnace was repaired on 12 November with a new pressure switch and tested successfully, but the customer reported on 15 November that the same failure has recurred – the furnace clicks but will not light.\",\"next_step\":\"Contact the customer to gather details (e.g., blink code) and schedule a return visit.\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1314,
-       "noCache": 1314,
+       "total": 1402,
+       "noCache": 1402,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 623,
-       "text": 121,
-       "reasoning": 502
+       "total": 407,
+       "text": 98,
+       "reasoning": 309
       },
       "raw": {
-       "prompt_tokens": 1314,
-       "completion_tokens": 623,
-       "total_tokens": 1937,
+       "prompt_tokens": 1402,
+       "completion_tokens": 407,
+       "total_tokens": 1809,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 502
+        "reasoning_tokens": 309
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:52:10.429Z",
- "seconds": 4.5
+ "recordedAt": "2026-12-22T10:21:24.744Z",
+ "seconds": 4.254
 }

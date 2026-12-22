@@ -16,11 +16,12 @@ const Env = z.object({
   OPENROUTER_API_KEY: z.string().default(""),
   // provider:model, tried in order. Measured 2026-12-02: Lightning 10/10 in ~4 s, Ultra 10/10 in ~5 s, Flash-Lite 8/10 in <1 s.
   LLM_CHAIN: z.string().default("nvidia:nvidia/nemotron-3.5-lightning-30b-a3b,nvidia:nvidia/nemotron-3-ultra-550b-a55b,google:gemini-3.5-flash-lite"),
-  // live: models answer. recorded: saved answers only (the public demo: the free tiers' terms don't cover serving visitors).
   // Summaries judge a ticket's status, where Ultra is much better (22/27 vs 15/27 on the hard kinds, 2026-12-03) and its
   // ~13 s doesn't matter much: public visitors see recorded summaries. Ultra times out now and then, so Lightning follows.
   SUMMARY_LLM_CHAIN: z.string().default("nvidia:nvidia/nemotron-3-ultra-550b-a55b,nvidia:nvidia/nemotron-3.5-lightning-30b-a3b,google:gemini-3.5-flash-lite"),
-  AI_MODE: z.enum(["live", "recorded"]).default("live"),
+  // live: models answer everything (local work). recorded: saved answers only. public: saved answers, plus a few
+  // live custom questions per visitor on the free tiers (the owner's decision, 2026-12-22). Setting recorded is the off switch.
+  AI_MODE: z.enum(["live", "recorded", "public"]).default("live"),
   DAILY_LLM_CALLS: z.coerce.number().int().min(0).default(400),
   TURNSTILE_SECRET_KEY: z.string().default(""),
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().default(""),
@@ -28,6 +29,7 @@ const Env = z.object({
   CRON_SECRET: z.string().default(""),
 });
 export type Config = z.infer<typeof Env>;
+export type AiMode = Config["AI_MODE"];
 
 export function parseConfig(env: Record<string, string | undefined>): Config {
   const parsed = Env.safeParse(env);
@@ -48,7 +50,11 @@ export function parseConfig(env: Record<string, string | undefined>): Config {
     for (const k of ["SCOPE_SECRET", "SESSION_SECRET"] as const) {
       if (c[k].startsWith("local-only")) throw new Error(`Bad configuration: ${k} is the local default`);
     }
-    if (c.AI_MODE !== "recorded") throw new Error("Bad configuration: deployments use AI_MODE=recorded; the free model tiers may not serve visitors");
+    if (c.AI_MODE === "live") throw new Error("Bad configuration: deployments use AI_MODE=recorded or public; live has no limit on questions per visitor");
+    const keys: Record<string, string> = { nvidia: c.NVIDIA_API_KEY, google: c.GOOGLE_API_KEY, openrouter: c.OPENROUTER_API_KEY };
+    if (c.AI_MODE === "public" && !c.LLM_CHAIN.split(",").some((m) => keys[m.trim().split(":")[0]!])) {
+      throw new Error("Bad configuration: AI_MODE=public needs a key for at least one model in LLM_CHAIN");
+    }
     if (!c.TURNSTILE_SECRET_KEY) throw new Error("Bad configuration: TURNSTILE_SECRET_KEY is required in production");
     if (c.CRON_SECRET.length < 32) throw new Error("Bad configuration: CRON_SECRET (32+ characters) is required in production");
   }

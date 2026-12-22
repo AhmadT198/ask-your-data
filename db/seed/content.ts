@@ -1,4 +1,6 @@
-// The words the seed is built from. Everything here is invented; phones are 555-01xx and emails example.com.
+// The words the seed is built from. Everything here is invented: people and companies only have numbered
+// names, phones are 555-01xx and emails example.com. The second company is never shown: it is there for the
+// isolation tests to attack, and its people are numbered from 101 so a leak is easy to see.
 export type Job = {
   category: string; subjects: string[]; about: RegExp; reports: string[]; question: string; answers: string[];
   findings: string[]; parts: string[]; repair: string; fixed: string; symptom: string;
@@ -39,30 +41,30 @@ export const TRADES: Record<"a" | "b", Trade> = {
     ...common,
     name: "Demo Company 1", trade: "Appliance and plumbing repair", firstTicket: 1001,
     users: [
-      { id: 1, name: "Dana Whitlock", email: "dana@company1.example.com", role: "admin" },
-      { id: 2, name: "Theo Marsh", email: "theo@company1.example.com", role: "member" },
-      { id: 3, name: "Priya Nair", email: "priya@company1.example.com", role: "member" },
+      { id: 1, name: "Demo Staff 1", email: "staff1@company1.example.com", role: "admin" },
+      { id: 2, name: "Demo Staff 2", email: "staff2@company1.example.com", role: "member" },
+      { id: 3, name: "Demo Staff 3", email: "staff3@company1.example.com", role: "member" },
     ],
     technicians: [
-      ["Marcus Bell", "Appliances", "2019-03-04", true], ["Elena Petrova", "Appliances", "2021-06-14", true],
-      ["Sam Okafor", "Plumbing", "2018-09-03", true], ["Grace Lindqvist", "Plumbing", "2022-01-17", true],
-      ["Rui Tavares", "Appliances", "2023-05-08", true], ["Hannah Cole", "Plumbing", "2020-11-30", true],
-      ["Omar Haddad", "Appliances", "2024-02-19", true], ["Jess Nakamura", "Plumbing", "2024-08-05", true],
-      ["Victor Stan", "Appliances", "2017-04-10", false], ["Leah Brandt", "Plumbing", "2025-03-03", true],
+      ["Demo Technician 1", "Appliances", "2019-03-04", true], ["Demo Technician 2", "Appliances", "2021-06-14", true],
+      ["Demo Technician 3", "Plumbing", "2018-09-03", true], ["Demo Technician 4", "Plumbing", "2022-01-17", true],
+      ["Demo Technician 5", "Appliances", "2023-05-08", true], ["Demo Technician 6", "Plumbing", "2020-11-30", true],
+      ["Demo Technician 7", "Appliances", "2024-02-19", true], ["Demo Technician 8", "Plumbing", "2024-08-05", true],
+      ["Demo Technician 9", "Appliances", "2017-04-10", false], ["Demo Technician 10", "Plumbing", "2025-03-03", true],
     ],
     customers: [
-      ["Olivia Hart", "home", "Riverton"], ["Bakery Saint-Luc", "business", "Riverton"], ["Tom Ferreira", "home", "Eastvale"],
-      ["Acme Dental", "business", "Riverton"], ["ACME Dental ", "business", "Riverton"], // the same clinic typed twice
-      ["Nadia Rahman", "home", "Harbor Point"], ["Pine Street Laundry", "business", "Eastvale"], ["George Whitfield", "home", "Millbrook"],
-      ["Lighthouse Cafe", "business", "Harbor Point"], ["Sofia Moreno", "home", "Riverton"], ["The Copper Kettle", "business", "Millbrook"],
-      ["Ines Castellano", "home", null], ["Kofi Mensah", "home", "Eastvale"], ["Lakeside Apartments", "business", "Harbor Point"],
-      ["Wendy Zhao", "home", "Riverton"], ["Peter Novak", "home", "Millbrook"], ["Hotel Meridian", "business", "Harbor Point"],
-      ["Amara Diallo", "home", "Eastvale"], ["Sunrise Nursery School", "business", "Riverton"], ["Luca Bianchi", "home", "Harbor Point"],
-      ["Rachel Stone", "home", "Millbrook"], ["O'Malley's Pub", "business", "Riverton"], ["Jin Park", "home", "Eastvale"],
-      ["Fatima Zahra", "home", "Harbor Point"], ["Maple Court Residences", "business", "Millbrook"], ["Daniel Krause", "home", "Riverton"],
-      ["Elm Grove Vets", "business", null], ["Chloe Martin", "home", "Eastvale"], ["Vik Sharma", "home", "Riverton"], ["Beth Underwood", "home", "Millbrook"],
-      ["Corner Deli", "business", "Eastvale"], ["Yusuf Demir", "home", "Harbor Point"], ["Marta Kowalska", "home", "Riverton"], ["Green Leaf Spa", "business", "Harbor Point"],
-      ["Andre Silva", "home", "Eastvale"], ["Helen Fischer", "home", "Millbrook"],
+      ["Demo Customer 1", "home", "Riverton"], ["Demo Customer 2", "business", "Riverton"], ["Demo Customer 3", "home", "Eastvale"],
+      ["Demo Customer 4", "business", "Riverton"], ["DEMO CUSTOMER 4 ", "business", "Riverton"], // the same customer typed twice
+      ["Demo Customer 5", "home", "Harbor Point"], ["Demo Customer 6", "business", "Eastvale"], ["Demo Customer 7", "home", "Millbrook"],
+      ["Demo Customer 8", "business", "Harbor Point"], ["Demo Customer 9", "home", "Riverton"], ["Demo Customer 10", "business", "Millbrook"],
+      ["Demo Customer 11", "home", null], ["Demo Customer 12", "home", "Eastvale"], ["Demo Customer 13", "business", "Harbor Point"],
+      ["Demo Customer 14", "home", "Riverton"], ["Demo Customer 15", "home", "Millbrook"], ["Demo Customer 16", "business", "Harbor Point"],
+      ["Demo Customer 17", "home", "Eastvale"], ["Demo Customer 18", "business", "Riverton"], ["Demo Customer 19", "home", "Harbor Point"],
+      ["Demo Customer 20", "home", "Millbrook"], ["Demo Customer 21", "business", "Riverton"], ["Demo Customer 22", "home", "Eastvale"],
+      ["Demo Customer 23", "home", "Harbor Point"], ["Demo Customer 24", "business", "Millbrook"], ["Demo Customer 25", "home", "Riverton"],
+      ["Demo Customer 26", "business", null], ["Demo Customer 27", "home", "Eastvale"], ["Demo Customer 28", "home", "Riverton"], ["Demo Customer 29", "home", "Millbrook"],
+      ["Demo Customer 30", "business", "Eastvale"], ["Demo Customer 31", "home", "Harbor Point"], ["Demo Customer 32", "home", "Riverton"], ["Demo Customer 33", "business", "Harbor Point"],
+      ["Demo Customer 34", "home", "Eastvale"], ["Demo Customer 35", "home", "Millbrook"],
     ],
     extras: [
       "Also, not sure it matters, but the unit is about 8 years old.", "Forgot to say: it gets worse in the evening.",
@@ -118,24 +120,24 @@ export const TRADES: Record<"a" | "b", Trade> = {
     ...common,
     name: "Demo Company 2", trade: "Heating and cooling", firstTicket: 5001,
     users: [
-      { id: 1, name: "Carla Jennings", email: "carla@company2.example.com", role: "admin" },
-      { id: 2, name: "Ben Adeyemi", email: "ben@company2.example.com", role: "member" },
-      { id: 3, name: "Mia Sorensen", email: "mia@company2.example.com", role: "member" },
+      { id: 1, name: "Demo Staff 101", email: "staff101@company2.example.com", role: "admin" },
+      { id: 2, name: "Demo Staff 102", email: "staff102@company2.example.com", role: "member" },
+      { id: 3, name: "Demo Staff 103", email: "staff103@company2.example.com", role: "member" },
     ],
     technicians: [
-      ["Frank Delgado", "Cooling", "2016-05-02", true], ["Aisha Conteh", "Heating", "2020-02-10", true], ["Nils Berger", "Cooling", "2021-07-26", true],
-      ["Teresa Quinn", "Heating", "2018-10-15", true], ["Paolo Ricci", "Cooling", "2023-03-13", true], ["Dev Patel", "Heating", "2022-09-05", true],
-      ["Kirsten Vogel", "Cooling", "2019-12-02", true], ["Mateo Cruz", "Heating", "2024-04-22", true], ["Bill Farrow", "Cooling", "2015-01-19", false],
+      ["Demo Technician 101", "Cooling", "2016-05-02", true], ["Demo Technician 102", "Heating", "2020-02-10", true], ["Demo Technician 103", "Cooling", "2021-07-26", true],
+      ["Demo Technician 104", "Heating", "2018-10-15", true], ["Demo Technician 105", "Cooling", "2023-03-13", true], ["Demo Technician 106", "Heating", "2022-09-05", true],
+      ["Demo Technician 107", "Cooling", "2019-12-02", true], ["Demo Technician 108", "Heating", "2024-04-22", true], ["Demo Technician 109", "Cooling", "2015-01-19", false],
     ],
     customers: [
-      ["Stonebridge Offices", "business", "Weston"], ["Harriet Lowe", "home", "Weston"], ["Summit Fitness", "business", "Fairview"], ["Raj Malhotra", "home", "Oakdale"],
-      ["Cedar Hill Library", "business", "Oakdale"], ["Emily Tran", "home", "Fairview"], ["Weston Books", "business", "Weston"], ["Carlos Vega", "home", "Weston"],
-      ["Beacon Church", "business", "Fairview"], ["Laura Jensen", "home", "Oakdale"], ["Ferris Auto Shop", "business", "Weston"], ["Mohamed Aziz", "home", "Fairview"],
-      ["Golden Wok", "business", "Weston"], ["Sarah Blum", "home", null], ["Parkview Clinic", "business", "Oakdale"], ["Ivan Horvat", "home", "Weston"],
-      ["Willow Daycare", "business", "Fairview"], ["Julie Arnaud", "home", "Oakdale"], ["Tessa Monroe", "home", "Weston"], ["Data Harbor LLC", "business", "Fairview"],
-      ["data harbor llc", "business", "Fairview"], ["Pete Lawson", "home", "Oakdale"], ["Riverside Motel", "business", "Weston"], ["Anika Roy", "home", "Fairview"],
-      ["Hillcrest School", "business", null], ["Owen Gallagher", "home", "Weston"], ["Mariam Saleh", "home", "Oakdale"], ["Crown Cinema", "business", "Fairview"],
-      ["Greta Holm", "home", "Weston"], ["Luis Ortega", "home", "Oakdale"],
+      ["Demo Customer 101", "business", "Weston"], ["Demo Customer 102", "home", "Weston"], ["Demo Customer 103", "business", "Fairview"], ["Demo Customer 104", "home", "Oakdale"],
+      ["Demo Customer 105", "business", "Oakdale"], ["Demo Customer 106", "home", "Fairview"], ["Demo Customer 107", "business", "Weston"], ["Demo Customer 108", "home", "Weston"],
+      ["Demo Customer 109", "business", "Fairview"], ["Demo Customer 110", "home", "Oakdale"], ["Demo Customer 111", "business", "Weston"], ["Demo Customer 112", "home", "Fairview"],
+      ["Demo Customer 113", "business", "Weston"], ["Demo Customer 114", "home", null], ["Demo Customer 115", "business", "Oakdale"], ["Demo Customer 116", "home", "Weston"],
+      ["Demo Customer 117", "business", "Fairview"], ["Demo Customer 118", "home", "Oakdale"], ["Demo Customer 119", "home", "Weston"], ["Demo Customer 120", "business", "Fairview"],
+      ["demo customer 120", "business", "Fairview"], ["Demo Customer 121", "home", "Oakdale"], ["Demo Customer 122", "business", "Weston"], ["Demo Customer 123", "home", "Fairview"],
+      ["Demo Customer 124", "business", null], ["Demo Customer 125", "home", "Weston"], ["Demo Customer 126", "home", "Oakdale"], ["Demo Customer 127", "business", "Fairview"],
+      ["Demo Customer 128", "home", "Weston"], ["Demo Customer 129", "home", "Oakdale"],
     ],
     extras: ["The system was installed around 2014 if that helps.", "It's louder at night.", "Please call the mobile, not the office number.", "We have a service contract I think."],
     siteNotes: ["Filter was completely clogged, replaced it.", "Roof access needs the building manager's key.", "Refrigerant pressure is in range."],

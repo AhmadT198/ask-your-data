@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status from enum.\n\nWe have ticket #5178: No airflow in back rooms. Customer Data Harbor LLC. Technician Dev Patel. Today is 2026-11-16. The thread shows the issue: extractor fan dead, steam. Technician diagnosed damper actuator stuck closed, replaced filter, ordered actuator, received, fitted new actuator, tested, airflow balanced. On 2026-11-12 dispatcher asked if everything working; no further reply maybe. The latest entry is dispatcher asking if everything working on customer side. Probably status is waiting_customer? Actually after work completed, dispatcher checking confirmation. The ticket likely waiting for customer confirmation. The suggested status could be \"waiting_customer\" as they are waiting for customer reply. Or could be \"completed\" if confirmed. But last message is dispatcher asking; no reply yet. So status \"waiting_customer\". Next step: perhaps follow up with customer to confirm. So next_step: \"Follow up with customer to confirm airflow is satisfactory\". Or \"Contact customer to verify resolution\". Starting with verb.\n\nThus we need to call write_summary with summary 2-3 sentences, next_step, suggested_status.\n\nLet's craft summary: Problem: extractor fan failure causing steam buildup in back rooms; technician Dev Patel diagnosed stuck damper actuator, replaced filter, ordered actuator, returned on 11 Nov, fitted new actuator, balanced airflow. Currently awaiting customer confirmation. Next step: \"Follow up with Data Harbor LLC to confirm airflow is restored\". Suggested status: \"waiting_customer\"."
+       "text": "The ticket thread shows a complete service process. Let me trace through:\n\n1. Customer reported extractor fan dead, place full of steam (Oct 30)\n2. Office asked clarifying questions, got parking/access info (Oct 30-31)\n3. Visit booked for Nov 4 (Nov 2)\n4. Technician arrived Nov 5, found damper actuator stuck closed, replaced clogged filter\n5. Technician determined needs new damper actuator, ordered it (Nov 6)\n6. Office informed customer actuator ordered, arriving Nov 10, will book return visit (Nov 6)\n7. Stock received Nov 10 (system message)\n8. Return visit booked for Nov 11 (Nov 10)\n9. Technician fitted new damper actuator, tested twice, airflow balanced in all rooms (Nov 11)\n10. Office followed up asking if everything working (Nov 12)\n\nThe last message is from office on Nov 12 asking customer to confirm it's working. The technician has completed the repair on Nov 11. The office is now waiting for customer confirmation.\n\nCurrent status: The work is done (technician marked as fixed on Nov 11), but office is waiting for customer confirmation. According to status definitions: \"completed = the work is done and confirmed\". Since confirmation hasn't happened yet, it's not completed. The office has asked the customer a question and is waiting for answer - that's \"waiting_customer\".\n\nBut wait: \"waiting_customer = we are waiting for the customer's reply or decision\". Yes, office asked \"Is everything working on your side?\" and waiting for reply.\n\nSo suggested_status should be \"waiting_customer\".\n\nNext step: The office should follow up with the customer to get confirmation that the repair is working. Or wait for customer reply. The next step for office staff: \"Follow up with customer to confirm repair is working\" or \"Wait for customer confirmation\". Since the office already asked, maybe \"Follow up with customer for confirmation\" or \"Await customer confirmation\".\n\nSummary: The extractor fan had a stuck damper actuator and clogged filter. Technician replaced filter on first visit, ordered new damper actuator, installed it on second visit, and balanced airflow. Office is now awaiting customer confirmation that everything works.\n\nLet me write the summary and next step."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-ce6ef6a6-afdd-4237-a98f-448f0a4a407e",
+       "toolCallId": "call-37aa4ef8-fc6f-438f-bfe6-4c6857cb72b7",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Ticket #5178 involves a reported lack of airflow in the back rooms at Data Harbor LLC. The extractor fan had been weakening for weeks; technician Dev Patel diagnosed a stuck damper actuator, replaced a clogged filter, and on 11 November installed a new actuator and balanced airflow in all rooms. The dispatcher is now waiting for the customer to confirm that the issue is resolved.\", \"next_step\": \"Follow up with Data Harbor LLC to confirm airflow is satisfactory\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"The extractor fan had a stuck damper actuator and a clogged filter. The technician replaced the filter on the first visit, ordered a new damper actuator, and installed it on a return visit, balancing airflow in all rooms. The office is now awaiting the customer's confirmation that the repair is working.\",\"next_step\":\"Follow up with the customer to confirm the repair is working\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1556,
-       "noCache": 1556,
+       "total": 1669,
+       "noCache": 1669,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 501,
-       "text": 140,
-       "reasoning": 361
+       "total": 619,
+       "text": 107,
+       "reasoning": 512
       },
       "raw": {
-       "prompt_tokens": 1556,
-       "completion_tokens": 501,
-       "total_tokens": 2057,
+       "prompt_tokens": 1669,
+       "completion_tokens": 619,
+       "total_tokens": 2288,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 361
+        "reasoning_tokens": 512
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:53:54.866Z",
- "seconds": 28.682
+ "recordedAt": "2026-12-22T10:21:52.726Z",
+ "seconds": 7.92
 }

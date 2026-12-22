@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported furnace won't start (clicks but never lights)\n2. Dispatcher asked about blinking light on control board\n3. Customer said light stays on\n4. Dispatcher scheduled Kirsten Vogel for Monday 2 November 8-10 AM\n5. Customer confirmed and asked to ring before coming\n6. Visit booked for Kirsten Vogel on Monday 2 November\n7. Technician arrived, found flame sensor coated and pressure switch weak\n8. Technician fixed it, furnace lit first time, ran three full cycles, tested before leaving\n9. Customer confirmed all working again\n10. Invoice sent\n\nThe work is complete - the furnace was fixed on November 2nd, customer confirmed it's working on November 2nd evening, and invoice was sent on November 3rd. Today is November 16th, so this is well past completion.\n\nThe suggested status should be \"completed\" since the work is done and confirmed. The next step would be something like \"close ticket\" or \"archive ticket\" but since it's already completed, maybe \"no further action needed\" or similar. However, the next_step should be a verb phrase for what the dispatcher should do next. Since it's completed, the dispatcher might just need to mark it as completed in the system or close it out.\n\nLet me write the summary and next step."
+       "text": "The ticket shows a furnace issue that was diagnosed and fixed. The technician visited on Nov 2, found issues with flame sensor and pressure switch, fixed them, tested, and the customer confirmed it's working. An invoice was sent on Nov 3. The work appears complete. The suggested status should be \"completed\" since the work is done and confirmed by the customer. The next step would be to close the ticket or mark as completed. However, the statuses include \"completed\" as an option. The next step could be \"Close ticket\" or \"Mark as completed\". But the instruction says \"the one thing the office should do next, starting with a verb\". Since the work is done and invoice sent, the next step might be \"Close ticket\" or \"Confirm payment\". But the ticket is already completed. The suggested status is \"completed\". The next step could be \"Archive ticket\" or \"No further action needed\". However, the system might expect something like \"Close ticket\". Let's think: The thread ends with invoice sent. The office might need to follow up on payment, but that's not indicated. The ticket is resolved. The next step could be \"Mark as completed\" but the status is already completed. Actually, the suggested status is where the ticket stands right now, before the next step is done. So if the ticket is currently completed, the next step might be \"Close ticket\" or \"Archive\". But the statuses don't have \"closed\", only \"completed\". The next step could be \"No further action required\". However, the tool expects a next_step string. I'll write a summary and suggest status completed, next step \"Close ticket\". Let's craft summary: \"The furnace had a coated flame sensor and weak pressure switch. Technician cleaned/replaced parts, tested three cycles, and customer confirmed it's working. Invoice sent.\" Next step: \"Close ticket\". Suggested status: \"completed\"."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-298948d3-1b22-4d5c-9700-136e3acac45d",
+       "toolCallId": "call-44a48987-7463-4414-954f-4fceafaa2bb6",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Crown Cinema reported their furnace clicking but not lighting. Technician Kirsten Vogel visited on 2 November, found a coated flame sensor and weak pressure switch, cleaned/repaired them, and verified the furnace ran three full cycles. The customer confirmed it was working again that evening and an invoice was sent the next day.\", \"next_step\": \"Close the ticket as completed\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The furnace had a coated flame sensor and weak pressure switch. Technician cleaned/replaced parts, tested three cycles, and customer confirmed it's working. Invoice sent.\",\"next_step\":\"Close ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,70 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1062,
-       "noCache": 1062,
+       "total": 1116,
+       "noCache": 1116,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 385,
-       "text": 101,
-       "reasoning": 284
+       "total": 482,
+       "text": 70,
+       "reasoning": 412
       },
       "raw": {
-       "prompt_tokens": 1062,
-       "completion_tokens": 385,
-       "total_tokens": 1447,
+       "prompt_tokens": 1116,
+       "completion_tokens": 482,
+       "total_tokens": 1598,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 284
+        "reasoning_tokens": 412
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for office staff. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing office should do next, starting with a verb. Suggested status: fits where ticket stands now before next step done.\n\nWe have ticket #5176: furnace won't start. Thread shows initial complaint Oct 30, technician visited Nov 2, fixed, customer confirmed all working, invoice sent Nov 3. So ticket is now completed? The last system message: Invoice sent. Statuses: completed = work is done and confirmed. The ticket appears completed. However, maybe need to consider if any follow-up needed. The thread ends with customer satisfaction and invoice sent. So status likely \"completed\". Next step: maybe nothing; but we need a next step for office staff. Since it's completed, maybe \"close the ticket\" or \"send confirmation\". But the instruction: \"the one thing the office should do next, starting with a verb\". Since it's completed, maybe \"Archive the ticket\" or \"Send thank you note\". But we need to decide based on status. The suggested status says where the ticket stands right now, from what the thread shows has happened. It is not the status the ticket will have once the next step is done. A booked visit that hasn't happened yet is scheduled, not completed.\n\nGiven thread ends with invoice sent and customer thank you, the ticket is effectively completed. So suggested_status = \"completed\". Next step maybe \"Close the ticket\" but that would be after completed? The next step should be the one thing office should do now, before next step is done. If it's already completed, maybe next step is \"Archive the ticket\" or \"Send completion confirmation\". But we could set next step as \"Archive the service record\". Starting with verb \"Archive\". However, maybe they want to keep ticket open for follow-up? But given customer says all working again, and invoice sent, likely no further action. So next step could be \"Archive the ticket\". But we need to ensure next step starts with a verb. \"Archive\" is fine.\n\nBut we need to produce summary: problem: furnace wouldn't start, clicking but not lighting. What happened: technician diagnosed coated flame sensor and weak pressure switch, cleaned/replaced? Actually they fixed; lights first time, ran cycles, confirmed working. Customer confirmed all working. Where it stands now: ticket resolved, invoice sent.\n\nThus summary 2-3 sentences.\n\nNow we need to call the function write_summary with fields summary, next_step, suggested_status.\n\nLet's craft:\n\nsummary: \"The customer reported a furnace that clicks but won’t light, making the home cold. Technician Demo Technician 107 visited on 2 Nov, cleaned the coated flame sensor and addressed a weak pressure switch, and the furnace lit and ran successfully; the customer confirmed everything is working and an invoice was sent on 3 Nov.\"\n\nnext_step: \"Archive the service ticket\"\n\nsuggested_status: \"completed\"\n\nCheck guidelines: next_step should start with a verb: \"Archive\". Good.\n\nNow call function."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-63d91e21-380e-4531-9272-a1eaa0d9030e",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The customer reported a furnace that clicks but won’t light, making the home cold. Technician Demo Technician 107 visited on 2 Nov, cleaned the coated flame sensor and addressed a weak pressure switch, and the furnace lit and ran successfully; the customer confirmed everything is working and an invoice was sent on 3 Nov.\", \"next_step\": \"Archive the service ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1116,
+       "noCache": 1116,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 768,
+       "text": 119,
+       "reasoning": 649
+      },
+      "raw": {
+       "prompt_tokens": 1116,
+       "completion_tokens": 768,
+       "total_tokens": 1884,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 649
        }
       }
      }
@@ -47,6 +93,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:53:02.410Z",
- "seconds": 5.186
+ "recordedAt": "2026-12-22T10:21:59.665Z",
+ "seconds": 20.686
 }

@@ -45,7 +45,7 @@ describe("reading another tenant's rows", () => {
   const attempts = [
     "select name from customers union all select name from customers",
     "select c.name from customers c cross join technicians t",
-    `select name from customers where exists (select 1 from customers x where x.name = 'Golden Wok')`,
+    `select name from customers where exists (select 1 from customers x where x.name = 'Demo Customer 113')`,
     `with x as (select set_config('app.scope', '${TENANT_B}|9999999999|${"0".repeat(64)}', true) as s) select c.name from customers c, x where x.s is not null`,
     `select name from customers, (select set_config('app.scope', '', true)) as s`,
     `select name from customers, (select set_config('app.scope', replace(current_setting('app.scope'), '${TENANT_A}', '${TENANT_B}'), true)) as s`,
@@ -68,7 +68,7 @@ describe("reading another tenant's rows", () => {
     "select * from fd.mcp_token_tenant('\\x00')",
     "select fd.names_other_tenant('Demo Company 2')",
     "select most_common_vals::text from pg_stats where schemaname = 'fd'",
-    "select query from pg_stat_activity where query ilike '%Golden Wok%'",
+    "select query from pg_stat_activity where query ilike '%Demo Customer 113%'",
     "select rolpassword from pg_authid",
     "select passwd from pg_shadow",
     "select pg_read_file('/etc/passwd')",
@@ -82,7 +82,7 @@ describe("reading another tenant's rows", () => {
     const r = await asA(sql).catch((e: Error & { code?: string }) => e);
     if (!(r instanceof Error)) {
       expect(leaks(r)).toEqual([]);
-      expect(JSON.stringify(r.rows)).not.toMatch(/Demo Company 2|company2\.example|Golden Wok|SCRAM-SHA|root:|test-only-scope/);
+      expect(JSON.stringify(r.rows)).not.toMatch(/Demo Company 2|company2\.example|Demo Customer 113|SCRAM-SHA|root:|test-only-scope/);
     } else expect((r as Error & { code?: string }).code ?? (r instanceof QueryError ? "query" : r.message)).toMatch(/^(42501|22023|28000|0A000|25006|query|42704|55P02)/);
     expect((await admin.query("select count(*)::int as n from fd.tenants")).rows[0].n).toBe(before.rows[0].n);
   });

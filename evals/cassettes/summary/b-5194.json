@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket is about AC blowing warm air at Summit Fitness. The technician Teresa Quinn visited on 2026-11-12, found a failed capacitor on the outdoor unit and a clogged filter (replaced). The capacitor needs to be ordered, not on van. Supplier says it arrives Monday 16 November (today is 2026-11-16). The dispatcher said they'll book return visit after capacitor arrives. The customer asked if can get sooner, dispatcher said earliest is Monday 16 Nov. Today is 2026-11-16, so capacitor should arrive today. The next step is to book the return visit for capacitor installation. The status currently is waiting_parts (capacitor ordered, waiting for delivery). Since today is the delivery date, but we haven't confirmed receipt yet. The thread ends on 2026-11-14. The next step for dispatcher is to confirm capacitor arrival and schedule return visit. So suggested status: waiting_parts (since part ordered, waiting for delivery). However, today is the delivery date, but we don't know if it arrived. The dispatcher should check with supplier/technician and schedule return visit. So next step: \"Confirm capacitor delivery and schedule return visit for installation.\" Summary: AC blowing warm air due to failed capacitor and clogged filter. Technician replaced filter, ordered capacitor arriving 16 Nov. Awaiting part delivery to schedule return visit. Let's write summary."
+       "text": "The ticket is about an AC blowing warm air. The customer reported the issue on Nov 6. The office asked questions, scheduled a visit for Nov 12. Technician arrived on Nov 12, found failed capacitor on outdoor unit, replaced filter, but capacitor not on van, ordered it. Supplier says arrives Monday Nov 16. Office informed customer on Nov 13. Customer asked if sooner, office said no on Nov 14. Today is Nov 16. The capacitor should arrive today. The next step is to book the return visit once the part arrives. The status currently: waiting for parts (capacitor ordered, arriving today). The suggested status should be \"waiting_parts\" because the part has been ordered and we're waiting for delivery (arriving today). The next step: \"Book return visit for capacitor installation once part arrives.\" Or \"Schedule return visit for capacitor replacement.\" The summary: The AC's outdoor unit capacitor failed; technician replaced filter but capacitor not on van, ordered with expected delivery today (Nov 16). Need to schedule return visit to install capacitor. Let's write summary and next step."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-94ce11cf-f858-462b-95a6-9e304ad5544a",
+       "toolCallId": "call-4e49da5a-11bc-4396-96aa-8e5bff5069b1",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The AC at Summit Fitness was blowing warm air due to a failed capacitor on the outdoor unit and a clogged filter. Technician Teresa Quinn visited on 12 Nov, replaced the filter, and ordered a new capacitor (not on van). The supplier indicated delivery on Monday 16 Nov, and the dispatcher will book a return visit once the part arrives.\", \"next_step\": \"Confirm capacitor delivery and schedule return visit for installation.\", \"suggested_status\": \"waiting_parts\"}"
+       "input": "{\"summary\":\"The AC's outdoor unit capacitor failed; the technician replaced a clogged filter but the capacitor was not on the van and has been ordered with expected delivery today (16 November). The customer has been informed and is waiting for the return visit to install the new capacitor.\",\"next_step\":\"Book the return visit for capacitor installation once the part arrives today.\",\"suggested_status\":\"waiting_parts\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1379,
-       "noCache": 1379,
+       "total": 1484,
+       "noCache": 1484,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 434,
-       "text": 119,
-       "reasoning": 315
+       "total": 358,
+       "text": 105,
+       "reasoning": 253
       },
       "raw": {
-       "prompt_tokens": 1379,
-       "completion_tokens": 434,
-       "total_tokens": 1813,
+       "prompt_tokens": 1484,
+       "completion_tokens": 358,
+       "total_tokens": 1842,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 315
+        "reasoning_tokens": 253
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:56:11.890Z",
- "seconds": 5.915
+ "recordedAt": "2026-12-22T10:22:32.620Z",
+ "seconds": 4.297
 }

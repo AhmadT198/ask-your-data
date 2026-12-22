@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported heat pump icing up on Nov 8\n2. Dispatcher asked if ice melts during day - customer said partly then comes back at night\n3. Dispatcher scheduled Teresa Quinn for Nov 11 (Wednesday) 12-2pm\n4. Customer confirmed\n5. Teresa arrived Nov 11, found reversing valve sticks, defrosts on schedule, heating normally, tested before leaving\n6. Customer said all working again on Nov 12\n7. Customer now says Nov 15: \"Not fixed after all!! Same thing again this morning. The heat pump is icing over.\"\n\nSo the problem recurred after the technician thought it was fixed. The ticket is currently in a state where the customer has reported the issue is back. The technician needs to return. The status should be \"in_progress\" because work is under way/it's our move - we need to schedule another visit or have the technician return. The next step should be to schedule a follow-up visit with Teresa Quinn.\n\nLet me write the summary and next step."
+       "text": "The ticket thread shows:\n- Customer reported heat pump icing up on Nov 8\n- Office asked if ice melts during day on Nov 9\n- Customer replied partly, comes back at night on Nov 9\n- Office scheduled visit for Nov 11 (Wednesday) 12-14\n- Customer confirmed on Nov 10\n- Technician arrived Nov 11, found reversing valve sticks, defrosts on schedule, heating normally, tested before leaving\n- Customer said all working again on Nov 12\n- Customer reported same issue again on Nov 15 (today is Nov 16)\n\nSo the technician visited and thought it was fixed, but the problem recurred. The ticket is currently in a state where the customer has reported the issue is not fixed. The office needs to respond and likely schedule another visit.\n\nCurrent status: The work was done (technician visited) but problem recurred. The ticket is not completed because customer says not fixed. It's not waiting_customer because we haven't asked a question yet - we need to respond. It's not scheduled because no new visit booked. It's not in_progress because no active work. It's not waiting_parts. It's not cancelled. The status should be \"new\" because the customer has reported a new issue (recurrence) and nobody at the company has replied yet. Actually, the definition: \"new = nobody at the company has replied to the customer yet\". The last message is from customer on Nov 15, and no company reply yet. So status is \"new\".\n\nNext step: Office should respond to customer and likely schedule another visit. The next step should be something like \"Contact customer to schedule a follow-up visit\" or \"Schedule a follow-up visit with technician\".\n\nSummary: Customer reported heat pump icing up. Technician visited Nov 11, found sticking reversing valve, thought fixed. Customer confirmed working Nov 12 but reported recurrence Nov 15. Issue not resolved.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-efcb0694-b1dd-4425-b6f4-70c6bec1876b",
+       "toolCallId": "call-a7def0ec-3731-4d03-8f0b-b4c604c33206",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported heat pump icing up on Nov 8. Technician Teresa Quinn visited Nov 11, found a sticking reversing valve, and reported the system was defrosting on schedule and heating normally. Customer confirmed it was working on Nov 12, but reported on Nov 15 that the icing problem has returned.\", \"next_step\": \"Schedule a follow-up visit with Teresa Quinn to re-diagnose the recurring icing issue.\", \"suggested_status\": \"in_progress\"}"
+       "input": "{\"summary\":\"Customer reported heat pump icing up on Nov 8. Technician visited Nov 11, found a sticking reversing valve, and believed the issue was resolved after testing. Customer confirmed it was working on Nov 12 but reported the same icing problem again on Nov 15.\",\"next_step\":\"Contact customer to schedule a follow-up visit\",\"suggested_status\":\"new\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1088,
-       "noCache": 1088,
+       "total": 1136,
+       "noCache": 1136,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 348,
-       "text": 120,
-       "reasoning": 228
+       "total": 535,
+       "text": 98,
+       "reasoning": 437
       },
       "raw": {
-       "prompt_tokens": 1088,
-       "completion_tokens": 348,
-       "total_tokens": 1436,
+       "prompt_tokens": 1136,
+       "completion_tokens": 535,
+       "total_tokens": 1671,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 228
+        "reasoning_tokens": 437
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:57:00.958Z",
- "seconds": 4.842
+ "recordedAt": "2026-12-22T10:22:46.600Z",
+ "seconds": 7.422
 }

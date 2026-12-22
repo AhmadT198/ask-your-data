@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Use write_summary function. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: verb starting. Suggested status: appropriate based on current state.\n\nFrom thread: problem: heat pump icing up, ice doesn't fully melt. Technician Teresa Quinn arrived on Friday 13 November, found reversing valve sticks, needs new reversing valve, ordered now. Supplier says arrives Wednesday 18 November, then will book return visit. Currently status: waiting_parts (part ordered, waiting for delivery). The next step: perhaps \"Install new reversing valve\" or \"Schedule return visit after part arrival\". The next step for dispatcher: maybe \"Order installation visit once part arrives\" but the instruction: \"the one thing the dispatcher should do next, starting with a verb\". Looking at statuses: currently waiting_parts. Next step could be \"Schedule return visit\" or \"Follow up on part delivery\". Since part arrives on Wednesday 18 November, after that they will book return visit. So next step for dispatcher now: \"Monitor part delivery\" or \"Order part arrival confirmation\". But the next step should be something the dispatcher should do next, starting with a verb. Perhaps \"Contact supplier\" or \"Arrange return visit\". However the ticket currently: part ordered, awaiting delivery. So dispatcher should \"Track part delivery\". But maybe better: \"Schedule return visit for after part arrival\". But that might be after delivery. The status suggested: \"waiting_parts\". So we set suggested_status: \"waiting_parts\". Next step: \"Schedule return visit\". Starting verb: \"Schedule\". Provide summary: problem: heat pump icing due to sticking reversing valve; technician diagnosed and ordered replacement; part expected Wednesday 18 November; awaiting delivery before follow‑up visit. Next step: \"Schedule return visit\". Actually next step for dispatcher now: \"Confirm part arrival and schedule return visit\". But we need one verb: \"Schedule\". So next_step: \"Schedule return visit\". Let's produce.\n\nWe need to call write_summary with JSON."
+       "text": "The ticket thread shows:\n1. Customer reported heat pump icing up on Nov 11\n2. Office asked if ice melts during day, customer said partly then comes back at night\n3. Office scheduled visit for Friday Nov 13 (9-11am)\n4. Technician arrived Nov 13, found reversing valve sticks, needs new one\n5. Technician ordered the part, supplier says arrives Wednesday Nov 18\n6. Office informed customer part ordered, will book return visit when it arrives\n\nToday is Nov 16. The part is ordered and expected Nov 18. The office is waiting for the part to arrive before booking the return visit. This is \"waiting_parts\" status - a part has been ordered and they're waiting for delivery.\n\nSummary: The heat pump has a sticking reversing valve causing icing. Technician diagnosed on Nov 13 and ordered a new reversing valve, expected to arrive Nov 18. Office will schedule return visit once part arrives.\n\nNext step: Wait for part delivery on Nov 18, then schedule return visit.\n\nSuggested status: waiting_parts"
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-b44feff5-3005-41dd-a0a5-b899f86996a2",
+       "toolCallId": "call-e7f1508b-83c5-4a37-aa31-982a8932069d",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The heat pump was icing up because the reversing valve sticks. Technician Teresa Quinn diagnosed the issue on Friday 13 November and ordered a new reversing valve; the supplier expects delivery by Wednesday 18 November. Until the part arrives, a follow‑up visit cannot be booked.\", \"next_step\": \"Schedule\", \"suggested_status\": \"waiting_parts\"}"
+       "input": "{\"summary\":\"The heat pump's reversing valve is sticking, causing ice buildup. The technician diagnosed the issue on 13 November and ordered a replacement valve, which the supplier expects to deliver on 18 November. The office will book the return visit once the part arrives.\",\"next_step\":\"Wait for the reversing valve to arrive on 18 November, then schedule the return visit.\",\"suggested_status\":\"waiting_parts\"}"
       }
      ],
      "finishReason": {
@@ -22,79 +22,31 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1061,
-       "noCache": 1061,
+       "total": 1115,
+       "noCache": 1115,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 544,
-       "text": 107,
-       "reasoning": 437
+       "total": 368,
+       "text": 113,
+       "reasoning": 255
       },
       "raw": {
-       "prompt_tokens": 1061,
-       "completion_tokens": 544,
-       "total_tokens": 1605,
+       "prompt_tokens": 1115,
+       "completion_tokens": 368,
+       "total_tokens": 1483,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 437
+        "reasoning_tokens": 255
        }
-      }
-     }
-    }
-   ]
-  },
-  {
-   "spec": "google:gemini-3.5-flash-lite",
-   "calls": [
-    {
-     "content": [
-      {
-       "type": "tool-call",
-       "toolCallId": "call_12076628046018858018",
-       "toolName": "write_summary",
-       "input": "{\"summary\":\"Raj Malhotra's heat pump has thick ice due to a sticking reversing valve diagnosed by Teresa Quinn on November 13. The part has been ordered and is expected to arrive on Wednesday, November 18, after which a return visit will be booked.\",\"next_step\":\"Monitor part delivery for Wednesday 18 November and contact customer to schedule return visit once received\",\"suggested_status\":\"waiting_parts\"}",
-       "providerMetadata": {
-        "google": {
-         "thoughtSignature": "EqMBCqABAVjVB3srmaw8Sf3GrosFN8JXwE3p5scfCoFIiowW5YNGBsGi9LsagtuKLIqtu3fL3V4Ex4P9un2mF83uaDSN3R1WwN1qY4Mp9X+1Vw15p0VivXkNV857SuWddco8jPzJoF0fUmUwTDt6qfNocCXMMq9EXey2tKGGlyXjfkYqGr4ax2oSH/SS1XBs6jK7HwBsLR3FjsWlmWVsBd7ph9SgpA=="
-        }
-       }
-      }
-     ],
-     "finishReason": {
-      "unified": "tool-calls",
-      "raw": "STOP"
-     },
-     "usage": {
-      "inputTokens": {
-       "total": 801,
-       "noCache": 801,
-       "cacheRead": 0
-      },
-      "outputTokens": {
-       "total": 103,
-       "text": 103,
-       "reasoning": 0
-      },
-      "raw": {
-       "promptTokenCount": 801,
-       "candidatesTokenCount": 103,
-       "totalTokenCount": 904,
-       "serviceTier": "standard",
-       "promptTokensDetails": [
-        {
-         "modality": "TEXT",
-         "tokenCount": 801
-        }
-       ]
       }
      }
     }
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:59:32.757Z",
- "seconds": 5.526
+ "recordedAt": "2026-12-22T10:23:18.939Z",
+ "seconds": 5.752
 }

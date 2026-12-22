@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported kitchen sink backing up, plunger doesn't help (Nov 1)\n2. Dispatcher asked if other drains slow (Nov 2)\n3. Customer said bathroom drain also slow (Nov 3)\n4. Dispatcher scheduled Omar Haddad for Thursday Nov 5, 14:00-16:00 (Nov 3)\n5. Customer confirmed (Nov 3)\n6. System shows visit booked (Nov 3)\n7. Technician arrived and found grease blockage 4 meters in (Nov 5)\n8. Technician cleared line, water runs freely, tested before leaving (Nov 6)\n9. Customer confirmed all working again (Nov 7)\n10. Invoice sent (Nov 7)\n\nToday is 2026-11-16. The work appears to be completed - the line was cleared, tested, customer confirmed it's working, and invoice was sent. The ticket should be marked as completed.\n\nSummary: The customer reported kitchen sink backup and slow bathroom drain. Technician Omar Haddad visited on Nov 5, found a grease blockage 4 meters in, cleared the line, and confirmed water runs freely. Customer confirmed everything working on Nov 7 and invoice was sent.\n\nNext step: Since work is complete and customer confirmed, the next step would be to close the ticket or mark as completed. But the tool asks for \"the one thing the dispatcher should do next, starting with a verb\". Since it's already completed, maybe \"Close ticket\" or \"Mark as completed\". But the suggested_status should be \"completed\" based on current state.\n\nLet me write the summary."
+       "text": "The ticket thread shows a customer reported kitchen sink backup and slow bathroom drain. Office scheduled a visit for Nov 5, technician arrived, found grease blockage 4 meters in, cleared the line, tested, and customer confirmed working on Nov 7. Invoice sent. The work appears completed. The suggested status should be \"completed\" since the work is done and confirmed by customer. Next step: maybe close ticket or mark as completed. But the next step should be what the office should do next. Since invoice sent and customer confirmed, the next step could be \"Close ticket\" or \"Mark as completed\". However, the status is already completed? The thread shows system sent invoice, but no explicit status change. The suggested status is where it stands right now: completed. Next step: \"Close ticket\" or \"Archive ticket\". But the tool expects a next step starting with a verb. Could be \"Close ticket\". Let's write summary: Customer reported kitchen sink backup and slow bathroom drain. Technician cleared grease blockage, tested, customer confirmed working. Invoice sent. Next step: Close ticket. Suggested status: completed."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-1f24f7ae-2ae6-411d-8f4d-8cd199870c93",
+       "toolCallId": "call-f1ac4b50-68b0-4eac-9cd8-08458634ce94",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported kitchen sink backup and slow bathroom drain. Technician Omar Haddad visited on November 5, found a grease blockage 4 meters in, cleared the line, and confirmed water runs freely. Customer confirmed everything working on November 7 and invoice was sent.\", \"next_step\": \"Close ticket\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"Customer reported kitchen sink backup and slow bathroom drain. Technician cleared a grease blockage 4 meters in the line, tested the flow, and the customer confirmed everything is working again. An invoice has been sent.\",\"next_step\":\"Close ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1070,
-       "noCache": 1070,
+       "total": 1093,
+       "noCache": 1093,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 440,
-       "text": 90,
-       "reasoning": 350
+       "total": 333,
+       "text": 83,
+       "reasoning": 250
       },
       "raw": {
-       "prompt_tokens": 1070,
-       "completion_tokens": 440,
-       "total_tokens": 1510,
+       "prompt_tokens": 1093,
+       "completion_tokens": 333,
+       "total_tokens": 1426,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 350
+        "reasoning_tokens": 250
        }
       }
      }
@@ -53,13 +53,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step verb. Suggested status from enum.\n\nFrom thread: problem: kitchen sink backs up, also bathroom slow. Technician Omar visited on Thursday 5 November (but date is 2026-11-16 today; but thread shows 2026 dates? Actually ticket dates: 2026-11-01 etc. Today is 2026-11-16, after the events. The work completed on 2026-11-05-06, customer confirmed working, invoice sent. So ticket is completed.\n\nBut need to summarize current status: completed. Next step maybe \"close ticket\" or \"follow up with customer\". But since completed, next step could be \"archive ticket\" but verb maybe \"Confirm completion\". However guidelines: next_step: the one thing the dispatcher should do next, starting with a verb. Since ticket is completed, maybe \"Send confirmation\" or \"Archive ticket\". But suggested_status should reflect where ticket stands now before next step: \"completed\". So we will set suggested_status \"completed\". Next step maybe \"Archive ticket\" but that's after status? The status before next step is completed. So next step could be \"Archive ticket\". Starting verb \"Archive\". Provide summary: problem: grease blockage in kitchen and bathroom drains; technician Omar cleared blockage on Nov 5-6; customer confirmed working; invoice sent. So summary 2-3 sentences.\n\nLet's call write_summary."
+       "text": "We need to summarize one service ticket for office staff. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing office should do next, starting with a verb. Suggested status: fits where ticket stands now before next step done.\n\nFrom thread: problem: kitchen sink backs up, also bathroom slow. Technician visited Thursday 5 November (but date is 2026-11-16 today, but thread shows 2026-11-05). Actually ticket dates: 2026-11-01 to 2026-11-07. Today is 2026-11-16, so ticket is completed. The last customer message: \"All working again, thank you!\" and invoice sent. So status should be \"completed\". But we need to consider \"suggested status says where the ticket stands right now, from what the thread shows has happened.\" The thread shows completed work and invoice sent. So status \"completed\". Next step: maybe nothing, but we need a next step starting with a verb. Since it's completed, maybe \"Close the ticket\" or \"Send confirmation\". But the instruction: \"the one thing the office should do next, starting with a verb\". For a completed ticket, maybe \"Archive the ticket\" or \"Follow up for feedback\". But likely they want next step like \"Close the ticket\". However guidelines: status before next step done. If it's already completed, next step maybe \"None\", but we must provide something. Could be \"Archive the ticket\". Let's produce summary: problem: grease blockage in kitchen and bathroom drains; technician cleared blockage on Nov 5, tested, customer confirmed working; now ticket resolved and invoice sent. Next step: \"Archive the ticket\". Suggested status: \"completed\"."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-3b818749-c2e3-4bf9-b539-60b8a4c14646",
+       "toolCallId": "call-c65ef5c1-3270-48bf-b9e4-40dfcf6ac002",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Elm Grove Vets reported kitchen sink backing up and a slow bathroom drain. Technician Omar Haddad visited on 5 November, identified a grease blockage about four metres down, cleared the line, and confirmed water runs freely. The customer confirmed the fix on 7 November and an invoice was subsequently sent.\", \"next_step\": \"Archive ticket\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\": \"The kitchen sink and bathroom drain were backing up due to a grease blockage about four metres down. Technician Demo Technician 7 cleared the blockage on 5 November, confirmed water flows freely, and the customer confirmed the issue is resolved; an invoice has been sent.\", \"next_step\": \"Archive the ticket\", \"suggested_status\": \"completed\"}"
       }
      ],
      "finishReason": {
@@ -68,79 +68,31 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1070,
-       "noCache": 1070,
+       "total": 1093,
+       "noCache": 1093,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 455,
-       "text": 113,
-       "reasoning": 342
+       "total": 503,
+       "text": 108,
+       "reasoning": 395
       },
       "raw": {
-       "prompt_tokens": 1070,
-       "completion_tokens": 455,
-       "total_tokens": 1525,
+       "prompt_tokens": 1093,
+       "completion_tokens": 503,
+       "total_tokens": 1596,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 342
+        "reasoning_tokens": 395
        }
-      }
-     }
-    }
-   ]
-  },
-  {
-   "spec": "google:gemini-3.5-flash-lite",
-   "calls": [
-    {
-     "content": [
-      {
-       "type": "tool-call",
-       "toolCallId": "call_788617800274330742",
-       "toolName": "write_summary",
-       "input": "{\"suggested_status\":\"completed\",\"next_step\":\"Archive ticket #1186 as fully completed and invoiced\",\"summary\":\"Elm Grove Vets reported a kitchen sink backup and slow bathroom drain caused by a grease blockage. Technician Omar Haddad cleared the line on November 5, the customer confirmed everything was working on November 7, and the invoice was sent.\"}",
-       "providerMetadata": {
-        "google": {
-         "thoughtSignature": "EqQBCqEBAVjVB3sZIcqLRfjPTVz//7Rm6SOvha3Xw9AvjG5TtgSlyfH2vAs/le2cIcrKPvDoc2J44z/2wG2F4nFcmBz25xFeZZLN/y67qpi1Lc571XmsMjZ5EiKNeDVLM3Sb8uW1ijkcYmc/W2a7sgdTpalJLAlSndiUEAQ9hmTU3dRcsL49EdwnGZh5c6xoBiyxM5taZuF+Wjd+hduSGOFpMs7o+eA="
-        }
-       }
-      }
-     ],
-     "finishReason": {
-      "unified": "tool-calls",
-      "raw": "STOP"
-     },
-     "usage": {
-      "inputTokens": {
-       "total": 818,
-       "noCache": 818,
-       "cacheRead": 0
-      },
-      "outputTokens": {
-       "total": 93,
-       "text": 93,
-       "reasoning": 0
-      },
-      "raw": {
-       "promptTokenCount": 818,
-       "candidatesTokenCount": 93,
-       "totalTokenCount": 911,
-       "serviceTier": "standard",
-       "promptTokensDetails": [
-        {
-         "modality": "TEXT",
-         "tokenCount": 818
-        }
-       ]
       }
      }
     }
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:42:54.094Z",
- "seconds": 10.259
+ "recordedAt": "2026-12-22T10:19:34.427Z",
+ "seconds": 12.778
 }

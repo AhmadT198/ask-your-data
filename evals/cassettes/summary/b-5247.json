@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported AC blowing warm air on 2026-11-14, and added that it's louder at night on 2026-11-15. No staff response yet. The ticket is new (nobody at the company has replied). The next step should be for the dispatcher to respond to the customer, likely to gather more info or schedule a visit. The suggested status is \"new\". The summary should capture the problem and current state. Let's write the summary."
+       "text": "The customer reported AC blowing warm air on 2026-11-14, and added that it's louder at night on 2026-11-15. No staff response yet. The ticket is new (nobody at the company has replied). The next step should be for the office to respond to the customer, likely to schedule a visit or ask clarifying questions. Since no technician assigned, and no visit booked, status is \"new\". Next step: \"Contact customer to schedule a diagnostic visit\" or similar. Let's write summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-f9e17dce-23c2-4d1b-8867-846f94691f13",
+       "toolCallId": "call-872c77ca-d449-43c1-99ff-64271e19bf52",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Data Harbor LLC reports their AC is blowing warm air and making louder noise at night. No technician has been assigned and the company has not yet responded to the customer.\", \"next_step\": \"Contact the customer to gather more details and schedule a diagnostic visit.\", \"suggested_status\": \"new\"}"
+       "input": "{\"summary\":\"Customer reports AC blowing warm air since 2026-11-14 and notes the unit is louder at night. No staff response has been made yet.\",\"next_step\":\"Contact customer to schedule a diagnostic visit\",\"suggested_status\":\"new\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 768,
-       "noCache": 768,
+       "total": 781,
+       "noCache": 781,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 185,
+       "total": 216,
        "text": 79,
-       "reasoning": 106
+       "reasoning": 137
       },
       "raw": {
-       "prompt_tokens": 768,
-       "completion_tokens": 185,
-       "total_tokens": 953,
+       "prompt_tokens": 781,
+       "completion_tokens": 216,
+       "total_tokens": 997,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 106
+        "reasoning_tokens": 137
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-03T00:04:09.952Z",
- "seconds": 4.77
+ "recordedAt": "2026-12-22T10:23:50.152Z",
+ "seconds": 2.884
 }

@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported a dishwasher leak on 2026-11-13, and requested a technician who has been there before on 2026-11-14. No staff response yet. The ticket is new (nobody at the company has replied). The next step should be for the dispatcher to assign a technician and schedule a visit. The suggested status is \"new\". Let me write the summary."
+       "text": "The customer reported a dishwasher leak on 2026-11-13, and followed up on 2026-11-14 requesting a technician who has been there before. No staff response yet. Today is 2026-11-16. The ticket is new (no reply from company). The next step should be for the office to respond to the customer, likely to schedule a visit or ask for more details. The suggested status is \"new\". Let's write a summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-59a00898-0e52-4bf5-8e61-bbe2e963f5e0",
+       "toolCallId": "call-3c7b38c3-bf92-40b2-9bca-bfeabb40ad19",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Bakery Saint-Luc reports a significant dishwasher leak with water on the floor, requesting a technician who has previously serviced their location. No company response has been made yet.\", \"next_step\": \"Assign a technician familiar with the site and schedule a service visit.\", \"suggested_status\": \"new\"}"
+       "input": "{\"summary\":\"Customer reported a significant dishwasher leak on 2026-11-13 and requested a technician who has previously visited. No company response has been made yet.\",\"next_step\":\"Contact the customer to schedule a service visit and confirm technician preference\",\"suggested_status\":\"new\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 785,
-       "noCache": 785,
+       "total": 789,
+       "noCache": 789,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 173,
-       "text": 82,
-       "reasoning": 91
+       "total": 212,
+       "text": 84,
+       "reasoning": 128
       },
       "raw": {
-       "prompt_tokens": 785,
-       "completion_tokens": 173,
-       "total_tokens": 958,
+       "prompt_tokens": 789,
+       "completion_tokens": 212,
+       "total_tokens": 1001,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 91
+        "reasoning_tokens": 128
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:51:21.597Z",
- "seconds": 2.671
+ "recordedAt": "2026-12-22T10:21:13.561Z",
+ "seconds": 2.771
 }

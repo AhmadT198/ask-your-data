@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported thermostat reading wrong (24 but freezing)\n2. Dispatcher asked about batteries, customer said changed last week no difference\n3. Dispatcher scheduled Dev Patel for Saturday 31 Oct 13:00-15:00\n4. Customer confirmed\n5. Technician arrived, found common wire broken at furnace end\n6. Technician fixed it, reads correctly and controls both stages, tested before leaving\n7. Customer confirmed it works perfectly next morning\n8. Invoice sent\n\nThe work is done and confirmed by customer. Invoice sent. This appears to be completed.\n\nNext step: Probably just close the ticket or mark as completed. But the suggested status should be where it stands right now - which is completed.\n\nLet me write the summary."
+       "text": "The ticket thread shows a customer reported thermostat reading wrong (showing 24 but freezing). Office asked about batteries, customer said changed last week no difference. Office scheduled technician for Oct 31. Technician arrived, found common wire broken at furnace end, fixed it, tested and it reads correctly and controls both stages. Customer confirmed it works perfectly on Nov 1. Invoice sent.\n\nNow the ticket status: The work is done and confirmed by customer. Invoice sent. So the ticket should be completed. The next step? Probably nothing, but the office might need to close the ticket or mark as completed. The suggested status is \"completed\". The next step could be \"Close ticket\" or \"Mark as completed\". But the instruction says \"the one thing the office should do next, starting with a verb\". Since the work is done and customer confirmed, the office should \"Close the ticket\" or \"Mark ticket as completed\". However, the status \"completed\" is already the suggested status. The next step might be \"No further action needed\" but that's not a verb. Maybe \"Archive ticket\". But the system likely expects something like \"Close ticket\". Let's see the status definitions: completed = the work is done and confirmed. So the ticket is completed. The next step could be \"Confirm completion with customer\" but customer already confirmed. Maybe \"Send final invoice\" but invoice already sent. So perhaps \"No further action required\". But the tool requires a next_step string starting with a verb. Could be \"Close ticket\". I'll use \"Close ticket\". The summary: 2-3 sentences: problem, what happened, where it stands now.\n\nSummary: Customer reported thermostat displaying incorrect temperature (24° but freezing). Technician found and repaired a broken common wire at the furnace on Oct 31. Customer confirmed the thermostat works perfectly on Nov 1, and invoice has been sent.\n\nNext step: Close ticket.\n\nSuggested status: completed."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-58ce9460-8a80-40c7-834b-b326e9459c58",
+       "toolCallId": "call-8ec9bebb-e9ca-4720-bef2-2a1e646bc3d8",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer reported thermostat reading 24°F but room was freezing. Technician Dev Patel visited on 2026-10-31, found a broken common wire at the furnace end, repaired it, and verified the thermostat reads correctly and controls both stages. Customer confirmed the fix works perfectly the next morning, and an invoice has been sent.\", \"next_step\": \"Close the ticket as completed.\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"Customer reported thermostat displaying 24° but feeling freezing. Technician found and repaired a broken common wire at the furnace on October 31. Customer confirmed the thermostat works perfectly on November 1, and invoice has been sent.\",\"next_step\":\"Close ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,70 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1065,
-       "noCache": 1065,
+       "total": 1114,
+       "noCache": 1114,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 279,
-       "text": 113,
-       "reasoning": 166
+       "total": 506,
+       "text": 86,
+       "reasoning": 420
       },
       "raw": {
-       "prompt_tokens": 1065,
-       "completion_tokens": 279,
-       "total_tokens": 1344,
+       "prompt_tokens": 1114,
+       "completion_tokens": 506,
+       "total_tokens": 1620,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 166
+        "reasoning_tokens": 420
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "calls": [
+    {
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "We need to summarize one service ticket for office staff. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing office should do next, starting with a verb. Suggested status: fits where ticket stands now before next step.\n\nFrom thread: Problem: thermostat reads wrong temperature. Technician visited on 31 Oct, found common wire broken at furnace end, repaired, now works. Customer confirmed works perfectly on 1 Nov. Invoice sent. So ticket is essentially completed. However status? The ticket currently has work done and confirmed. According to statuses: completed = work is done and confirmed. So suggested_status should be \"completed\". But need to consider next step: maybe finalize or close ticket. Next step could be \"close ticket\" or \"send confirmation\". Starting with verb: \"Close the ticket\" or \"Archive the ticket\". Probably \"Close the ticket\". But we need one thing the office should do next, starting with a verb. Since it's completed, maybe \"Archive the ticket\" or \"Send completion confirmation\". Choose \"Close the ticket\". Let's produce summary: problem: thermostat displayed incorrect temperature; technician found broken common wire, repaired, tested; now works. Where stands: repair completed, customer confirmed, invoice sent. Next step: close the ticket. Suggested status: completed.\n\nWe must call write_summary function with those fields."
+      },
+      {
+       "type": "tool-call",
+       "toolCallId": "call-3135a5df-5142-451a-86ef-956f0158f660",
+       "toolName": "write_summary",
+       "input": "{\"summary\": \"The thermostat was displaying an incorrect temperature (showing 24°F while the home was freezing). Technician Demo Technician 106 visited on 31 Oct, found a broken common wire at the furnace end, repaired it, and confirmed the thermostat now reads correctly and controls both stages. The customer verified on 1 Nov that the system works perfectly and an invoice has been sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+      }
+     ],
+     "finishReason": {
+      "unified": "tool-calls",
+      "raw": "tool_calls"
+     },
+     "usage": {
+      "inputTokens": {
+       "total": 1114,
+       "noCache": 1114,
+       "cacheRead": 0
+      },
+      "outputTokens": {
+       "total": 424,
+       "text": 133,
+       "reasoning": 291
+      },
+      "raw": {
+       "prompt_tokens": 1114,
+       "completion_tokens": 424,
+       "total_tokens": 1538,
+       "prompt_tokens_details": {
+        "cached_tokens": 0
+       },
+       "completion_tokens_details": {
+        "reasoning_tokens": 291
        }
       }
      }
@@ -47,6 +93,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:52:37.621Z",
- "seconds": 3.797
+ "recordedAt": "2026-12-22T10:21:44.302Z",
+ "seconds": 14.551
 }

@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "We need median invoice amount from tickets where invoice_total is not null. Compute median. PostgreSQL: percentile_cont(0.5) within group (order by invoice_total). Or use ordering and row_number. Use SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY invoice_total) AS median_invoice_amount FROM tickets WHERE invoice_total IS NOT NULL. That's one column. Must give short readable name: median_invoice_amount. Provide label first and number next? Rule: \"Give every output column a short readable name. Put the label first and the number next.\" So output column heading: \"Median invoice amount\" and value. So SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY invoice_total) AS \"Median invoice amount\" FROM tickets WHERE invoice_total IS NOT NULL. Ensure at most 20 columns. That's fine.\n\nLet's run query."
+       "text": "We need median invoice amount from tickets where invoice_total is not null. Compute median. In PostgreSQL, we can use percentile_cont(0.5) within group (order by invoice_total). But rules: no aggregate functions? It says no regular expressions, string_agg, array_agg, generate_series or rollup. It doesn't forbid percentile_cont, but maybe allowed. However we can compute median by ordering and picking middle. Simpler: use percentile_cont(0.5) within group. That's an aggregate function but not disallowed. It's okay.\n\nWe need to output one column with median invoice amount, labeled maybe \"median_invoice_amount\". Provide short readable name. Use SELECT.\n\nLet's query."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-d069aa27-4b5b-45dc-aacc-9c0b7c507610",
+       "toolCallId": "call-80447783-3ba7-4859-944a-d27e4d87a0cd",
        "toolName": "run_readonly_query",
-       "input": "{\"sql\": \"SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY invoice_total) AS \\\"Median invoice amount\\\" FROM tickets WHERE invoice_total IS NOT NULL\"}"
+       "input": "{\"sql\": \"SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY invoice_total) AS median_invoice_amount\\nFROM tickets\\nWHERE invoice_total IS NOT NULL;\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1056,
-       "noCache": 1056,
+       "total": 1160,
+       "noCache": 1160,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 243,
+       "total": 208,
        "text": 60,
-       "reasoning": 183
+       "reasoning": 148
       },
       "raw": {
-       "prompt_tokens": 1056,
-       "completion_tokens": 243,
-       "total_tokens": 1299,
+       "prompt_tokens": 1160,
+       "completion_tokens": 208,
+       "total_tokens": 1368,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 183
+        "reasoning_tokens": 148
        }
       }
      }
@@ -48,7 +48,7 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - Question: \"What's the median invoice amount?\"\n   - Columns: [\"Median invoice amount\"]\n   - Rows: [[466.95]]\n   - Instructions: Answer in one plain-English sentence, using only the numbers and names in the rows. Round to at most two decimals. No preamble, no markdown.\n\n2.  **Extract Data:**\n   - The column name is \"Median invoice amount\"\n   - The row value is 466.95\n   - This is a simple 1x1 table.\n\n3.  **Formulate Answer:**\n   - I need to answer plainly: \"The median invoice amount is 466.95.\"\n   - Must use only the numbers and names in the rows. The column name is \"Median invoice amount\", the value is 466.95.\n   - Round to at most two decimals: 466.95 is already at two decimals.\n   - No preamble, no markdown.\n\n4.  **Check Constraints:**\n   - One plain-English sentence: \"The median invoice amount is 466.95.\"\n   - Using only the numbers and names in the rows: Yes, I'm using \"Median invoice amount\" and \"466.95\".\n   - Round to at most two decimals: 466.95 fits.\n   - No preamble, no markdown: Okay.\n\n   Everything matches. I'll output exactly that sentence.✅"
+       "text": "Here's a thinking process:\n\n1.  **Analyze User Input:**\n   - Question: \"What's the median invoice amount?\"\n   - Columns: [\"median_invoice_amount\"]\n   - Rows: [[466.95]]\n\n2.  **Identify the Core Task:**\n   - Extract the median invoice amount from the provided data.\n   - The data structure is simple: one column, one row with the value 466.95.\n\n3.  **Formulate the Answer:**\n   - The median invoice amount is 466.95.\n   - The user wants: \"Answer the question in one plain-English sentence, using only the numbers and names in the rows. Round to at most two decimals. No preamble, no markdown.\"\n   - So I just need to output a plain sentence with the number, rounded to at most two decimals (it's already at two decimals: 466.95).\n\n   Possible answer: \"The median invoice amount is 466.95.\"\n   Check constraints:\n   - One plain-English sentence ✓\n   - Using only the numbers and names in the rows ✓ (just 466.95)\n   - Round to at most two decimals ✓ (466.95 is exactly two decimals)\n   - No preamble ✓\n   - No markdown ✓\n\n4.  **Final Output Generation:**\n   \"The median invoice amount is 466.95.\"\n   I'll output exactly that.✅"
       },
       {
        "type": "text",
@@ -66,19 +66,19 @@
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 349,
+       "total": 342,
        "text": 15,
-       "reasoning": 334
+       "reasoning": 327
       },
       "raw": {
        "prompt_tokens": 77,
-       "completion_tokens": 349,
-       "total_tokens": 426,
+       "completion_tokens": 342,
+       "total_tokens": 419,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 334
+        "reasoning_tokens": 327
        }
       }
      }
@@ -86,6 +86,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T16:00:15.755Z",
- "seconds": 6.024
+ "recordedAt": "2026-12-22T10:22:05.252Z",
+ "seconds": 6.617
 }

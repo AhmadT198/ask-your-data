@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer has reported a furnace issue - it clicks but won't light. They've provided the installation date (around 2014). No technician has been assigned yet, and no company staff has responded. The ticket is brand new with only customer messages. The dispatcher needs to respond to the customer, likely to gather more information or schedule a visit. The status should be \"new\" since nobody at the company has replied yet. The next step would be to respond to the customer. Let me write the summary."
+       "text": "The customer reported a furnace issue on 2026-11-15. They said the furnace clicks but never lights, and it's getting cold. They also mentioned the system was installed around 2014. No technician assigned yet. The ticket is new (nobody at the company has replied). The office should respond to the customer, likely to schedule a visit or ask for more details. The next step is to contact the customer to schedule a service visit. Suggested status: new. Let's write summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-bac9e160-9e38-4602-a828-049efd512e07",
+       "toolCallId": "call-c8790284-b98f-4f08-8d0e-567d20d9b530",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Harriet Lowe reports furnace clicks but won't light, system installed around 2014. No company response yet, technician not assigned.\", \"next_step\": \"Respond to customer to gather more details or schedule a diagnostic visit\", \"suggested_status\": \"new\"}"
+       "input": "{\"summary\":\"Customer reports furnace clicks but won't light, installed around 2014. No technician assigned yet and the office has not responded.\",\"next_step\":\"Contact the customer to schedule a service visit\",\"suggested_status\":\"new\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 777,
-       "noCache": 777,
+       "total": 793,
+       "noCache": 793,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 180,
-       "text": 75,
-       "reasoning": 105
+       "total": 198,
+       "text": 71,
+       "reasoning": 127
       },
       "raw": {
-       "prompt_tokens": 777,
-       "completion_tokens": 180,
-       "total_tokens": 957,
+       "prompt_tokens": 793,
+       "completion_tokens": 198,
+       "total_tokens": 991,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 105
+        "reasoning_tokens": 127
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-03T00:04:17.879Z",
- "seconds": 6.414
+ "recordedAt": "2026-12-22T10:23:51.484Z",
+ "seconds": 2.336
 }

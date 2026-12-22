@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The user wants me to summarize the ticket and provide the next step and suggested status. Let me analyze the thread.\n\nThe customer reported no airflow in back rooms, extractor fan dead, full of steam. Dispatcher asked questions, got answers about parking, gate code, system installed around 2014. Then dispatcher scheduled Teresa Quinn for Monday 16 November between 15:00 and 17:00. Customer confirmed and asked to ring before coming. System shows visit booked: Teresa Quinn, Monday 16 November.\n\nToday is 2026-11-16. The visit is scheduled for today (Monday 16 November) between 15:00 and 17:00. The ticket status should be \"scheduled\" because a visit is booked but hasn't happened yet. The next step would be for the technician to go on site, or for the dispatcher to ensure the technician goes. Since the visit is booked for today, the next step is likely \"Dispatch Teresa Quinn to Hillcrest School for the scheduled visit\" or \"Technician Teresa Quinn to attend the scheduled visit\". The suggested status is \"scheduled\".\n\nI need to write a summary of 2-3 sentences: the problem, what has happened, where it stands now.\n\nProblem: No airflow in back rooms, extractor fan dead, steam buildup at Hillcrest School.\n\nWhat happened: Dispatcher gathered details, scheduled technician Teresa Quinn for Monday 16 November 15:00-17:00, customer confirmed and requested a call before arrival.\n\nWhere it stands now: Visit is booked for today (2026-11-16) between 15:00-17:00, awaiting technician dispatch/attendance.\n\nNext step: \"Dispatch Teresa Quinn to Hillcrest School for the scheduled visit\" or \"Technician Teresa Quinn to attend the scheduled visit\". Since the dispatcher is the one who would dispatch, maybe \"Dispatch Teresa Quinn to the site for the scheduled visit\". Or \"Ensure Teresa Quinn attends the scheduled visit\". I'll use \"Dispatch Teresa Quinn to Hillcrest School for the scheduled visit\".\n\nSuggested status: \"scheduled\".\n\nNow I'll call the write_summary function."
+       "text": "The customer reported an extractor fan failure with steam buildup. The office asked clarifying questions about timing, parking, and access. The customer provided details: sudden failure on Monday, parking behind building with gate code at reception, someone available until 1 PM, system installed around 2014. The office noted details and scheduled a visit for Monday 16 November (today) between 15:00-17:00 with Demo Technician 104. The customer confirmed and asked to be called before arrival. The system shows the visit is booked.\n\nCurrent status: A visit is booked for today (2026-11-16) between 15:00-17:00. The technician hasn't arrived yet. The ticket is in \"scheduled\" status because a visit is booked but hasn't happened yet.\n\nNext step: The office should ensure the technician calls the customer before arriving as requested, and the technician should perform the visit today.\n\nSummary: Customer reported sudden extractor fan failure causing steam buildup. Office gathered details and scheduled a visit for today (Monday 16 November) between 15:00-17:00 with Demo Technician 104. Customer confirmed and requested a call before arrival.\n\nNext step: Call customer before technician arrives for the scheduled visit today.\n\nSuggested status: scheduled (visit booked but not yet performed)."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-ac430fe5-6623-4500-88bf-e2287d5ff57e",
+       "toolCallId": "call-97c8b47a-db99-4ee6-810e-0623bee7e4d7",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Hillcrest School reports no airflow in back rooms with a dead extractor fan causing steam buildup. Dispatcher Ben Adeyemi gathered details (sudden failure, parking behind building, gate code at reception, system installed ~2014) and scheduled technician Teresa Quinn for Monday 16 November 15:00–17:00. The customer confirmed and requested a call before arrival.\", \"next_step\": \"Dispatch Teresa Quinn to Hillcrest School for the scheduled visit\", \"suggested_status\": \"scheduled\"}"
+       "input": "{\"summary\":\"Customer reported sudden extractor fan failure causing steam buildup. Office gathered details (parking, access, system age) and scheduled a visit for today (Monday 16 November) between 15:00-17:00 with Demo Technician 104. Customer confirmed and requested a call before arrival.\",\"next_step\":\"Call customer before technician arrives for the scheduled visit today\",\"suggested_status\":\"scheduled\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1098,
-       "noCache": 1098,
+       "total": 1138,
+       "noCache": 1138,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 607,
-       "text": 133,
-       "reasoning": 474
+       "total": 430,
+       "text": 115,
+       "reasoning": 315
       },
       "raw": {
-       "prompt_tokens": 1098,
-       "completion_tokens": 607,
-       "total_tokens": 1705,
+       "prompt_tokens": 1138,
+       "completion_tokens": 430,
+       "total_tokens": 1568,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 474
+        "reasoning_tokens": 315
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-03T00:01:10.851Z",
- "seconds": 13.142
+ "recordedAt": "2026-12-22T10:23:32.325Z",
+ "seconds": 6.459
 }

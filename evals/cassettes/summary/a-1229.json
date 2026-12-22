@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported a washer that won't spin (stops before spin cycle, clothes soaking). The dispatcher asked about error codes on Nov 11 and followed up on Nov 13. No response from customer yet. The ticket is still waiting for customer's answer. So status should be \"waiting_customer\". Next step: dispatcher should follow up again or maybe try another contact method. But the next step should be something like \"Follow up with customer for error code information\" or \"Contact customer again to get error code\". The summary: Customer reports washer stops before spin cycle, clothes soaking wet. Dispatcher asked for error code twice, no response yet. Currently waiting for customer reply. Next step: Follow up with customer to obtain error code details. Suggested status: waiting_customer. Let's write."
+       "text": "The customer reported a washer that won't spin, stops before spin cycle, clothes soaking. Office staff asked about error code on 2026-11-11 and followed up on 2026-11-13. No response from customer yet. The ticket is still waiting for customer's answer. Status should be \"waiting_customer\". Next step: follow up with customer for error code or schedule a visit if no response. But the next step should be what the office should do next. Since they've asked twice and no reply, maybe they should follow up again or try another contact method. However, the thread shows they asked on 11th and 13th, today is 16th. So they should follow up again. The summary: Customer reports washer stops before spin cycle, clothes soaking. Office asked for error code twice, no response yet. Next step: Follow up with customer for error code or schedule a diagnostic visit. Suggested status: waiting_customer. Let's write."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-e6cb15cf-4c96-4234-98fd-a2aca23a52f3",
+       "toolCallId": "call-58d63a8d-e480-4ca8-85c4-bab27420b66f",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"Customer Ines Castellano reports her washing machine stops before the spin cycle, leaving clothes soaking wet. Dispatcher Theo Marsh has asked twice (on 2026-11-11 and 2026-11-13) whether an error code appears when it stops, but the customer has not yet replied.\", \"next_step\": \"Follow up with the customer again to obtain the error code information.\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reports washing machine stops before the spin cycle, leaving clothes soaking wet. Office staff asked twice (Nov 11 and Nov 13) whether an error code appears, but the customer has not replied.\",\"next_step\":\"Follow up with the customer for the error code or to schedule a diagnostic visit\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 831,
-       "noCache": 831,
+       "total": 847,
+       "noCache": 847,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 287,
-       "text": 118,
-       "reasoning": 169
+       "total": 329,
+       "text": 96,
+       "reasoning": 233
       },
       "raw": {
-       "prompt_tokens": 831,
-       "completion_tokens": 287,
-       "total_tokens": 1118,
+       "prompt_tokens": 847,
+       "completion_tokens": 329,
+       "total_tokens": 1176,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 169
+        "reasoning_tokens": 233
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:49:22.141Z",
- "seconds": 5.884
+ "recordedAt": "2026-12-22T10:20:48.190Z",
+ "seconds": 9.842
 }

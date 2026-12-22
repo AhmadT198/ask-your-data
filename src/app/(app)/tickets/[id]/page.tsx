@@ -7,7 +7,7 @@ import { SummaryCard } from "@/components/SummaryCard";
 import { ticketId } from "@/lib/http";
 import { pageSession } from "@/lib/page";
 
-const KIND: Record<string, string> = { customer: "Customer", dispatcher: "Dispatcher", technician: "Technician", system: "FieldDesk" };
+const KIND: Record<string, string> = { customer: "Customer", dispatcher: "Office", technician: "Technician", system: "System" };
 const when = (iso: string) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
 
 export default async function TicketPage({ params }: { params: Promise<{ id: string }> }) {

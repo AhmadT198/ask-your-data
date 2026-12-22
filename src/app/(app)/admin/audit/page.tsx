@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { auditLog } from "@/core/data/admin";
-import { adminPageSession } from "@/lib/page";
+import { pageSession } from "@/lib/page";
 
 const ACTION: Record<string, string> = {
   ask: "Question", query: "MCP query", get_ticket: "MCP ticket read", summary: "AI summary", status_change: "Status change",
@@ -19,8 +19,7 @@ function what(a: { action: string; detail: Record<string, unknown> }) {
 }
 
 export default async function AuditPage({ searchParams }: { searchParams: Promise<{ outcome?: string }> }) {
-  const s = await adminPageSession();
-  if (!s) return null;
+  const s = await pageSession();
   const outcome = (await searchParams).outcome;
   const filter = outcome && OUTCOME[outcome] ? outcome : undefined;
   const rows = await auditLog(s.tenantId, filter);

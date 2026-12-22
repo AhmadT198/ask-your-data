@@ -1,9 +1,8 @@
 import { usage } from "@/core/data/admin";
-import { adminPageSession } from "@/lib/page";
+import { pageSession } from "@/lib/page";
 
 export default async function UsagePage() {
-  const s = await adminPageSession();
-  if (!s) return null;
+  const s = await pageSession();
   const u = await usage(s.tenantId);
   const t = u.today;
   const max = Math.max(1, ...u.days.map((d) => d.questions));
@@ -27,9 +26,8 @@ export default async function UsagePage() {
         ))}
       </dl>
       <section className="mt-8">
-        <h2 className="font-semibold">Cost</h2>
-        <p className="mt-1 text-sm"><span className="text-2xl font-semibold tabular">$0.00</span> <span className="text-muted">today · free model tiers</span></p>
-        <p className="mt-1 text-sm text-muted tabular">{t.inputTokens.toLocaleString("en-US")} tokens in, {t.outputTokens.toLocaleString("en-US")} out. Recorded answers use no tokens.</p>
+        <h2 className="font-semibold">AI model use today</h2>
+        <p className="mt-1 text-sm text-muted tabular">{t.inputTokens.toLocaleString("en-US")} tokens in, {t.outputTokens.toLocaleString("en-US")} out. Saved answers use no tokens.</p>
       </section>
       <section className="mt-8">
         <h2 className="font-semibold">Questions, last 7 days</h2>

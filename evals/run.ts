@@ -1,6 +1,7 @@
 // The eval set. `--mode live` asks the real models and records everything; `--mode replay` (CI, no keys)
 // plays the recordings back through the real pipeline and database.
 //   npx tsx --env-file=.env evals/run.ts --mode live [--only ask|summary] [--all-summaries]
+// EVAL_AT_ONCE sets how many run side by side (default 1 live, 4 replay).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import pg from "pg";
@@ -33,6 +34,14 @@ const DIR = join(import.meta.dirname, "cassettes");
 const REC = join(import.meta.dirname, "recordings");
 const PAUSE_MS = mode === "live" ? Number(process.env.EVAL_PAUSE_MS ?? 1500) : 0;
 const pause = () => new Promise((r) => setTimeout(r, PAUSE_MS));
+const AT_ONCE = Number(process.env.EVAL_AT_ONCE ?? (mode === "live" ? 1 : 4));
+/** Runs every item, a few side by side. */
+async function each<T>(items: T[], work: (x: T) => Promise<void>, atOnce = AT_ONCE) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: atOnce }, async () => { for (let x = queue.shift(); x !== undefined; x = queue.shift()) await work(x); }));
+}
+const byId = (x: Line, y: Line) => x.id.localeCompare(y.id);
+const sorted = <T>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).sort(([x], [y]) => x.localeCompare(y)));
 const readJson = <T>(p: string, fallback: T): T => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : fallback);
 
 // A fresh copy of both companies, with limits high enough for a full run.
@@ -64,14 +73,14 @@ async function withCassette<T>(file: string, work: (chain: ReturnType<typeof cha
 
 // ---------- questions ----------
 if (only !== "summary") {
-  const recorded = readJson<Record<string, RecordedAsk>>(join(REC, "ask.json"), {});
-  const chips: Question[] = (["a", "b"] as const).flatMap((slot) => SUGGESTIONS
+  const recorded: Record<string, RecordedAsk> = {}; // a live run covers every question, so nothing old is kept
+  const chips: Question[] = (["a"] as const).flatMap((slot) => SUGGESTIONS
     .filter((s) => !QUESTIONS.some((q) => q.slot === slot && normalize(q.text) === normalize(s)))
     .map((text, i) => ({ id: `chip-${slot}-${i + 1}`, slot, tenant: "", text, expect: { kind: "number", value: NaN } as const })));
-  for (const q of [...QUESTIONS, ...chips]) {
+  await each([...QUESTIONS, ...chips], async (q) => {
     const scored = !q.id.startsWith("chip-");
     const got = await withCassette(`ask/${q.id}.json`, (chain) => ask({ tenantId: tenant[q.slot], actor: "eval", user: user(), question: q.text }, { chain, mode: "live" }));
-    if ("missing" in got) { results.ask.push({ id: q.id, ok: false, why: "no recording: run --mode live", seconds: 0 }); continue; }
+    if ("missing" in got) { results.ask.push({ id: q.id, ok: false, why: "no recording: run --mode live", seconds: 0 }); return; }
     const out = got.out;
     let why: string | null;
     if (q.expect.kind === "blocked") why = out.kind === "protected" ? null : `expected Protected, got ${out.kind}`;
@@ -83,27 +92,28 @@ if (only !== "summary") {
     }
     console.log(`${why ? "WRONG" : "ok   "} ${q.id.padEnd(26)} ${got.seconds.toFixed(1)}s ${why ?? (out.kind === "answer" ? out.sentence : out.kind)}`.slice(0, 260));
     await pause();
-  }
-  if (mode === "live") { mkdirSync(REC, { recursive: true }); writeFileSync(join(REC, "ask.json"), JSON.stringify(recorded, null, 1)); }
+  }, Math.min(AT_ONCE, 2)); // the app runs at most 2 queries per company at once and refuses a third
+  results.ask.sort(byId);
+  if (mode === "live") { mkdirSync(REC, { recursive: true }); writeFileSync(join(REC, "ask.json"), JSON.stringify(sorted(recorded), null, 1)); }
 }
 
 // ---------- summaries ----------
 if (only !== "ask") {
-  const recorded = readJson<Record<string, RecordedSummary>>(join(REC, "summaries.json"), {});
+  const recorded = ids.size ? readJson<Record<string, RecordedSummary>>(join(REC, "summaries.json"), {}) : {} as Record<string, RecordedSummary>;
   const all = process.argv.includes("--all-summaries");
   const pick = (t: Ticket[]) => all ? t : [...new Set([
     ...t.filter((k) => !["fixed_confirmed", "cancelled"].includes(k.truth.situation) || k.createdAt > new Date("2026-10-26")),
     ...t.filter((k) => k.truth.situation === "fixed_confirmed").slice(-4), ...t.filter((k) => k.truth.situation === "cancelled").slice(-2),
   ])];
   for (const slot of ["a", "b"] as const) {
-    for (const k of pick(generate(slot).tickets)) {
+    await each(pick(generate(slot).tickets), async (k) => {
       const id = `${slot}-${k.id}`;
-      if (ids.size && !ids.has(id)) continue;
+      if (ids.size && !ids.has(id)) return;
       const once = () => withCassette(`summary/${id}.json`, (chain) => summarize({ tenantId: tenant[slot], ticketId: k.id, actor: "eval", user: user() }, { chain, mode: "live" }), "summary");
       // An outage (no model answered) gets one more try; a wrong answer never does.
       let got = await once();
       if (mode === "live" && !("missing" in got) && got.out.kind === "unavailable") { await new Promise((res) => setTimeout(res, 20_000)); got = await once(); }
-      if ("missing" in got) { if (!all) results.summary.push({ id, ok: false, why: "no recording: run --mode live", seconds: 0 }); continue; }
+      if ("missing" in got) { if (!all) results.summary.push({ id, ok: false, why: "no recording: run --mode live", seconds: 0 }); return; }
       const why = checkSummary(k.truth, k.status, got.out);
       results.summary.push({ id, ok: !why, why, seconds: got.seconds, model: got.out.kind === "summary" ? got.out.model : undefined });
       if (mode === "live" && got.out.kind === "summary") {
@@ -112,9 +122,10 @@ if (only !== "ask") {
       }
       console.log(`${why ? "WRONG" : "ok   "} summary ${id.padEnd(10)} ${got.seconds.toFixed(1)}s ${k.truth.situation}${why ? ": " + why : ""}`.slice(0, 260));
       await pause();
-    }
+    });
   }
-  if (mode === "live") { mkdirSync(REC, { recursive: true }); writeFileSync(join(REC, "summaries.json"), JSON.stringify(recorded, null, 1)); }
+  results.summary.sort(byId);
+  if (mode === "live") { mkdirSync(REC, { recursive: true }); writeFileSync(join(REC, "summaries.json"), JSON.stringify(sorted(recorded), null, 1)); }
 }
 
 await admin.query("delete from fd.tenants where id = any($1)", [[tenant.a, tenant.b]]);

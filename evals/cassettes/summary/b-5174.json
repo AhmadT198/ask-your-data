@@ -1,19 +1,19 @@
 {
  "links": [
   {
-   "spec": "nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+   "spec": "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
    "calls": [
     {
      "content": [
       {
        "type": "reasoning",
-       "text": "We need to summarize one service ticket for a dispatcher. Provide summary 2-3 sentences: problem, what happened, where it stands now. Next step: one thing dispatcher should do next, starting with a verb. Suggested status: fits where ticket stands now before next step.\n\nWe have ticket #5174. The thread shows it's now completed? Let's see last entries: 2026-11-15 customer says all working again, invoice sent. So work done, confirmed. Status should be \"completed\". But we need to consider \"suggested status says where the ticket stands right now, from what the thread shows has happened.\" It is completed. Next step? Maybe no next step, but we need to provide a next step for dispatcher. Since it's completed, maybe \"close the ticket\" or \"send confirmation\". But the instruction: \"the one thing the dispatcher should do next, starting with a verb\". Could be \"Close the ticket\" or \"Archive the ticket\". However if status is completed, maybe next step is \"Send invoice confirmation\". But invoice already sent. Could be \"Confirm completion with customer\". But customer already confirmed.\n\nWe need to produce summary and next step. Let's read thread: problem: extractor fan dead, steam. Technician Dev Patel diagnosed fan bearings gone, needed new fan assembly, ordered, arrived, fitted on Saturday 14 November, tested, working. Customer confirmed all working. Invoice sent. So ticket resolved.\n\nThus suggested_status: \"completed\". Next step: maybe \"Close the ticket\" or \"Archive the resolved ticket\". Starting verb: \"Close\". Provide summary: 2-3 sentences.\n\nLet's craft summary: \"The extractor fan failed due to worn bearings; technician Dev Patel replaced the fan assembly on 14 November after ordering the part, and the system is now fully operational. Customer Mohamed Aziz confirmed the repair and the invoice has been sent.\"\n\nNext step: \"Close the ticket\" or \"Archive the completed ticket\". Starting verb: \"Close\". So next_step: \"Close the ticket\". Suggested_status: \"completed\".\n\nWe must call function write_summary with those fields."
+       "text": "The ticket thread shows a complete service cycle. Let me trace through:\n\n1. Customer reported extractor fan dead (2026-10-28)\n2. Office asked questions, got details about parking, access, system age\n3. Visit booked for Monday 2 November (2026-10-31)\n4. Technician arrived, found fan bearings gone (2026-11-02)\n5. Technician noted roof access needs building manager's key (2026-11-03)\n6. Customer mentioned guests weekend, office said technician will explain options\n7. Technician ordered new fan assembly (2026-11-04)\n8. Office informed customer part ordered, arriving Tuesday 10 November (2026-11-04)\n9. Part received (2026-11-10)\n10. Return visit booked for Saturday 14 November (2026-11-10)\n11. Technician fitted new fan assembly, tested, balanced airflow (2026-11-14)\n12. Customer confirmed working (2026-11-15)\n13. Invoice sent (2026-11-15)\n\nToday is 2026-11-16. The work is complete, customer confirmed it's working, invoice sent. The ticket should be completed.\n\nNext step: The office should confirm completion and close the ticket, or perhaps follow up on payment. But the work is done. The suggested status is \"completed\". The next step could be \"Confirm payment received\" or \"Close ticket\". Since invoice was sent yesterday, maybe \"Follow up on invoice payment\" or \"Mark ticket as completed\". But the status is already completed from the thread. The next step for office staff might be to ensure payment is received, but the ticket itself is completed.\n\nLet me write the summary."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-a1185b12-fd3f-4709-a569-f85396884029",
+       "toolCallId": "call-6c8f0101-04a1-460a-a4c6-2b3b9c22ef63",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The extractor fan failed due to worn bearings; technician Dev Patel replaced the fan assembly on 14 November after ordering the part, and the system is now fully operational. Customer Mohamed Aziz confirmed the repair and the invoice has been sent.\", \"next_step\": \"Close the ticket\", \"suggested_status\": \"completed\"}"
+       "input": "{\"summary\":\"The extractor fan failed due to worn bearings. A technician diagnosed the issue on 2 Nov, ordered a replacement fan assembly (received 10 Nov), and installed it on 14 Nov. The customer confirmed the system is working again on 15 Nov, and an invoice has been sent.\",\"next_step\":\"Confirm payment received and close the ticket\",\"suggested_status\":\"completed\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1545,
-       "noCache": 1545,
+       "total": 1663,
+       "noCache": 1663,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 546,
-       "text": 97,
-       "reasoning": 449
+       "total": 537,
+       "text": 101,
+       "reasoning": 436
       },
       "raw": {
-       "prompt_tokens": 1545,
-       "completion_tokens": 546,
-       "total_tokens": 2091,
+       "prompt_tokens": 1663,
+       "completion_tokens": 537,
+       "total_tokens": 2200,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 449
+        "reasoning_tokens": 436
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:52:42.740Z",
- "seconds": 3.605
+ "recordedAt": "2026-12-22T10:21:39.706Z",
+ "seconds": 8.372
 }

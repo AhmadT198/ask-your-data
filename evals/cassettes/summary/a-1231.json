@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The customer reported a washer that won't spin on 2026-11-11. The dispatcher Priya Nair asked about error codes on 2026-11-12 and followed up on 2026-11-14. The customer hasn't responded yet. The ticket is still new because the dispatcher has asked a question and is waiting for the customer's answer. According to the status definitions: \"new = nobody at the company has replied to the customer yet (once the desk has asked the customer a question and is waiting for the answer, it is waiting_customer, even if no technician is assigned)\". So the status should be \"waiting_customer\". The next step is to wait for the customer's response about error codes. The summary should capture the problem, what happened, and current state. Let me write the summary."
+       "text": "The customer reported a washer that won't spin, stops before spin cycle, clothes soaking. Office staff asked about error code on 2026-11-12 and followed up on 2026-11-14. No response from customer yet. Today is 2026-11-16. The ticket is still waiting for customer reply. Status should be \"waiting_customer\". Next step: follow up with customer again or wait for response? The office has already asked twice. The next step could be \"Contact customer again for error code\" or \"Wait for customer response\". Since they've asked twice, maybe they should try another contact method or escalate. But the instruction: \"the one thing the office should do next, starting with a verb\". Could be \"Follow up with customer for error code\". However, the status is waiting_customer because they are waiting for customer's reply. The next step could be \"Call customer to ask about error code\". But the thread shows they've sent messages. The next step might be \"Wait for customer response\" but that's not an action. The office should perhaps try calling. I'll suggest \"Call customer to ask about error code\". Status: waiting_customer. Summary: Customer reports washer stops before spin cycle, clothes soaking. Office asked for error code twice, no response yet. Ticket awaiting customer reply."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-c60f34ee-1e7d-4b89-b904-13bc5b29fe5c",
+       "toolCallId": "call-b15a6c16-00c5-4861-9c34-3ce255875423",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The Copper Kettle reports their washing machine stops before the spin cycle, leaving clothes soaking wet. Dispatcher Priya Nair asked on 2026-11-12 and followed up on 2026-11-14 whether an error code appears when it stops, but the customer has not yet replied.\", \"next_step\": \"Wait for the customer to respond with any error code information.\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reports washing machine stops before the spin cycle, leaving clothes soaking. Office staff asked for an error code on 2026-11-12 and followed up on 2026-11-14, but the customer has not yet replied.\",\"next_step\":\"Call customer to ask about error code\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 835,
-       "noCache": 835,
+       "total": 847,
+       "noCache": 847,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 300,
-       "text": 118,
-       "reasoning": 182
+       "total": 412,
+       "text": 104,
+       "reasoning": 308
       },
       "raw": {
-       "prompt_tokens": 835,
-       "completion_tokens": 300,
-       "total_tokens": 1135,
+       "prompt_tokens": 847,
+       "completion_tokens": 412,
+       "total_tokens": 1259,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 182
+        "reasoning_tokens": 308
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:49:41.891Z",
- "seconds": 11.754
+ "recordedAt": "2026-12-22T10:20:55.793Z",
+ "seconds": 7.099
 }

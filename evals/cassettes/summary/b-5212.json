@@ -7,13 +7,13 @@
      "content": [
       {
        "type": "reasoning",
-       "text": "The ticket thread shows:\n1. Customer reported heat pump icing up on Nov 9\n2. Dispatcher asked if ice melts during day on Nov 10\n3. Customer replied partly, comes back at night on Nov 10\n4. Dispatcher scheduled Kirsten Vogel for Friday Nov 13 between 14:00-16:00 on Nov 11\n5. Customer confirmed on Nov 11\n6. System shows visit booked for Nov 13\n7. Technician Kirsten Vogel arrived and checked on Nov 13 at 16:35, found reversing valve sticks\n8. Dispatcher sent quote for replacing defrost board ($200 including reversing valve) on Nov 13 at 17:03, asking if they should go ahead\n\nToday is Nov 16, 2026. The last message was the dispatcher asking for approval to proceed with the quote on Nov 13. The customer hasn't replied yet. So we're waiting for the customer's decision.\n\nThe status should be \"waiting_customer\" because we're waiting for the customer's reply/decision on the quote.\n\nNext step: The dispatcher should follow up with the customer for their decision on the quote.\n\nSummary: The heat pump has a sticking reversing valve causing icing. Technician diagnosed the issue on Nov 13 and dispatcher provided a $200 quote for replacing the defrost board including the reversing valve. Awaiting customer approval to proceed."
+       "text": "The ticket thread shows:\n1. Customer reported heat pump icing up on Nov 9\n2. Office asked if ice melts during day on Nov 10\n3. Customer replied partly, comes back at night on Nov 10\n4. Office scheduled technician for Nov 13 (Friday) 14:00-16:00 on Nov 11\n5. Customer confirmed on Nov 11\n6. System shows visit booked for Nov 13\n7. Technician arrived on Nov 13 and found reversing valve sticks\n8. Office sent quote for replacing defrost board ($200 including reversing valve) and asked if they should go ahead on Nov 13\n\nToday is Nov 16. The last action was the office sending a quote and asking for approval on Nov 13. The customer hasn't responded yet. So the office is waiting for the customer's decision on the quote.\n\nThe status should be \"waiting_customer\" because they're waiting for the customer's reply/decision on the quote.\n\nNext step: The office should follow up with the customer for their decision on the quote.\n\nSummary: Customer reported heat pump icing up. Technician diagnosed a sticking reversing valve on Nov 13. Office quoted $200 to replace defrost board including reversing valve and is awaiting customer approval."
       },
       {
        "type": "tool-call",
-       "toolCallId": "call-47537fee-aaa4-496f-808f-79a26f756f20",
+       "toolCallId": "call-a985411e-29aa-4d6d-b3c6-e1ea59a37bff",
        "toolName": "write_summary",
-       "input": "{\"summary\": \"The heat pump's reversing valve is sticking, causing ice buildup. Technician Kirsten Vogel diagnosed the issue on November 13 and the dispatcher provided a $200 quote to replace the defrost board including the reversing valve. The customer has not yet responded to approve the repair.\", \"next_step\": \"Follow up with the customer for their decision on the quote.\", \"suggested_status\": \"waiting_customer\"}"
+       "input": "{\"summary\":\"Customer reported heat pump icing up. Technician diagnosed a sticking reversing valve on 13 Nov. Office quoted $200 to replace the defrost board including the reversing valve and is awaiting customer approval.\",\"next_step\":\"Follow up with the customer for their decision on the quote\",\"suggested_status\":\"waiting_customer\"}"
       }
      ],
      "finishReason": {
@@ -22,24 +22,24 @@
      },
      "usage": {
       "inputTokens": {
-       "total": 1016,
-       "noCache": 1016,
+       "total": 1061,
+       "noCache": 1061,
        "cacheRead": 0
       },
       "outputTokens": {
-       "total": 422,
-       "text": 105,
-       "reasoning": 317
+       "total": 395,
+       "text": 93,
+       "reasoning": 302
       },
       "raw": {
-       "prompt_tokens": 1016,
-       "completion_tokens": 422,
-       "total_tokens": 1438,
+       "prompt_tokens": 1061,
+       "completion_tokens": 395,
+       "total_tokens": 1456,
        "prompt_tokens_details": {
         "cached_tokens": 0
        },
        "completion_tokens_details": {
-        "reasoning_tokens": 317
+        "reasoning_tokens": 302
        }
       }
      }
@@ -47,6 +47,6 @@
    ]
   }
  ],
- "recordedAt": "2026-12-02T23:58:07.117Z",
- "seconds": 6.644
+ "recordedAt": "2026-12-22T10:22:58.562Z",
+ "seconds": 3.806
 }

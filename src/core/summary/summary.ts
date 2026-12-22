@@ -2,7 +2,7 @@
 import { generateText, tool } from "ai";
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { config } from "../config";
+import { config, type AiMode } from "../config";
 import { asTenant } from "../db/pools";
 import { AS_OF } from "../demo";
 import { audit, auditNow } from "../audit/audit";
@@ -40,13 +40,13 @@ const writeSummary = tool({
   description: "Give the summary of this ticket.",
   inputSchema: z.object({
     summary: z.string().describe("2 or 3 sentences: the problem, what has happened, where it stands now"),
-    next_step: z.string().describe("the one thing the dispatcher should do next, starting with a verb"),
+    next_step: z.string().describe("the one thing the office should do next, starting with a verb"),
     suggested_status: z.enum(STATUSES).describe("the status that fits where the ticket stands right now, before the next step is done"),
   }),
 });
 
 function prompt(t: Ticket, messages: Message[]) {
-  const lines = messages.map((m) => `[${m.at.slice(0, 16).replace("T", " ")}] ${m.kind} ${m.author}: ${m.body.replace(/<\/?thread>/gi, "")}`);
+  const lines = messages.map((m) => `[${m.at.slice(0, 16).replace("T", " ")}] ${m.kind === "dispatcher" ? "office" : m.kind} ${m.author}: ${m.body.replace(/<\/?thread>/gi, "")}`);
   return `Ticket #${t.id}: ${t.subject}
 Customer: ${t.customer}. Technician: ${t.technician ?? "not assigned"}. Today is ${AS_OF}.
 
@@ -64,7 +64,7 @@ ${lines.join("\n")}
 </thread>`;
 }
 
-export async function summarize(o: { tenantId: string; ticketId: number; actor: string; user: string; ip?: string; token?: { id: string; perMinute: number } }, deps: { chain?: Link[]; mode?: "live" | "recorded" } = {}): Promise<SummaryOutcome> {
+export async function summarize(o: { tenantId: string; ticketId: number; actor: string; user: string; ip?: string; token?: { id: string; perMinute: number } }, deps: { chain?: Link[]; mode?: AiMode } = {}): Promise<SummaryOutcome> {
   const found = await getTicket(o.tenantId, o.ticketId);
   if (!found) return { kind: "not_found", message: "There's no such ticket." };
   const { ticket, messages } = found;
@@ -92,11 +92,12 @@ export async function summarize(o: { tenantId: string; ticketId: number; actor: 
     throw e;
   }
 
-  if ((deps.mode ?? config().AI_MODE) === "recorded") {
+  // Only live mode asks a model. The public demo's live questions don't include summaries.
+  if ((deps.mode ?? config().AI_MODE) !== "live") {
     const rec = recordedSummary(me.slot, ticket.id);
     if (!rec || rec.threadHash !== threadHash(messages)) {
       await log({ actor: o.actor, action: "summary", outcome: "failed", detail: { ticket: ticket.id, reason: "no recorded summary" } });
-      return { kind: "unavailable", message: "There's no saved summary for this ticket. The video shows summaries made live." };
+      return { kind: "unavailable", message: "There's no saved summary for this ticket." };
     }
     await log({ actor: o.actor, action: "summary", outcome: "ok", detail: { ticket: ticket.id, model: `recorded: ${rec.model}` } });
     return { kind: "summary", summary: rec.summary, nextStep: rec.nextStep, ...settle(rec.suggestedStatus), current: ticket.status, version: ticket.version, source: "recorded", model: rec.model };
@@ -107,7 +108,7 @@ export async function summarize(o: { tenantId: string; ticketId: number; actor: 
       await spendLlmCalls(1); // every model tried counts against the day's budget
       const r = await generateText({
         model: l.llm, temperature: 0, maxRetries: 0, abortSignal: AbortSignal.timeout(25_000), toolChoice: "required",
-        tools: { write_summary: writeSummary }, instructions: "You summarize one service ticket for a dispatcher.", prompt: prompt(ticket, messages),
+        tools: { write_summary: writeSummary }, instructions: "You summarize one service ticket for the office staff who handle it.", prompt: prompt(ticket, messages),
       });
       const call = r.toolCalls.find((c) => c.toolName === "write_summary");
       const parsed = call ? z.object({ summary: z.string().min(20).max(900), next_step: z.string().max(400).refine((x) => x.trim().split(/\s+/).length >= 3, "a next step needs a few words"), suggested_status: z.enum(STATUSES) }).safeParse(call.input) : null;
