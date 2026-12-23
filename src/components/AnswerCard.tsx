@@ -43,11 +43,14 @@ function body(o: AskOutcome, company: string, at: number, fresh: boolean) {
 
 function Answer({ o, fresh }: { o: Extract<AskOutcome, { kind: "answer" }>; fresh: boolean }) {
   const [showSql, setShowSql] = useState(false);
-  const [showTable, setShowTable] = useState(!o.chart || chartHidesNumbers(o.table)); // the rows are the answer, or part of it
+  // With several numbers a row, one table with bars in it says everything once; a chart above it would repeat it.
+  const chart = chartHidesNumbers(o.table) ? null : o.chart;
+  const bars = o.chart && !chart ? barColumn(o.table) : null;
+  const [showTable, setShowTable] = useState(!chart); // with no chart, the rows are the answer
   return (
     <div>
-      <h2 className="font-display text-xl sm:text-[1.625rem] font-bold leading-tight max-w-[34ch] [overflow-wrap:anywhere]">{o.sentence}</h2>
-      {o.chart && <div className="mt-5"><Chart spec={o.chart} fresh={fresh} /></div>}
+      <h2 className={`font-display font-bold leading-tight [overflow-wrap:anywhere] ${o.sentence.length > 90 ? "text-lg sm:text-xl max-w-[62ch]" : "text-xl sm:text-[1.625rem] max-w-[34ch]"}`}>{o.sentence}</h2>
+      {chart && <div className="mt-5"><Chart spec={chart} fresh={fresh} /></div>}
       <div className="flex flex-wrap gap-1.5 mt-5">
         <Chip>Read-only</Chip>
         <Chip tone={o.source === "recorded" ? "warn" : "neutral"}>{o.source === "recorded" ? "Recorded answer, live query" : "Live answer"}</Chip>
@@ -76,7 +79,16 @@ function Answer({ o, fresh }: { o: Extract<AskOutcome, { kind: "answer" }>; fres
           <motion.div key="rows" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="mt-2 overflow-x-auto">
             <table className="w-full text-[0.9375rem] tabular">
               <thead><tr className="text-left text-faint">{o.table.columns.map((c, i) => <th key={i} className="font-medium py-1.5 pr-4 whitespace-nowrap">{c.replace(/_/g, " ")}</th>)}</tr></thead>
-              <tbody>{o.table.rows.map((r, i) => <tr key={i} className="border-t border-line">{r.map((v, j) => <td key={j} className="py-1.5 pr-4">{fmt(v)}</td>)}</tr>)}</tbody>
+              <tbody>{o.table.rows.map((r, i) => <tr key={i} className="border-t border-line">{r.map((v, j) => (
+                <td key={j} className={`py-1.5 pr-4 ${bars?.at === j ? "w-1/2" : ""}`}>
+                  {bars?.at === j && typeof v === "number" ? (
+                    <span className="flex items-center gap-3 sm:pr-8">
+                      <span className="h-4 grow rounded-[5px] bg-track overflow-hidden" aria-hidden><span className={`block h-full rounded-[5px] ${v === bars.max ? "bg-highlight" : "bg-bar"}`} style={{ width: `${Math.max(2, (v / bars.max) * 100)}%` }} /></span>
+                      <span className="min-w-8 text-right font-semibold">{fmt(v)}</span>
+                    </span>
+                  ) : fmt(v)}
+                </td>
+              ))}</tr>)}</tbody>
             </table>
             {o.table.truncated && <p className="mt-1 text-xs text-faint">More rows exist than are shown here.</p>}
           </motion.div>
@@ -84,6 +96,14 @@ function Answer({ o, fresh }: { o: Extract<AskOutcome, { kind: "answer" }>; fres
       </AnimatePresence>
     </div>
   );
+}
+
+/** The first number column, when bars make sense for it: nothing below zero, something above. */
+function barColumn(t: Extract<AskOutcome, { kind: "answer" }>["table"]): { at: number; max: number } | null {
+  const at = t.columns.findIndex((c, i) => !/(^|[ _])(id|number|year|ticket)$/i.test(c) && t.rows.some((r) => typeof r[i] === "number"));
+  const vals = t.rows.map((r) => r[at]).filter((v): v is number => typeof v === "number");
+  const max = Math.max(...vals);
+  return at >= 0 && max > 0 && Math.min(...vals) >= 0 ? { at, max } : null;
 }
 
 function Limited({ message, readyAt }: { message: string; readyAt: number }) {

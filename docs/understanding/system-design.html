@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Your Data · system design</title>
+<style>
+  :root { --paper: #f5f5f5; --ink: #2d3142; --muted: #5a6072; --rule: #d6d7dc; --accent: #bf4520; --link: #2f5d9e; --sans: Geist, system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: "Geist Mono", ui-monospace, monospace; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--sans); }
+  main { max-width: 1160px; margin: 0 auto; padding: 40px 20px 56px; }
+  h1 { font: 400 32px/1.2 var(--serif); margin: 0 0 8px; text-wrap: balance; }
+  p.lead { margin: 0 0 28px; max-width: 72ch; color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  svg { display: block; min-width: 1120px; width: 100%; height: auto; }
+  .name { font: 600 15px var(--sans); fill: var(--ink); }
+  .sub { font: 400 12.5px var(--sans); fill: var(--muted); }
+  .mono { font: 400 12px var(--mono); fill: var(--muted); }
+  .tag { font: 600 10.5px var(--sans); letter-spacing: .04em; fill: var(--muted); }
+  .lbl { font: 400 12px var(--sans); fill: var(--muted); }
+  .lbl.accent { fill: var(--accent); font-weight: 600; }
+  .lbl.link { fill: var(--link); }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 24px 0 0; font-size: 14px; }
+  dt { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  dd { margin: 0; color: var(--muted); }
+  .swatch { width: 26px; height: 0; border-top: 2px solid; display: inline-block; }
+  .swatch.dash { border-top-style: dashed; }
+  h2 { font: 600 17px/1.3 var(--sans); margin: 32px 0 8px; }
+  .table { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 14px; min-width: 640px; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 600; }
+  footer { margin-top: 28px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+  code { font: 12.5px var(--mono); }
+  @media print { .scroll { overflow: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask Your Data: system design</h1>
+  <p class="lead">What runs where, and how each part signs in to the database. The app and the SQL guard run on Vercel; the database, the limits and the AI models are separate services. SQL written by an AI has one way in: through the guard, then a login that can only read.</p>
+  <div class="scroll">
+  <svg viewBox="0 0 1120 640" role="img" aria-labelledby="system-design-title system-design-desc">
+    <title id="system-design-title">Ask Your Data system design</title>
+    <desc id="system-design-desc">A browser and Claude Desktop call one Next.js app on Vercel, which uses Turnstile, Upstash and AI models, and reaches a Supabase Postgres database either directly as fd_app or, for AI-written SQL, through the SQL guard as the read-only fd_query login; an import command run by the owner loads spreadsheets with the admin login.</desc>
+    <defs>
+      <marker id="sd-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5a6072"/></marker>
+      <marker id="sd-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bf4520"/></marker>
+      <marker id="sd-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker>
+    </defs>
+
+    <!-- zone -->
+    <rect x="336" y="168" width="272" height="432" rx="8" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.25"/>
+    <text class="tag" x="360" y="580">VERCEL · DUBLIN</text>
+
+    <!-- arrows first, so they sit behind boxes -->
+    <g fill="none" stroke-width="1.6">
+      <!-- clients to app -->
+      <path d="M232 248 H358" stroke="#2f5d9e" marker-end="url(#sd-link)"/>
+      <path d="M232 384 H284 Q292 384 292 376 V320 Q292 312 300 312 H358" stroke="#2f5d9e" marker-end="url(#sd-link)"/>
+      <!-- app to the services above -->
+      <path d="M416 208 V122" stroke="#2f5d9e" marker-end="url(#sd-link)"/>
+      <path d="M528 208 V152 Q528 144 536 144 H632 Q640 144 640 136 V122" stroke="#2f5d9e" marker-end="url(#sd-link)"/>
+      <path d="M584 240 H912 Q920 240 920 232 V122" stroke="#2f5d9e" marker-end="url(#sd-link)"/>
+      <!-- app to database as fd_app -->
+      <path d="M584 312 H752 Q760 312 760 320 V390" stroke="#5a6072" marker-end="url(#sd-muted)"/>
+      <!-- app to guard, guard to database (accent) -->
+      <path d="M472 352 V446" stroke="#bf4520" stroke-width="2.2" marker-end="url(#sd-accent)"/>
+      <path d="M584 496 H718" stroke="#bf4520" stroke-width="2.2" marker-end="url(#sd-accent)"/>
+      <!-- import command to database -->
+      <path d="M232 568 H296 Q304 568 304 576 V608 Q304 616 312 616 H832 Q840 616 840 608 V554" stroke="#5a6072" stroke-dasharray="5,4" marker-end="url(#sd-muted)"/>
+    </g>
+
+    <!-- arrow labels -->
+    <g>
+      <rect x="240" y="222" width="90" height="18" fill="#f5f5f5"/><text class="lbl link" x="242" y="235">HTTPS, cookie</text>
+      <rect x="236" y="350" width="46" height="18" fill="#f5f5f5"/><text class="lbl link" x="240" y="363">MCP</text>
+      <rect x="424" y="140" width="58" height="18" fill="#f5f5f5"/><text class="lbl link" x="427" y="153">on entry</text>
+      <text class="lbl link" x="540" y="161">limit checks</text>
+      <rect x="928" y="170" width="112" height="18" fill="#f5f5f5"/><text class="lbl link" x="931" y="183">question, rows</text>
+      <rect x="648" y="286" width="90" height="18" fill="#f5f5f5"/><text class="lbl" x="651" y="299">as fd_app</text>
+      <text class="lbl accent" x="482" y="406">AI-written SQL</text>
+      <rect x="620" y="470" width="82" height="18" fill="#f5f5f5"/><text class="lbl accent" x="623" y="483">as fd_query</text>
+      <rect x="620" y="590" width="80" height="18" fill="#f5f5f5"/><text class="lbl" x="623" y="603">as admin</text>
+    </g>
+
+    <!-- boxes -->
+    <g stroke-width="1.2">
+      <rect x="32" y="208" width="200" height="80" rx="6" fill="#fff" stroke="#d6d7dc"/>
+      <text class="tag" x="44" y="227">CLIENT</text><text class="name" x="44" y="249">Visitor's browser</text>
+      <text class="sub" x="44" y="270">Ask, tickets, admin pages</text>
+
+      <rect x="32" y="344" width="200" height="80" rx="6" fill="#fff" stroke="#d6d7dc"/>
+      <text class="tag" x="44" y="363">CLIENT</text><text class="name" x="44" y="385">Claude Desktop</text>
+      <text class="sub" x="44" y="406">writes its own SQL</text>
+
+      <rect x="32" y="520" width="200" height="96" rx="6" fill="#fff" stroke="#d6d7dc"/>
+      <text class="tag" x="44" y="539">OWNER'S COMPUTER</text><text class="name" x="44" y="561">Import command</text>
+      <text class="mono" x="44" y="581">pnpm data:import</text><text class="sub" x="44" y="601">Excel, CSV, Google Sheets</text>
+
+      <rect x="360" y="208" width="224" height="144" rx="6" fill="#fff" stroke="#2d3142"/>
+      <text class="tag" x="372" y="227">APP</text><text class="name" x="372" y="249">Next.js app</text>
+      <text class="sub" x="372" y="271">Pages, API routes, MCP server</text>
+      <text class="sub" x="372" y="290">Saved queries for suggested</text><text class="sub" x="372" y="307">questions</text>
+      <text class="sub" x="372" y="330">Daily job deletes expired copies</text>
+
+      <rect x="360" y="448" width="224" height="96" rx="6" fill="#fff" stroke="#bf4520" stroke-width="1.8"/>
+      <text class="tag" x="372" y="467">SAME APP, CODE</text><text class="name" x="372" y="489">SQL guard</text>
+      <text class="sub" x="372" y="510">Postgres's own parser, allowlists</text><text class="sub" x="372" y="529">Saved queries pass through it too</text>
+
+      <rect x="320" y="40" width="192" height="80" rx="6" fill="#fff" stroke="#d6d7dc"/>
+      <text class="tag" x="332" y="59">CLOUDFLARE</text><text class="name" x="332" y="81">Turnstile</text><text class="sub" x="332" y="102">bot check</text>
+
+      <rect x="544" y="40" width="192" height="80" rx="6" fill="#fff" stroke="#d6d7dc"/>
+      <text class="tag" x="556" y="59">UPSTASH</text><text class="name" x="556" y="81">Redis</text><text class="sub" x="556" y="102">limits, daily AI budget</text>
+
+      <rect x="768" y="40" width="304" height="80" rx="6" fill="#fff" stroke="#d6d7dc"/>
+      <text class="tag" x="780" y="59">NVIDIA, THEN GOOGLE</text><text class="name" x="780" y="81">AI models</text><text class="sub" x="780" y="102">for a visitor's 3 custom questions</text>
+
+      <rect x="720" y="392" width="352" height="160" rx="6" fill="#fff" stroke="#2d3142"/>
+      <text class="tag" x="732" y="411">SUPABASE</text><text class="name" x="732" y="433">PostgreSQL</text>
+      <text class="sub" x="732" y="457">One private copy per visitor, kept 24 hours</text>
+      <text class="sub" x="732" y="477">One shared price list, read-only for the site</text>
+      <text class="sub" x="732" y="497">Audit log</text>
+      <text class="sub" x="732" y="525">Row-level security: fd_app and fd_query</text><text class="sub" x="732" y="542">see one company's rows</text>
+    </g>
+  </svg>
+  </div>
+  <dl>
+    <dt><span class="swatch" style="border-color:#bf4520"></span>Accent</dt><dd>The only route for SQL the app's own code didn't write: from an AI model, from Claude, or saved earlier.</dd>
+    <dt><span class="swatch" style="border-color:#2f5d9e"></span>Blue</dt><dd>Calls over the internet to and from the app.</dd>
+    <dt><span class="swatch" style="border-color:#5a6072"></span>Grey</dt><dd>The app's own queries: tickets, status changes, tokens and the audit log.</dd>
+    <dt><span class="swatch dash" style="border-color:#5a6072"></span>Dashed</dt><dd>Run by hand by the owner. The site never imports anything.</dd>
+  </dl>
+  <h2>The three ways into the database</h2>
+  <div class="table"><table>
+    <thead><tr><th>Login</th><th>Used by</th><th>Can</th><th>Can't</th></tr></thead>
+    <tbody>
+      <tr><td><code>fd_query</code></td><td>SQL that passed the guard</td><td>Read listed columns of one company, for up to 3 seconds and 200 rows</td><td>Write anything; read emails, phone numbers or message text</td></tr>
+      <tr><td><code>fd_app</code></td><td>The app's own code</td><td>Read one company, change a ticket's status, add audit entries and tokens, change limits</td><td>Delete rows directly, edit the audit log, change the price list</td></tr>
+      <tr><td>Admin</td><td>Import, migrations and seed, run by the owner</td><td>Create tables, load data and set up the other logins</td><td>It isn't one of the site's logins</td></tr>
+    </tbody>
+  </table></div>
+  <footer>Drawn from the code as of 2026-12-23. The path of one request: <code>overview.html</code>. One question, step by step: <code>ask-flow.html</code>. File references: <code>ARCHITECTURE.md</code>.</footer>
+</main>
+</body>
+</html>

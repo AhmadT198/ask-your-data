@@ -4,137 +4,142 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask Your Data · one question on the Ask page, start to finish</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-  :root { --paper: #f5f5f5; --ink: #2d3142; --muted: #6b7080; --rule: #d6d7dc; --accent: #bf4520; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; }
+  :root { --paper: #f5f5f5; --ink: #2d3142; --muted: #5a6072; --rule: #d6d7dc; --accent: #bf4520; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Geist, system-ui, sans-serif; }
   main { max-width: 1080px; margin: 0 auto; padding: 40px 20px 56px; }
-  h1 { font: 600 30px/1.2 "Source Serif 4", Georgia, serif; margin: 0 0 8px; text-wrap: balance; }
+  h1 { font: 400 32px/1.2 "Instrument Serif", Georgia, serif; margin: 0 0 8px; text-wrap: balance; }
   p.lead { margin: 0 0 28px; max-width: 70ch; color: var(--muted); }
   .scroll { overflow-x: auto; }
   svg { display: block; min-width: 1040px; width: 100%; height: auto; }
-  .name { font: 600 15px Inter, sans-serif; fill: var(--ink); }
-  .sub { font: 400 12.5px Inter, sans-serif; fill: var(--muted); }
-  .mono { font: 400 11.5px "JetBrains Mono", ui-monospace, monospace; fill: var(--muted); }
-  .tag { font: 600 10px Inter, sans-serif; letter-spacing: .04em; fill: var(--muted); }
-  .lbl { font: 400 12px Inter, sans-serif; fill: var(--muted); }
+  .name { font: 600 15px Geist, system-ui, sans-serif; fill: var(--ink); }
+  .sub { font: 400 12.5px Geist, system-ui, sans-serif; fill: var(--muted); }
+  .mono { font: 400 11.5px "Geist Mono", ui-monospace, monospace; fill: var(--muted); }
+  .tag { font: 600 10px Geist, system-ui, sans-serif; letter-spacing: .04em; fill: var(--muted); }
+  .lbl { font: 400 12px Geist, system-ui, sans-serif; fill: var(--muted); }
   .lbl.accent { fill: var(--accent); font-weight: 600; }
-  .note { font: 400 12.5px Inter, sans-serif; fill: var(--ink); }
+  .note { font: 400 12.5px Geist, system-ui, sans-serif; fill: var(--ink); }
   dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 24px 0 0; font-size: 14px; }
   dt { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 600; }
   dd { margin: 0; color: var(--muted); }
   .swatch { width: 26px; height: 0; border-top: 2px solid; display: inline-block; }
   .swatch.dash { border-top-style: dashed; }
   footer { margin-top: 28px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
-  code { font: 12.5px "JetBrains Mono", ui-monospace, monospace; }
+  code { font: 12.5px "Geist Mono", ui-monospace, monospace; }
 </style>
 </head>
 <body>
 <main>
   <h1>One question on the Ask page, start to finish</h1>
-  <p class="lead">Three checks can stop a question early. If it gets past them, the SQL the model wrote is checked by the guard, then runs on a read-only login that can only see this company's rows. Every outcome, including every stop, goes into the company's audit log.</p>
+  <p class="lead">A question can stop early for a clear reason. Otherwise an AI writes one query, or a saved one is used. The guard checks it, and it runs on a login that can only read this company's rows. If the rows don't answer the question, the AI tries again, up to 3 steps in all.</p>
   <div class="scroll">
-  <svg viewBox="0 0 1040 520" role="img" aria-labelledby="t d">
-    <title id="t">Ask flow: question to answer card</title>
-    <desc id="d">A question passes the rate limits, the other-company check and the model's plan, then the SQL guard and a read-only run under row-level security, and becomes an answer card. Over-limit, other-company, declined and out-of-scope SQL go to a calm stop message instead; guard and query errors send the model back to retry up to three times.</desc>
+  <svg viewBox="0 0 1040 520" role="img" aria-labelledby="ask-flow-title ask-flow-desc">
+    <title id="ask-flow-title">Ask flow: question to answer card</title>
+    <desc id="ask-flow-desc">A question passes the rate limits and the other-company check, an AI writes one query or a saved one is used, the SQL guard checks it, it runs read-only, and code checks that the rows answer the question before the answer card is shown; mistakes and lookups go back to the AI, and limits, other companies, declined questions and forbidden SQL stop with a message.</desc>
     <defs>
-      <marker id="m-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7080"/></marker>
+      <marker id="m-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5a6072"/></marker>
       <marker id="m-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bf4520"/></marker>
     </defs>
 
     <!-- arrows first, so they sit behind boxes -->
     <g fill="none" stroke-width="1.6">
-      <!-- main row: question → limits → other company → plan -->
-      <path d="M230 190 H288" stroke="#6b7080" marker-end="url(#m-muted)"/>
-      <path d="M480 190 H538" stroke="#6b7080" marker-end="url(#m-muted)"/>
-      <path d="M730 190 H788" stroke="#6b7080" marker-end="url(#m-muted)"/>
-      <!-- stops: up into the stop box -->
-      <path d="M385 150 V98" stroke="#6b7080" marker-end="url(#m-muted)"/>
-      <path d="M635 150 V98" stroke="#6b7080" marker-end="url(#m-muted)"/>
-      <path d="M840 150 V80 Q840 72 832 72 H732" stroke="#6b7080" marker-end="url(#m-muted)"/>
-      <path d="M980 370 H1002 Q1010 370 1010 362 V56 Q1010 48 1002 48 H732" stroke="#6b7080" marker-end="url(#m-muted)"/>
-      <!-- headline path: plan → guard → run (accent) -->
-      <path d="M860 230 V328" stroke="#bf4520" stroke-width="2.2" marker-end="url(#m-accent)"/>
-      <path d="M790 370 H732" stroke="#bf4520" stroke-width="2.2" marker-end="url(#m-accent)"/>
-      <!-- retry: guard back up to plan (dashed) -->
-      <path d="M920 330 V232" stroke="#6b7080" stroke-dasharray="5,4" marker-end="url(#m-muted)"/>
-      <!-- run → answer -->
-      <path d="M520 370 H442" stroke="#6b7080" marker-end="url(#m-muted)"/>
+      <!-- question, limits, other company, plan -->
+      <path d="M230 190 H288" stroke="#5a6072" marker-end="url(#m-muted)"/>
+      <path d="M480 190 H538" stroke="#5a6072" marker-end="url(#m-muted)"/>
+      <path d="M730 190 H788" stroke="#5a6072" marker-end="url(#m-muted)"/>
+      <!-- stops -->
+      <path d="M385 150 V98" stroke="#5a6072" marker-end="url(#m-muted)"/>
+      <path d="M635 150 V98" stroke="#5a6072" marker-end="url(#m-muted)"/>
+      <path d="M840 150 V80 Q840 72 832 72 H732" stroke="#5a6072" marker-end="url(#m-muted)"/>
+      <path d="M980 380 H1002 Q1010 380 1010 372 V56 Q1010 48 1002 48 H732" stroke="#5a6072" marker-end="url(#m-muted)"/>
+      <!-- plan, guard, run (accent) -->
+      <path d="M880 230 V328" stroke="#bf4520" stroke-width="2.2" marker-end="url(#m-accent)"/>
+      <path d="M790 380 H732" stroke="#bf4520" stroke-width="2.2" marker-end="url(#m-accent)"/>
+      <!-- back to the AI (dashed) -->
+      <path d="M940 330 V232" stroke="#5a6072" stroke-dasharray="5,4" marker-end="url(#m-muted)"/>
+      <path d="M385 330 V288 Q385 280 393 280 H812 Q820 280 820 272 V232" stroke="#5a6072" stroke-dasharray="5,4" marker-end="url(#m-muted)"/>
+      <!-- run, check, answer -->
+      <path d="M540 380 H482" stroke="#5a6072" marker-end="url(#m-muted)"/>
+      <path d="M290 380 H232" stroke="#5a6072" marker-end="url(#m-muted)"/>
     </g>
 
-    <!-- arrow labels on paper masks -->
+    <!-- arrow labels -->
     <g>
-      <rect x="494" y="164" width="22" height="18" fill="#f5f5f5"/><text class="lbl" x="498" y="177">ok</text>
-      <rect x="744" y="164" width="22" height="18" fill="#f5f5f5"/><text class="lbl" x="748" y="177">no</text>
-      <rect x="393" y="112" width="68" height="18" fill="#f5f5f5"/><text class="lbl" x="396" y="125">over limit</text>
-      <rect x="643" y="112" width="28" height="18" fill="#f5f5f5"/><text class="lbl" x="646" y="125">yes</text>
-      <rect x="848" y="102" width="58" height="18" fill="#f5f5f5"/><text class="lbl" x="851" y="115">declined</text>
-      <rect x="898" y="22" width="92" height="18" fill="#f5f5f5"/><text class="lbl" x="901" y="35">scope or write</text>
-      <rect x="822" y="270" width="30" height="18" fill="#f5f5f5"/><text class="lbl accent" x="825" y="283">SQL</text>
-      <rect x="928" y="270" width="56" height="18" fill="#f5f5f5"/><text class="lbl" x="931" y="283">retry ≤ 3</text>
-      <rect x="461" y="344" width="38" height="18" fill="#f5f5f5"/><text class="lbl" x="465" y="357">rows</text>
+      <text class="lbl" x="501" y="180">ok</text>
+      <text class="lbl" x="752" y="180">no</text>
+      <text class="lbl" x="395" y="128">over limit</text>
+      <text class="lbl" x="645" y="128">yes</text>
+      <text class="lbl" x="850" y="118">declined, used up</text>
+      <text class="lbl" x="880" y="36">scope or write</text>
+      <text class="lbl accent" x="846" y="312">SQL</text>
+      <text class="lbl" x="950" y="286">mistake</text>
+      <text class="lbl" x="520" y="268">no: back to the AI</text>
+      <text class="lbl" x="498" y="370">rows</text>
+      <text class="lbl" x="252" y="370">yes</text>
     </g>
 
     <!-- boxes -->
     <g stroke-width="1.2">
-      <!-- stop terminal -->
       <rect x="290" y="24" width="440" height="72" rx="6" fill="#fff" stroke="#d6d7dc"/>
-      <text class="tag" x="302" y="42">STOP · A CALM MESSAGE, NEVER AN ERROR PAGE</text>
-      <text class="name" x="302" y="63">Limited (429) · Protected · Declined</text>
-      <text class="sub" x="302" y="82">e.g. “I can only see Demo Company 1's data.” Every stop is audited.</text>
+      <text class="tag" x="302" y="42">STOP · A CLEAR MESSAGE, NEVER AN ERROR PAGE</text>
+      <text class="name" x="302" y="63">Limited · Used up · Protected · Declined</text>
+      <text class="sub" x="302" y="82">“I can only see Demo Company 1's data.” All of these are logged.</text>
 
-      <!-- row 1 -->
       <rect x="40" y="150" width="190" height="80" rx="6" fill="#fff" stroke="#d6d7dc"/>
       <text class="tag" x="52" y="168">WEB</text><text class="name" x="52" y="189">A question</text>
-      <text class="mono" x="52" y="207">POST /api/ask</text><text class="sub" x="52" y="222">typed, or a suggested chip</text>
+      <text class="mono" x="52" y="207">POST /api/ask</text><text class="sub" x="52" y="222">typed or suggested</text>
 
       <rect x="290" y="150" width="190" height="80" rx="6" fill="#fff" stroke="#d6d7dc"/>
       <text class="tag" x="302" y="168">UPSTASH REDIS</text><text class="name" x="302" y="189">Within limits?</text>
-      <text class="sub" x="302" y="207">user, network, custom count</text><text class="sub" x="302" y="222">Redis down counts as no</text>
+      <text class="sub" x="302" y="207">visitor, company, network</text><text class="sub" x="302" y="222">Redis down counts as no</text>
 
       <rect x="540" y="150" width="190" height="80" rx="6" fill="#fff" stroke="#d6d7dc"/>
-      <text class="tag" x="552" y="168">POSTGRES · fd_app</text><text class="name" x="552" y="189">Other company named?</text>
-      <text class="mono" x="552" y="207">names_other_tenant</text><text class="sub" x="552" y="222">same reply if it doesn't exist</text>
+      <text class="tag" x="552" y="168">CODE · tenant.ts</text><text class="name" x="552" y="189">Other company?</text>
+      <text class="sub" x="552" y="207">“Demo Company 7”: same</text><text class="sub" x="552" y="222">reply, real or invented</text>
 
       <rect x="790" y="150" width="190" height="80" rx="6" fill="#fff" stroke="#2d3142"/>
-      <text class="tag" x="802" y="168">MODEL CHAIN</text><text class="name" x="802" y="189">Write one query</text>
-      <text class="sub" x="802" y="207">Lightning → Ultra → Lite</text><text class="sub" x="802" y="222">suggested: saved plan</text>
+      <text class="tag" x="802" y="168">AI MODEL OR SAVED</text><text class="name" x="802" y="189">Write one query</text>
+      <text class="sub" x="802" y="207">your own: 3 per visitor</text><text class="sub" x="802" y="222">suggested: saved query</text>
 
-      <!-- row 2 -->
-      <rect x="790" y="330" width="190" height="80" rx="6" fill="#fff" stroke="#bf4520" stroke-width="1.8"/>
+      <rect x="790" y="330" width="190" height="100" rx="6" fill="#fff" stroke="#bf4520" stroke-width="1.8"/>
       <text class="tag" x="802" y="348">CODE · guard.ts</text><text class="name" x="802" y="369">SQL guard</text>
-      <text class="sub" x="802" y="387">Postgres's own parser,</text><text class="sub" x="802" y="402">allowlists, rebuilt text</text>
+      <text class="sub" x="802" y="389">Postgres's own parser</text><text class="sub" x="802" y="405">allowed tables and columns</text><text class="sub" x="802" y="421">runs only rebuilt text</text>
 
-      <rect x="520" y="330" width="210" height="80" rx="6" fill="#fff" stroke="#bf4520" stroke-width="1.8"/>
-      <text class="tag" x="532" y="348">POSTGRES · fd_query</text><text class="name" x="532" y="369">Run read-only</text>
-      <text class="sub" x="532" y="387">RLS: this company's rows only</text><text class="sub" x="532" y="402">3 s timeout · row and byte caps</text>
+      <rect x="540" y="330" width="190" height="100" rx="6" fill="#fff" stroke="#bf4520" stroke-width="1.8"/>
+      <text class="tag" x="552" y="348">POSTGRES · fd_query</text><text class="name" x="552" y="369">Run read-only</text>
+      <text class="sub" x="552" y="389">this company's rows only</text><text class="sub" x="552" y="405">3 seconds, 200 rows</text><text class="sub" x="552" y="421">tickets and price list</text>
 
-      <rect x="40" y="330" width="400" height="80" rx="6" fill="#fff" stroke="#2d3142"/>
-      <text class="tag" x="52" y="348">ANSWER CARD · AUDITED</text><text class="name" x="52" y="369">Sentence, key number, chart, the SQL</text>
-      <text class="sub" x="52" y="387">Model's sentence kept only if its numbers are in the rows,</text>
-      <text class="sub" x="52" y="402">else a template. Chart and number come from code.</text>
+      <rect x="290" y="330" width="190" height="100" rx="6" fill="#fff" stroke="#2d3142"/>
+      <text class="tag" x="302" y="348">CODE · plan.ts</text><text class="name" x="302" y="369">Does it answer?</text>
+      <text class="sub" x="302" y="389">not an error, a lookup</text><text class="sub" x="302" y="405">or a known mistake</text>
+
+      <rect x="40" y="330" width="190" height="100" rx="6" fill="#fff" stroke="#2d3142"/>
+      <text class="tag" x="52" y="348">ANSWER · LOGGED</text><text class="name" x="52" y="369">The answer card</text>
+      <text class="sub" x="52" y="389">checked sentence, chart</text><text class="sub" x="52" y="405">or table, the SQL, and</text><text class="sub" x="52" y="421">the spreadsheet, if used</text>
     </g>
 
-    <!-- two callouts -->
+    <!-- notes under the boxes they explain -->
     <g>
-      <path d="M625 418 V440" stroke="#d6d7dc" stroke-width="1.2"/>
-      <text class="note" x="520" y="458">Even if the guard missed something,</text>
-      <text class="note" x="520" y="476">this login can't see the other</text>
-      <text class="note" x="520" y="494">company or change anything.</text>
-      <path d="M885 418 V440" stroke="#d6d7dc" stroke-width="1.2"/>
-      <text class="note" x="790" y="458">Mistakes (bad column, wrong shape)</text>
-      <text class="note" x="790" y="476">go back to the model with the error.</text>
-      <text class="note" x="790" y="494">Reaching for other data never does.</text>
+      <text class="note" x="40" y="458">An AI writes the sentence. Code</text>
+      <text class="note" x="40" y="476">keeps it only if its numbers, ties</text>
+      <text class="note" x="40" y="494">and highest or lowest are right.</text>
+      <text class="note" x="290" y="458">Example: people with no</text>
+      <text class="note" x="290" y="476">tickets counted as having 1.</text>
+      <text class="note" x="540" y="458">Even if the guard missed</text>
+      <text class="note" x="540" y="476">something, this login can't see</text>
+      <text class="note" x="540" y="494">another company or change data.</text>
+      <text class="note" x="790" y="458">Mistakes go back to the AI.</text>
+      <text class="note" x="790" y="476">Reaching for other data, or</text>
+      <text class="note" x="790" y="494">trying to change it, stops here.</text>
     </g>
   </svg>
   </div>
   <dl>
-    <dt><span class="swatch" style="border-color:#bf4520"></span>Accent</dt><dd>The path SQL written by a model takes. It runs only after the guard and only as <code>fd_query</code>.</dd>
-    <dt><span class="swatch" style="border-color:#6b7080"></span>Grey</dt><dd>Normal flow, and the early stops.</dd>
-    <dt><span class="swatch dash" style="border-color:#6b7080"></span>Dashed</dt><dd>Retry: the guard or the database error goes back to the model, at most 3 tries in all.</dd>
+    <dt><span class="swatch" style="border-color:#bf4520"></span>Accent</dt><dd>The path AI-written SQL takes. It runs only after the guard, and only as <code>fd_query</code>.</dd>
+    <dt><span class="swatch" style="border-color:#5a6072"></span>Grey</dt><dd>Normal flow, and the early stops.</dd>
+    <dt><span class="swatch dash" style="border-color:#5a6072"></span>Dashed</dt><dd>Back to the AI with the reason, or with the rows of a lookup. At most 3 steps in all. Saved queries don't take this path.</dd>
   </dl>
-  <footer>Drawn from <code>src/core/ask/ask.ts</code>, <code>plan.ts</code>, <code>src/core/sql/guard.ts</code> and <code>run.ts</code> in the working tree, 2026-12-22. A visitor gets 3 custom questions; suggested ones replay a saved plan and don't count. Not shown: "AI unavailable" (all models down: chips fall back to the saved plan) and the MCP path, which skips the model and goes straight to the guard. Whole system: <code>overview.html</code>.</footer>
+  <footer>Drawn from <code>ask.ts</code>, <code>plan.ts</code> and <code>answer.ts</code> in <code>src/core/ask</code>, and <code>guard.ts</code> and <code>run.ts</code> in <code>src/core/sql</code>, as of 2026-12-23. Not shown: all models down or 3 steps used up (the visitor gets a message and keeps the custom question), and Claude over MCP, which writes its own SQL and goes straight to the guard after its limits. The whole system: <code>system-design.html</code>.</footer>
 </main>
 </body>
 </html>

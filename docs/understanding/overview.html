@@ -4,21 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask Your Data · how a request moves through Ask Your Data</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-  :root { --paper: #f5f5f5; --ink: #2d3142; --muted: #6b7080; --rule: #d6d7dc; --accent: #bf4520; --link: #2f5d9e; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif; }
+  :root { --paper: #f5f5f5; --ink: #2d3142; --muted: #5a6072; --rule: #d6d7dc; --accent: #bf4520; --link: #2f5d9e; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Geist, system-ui, sans-serif; }
   main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 56px; }
-  h1 { font: 600 30px/1.2 "Source Serif 4", Georgia, serif; margin: 0 0 8px; text-wrap: balance; }
+  h1 { font: 400 32px/1.2 "Instrument Serif", Georgia, serif; margin: 0 0 8px; text-wrap: balance; }
   p.lead { margin: 0 0 28px; max-width: 68ch; color: var(--muted); }
   .scroll { overflow-x: auto; }
   svg { display: block; min-width: 1000px; width: 100%; height: auto; }
-  .name { font: 600 15px Inter, sans-serif; fill: var(--ink); }
-  .sub { font: 400 12.5px Inter, sans-serif; fill: var(--muted); }
-  .mono { font: 400 11.5px "JetBrains Mono", ui-monospace, monospace; fill: var(--muted); }
-  .tag { font: 600 10px Inter, sans-serif; letter-spacing: .04em; fill: var(--muted); }
-  .lbl { font: 400 12px Inter, sans-serif; fill: var(--muted); }
+  .name { font: 600 15px Geist, system-ui, sans-serif; fill: var(--ink); }
+  .sub { font: 400 12.5px Geist, system-ui, sans-serif; fill: var(--muted); }
+  .mono { font: 400 11.5px "Geist Mono", ui-monospace, monospace; fill: var(--muted); }
+  .tag { font: 600 10px Geist, system-ui, sans-serif; letter-spacing: .04em; fill: var(--muted); }
+  .lbl { font: 400 12px Geist, system-ui, sans-serif; fill: var(--muted); }
   .lbl.accent { fill: var(--accent); font-weight: 600; }
   .lbl.link { fill: var(--link); }
   dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 24px 0 0; font-size: 14px; }
@@ -26,20 +24,20 @@
   dd { margin: 0; color: var(--muted); }
   .swatch { width: 26px; height: 0; border-top: 2px solid; display: inline-block; }
   footer { margin-top: 28px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
-  code { font: 12.5px "JetBrains Mono", ui-monospace, monospace; }
+  code { font: 12.5px "Geist Mono", ui-monospace, monospace; }
 </style>
 </head>
 <body>
 <main>
   <h1>How a request moves through Ask Your Data</h1>
-  <p class="lead">A visitor's browser and Claude Desktop reach the same core code. SQL a model writes goes through the guard and runs only as the read-only <code>fd_query</code> login, where row-level security limits it to one company.</p>
+  <p class="lead">A visitor's browser and Claude Desktop reach the same core code. SQL written by a model, by Claude or saved earlier goes through the guard and runs only as the read-only <code>fd_query</code> login, where row-level security limits it to one company.</p>
   <div class="scroll">
-  <svg viewBox="0 0 1000 470" role="img" aria-labelledby="t d">
-    <title id="t">Ask Your Data request overview</title>
-    <desc id="d">Browser and Claude Desktop call Next.js routes, which call the core. The core checks limits in Upstash, asks the model chain or recordings, sends AI-written SQL through the guard to the fd_query login, and does its own reads and writes as the fd_app login.</desc>
+  <svg viewBox="0 0 1000 470" role="img" aria-labelledby="overview-title overview-desc">
+    <title id="overview-title">Ask Your Data request overview</title>
+    <desc id="overview-desc">Browser and Claude Desktop call Next.js routes, which call the core. The core checks limits in Upstash, asks the model chain or recordings, sends every AI-written query, live or saved, through the guard to the fd_query login, and does its own reads and writes as the fd_app login.</desc>
     <defs>
-      <marker id="m-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7080"/></marker>
-      <marker id="m-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bf4520"/></marker>
+      <marker id="m-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5a6072"/></marker>
+      <marker id="m-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#bf4520"/></marker>
       <marker id="m-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5d9e"/></marker>
     </defs>
 
@@ -49,7 +47,7 @@
       <path d="M200 122 H222 Q230 122 230 130 V202 Q230 210 238 210 H258" stroke="#2f5d9e" marker-end="url(#m-link)"/>
       <path d="M200 332 H222 Q230 332 230 324 V258 Q230 250 238 250 H258" stroke="#2f5d9e" marker-end="url(#m-link)"/>
       <!-- routes to core -->
-      <path d="M430 230 H488" stroke="#6b7080" marker-end="url(#m-muted)"/>
+      <path d="M430 230 H488" stroke="#5a6072" marker-end="url(#m-muted)"/>
       <!-- core to Redis (up) -->
       <path d="M660 195 H692 Q700 195 700 187 V66 Q700 58 708 58 H738" stroke="#2f5d9e" marker-end="url(#m-link)"/>
       <!-- core to models (up) -->
@@ -59,16 +57,16 @@
       <!-- guard to fd_query (straight down, accent) -->
       <path d="M850 266 V298" stroke="#bf4520" stroke-width="2.2" marker-end="url(#m-accent)"/>
       <!-- core to fd_app (down) -->
-      <path d="M660 265 H692 Q700 265 700 273 V410 Q700 418 708 418 H738" stroke="#6b7080" marker-end="url(#m-muted)"/>
+      <path d="M660 268 H692 Q700 268 700 276 V410 Q700 418 708 418 H738" stroke="#5a6072" marker-end="url(#m-muted)"/>
     </g>
 
     <!-- arrow labels on paper masks -->
     <g>
       <rect x="236" y="148" width="92" height="18" fill="#f5f5f5"/><text class="lbl link" x="240" y="161">HTTPS + cookie</text>
       <rect x="236" y="286" width="80" height="18" fill="#f5f5f5"/><text class="lbl link" x="240" y="299">MCP + token</text>
-      <rect x="706" y="98" width="40" height="18" fill="#f5f5f5"/><text class="lbl link" x="709" y="111">limits</text>
+      <text class="lbl link" x="691" y="130" text-anchor="end">limits</text>
       <rect x="721" y="181" width="46" height="18" fill="#f5f5f5"/><text class="lbl link" x="723" y="194">prompt</text>
-      <rect x="666" y="243" width="62" height="18" fill="#f5f5f5"/><text class="lbl accent" x="668" y="256">model SQL</text>
+      <text class="lbl accent" x="667" y="257">AI SQL</text>
       <rect x="860" y="273" width="76" height="18" fill="#f5f5f5"/><text class="lbl accent" x="862" y="286">rebuilt SQL</text>
       <rect x="616" y="336" width="78" height="18" fill="#f5f5f5"/><text class="lbl" x="618" y="349">app queries</text>
     </g>
@@ -87,13 +85,13 @@
 
       <rect x="490" y="180" width="170" height="100" rx="6" fill="#fff" stroke="#2d3142"/>
       <text class="tag" x="502" y="198">CORE</text><text class="name" x="502" y="220">Ask, Summary and</text>
-      <text class="name" x="502" y="238">MCP tools</text><text class="mono" x="502" y="258">src/core/*</text><text class="sub" x="502" y="273">audits every outcome</text>
+      <text class="name" x="502" y="238">MCP tools</text><text class="mono" x="502" y="258">src/core/*</text><text class="sub" x="502" y="273">writes the audit log</text>
 
       <rect x="740" y="30" width="220" height="56" rx="6" fill="#fff" stroke="#d6d7dc"/>
       <text class="tag" x="752" y="47">EXTERNAL</text><text class="name" x="752" y="66">Upstash Redis</text><text class="sub" x="870" y="66">fails closed</text>
 
       <rect x="740" y="120" width="220" height="56" rx="6" fill="#fff" stroke="#d6d7dc"/>
-      <text class="tag" x="752" y="137">EXTERNAL</text><text class="name" x="752" y="156">Model chain</text><text class="sub" x="852" y="156">or recordings</text>
+      <text class="tag" x="752" y="137">EXTERNAL</text><text class="name" x="752" y="156">Model chain</text><text class="sub" x="852" y="156">or saved query</text>
 
       <rect x="740" y="210" width="220" height="56" rx="6" fill="#fff" stroke="#bf4520" stroke-width="1.8"/>
       <text class="tag" x="752" y="227">CODE</text><text class="name" x="752" y="246">SQL guard</text><text class="sub" x="836" y="246">Postgres parser</text>
@@ -107,11 +105,11 @@
   </svg>
   </div>
   <dl>
-    <dt><span class="swatch" style="border-color:#bf4520"></span>Accent</dt><dd>The path SQL written by a model takes. It never runs as any other login.</dd>
+    <dt><span class="swatch" style="border-color:#bf4520"></span>Accent</dt><dd>The path AI-written SQL takes, whether a model just wrote it, Claude sent it, or it was saved earlier. It never runs as any other login.</dd>
     <dt><span class="swatch" style="border-color:#2f5d9e"></span>Blue</dt><dd>Calls over HTTP: from clients, and to outside services.</dd>
-    <dt><span class="swatch" style="border-color:#6b7080"></span>Grey</dt><dd>In-process calls and the app's own queries, also limited to one company by row-level security.</dd>
+    <dt><span class="swatch" style="border-color:#5a6072"></span>Grey</dt><dd>In-process calls and the app's own queries, also limited to one company by row-level security. The price list that came from a spreadsheet is in the same database, and neither login can change it.</dd>
   </dl>
-  <footer>Drawn from the code as of 2026-12-22. Details and file references: <code>ARCHITECTURE.md</code>.</footer>
+  <footer>Drawn from the code as of 2026-12-23. What runs where, and the spreadsheet import: <code>system-design.html</code>. One question, step by step: <code>ask-flow.html</code>. File references: <code>ARCHITECTURE.md</code>.</footer>
 </main>
 </body>
 </html>

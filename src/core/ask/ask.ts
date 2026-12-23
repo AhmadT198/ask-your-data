@@ -3,7 +3,6 @@
 import { generateText, type LanguageModel } from "ai";
 import { createHash } from "node:crypto";
 import { config, type AiMode } from "../config";
-import { asTenant } from "../db/pools";
 import { AS_OF } from "../demo";
 import { auditNow, type Entry } from "../audit/audit";
 import { answerSource } from "../data/sources";
@@ -12,7 +11,7 @@ import { AiUnavailable, chainFromConfig, ModelFailure, withChain, type Link } fr
 import { normalize, recordedAsk } from "../recorded/store";
 import { guard, GuardError } from "../sql/guard";
 import { QueryError, runGuarded, type QueryResult } from "../sql/run";
-import { company, possessive } from "../tenant";
+import { company, namesOtherCompany, possessive } from "../tenant";
 import { chartFor, extremes, keyNumber, listCheck, numbersCheck, templateSentence, tidySentence, tieCheck, topCheck, type ChartSpec, type KeyNumber } from "./answer";
 import { plan, type Usage } from "./plan";
 import { SUGGESTIONS } from "./suggestions";
@@ -49,9 +48,8 @@ export async function ask(input: AskInput, deps: { chain?: Link[]; mode?: AiMode
     throw e;
   }
 
-  // Asking for another company in the same database is answered the same way whether or not that company exists.
-  const namesOther = await asTenant(input.tenantId, async (tx) => (await tx.query("select fd.names_other_tenant($1) as yes", [question])).rows[0].yes as boolean);
-  if (namesOther) {
+  // This app is for one company. Naming another gets the same reply whether or not it exists: the database isn't asked.
+  if (namesOtherCompany(question, me.name)) {
     await log({ outcome: "blocked", detail: { reason: "names another company" } });
     return { kind: "protected", message: protectedMsg, company: me.name };
   }

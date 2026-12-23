@@ -12,3 +12,23 @@ export async function company(tenantId: string): Promise<Company & { perMinute: 
 
 /** "Demo Company 1's" and "Demo Company 2's" */
 export const possessive = (name: string) => (/s$/i.test(name) ? `${name}'` : `${name}'s`);
+
+const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+/**
+ * Does the text name a company like ours that isn't ours: "Demo Company 7", or "company 2" for short? It looks only
+ * at the text and our own name, never at which companies exist, so the reply can't give that away.
+ * A name without a number ("Acme Corp") could be a customer, so it goes on as a normal question.
+ */
+export function namesOtherCompany(text: string, mine: string): boolean {
+  const own = /^(.*\S)\s+(\d+)$/.exec(mine);
+  if (!own) return false;
+  const stem = own[1]!.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "[\\s_-]+");
+  const number = `[\\s_-]*(?:#|no\\.?|number)?\\s*(\\d+|${WORDS.join("|")})\\b`;
+  const named = [...text.matchAll(new RegExp(`\\b${stem}${number}`, "gi"))];
+  // Short form: up to three digits, so "our company 2026 revenue" stays a question about a year.
+  const short = [...text.matchAll(/\bcompany[\s_-]*(?:#|no\.?|number)?\s*(\d{1,3})\b/gi)];
+  return [...named, ...short].some((m) => {
+    const word = WORDS.indexOf(m[1]!.toLowerCase());
+    return (word >= 0 ? word : Number(m[1])) !== Number(own[2]);
+  });
+}

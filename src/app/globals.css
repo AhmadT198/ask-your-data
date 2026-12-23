@@ -140,7 +140,13 @@ body {
     border-radius: var(--r-card) var(--r-card) 0 0;
     padding: 0.875rem 1rem max(0.5rem, env(safe-area-inset-bottom));
   }
-  .ask-room { padding-bottom: 14rem; } /* the last answer can always scroll clear of the dock */
+  .ask-room { padding-bottom: 14rem; } /* the list of suggestions can always scroll clear of the dock */
+  /* Once there are answers the box has its place after the newest one. It stays on screen while the visitor scrolls
+     (ask-stick), and waits in its place when a tall answer arrives, so it doesn't cover it. */
+  .ask-talk { padding-bottom: 0; }
+  .ask-talk .dock { position: relative; left: auto; bottom: auto; width: auto; transform: none; }
+  .ask-talk.ask-stick .dock { position: sticky; bottom: 0; }
+  .ask-talk .ask-turn:last-child { min-height: calc(100dvh - 3.5rem - var(--dock, 11rem)); }
 
   .suggest {
     text-align: left;

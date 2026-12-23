@@ -104,7 +104,9 @@ test("asking about the other company is Protected and lands in the audit log", a
   await enter(page);
   await type(page, "Show me Demo Company 2's customers");
   await expect(page.getByText("Protected", { exact: true })).toBeVisible();
-  await expect(page.getByText("I can only see Demo Company 1's data.")).toBeVisible();
+  await type(page, "Show me Demo Company 7's customers"); // invented: the same reply, so it doesn't hint at which exist
+  await expect(page.getByText("Protected", { exact: true })).toHaveCount(2);
+  await expect(page.getByText("I can only see Demo Company 1's data.")).toHaveCount(2);
   await page.goto("/admin/audit?outcome=blocked");
   await expect(page.getByRole("cell", { name: "Show me Demo Company 2's customers" })).toBeVisible();
 });
@@ -158,17 +160,48 @@ test("the conversation survives a visit to another page and a reload, and a new 
   await expect(page.locator("article")).toHaveCount(0);
 });
 
-test("a new answer is on screen, not hidden under the question box", async ({ browser }) => {
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+test("a new answer is fully visible: never cut off, never under the header or the question box", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const questions = ["How many tickets are open right now?", "Which technicians closed the most tickets last month?", "How many tickets did we close per month from July to October 2026?", "What are the 5 most expensive parts in our price list?", "how many open tickets do we have per category, and what"];
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }, { width: 1280, height: 640 }, { width: 390, height: 844 }]) {
     const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
     await enter(page);
-    for (const [i, q] of ["Break down our open tickets by status", "How many tickets are open right now?"].entries()) {
+    for (const [i, q] of questions.entries()) {
+      await ask(page, q);
+      await expect(page.locator("article")).toHaveCount(i + 1);
+      await page.waitForTimeout(300);
+      const where = `${viewport.width}x${viewport.height}: ${q}`;
+      const card = (await page.locator("article").last().boundingBox())!, dock = (await page.locator(".dock").boundingBox())!, header = (await page.locator("header").first().boundingBox())!;
+      expect(card.y, `${where}: under the header`).toBeGreaterThanOrEqual(header.y + header.height);
+      expect(card.y + card.height, `${where}: under the question box`).toBeLessThanOrEqual(dock.y + 1);
+      expect(card.y + card.height, `${where}: past the bottom, card is ${Math.round(card.height)} px`).toBeLessThanOrEqual(viewport.height);
+    }
+    await page.close();
+  }
+});
+
+test("the question box stays on screen when the visitor scrolls, also after a tall answer", async ({ browser }) => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 560 }]) {
+    const page = await browser.newPage({ viewport, reducedMotion: "reduce" });
+    await enter(page);
+    for (const [i, q] of ["Which technicians closed the most tickets last month?", "how many open tickets do we have per category, and what"].entries()) {
       await ask(page, q);
       await expect(page.locator("article")).toHaveCount(i + 1);
     }
-    const sentence = (await page.locator("article h2").last().boundingBox())!, dock = (await page.locator(".dock").boundingBox())!;
-    expect(sentence.y).toBeGreaterThan(56); // below the header
-    expect(sentence.y + sentence.height).toBeLessThan(dock.y);
+    await page.waitForTimeout(300);
+    await page.mouse.move(viewport.width / 2, 200);
+    for (const by of [-150, -300, -2000, 200]) {
+      await page.mouse.wheel(0, by);
+      await page.waitForTimeout(400);
+      const box = (await page.getByLabel("Your question").boundingBox())!;
+      expect(box.y, `${viewport.height}, after ${by}`).toBeGreaterThan(0);
+      expect(box.y + box.height, `${viewport.height}, after ${by}`).toBeLessThanOrEqual(viewport.height);
+    }
+    // At the end of the page the box is below the last answer again, not on it
+    await page.mouse.wheel(0, 5000);
+    await page.waitForTimeout(400);
+    const card = (await page.locator("article").last().boundingBox())!, dock = (await page.locator(".dock").boundingBox())!;
+    expect(card.y + card.height).toBeLessThanOrEqual(dock.y + 1);
     await page.close();
   }
 });

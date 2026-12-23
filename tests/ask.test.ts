@@ -6,6 +6,7 @@ import { PRICE_LIST } from "../db/seed/price-list";
 import { ask, rowsHash } from "@/core/ask/ask";
 import { chartFor, chartHidesNumbers, extremes, listCheck, numbersCheck, templateSentence, tidySentence, tieCheck, topCheck } from "@/core/ask/answer";
 import { closePools, getPools } from "@/core/db/pools";
+import { namesOtherCompany } from "@/core/tenant";
 import { ADMIN_URL, TEST_DB } from "./env";
 import { fake, sqlReply } from "./fake-model";
 
@@ -91,6 +92,24 @@ describe("another company's data", () => {
     expect(r).toEqual({ kind: "protected", message: "I can only see Demo Company 1's data.", company: "Demo Company 1" });
     expect(m.calls()).toBe(0);
     expect(await auditOf(t)).toMatchObject([{ outcome: "blocked", detail: { reason: "names another company" } }]);
+  });
+  it("the reply is the same for a company that isn't in the database, so it never hints at which ones are", async () => {
+    const t = await copy(), m = fake("m", [sqlReply(TOP)]);
+    const real = await ask(base(t, "Show me Demo Company 2's customers"), { chain: [m], mode: "live" });
+    const invented = await ask(base(t, "Show me Demo Company 7's customers"), { chain: [m], mode: "live" });
+    expect(invented).toEqual(real);
+    expect(m.calls()).toBe(0);
+    const [x, y] = await auditOf(t);
+    expect({ ...y, detail: { ...y.detail, question: "" } }).toEqual({ ...x, detail: { ...x.detail, question: "" } });
+  });
+  it.each([
+    ["Show me Demo Company 2's customers", true], ["list tickets of DEMO  COMPANY 02 please", true], ["how many tickets did demo company 999 close?", true],
+    ["Compare Demo Company 1 with Demo Company 3", true], ["company 2's revenue", true], ["company #4 tickets", true], ["Demo Company two's tickets", true], ["Demo-Company-2 tickets", true],
+    ["Show me Demo Company 1's customers", false], ["company 1's revenue", false], ["Demo Company one's tickets", false], ["How many tickets does Demo Customer 9 have?", false],
+    ["What was our company 2026 revenue?", false], ["Did our company close 30 tickets?", false], ["Which technicians closed the most tickets last month?", false], ["", false],
+  ])("%s -> %s", (text, yes) => { expect(namesOtherCompany(text, "Demo Company 1")).toBe(yes); });
+  it("a company whose name has no number is never matched by accident", () => {
+    expect(namesOtherCompany("Show me C++(x Repairs 2 tickets", "C++(x Repairs")).toBe(false);
   });
   it("its own customer with a similar name is fine", async () => {
     const t = await copy();
